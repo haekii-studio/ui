@@ -159,7 +159,7 @@
     cursor: not-allowed;
   }
 
-  /* 하단 도구 모음 */
+  /* 하단 도구 모음: 좁은 폭에서도 한 줄로 유지하고 전송 버튼은 우측 끝에 고정한다. */
   .hkui-chat-composer-toolbar {
     display: flex;
     align-items: center;
@@ -174,11 +174,21 @@
     align-items: center;
     gap: var(--hkui-sys-space-2xs);
     min-width: 0;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+  }
+
+  .hkui-chat-composer-start {
+    flex: 0 0 auto;
   }
 
   .hkui-chat-composer-end {
+    flex: 0 1 auto;
     margin-inline-start: auto;
+    justify-content: flex-end;
+  }
+
+  .hkui-chat-composer-end > :not(.hkui-chat-composer-submit) {
+    min-width: 0;
   }
 
   /* 원형 전송 / 중지 버튼 */
