@@ -10,13 +10,13 @@
     "typecheck": "astro check"
   },
   "dependencies": {
-    "@astrojs/react": "7.1.9",
+    "@astrojs/react": "7.1.10",
     "@haekii-studio/ui": "workspace:*",
     "@haekii-studio/ui-angular": "workspace:*",
     "@haekii-studio/ui-react": "workspace:*",
-    "@iconify-json/simple-icons": "1.2.106",
+    "@iconify-json/simple-icons": "1.2.107",
     "@iconify-json/solar": "1.2.18",
-    "@iconify/utils": "3.1.7",
+    "@iconify/utils": "3.1.8",
     "astro": "catalog:",
     "astro-better-toc": "1.2.1",
     "react": "19.3.1",
@@ -25,7 +25,7 @@
   "devDependencies": {
     "@astrojs/check": "catalog:",
     "@haekii/app-preview-angular": "workspace:*",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "typescript": "catalog:"
   }
