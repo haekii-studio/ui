@@ -1,7 +1,7 @@
 // 빌드 타임(Vite · Astro · Angular 등)에서 index.html에 삽입하는 화이트라벨 0ms 부트 스플래시 빌더.
 // 브라우저 DOM 전역 없이 Node 환경에서도 바로 실행할 수 있는 순수 문자열 생성 유틸이다.
 
-import { DEFAULT_BOOT_COVER_ID, DEFAULT_BOOT_STYLE_ID } from "./page-transition";
+import { DEFAULT_BOOT_COVER_ID, DEFAULT_BOOT_STYLE_ID } from "./page-transition.js";
 
 export interface BootCoverMarkupOptions {
   /** 부트 스플래시 요소 id. 기본 "hkui-boot-cover". */
