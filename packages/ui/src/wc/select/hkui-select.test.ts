@@ -28,14 +28,16 @@ describe("hkui-select", () => {
     expect(host.value).toBe("doing");
   });
 
-  it("크기·스타일을 바꾸면 안쪽 select가 따라간다", async () => {
+  it("크기·스타일·표시 방식을 바꾸면 안쪽 select가 따라간다", async () => {
     const [host] = (await mount(MARKUP)) as [HkuiSelect];
     const select = host.querySelector("select")!;
     host.size = "l";
     host.variant = "filled";
+    host.presentation = "sheet";
     await host.updateComplete;
     expect(select.dataset.size).toBe("l");
     expect(select.dataset.variant).toBe("filled");
+    expect(select.dataset.presentation).toBe("sheet");
   });
 
   it("고르면 브라우저 change가 태그까지 올라오고, value를 바꾸면 선택이 따라간다", async () => {

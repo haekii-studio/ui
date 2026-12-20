@@ -1,7 +1,7 @@
 // 셀렉트 작업대. 스타일·크기는 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 비활성, 예시 보기, 프리셋만 적는다.
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
+import { PRESENTATION_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** 예시 보기. 세 구현의 미리보기와 코드가 같은 목록을 쓴다. */
@@ -15,6 +15,7 @@ export const SELECT_OPTIONS = [
 export interface SelectValues {
   variant: Contract["select"]["variant"];
   size: Contract["select"]["size"];
+  presentation: Contract["select"]["presentation"];
   disabled: boolean;
 }
 
@@ -28,6 +29,7 @@ export const SELECT_SANDBOX: SandboxSpec = {
     ...contractControls(contract.select, {
       variant: VARIANT_LABEL,
       size: SIZE_LABEL,
+      presentation: PRESENTATION_LABEL,
     }),
     { kind: "flag", name: "disabled", label: "비활성", prop: "disabled", group: "동작" },
   ],

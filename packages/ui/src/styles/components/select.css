@@ -10,8 +10,9 @@
  *   </select>
  *
  * 속성
- *   data-variant  outlined(기본) · filled · plain   스타일
- *   data-size     xs · s · m(기본) · l · xl
+ *   data-variant       outlined(기본) · filled · plain   스타일
+ *   data-size          xs · s · m(기본) · l · xl
+ *   data-presentation  auto(기본) · popover · sheet   좁은 화면에서 펼친 목록을 하단 시트로 전환
  *   :disabled     비활성
  *   [aria-invalid="true"]  오류 상태
  *
@@ -299,6 +300,89 @@
     @container style(--hkui-sys-depth: flat) {
       .hkui-select::picker(select) {
         box-shadow: none;
+      }
+    }
+
+    /*
+     * 좁은 화면(<= 767px, auto 기본) 또는 명시적 data-presentation="sheet"에서
+     * 펼친 목록을 화면 하단 시트로 도킹한다. 브라우저 앵커 배치(position-area)를 해제하고
+     * Top Layer 확산 그림자(100vmax)로 바깥 가림막을 그린다.
+     */
+    .hkui-select[data-presentation="sheet"]::picker(select) {
+      position: fixed;
+      position-area: none;
+      position-try-fallbacks: none;
+      inset: auto 0 0 0;
+      width: min(100%, calc(40rem * var(--hkui-sys-scale)));
+      min-width: 0;
+      max-width: 100%;
+      max-height: min(75dvh, calc(100dvh - 3rem));
+      margin: 0 auto;
+      padding: calc(var(--hkui-sys-space-l) + var(--hkui-sys-space-2xs)) var(--hkui-sys-space-xs)
+        calc(var(--hkui-sys-space-m) + env(safe-area-inset-bottom, 0px));
+      border-bottom: 0;
+      border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+      corner-shape: var(--hkui-sys-corner-box);
+      background-color: var(--hkui-sys-color-surface-raised);
+      background-image: linear-gradient(
+        var(--hkui-sys-color-surface-border),
+        var(--hkui-sys-color-surface-border)
+      );
+      background-size: calc(2.25rem * var(--hkui-sys-scale)) calc(0.25rem * var(--hkui-sys-scale));
+      background-position: center var(--hkui-sys-space-s);
+      background-repeat: no-repeat;
+      box-shadow:
+        0 -1px calc(2px * var(--hkui-sys-scale-shadow))
+          color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+        0 calc(-10px * var(--hkui-sys-scale-shadow)) calc(32px * var(--hkui-sys-scale-shadow))
+          calc(-6px * var(--hkui-sys-scale-shadow)) var(--hkui-sys-color-shadow),
+        0 0 0 100vmax var(--hkui-sys-color-overlay-modal);
+      overscroll-behavior: contain;
+    }
+
+    .hkui-select[data-presentation="sheet"] option {
+      min-height: calc(3rem * var(--hkui-sys-scale));
+      padding: var(--hkui-sys-space-s) var(--hkui-sys-space-m);
+      font-size: var(--hkui-sys-font-size-m);
+    }
+
+    @media (max-width: 767px) {
+      .hkui-select:not([data-presentation="popover"])::picker(select) {
+        position: fixed;
+        position-area: none;
+        position-try-fallbacks: none;
+        inset: auto 0 0 0;
+        width: min(100%, calc(40rem * var(--hkui-sys-scale)));
+        min-width: 0;
+        max-width: 100%;
+        max-height: min(75dvh, calc(100dvh - 3rem));
+        margin: 0 auto;
+        padding: calc(var(--hkui-sys-space-l) + var(--hkui-sys-space-2xs)) var(--hkui-sys-space-xs)
+          calc(var(--hkui-sys-space-m) + env(safe-area-inset-bottom, 0px));
+        border-bottom: 0;
+        border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+        corner-shape: var(--hkui-sys-corner-box);
+        background-color: var(--hkui-sys-color-surface-raised);
+        background-image: linear-gradient(
+          var(--hkui-sys-color-surface-border),
+          var(--hkui-sys-color-surface-border)
+        );
+        background-size: calc(2.25rem * var(--hkui-sys-scale)) calc(0.25rem * var(--hkui-sys-scale));
+        background-position: center var(--hkui-sys-space-s);
+        background-repeat: no-repeat;
+        box-shadow:
+          0 -1px calc(2px * var(--hkui-sys-scale-shadow))
+            color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+          0 calc(-10px * var(--hkui-sys-scale-shadow)) calc(32px * var(--hkui-sys-scale-shadow))
+            calc(-6px * var(--hkui-sys-scale-shadow)) var(--hkui-sys-color-shadow),
+          0 0 0 100vmax var(--hkui-sys-color-overlay-modal);
+        overscroll-behavior: contain;
+      }
+
+      .hkui-select:not([data-presentation="popover"]) option {
+        min-height: calc(3rem * var(--hkui-sys-scale));
+        padding: var(--hkui-sys-space-s) var(--hkui-sys-space-m);
+        font-size: var(--hkui-sys-font-size-m);
       }
     }
   }

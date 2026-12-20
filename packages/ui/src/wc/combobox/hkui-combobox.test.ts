@@ -107,4 +107,21 @@ describe("hkui-combobox", () => {
     expect(host.value).toBe("lee");
     expect(new FormData(document.querySelector("form")!).get("owner")).toBe("lee");
   });
+
+  it("presentation='sheet'면 하단 시트 표식을 달고 입력과 선택이 그대로 동작한다", async () => {
+    const [host] = (await mount(
+      MARKUP.replace("<hkui-combobox>", '<hkui-combobox presentation="sheet">'),
+    )) as [HkuiCombobox];
+    await settle(host);
+    const { trigger, content } = parts(host);
+    const positioner = host.querySelector<HTMLElement>(".hkui-combobox-positioner")!;
+    await userEvent.click(trigger);
+    await settle(host);
+    expect(positioner.hasAttribute("data-sheet")).toBe(true);
+    expect(positioner.hasAttribute("data-open")).toBe(true);
+    expect(content.hidden).toBe(false);
+    await userEvent.click(trigger);
+    await settle(host);
+    expect(positioner.hasAttribute("data-open")).toBe(false);
+  });
 });

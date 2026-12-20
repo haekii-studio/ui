@@ -172,6 +172,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     const node = element("hkui-select", {
       variant: item.variant,
       size: item.size,
+      presentation: item.presentation !== "auto" ? item.presentation : undefined,
     });
     const select = element("select", {
       name: "status",
@@ -189,6 +190,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     const node = element("hkui-combobox", {
       variant: item.variant,
       size: item.size,
+      presentation: item.presentation !== "auto" ? item.presentation : undefined,
       disabled: item.disabled,
     });
     const input = element("input", {
@@ -341,6 +343,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
       variant: item.variant,
       size: item.size,
       material: item.material || undefined,
+      presentation: item.presentation !== "auto" ? item.presentation : undefined,
     });
     for (const entry of MENU_ITEMS) {
       if (entry === "separator") {

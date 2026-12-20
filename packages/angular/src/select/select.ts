@@ -18,6 +18,7 @@ type SelectContract = Contract["select"];
     class: "hkui-select",
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
+    "[attr.data-presentation]": "presentation() ?? null",
   },
 })
 export class HkuiSelect {
@@ -31,4 +32,9 @@ export class HkuiSelect {
    * @default "m"
    */
   readonly size = input<SelectContract["size"]>();
+  /**
+   * 펼친 목록 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
+   * @default "auto"
+   */
+  readonly presentation = input<SelectContract["presentation"]>();
 }

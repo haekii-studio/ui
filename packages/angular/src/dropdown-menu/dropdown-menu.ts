@@ -1,6 +1,28 @@
-import { Component, computed, effect, ElementRef, inject, input, output } from "@angular/core";
+import {
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  output,
+  signal,
+} from "@angular/core";
 import { DomSanitizer, type SafeHtml } from "@angular/platform-browser";
-import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@haekii-studio/ui/core/dropdown-menu";
+import {
+  applySheetPositionerProps,
+  attachPopupSheetGestures,
+  isNarrowViewport,
+  resolvePresentation,
+  subscribeNarrowViewport,
+} from "@haekii-studio/ui/core/adaptive-presentation";
+import {
+  connect,
+  DROPDOWN_MENU_DEFAULTS,
+  DROPDOWN_MENU_POSITIONING,
+  machine,
+} from "@haekii-studio/ui/core/dropdown-menu";
 import { attachOutsideScrollDismiss } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 import { createZagMachine, HkuiSpread } from "../shared/zag";
@@ -104,12 +126,21 @@ export class HkuiDropdownMenu {
   readonly size = input<ButtonContract["size"]>();
   /** 메뉴 면의 재질. 생략하면 테마 재질을 따른다 */
   readonly material = input<Contract["dropdownMenu"]["material"]>();
+  /**
+   * 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
+   * @default "auto"
+   */
+  readonly presentation = input<Contract["dropdownMenu"]["presentation"]>();
   /** 항목을 고를 때. 고른 항목의 값을 보낸다 */
   readonly itemSelected = output<string>();
 
   private readonly machineId = `hkui-dropdown-menu-${++nextId}`;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly narrow = signal(isNarrowViewport());
+  private readonly isSheet = computed(
+    () => resolvePresentation(this.presentation(), this.narrow()) === "sheet",
+  );
   /** 쓰는 쪽이 믿고 넘긴 아이콘 SVG는 정화를 건너뛴다. 같은 문자열이면 같은 값을 돌려준다. */
   private readonly trusted = new Map<string, SafeHtml>();
 
@@ -118,15 +149,29 @@ export class HkuiDropdownMenu {
     (service, normalize) => connect(service, normalize),
     () => ({
       ...DROPDOWN_MENU_DEFAULTS,
+      positioning: this.isSheet()
+        ? { ...DROPDOWN_MENU_POSITIONING, applyStyles: false, listeners: false }
+        : DROPDOWN_MENU_POSITIONING,
       id: this.machineId,
       onSelect: ({ value }) => this.itemSelected.emit(value),
     }),
   ).api;
 
   constructor() {
+    inject(DestroyRef).onDestroy(subscribeNarrowViewport((value) => this.narrow.set(value)));
+
     effect((onCleanup) => {
       const api = this.api();
+      const isSheet = this.isSheet();
       if (!api?.open) return;
+      if (isSheet) {
+        const positioner = this.host.querySelector<HTMLElement>(".hkui-dropdown-menu-positioner");
+        const content = this.host.querySelector<HTMLElement>(".hkui-dropdown-menu-content");
+        if (!positioner || !content) return;
+        const detach = attachPopupSheetGestures(positioner, content, () => api.setOpen(false));
+        onCleanup(detach);
+        return;
+      }
       const detach = attachOutsideScrollDismiss(
         () => this.host.querySelector(".hkui-dropdown-menu-content"),
         () => api.setOpen(false),
@@ -139,6 +184,7 @@ export class HkuiDropdownMenu {
   protected readonly parts = computed(() => {
     const api = this.api();
     if (!api) return undefined;
+    const isSheet = this.isSheet();
     const items = new Map<string, ReturnType<typeof api.getItemProps>>();
     for (const entry of this.items())
       if (entry !== "separator")
@@ -148,7 +194,9 @@ export class HkuiDropdownMenu {
         );
     return {
       trigger: api.getTriggerProps(),
-      positioner: api.getPositionerProps(),
+      positioner: applySheetPositionerProps(api.getPositionerProps(), isSheet, api.open, {
+        lockScroll: true,
+      }),
       content: api.getContentProps(),
       separator: api.getSeparatorProps(),
       items,

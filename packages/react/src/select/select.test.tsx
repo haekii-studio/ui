@@ -20,14 +20,15 @@ describe("Select", () => {
     expect((await axe.run(container)).violations).toEqual([]);
   });
 
-  it("plain 스타일을 data-variant로 단다", async () => {
+  it("plain 스타일과 presentation 속성을 data 속성으로 단다", async () => {
     const { container } = await render(
-      <Select variant="plain" aria-label="분류" defaultValue="todo">
+      <Select variant="plain" presentation="sheet" aria-label="분류" defaultValue="todo">
         <option value="todo">할 일</option>
       </Select>,
     );
     const select = container.querySelector("select")!;
     expect(select.dataset.variant).toBe("plain");
+    expect(select.dataset.presentation).toBe("sheet");
     expect((await axe.run(container)).violations).toEqual([]);
   });
 });

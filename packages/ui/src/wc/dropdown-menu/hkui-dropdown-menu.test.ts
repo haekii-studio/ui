@@ -140,4 +140,29 @@ describe("hkui-dropdown-menu", () => {
     expect(copy.textContent?.trim()).toBe("복사");
     expect(await axeViolations()).toEqual([]);
   });
+
+  it("presentation='sheet'면 하단 시트 표식을 달고 가림막을 누르면 닫힌다", async () => {
+    const host = find(
+      await mount(`<hkui-dropdown-menu label="작업" presentation="sheet">
+        <option value="rename">이름 바꾸기</option>
+        <option value="delete" data-color="danger">삭제</option>
+      </hkui-dropdown-menu>`),
+    );
+    await host.updateComplete;
+    await userEvent.click(host.querySelector("button")!);
+    await host.updateComplete;
+    const positioner = host.querySelector<HTMLElement>(".hkui-dropdown-menu-positioner")!;
+    const content = host.querySelector<HTMLElement>(".hkui-dropdown-menu-content")!;
+    expect(positioner.hasAttribute("data-sheet")).toBe(true);
+    expect(positioner.hasAttribute("data-open")).toBe(true);
+    expect(positioner.hasAttribute("data-hkui-sheet-open")).toBe(true);
+    expect(content.hidden).toBe(false);
+    // 가림막 자체를 누르면 닫힌다.
+    positioner.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    positioner.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await nextFrame();
+    await host.updateComplete;
+    expect(content.hidden).toBe(true);
+    expect(positioner.hasAttribute("data-open")).toBe(false);
+  });
 });

@@ -60,4 +60,15 @@ describe("Combobox", () => {
     expect(content.closest(".hkui-combobox")).not.toBeNull();
     expect((await axe.run(container)).violations).toEqual([]);
   });
+
+  it("presentation='sheet'면 하단 시트 표식을 단다", async () => {
+    const { container } = await render(
+      <Combobox options={OPTIONS} label="담당자" presentation="sheet" />,
+    );
+    await userEvent.click(container.querySelector(".hkui-combobox-trigger")!);
+    await settle();
+    const positioner = container.querySelector<HTMLElement>(".hkui-combobox-positioner")!;
+    expect(positioner.hasAttribute("data-sheet")).toBe(true);
+    expect(positioner.hasAttribute("data-open")).toBe(true);
+  });
 });

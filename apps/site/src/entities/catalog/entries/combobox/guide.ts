@@ -21,6 +21,7 @@ export const COMBOBOX_GUIDE: ComponentGuide = {
   accessibility: [
     "입력은 콤보박스, 목록은 listbox 역할을 갖고 서로 연결됩니다.",
     "입력에 무엇을 찾는지 이름을 꼭 줍니다. 플레이스홀더만으로는 이름이 되지 않습니다.",
+    "좁은 화면(<= 767px)에서는 presentation 기본값(auto)으로 목록이 입력 칸을 가리지 않는 하단 시트로 열립니다.",
     "가리킨 항목은 스크린 리더에 알려지고, 고를 수 없는 보기는 보이되 고를 수 없습니다.",
   ],
   keyboard: [

@@ -78,6 +78,7 @@
               aria-label="상태"
               [variant]="values.variant"
               [size]="values.size"
+              [presentation]="values.presentation !== 'auto' ? values.presentation : undefined"
               [disabled]="values.disabled"
             >
               @for (option of selectOptions; track option.value) {
@@ -93,6 +94,7 @@
               [options]="comboboxOptions"
               [variant]="values.variant"
               [size]="values.size"
+              [presentation]="values.presentation !== 'auto' ? values.presentation : undefined"
               [disabled]="values.disabled"
             />
           }
@@ -276,6 +278,7 @@
               label="작업"
               [items]="menuItems"
               [material]="values.material || undefined"
+              [presentation]="values.presentation !== 'auto' ? values.presentation : undefined"
               [variant]="values.variant"
               [size]="values.size"
               [attr.data-open-on-render]="values.open ? '' : null"

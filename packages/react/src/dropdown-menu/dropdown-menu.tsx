@@ -1,12 +1,26 @@
-import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@haekii-studio/ui/core/dropdown-menu";
+import {
+  applySheetPositionerProps,
+  attachPopupSheetGestures,
+  isNarrowViewport,
+  resolvePresentation,
+  subscribeNarrowViewport,
+} from "@haekii-studio/ui/core/adaptive-presentation";
+import {
+  connect,
+  DROPDOWN_MENU_DEFAULTS,
+  DROPDOWN_MENU_POSITIONING,
+  machine,
+} from "@haekii-studio/ui/core/dropdown-menu";
 import { attachOutsideScrollDismiss } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useThemePortal } from "../shared/theme-portal.js";
 
 type ButtonContract = Contract["button"];
+
+const subscribeNarrow = (callback: () => void) => subscribeNarrowViewport(() => callback());
 
 /** 메뉴 항목 하나. 구분선은 "separator"로 적는다. */
 export interface DropdownMenuItem {
@@ -41,6 +55,11 @@ export interface DropdownMenuProps {
   size?: ButtonContract["size"];
   /** 메뉴 면의 재질. 생략하면 테마 재질을 따른다 */
   material?: Contract["dropdownMenu"]["material"];
+  /**
+   * 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
+   * @default "auto"
+   */
+  presentation?: Contract["dropdownMenu"]["presentation"];
   /** 처음에 열어 둔다 */
   defaultOpen?: boolean;
 }
@@ -57,12 +76,20 @@ export function DropdownMenu({
   variant = "outlined",
   size,
   material,
+  presentation,
   defaultOpen,
 }: DropdownMenuProps) {
   const id = useId();
+  const positionerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const narrow = useSyncExternalStore(subscribeNarrow, isNarrowViewport, () => false);
+  const isSheet = resolvePresentation(presentation, narrow) === "sheet";
+
   const service = useMachine(machine, {
     ...DROPDOWN_MENU_DEFAULTS,
+    positioning: isSheet
+      ? { ...DROPDOWN_MENU_POSITIONING, applyStyles: false, listeners: false }
+      : DROPDOWN_MENU_POSITIONING,
     id,
     defaultOpen,
     onSelect: ({ value }) => onSelect?.(value),
@@ -74,14 +101,27 @@ export function DropdownMenu({
   const isOpen = api.open;
   useEffect(() => {
     if (!isOpen) return;
+    if (isSheet) {
+      const positioner = positionerRef.current;
+      const content = contentRef.current;
+      if (!positioner || !content) return;
+      return attachPopupSheetGestures(positioner, content, () => service.send({ type: "CLOSE" }));
+    }
     return attachOutsideScrollDismiss(
       () => contentRef.current,
       () => service.send({ type: "CLOSE" }),
     );
-  }, [isOpen, service]);
+  }, [isOpen, isSheet, service]);
+
+  const positionerProps = applySheetPositionerProps(
+    api.getPositionerProps() as Record<string, unknown>,
+    isSheet,
+    isOpen,
+    { lockScroll: true },
+  );
 
   const menu = (
-    <div {...api.getPositionerProps()} className="hkui-dropdown-menu-positioner">
+    <div {...positionerProps} ref={positionerRef} className="hkui-dropdown-menu-positioner">
       <div
         {...api.getContentProps()}
         ref={contentRef}

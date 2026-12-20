@@ -26,3 +26,8 @@ export const MATERIAL_LABEL = {
   label: "재질",
   values: { solid: "솔리드", frost: "프로스트", glass: "글래스" },
 };
+
+export const PRESENTATION_LABEL = {
+  label: "표시 방식",
+  values: { auto: "자동", popover: "팝오버", sheet: "시트" },
+};

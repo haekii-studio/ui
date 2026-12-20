@@ -7,6 +7,13 @@ import {
   type ComboboxItem,
   type Props,
 } from "../../core/machines/combobox";
+import {
+  applySheetPositionerProps,
+  attachPopupSheetGestures,
+  isNarrowViewport,
+  resolvePresentation,
+  subscribeNarrowViewport,
+} from "../../core/utils/adaptive-presentation";
 import { normalizeProps } from "@zag-js/vanilla";
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
@@ -38,6 +45,7 @@ let nextId = 0;
  * @attr value - 고른 값
  * @attr variant - 스타일
  * @attr size - 크기
+ * @attr presentation - 표시 방식(auto · popover · sheet)
  * @attr disabled - 비활성
  * @fires change - 고른 값이 바뀔 때
  */
@@ -46,6 +54,7 @@ export class HkuiCombobox extends HkuiElement {
   @property() value?: string;
   @property({ reflect: true }) variant?: string;
   @property({ reflect: true }) size?: string;
+  @property({ reflect: true }) presentation?: string;
   @property({ type: Boolean, reflect: true }) disabled = false;
 
   private items: ComboboxItem[] = [];
@@ -54,18 +63,43 @@ export class HkuiCombobox extends HkuiElement {
   private name?: string;
   private visible: ComboboxItem[] = [];
   private collection = createComboboxCollection(this.visible);
+  private narrow = isNarrowViewport();
+  private detachSheet?: () => void;
+  private unsubNarrow?: () => void;
   private readonly machineId = `hkui-combobox-${++nextId}`;
+
+  private get isSheet(): boolean {
+    return resolvePresentation(this.presentation, this.narrow) === "sheet";
+  }
 
   private readonly zag = new ZagController(this, {
     machine,
     connect: (service) => connect(service, normalizeProps),
     props: (): Partial<Props<ComboboxItem>> => ({
       ...COMBOBOX_DEFAULTS,
+      positioning: this.isSheet
+        ? { ...COMBOBOX_DEFAULTS.positioning, applyStyles: false, listeners: false }
+        : COMBOBOX_DEFAULTS.positioning,
       id: this.machineId,
       collection: this.collection,
       placeholder: this.placeholder,
       disabled: this.disabled,
       defaultValue: this.value ? [this.value] : [],
+      onOpenChange: ({ open }) => {
+        this.detachSheet?.();
+        this.detachSheet = undefined;
+        if (!open || !this.isSheet) return;
+        const positioner = this.querySelector<HTMLElement>(".hkui-combobox-positioner");
+        const content = this.querySelector<HTMLElement>(".hkui-combobox-content");
+        if (positioner && content) {
+          this.detachSheet = attachPopupSheetGestures(
+            positioner,
+            content,
+            () => this.zag.api?.setOpen(false),
+            { dismissOnBackdrop: false },
+          );
+        }
+      },
       // 입력한 글자로 목록을 좁힌다. 비우면 다시 전부 보인다.
       onInputValueChange: ({ inputValue }) => {
         this.visible = filterComboboxItems(this.items, inputValue);
@@ -80,8 +114,21 @@ export class HkuiCombobox extends HkuiElement {
     }),
   });
 
+  override disconnectedCallback() {
+    this.detachSheet?.();
+    this.detachSheet = undefined;
+    this.unsubNarrow?.();
+    this.unsubNarrow = undefined;
+    super.disconnectedCallback();
+  }
+
   override connectedCallback() {
     super.connectedCallback();
+    this.narrow = isNarrowViewport();
+    this.unsubNarrow = subscribeNarrowViewport((narrow) => {
+      this.narrow = narrow;
+      this.requestUpdate();
+    });
     if (this.items.length) return;
     const input = this.content.find((node) => node instanceof HTMLInputElement);
     const datalist = this.content.find((node) => node instanceof HTMLDataListElement);
@@ -145,7 +192,10 @@ export class HkuiCombobox extends HkuiElement {
     const trigger = part(".hkui-combobox-trigger");
     spread(trigger, api.getTriggerProps());
     trigger.setAttribute("aria-label", api.open ? "목록 닫기" : "목록 열기");
-    spread(part(".hkui-combobox-positioner"), api.getPositionerProps());
+    spread(
+      part(".hkui-combobox-positioner"),
+      applySheetPositionerProps(api.getPositionerProps(), this.isSheet, api.open),
+    );
     spread(part(".hkui-combobox-content"), api.getContentProps());
     for (const element of this.querySelectorAll<HTMLElement>(".hkui-combobox-item")) {
       const item = this.visible.find((candidate) => candidate.value === element.dataset.value);

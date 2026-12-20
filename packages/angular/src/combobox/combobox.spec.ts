@@ -9,6 +9,7 @@ import { HkuiCombobox } from "./combobox";
     label="담당자"
     name="owner"
     size="s"
+    presentation="popover"
     [options]="options"
     [(value)]="value"
   />`,
@@ -81,5 +82,28 @@ describe("HkuiCombobox", () => {
     fixture.componentInstance.value.set("park");
     await settle(fixture);
     expect(element.querySelector<HTMLInputElement>(".hkui-combobox-input")!.value).toBe("박구름");
+  });
+
+  it("presentation='sheet'면 하단 시트 표식을 단다", async () => {
+    @Component({
+      imports: [HkuiCombobox],
+      template: `<hkui-combobox label="담당자" presentation="sheet" [options]="options" />`,
+    })
+    class SheetHost {
+      readonly options = [
+        { value: "kim", label: "김하늘" },
+        { value: "lee", label: "이바다" },
+      ];
+    }
+    const fixture = TestBed.createComponent(SheetHost);
+    await settle(fixture);
+    const element = fixture.nativeElement as HTMLElement;
+    document.body.append(element);
+    await userEvent.click(element.querySelector<HTMLButtonElement>(".hkui-combobox-trigger")!);
+    await settle(fixture);
+    const positioner = element.querySelector<HTMLElement>(".hkui-combobox-positioner")!;
+    expect(positioner.hasAttribute("data-sheet")).toBe(true);
+    expect(positioner.hasAttribute("data-open")).toBe(true);
+    fixture.destroy();
   });
 });

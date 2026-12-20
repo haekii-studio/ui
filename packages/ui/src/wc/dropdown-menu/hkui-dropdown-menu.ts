@@ -1,4 +1,16 @@
-import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "../../core/machines/dropdown-menu";
+import {
+  connect,
+  DROPDOWN_MENU_DEFAULTS,
+  DROPDOWN_MENU_POSITIONING,
+  machine,
+} from "../../core/machines/dropdown-menu";
+import {
+  applySheetPositionerProps,
+  attachPopupSheetGestures,
+  isNarrowViewport,
+  resolvePresentation,
+  subscribeNarrowViewport,
+} from "../../core/utils/adaptive-presentation";
 import { attachOutsideScrollDismiss } from "../../core/utils/overlay-dismiss";
 import { normalizeProps } from "@zag-js/vanilla";
 import { html, nothing } from "lit";
@@ -41,6 +53,7 @@ let nextId = 0;
  * @attr variant - 여는 버튼의 스타일
  * @attr size - 여는 버튼의 크기
  * @attr material - 메뉴 면의 재질
+ * @attr presentation - 표시 방식(auto · popover · sheet)
  * @fires select - 항목을 고를 때
  */
 @customElement("hkui-dropdown-menu")
@@ -49,26 +62,29 @@ export class HkuiDropdownMenu extends HkuiElement {
   @property({ reflect: true }) variant = "outlined";
   @property({ reflect: true }) size?: string;
   @property({ reflect: true }) material?: string;
+  @property({ reflect: true }) presentation?: string;
 
   private entries: Entry[] = [];
+  private narrow = isNarrowViewport();
   private readonly machineId = `hkui-dropdown-menu-${++nextId}`;
-  private detachScroll?: () => void;
+  private detachDismiss?: () => void;
+  private unsubNarrow?: () => void;
+
+  private get isSheet(): boolean {
+    return resolvePresentation(this.presentation, this.narrow) === "sheet";
+  }
 
   private readonly zag = new ZagController(this, {
     machine,
     connect: (service) => connect(service, normalizeProps),
     props: () => ({
       ...DROPDOWN_MENU_DEFAULTS,
+      positioning: this.isSheet
+        ? { ...DROPDOWN_MENU_POSITIONING, applyStyles: false, listeners: false }
+        : DROPDOWN_MENU_POSITIONING,
       id: this.machineId,
       onOpenChange: ({ open }) => {
-        this.detachScroll?.();
-        this.detachScroll = undefined;
-        if (open) {
-          this.detachScroll = attachOutsideScrollDismiss(
-            () => this.querySelector(".hkui-dropdown-menu-content"),
-            () => this.zag.api?.setOpen(false),
-          );
-        }
+        this.syncOpenBehavior(open);
       },
       onSelect: ({ value }) => {
         this.dispatchEvent(new CustomEvent("select", { detail: { value }, bubbles: true }));
@@ -76,14 +92,39 @@ export class HkuiDropdownMenu extends HkuiElement {
     }),
   });
 
+  private syncOpenBehavior(open: boolean) {
+    this.detachDismiss?.();
+    this.detachDismiss = undefined;
+    if (!open) return;
+    const positioner = this.querySelector<HTMLElement>(".hkui-dropdown-menu-positioner");
+    const content = this.querySelector<HTMLElement>(".hkui-dropdown-menu-content");
+    if (this.isSheet && positioner && content) {
+      this.detachDismiss = attachPopupSheetGestures(positioner, content, () =>
+        this.zag.api?.setOpen(false),
+      );
+      return;
+    }
+    this.detachDismiss = attachOutsideScrollDismiss(
+      () => this.querySelector(".hkui-dropdown-menu-content"),
+      () => this.zag.api?.setOpen(false),
+    );
+  }
+
   override disconnectedCallback() {
-    this.detachScroll?.();
-    this.detachScroll = undefined;
+    this.detachDismiss?.();
+    this.detachDismiss = undefined;
+    this.unsubNarrow?.();
+    this.unsubNarrow = undefined;
     super.disconnectedCallback();
   }
 
   override connectedCallback() {
     super.connectedCallback();
+    this.narrow = isNarrowViewport();
+    this.unsubNarrow = subscribeNarrowViewport((narrow) => {
+      this.narrow = narrow;
+      this.requestUpdate();
+    });
     if (this.entries.length) return;
     this.entries = this.content.flatMap((node): Entry[] => {
       if (node instanceof HTMLHRElement) return ["separator"];
@@ -157,7 +198,12 @@ export class HkuiDropdownMenu extends HkuiElement {
     const part = (selector: string) => this.querySelector<HTMLElement>(selector)!;
     const spread = this.zag.spread.bind(this.zag);
     spread(part(".hkui-button"), api.getTriggerProps());
-    spread(part(".hkui-dropdown-menu-positioner"), api.getPositionerProps());
+    spread(
+      part(".hkui-dropdown-menu-positioner"),
+      applySheetPositionerProps(api.getPositionerProps(), this.isSheet, api.open, {
+        lockScroll: true,
+      }),
+    );
     spread(part(".hkui-dropdown-menu-content"), api.getContentProps());
     for (const element of this.querySelectorAll<HTMLElement>(".hkui-dropdown-menu-separator"))
       spread(element, api.getSeparatorProps());

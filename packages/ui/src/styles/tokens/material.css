@@ -28,7 +28,7 @@
     :is(
       .hkui-popover,
       .hkui-bottom-sheet:is([data-backdrop="transparent"], :not(:modal)),
-      .hkui-dropdown-menu-content,
+      .hkui-dropdown-menu-positioner:not([data-sheet]) > .hkui-dropdown-menu-content,
       .hkui-combobox-content,
       .hkui-date-picker-popup
     ):not([data-material]),
@@ -53,7 +53,7 @@
     :is(
       .hkui-popover,
       .hkui-bottom-sheet:is([data-backdrop="transparent"], :not(:modal)),
-      .hkui-dropdown-menu-content,
+      .hkui-dropdown-menu-positioner:not([data-sheet]) > .hkui-dropdown-menu-content,
       .hkui-combobox-content,
       .hkui-date-picker-popup
     ):not([data-material]),
@@ -84,7 +84,7 @@
 
   @supports (appearance: base-select) {
     @container style(--hkui-sys-material: frost) {
-      .hkui-select::picker(select) {
+      .hkui-select[data-presentation="popover"]::picker(select) {
         background-color: light-dark(
           color-mix(
             in oklch,
@@ -107,10 +107,36 @@
         -webkit-backdrop-filter: blur(14px) saturate(140%);
         backdrop-filter: blur(14px) saturate(140%);
       }
+
+      @media (min-width: 768px) {
+        .hkui-select:not([data-presentation="sheet"])::picker(select) {
+          background-color: light-dark(
+            color-mix(
+              in oklch,
+              var(--hkui-sys-color-surface-raised) var(--hkui-thm-glass-opacity, 84%),
+              transparent
+            ),
+            color-mix(
+              in oklch,
+              var(--hkui-sys-color-surface-raised) calc(var(--hkui-thm-glass-opacity, 84%) - 4%),
+              transparent
+            )
+          );
+          border-color: light-dark(
+            color-mix(in oklch, var(--hkui-sys-color-surface-border) 72%, oklch(1 0 0)),
+            oklch(1 0 0 / 16%)
+          );
+          box-shadow:
+            inset 0 1px 0 0 light-dark(oklch(1 0 0 / 60%), oklch(1 0 0 / 14%)),
+            var(--hkui-sys-shadow-m);
+          -webkit-backdrop-filter: blur(14px) saturate(140%);
+          backdrop-filter: blur(14px) saturate(140%);
+        }
+      }
     }
 
     @container style(--hkui-sys-material: glass) {
-      .hkui-select::picker(select) {
+      .hkui-select[data-presentation="popover"]::picker(select) {
         background-color: light-dark(
           color-mix(in oklch, var(--hkui-sys-color-surface-raised) 46%, transparent),
           color-mix(in oklch, var(--hkui-sys-color-surface-raised) 38%, transparent)
@@ -132,6 +158,32 @@
           var(--hkui-sys-shadow-m);
         -webkit-backdrop-filter: blur(24px) saturate(190%);
         backdrop-filter: blur(24px) saturate(190%);
+      }
+
+      @media (min-width: 768px) {
+        .hkui-select:not([data-presentation="sheet"])::picker(select) {
+          background-color: light-dark(
+            color-mix(in oklch, var(--hkui-sys-color-surface-raised) 46%, transparent),
+            color-mix(in oklch, var(--hkui-sys-color-surface-raised) 38%, transparent)
+          );
+          background-image: linear-gradient(
+            155deg,
+            light-dark(oklch(1 0 0 / 42%), oklch(1 0 0 / 14%)) 0%,
+            transparent 52%,
+            light-dark(oklch(1 0 0 / 12%), oklch(1 0 0 / 4%)) 100%
+          );
+          border-color: light-dark(
+            color-mix(in oklch, var(--hkui-sys-color-text-normal) 14%, transparent),
+            oklch(1 0 0 / 24%)
+          );
+          box-shadow:
+            inset 0 1px 0 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 34%)),
+            inset 0 -1px 0 0 light-dark(oklch(1 0 0 / 35%), oklch(1 0 0 / 10%)),
+            inset 0 0 0 1px light-dark(oklch(1 0 0 / 45%), oklch(1 0 0 / 10%)),
+            var(--hkui-sys-shadow-m);
+          -webkit-backdrop-filter: blur(24px) saturate(190%);
+          backdrop-filter: blur(24px) saturate(190%);
+        }
       }
     }
   }

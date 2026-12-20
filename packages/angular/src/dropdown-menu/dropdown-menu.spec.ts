@@ -10,6 +10,7 @@ import { HkuiDropdownMenu, type DropdownMenuItem } from "./dropdown-menu";
     <hkui-dropdown-menu
       label="작업"
       material="frost"
+      presentation="popover"
       [items]="items"
       (itemSelected)="picked.push($event)"
     />
@@ -130,6 +131,39 @@ describe("HkuiDropdownMenu", () => {
     expect(rename.querySelector(".hkui-dropdown-menu-shortcut")!.textContent).toBe("F2");
     expect(copy.children).toHaveLength(0);
     expect(copy.textContent?.trim()).toBe("복사");
+    fixture.destroy();
+  });
+
+  it("presentation='sheet'면 하단 시트로 열리고 가림막을 누르면 닫힌다", async () => {
+    @Component({
+      imports: [HkuiDropdownMenu],
+      template: `<main>
+        <hkui-dropdown-menu label="작업" presentation="sheet" [items]="items" />
+      </main>`,
+    })
+    class SheetHost {
+      readonly items: (DropdownMenuItem | "separator")[] = [
+        { value: "rename", label: "이름 바꾸기" },
+        { value: "delete", label: "삭제", color: "danger" },
+      ];
+    }
+    const fixture = TestBed.createComponent(SheetHost);
+    document.body.append(fixture.nativeElement);
+    await settle(fixture);
+    const element = fixture.nativeElement as HTMLElement;
+    const trigger = element.querySelector("button")!;
+    const positioner = element.querySelector<HTMLElement>(".hkui-dropdown-menu-positioner")!;
+    const content = element.querySelector<HTMLElement>(".hkui-dropdown-menu-content")!;
+    await userEvent.click(trigger);
+    await settle(fixture);
+    expect(positioner.hasAttribute("data-sheet")).toBe(true);
+    expect(positioner.hasAttribute("data-open")).toBe(true);
+    expect(positioner.hasAttribute("data-hkui-sheet-open")).toBe(true);
+    expect(content.hidden).toBe(false);
+    positioner.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    positioner.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await settle(fixture);
+    expect(content.hidden).toBe(true);
     fixture.destroy();
   });
 });

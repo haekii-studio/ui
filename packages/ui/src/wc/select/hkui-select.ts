@@ -20,11 +20,13 @@ import { HkuiElement } from "../shared/hkui-element";
  *
  * @attr variant - 스타일
  * @attr size - 크기
+ * @attr presentation - 표시 방식(auto · popover · sheet)
  */
 @customElement("hkui-select")
 export class HkuiSelect extends HkuiElement {
   @property({ reflect: true }) variant?: string;
   @property({ reflect: true }) size?: string;
+  @property({ reflect: true }) presentation?: string;
 
   constructor() {
     super();
@@ -67,6 +69,8 @@ export class HkuiSelect extends HkuiElement {
     else delete select.dataset.variant;
     if (this.size) select.dataset.size = this.size;
     else delete select.dataset.size;
+    if (this.presentation) select.dataset.presentation = this.presentation;
+    else delete select.dataset.presentation;
   }
 }
 

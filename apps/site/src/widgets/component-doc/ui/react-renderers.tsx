@@ -177,6 +177,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
       <Select
         variant={item.variant}
         size={item.size}
+        presentation={item.presentation !== "auto" ? item.presentation : undefined}
         disabled={item.disabled}
         name="status"
         aria-label="상태"
@@ -200,6 +201,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         options={[...COMBOBOX_OPTIONS]}
         variant={item.variant}
         size={item.size}
+        presentation={item.presentation !== "auto" ? item.presentation : undefined}
         disabled={item.disabled}
       />
     );
@@ -353,6 +355,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         variant={item.variant}
         size={item.size}
         material={item.material || undefined}
+        presentation={item.presentation !== "auto" ? item.presentation : undefined}
       />
     );
   },

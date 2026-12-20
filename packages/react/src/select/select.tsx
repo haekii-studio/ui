@@ -16,6 +16,11 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
    * @default "m"
    */
   size?: SelectContract["size"];
+  /**
+   * 펼친 목록 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
+   * @default "auto"
+   */
+  presentation?: SelectContract["presentation"];
   /** 비활성 */
   disabled?: boolean;
 }
@@ -25,7 +30,7 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
  * 키보드·폼 제출·change 이벤트는 브라우저가, 생김새는 디자인 시스템 CSS가 맡는다. 보기는 `<option>`으로 넣는다.
  * 폭은 담는 칸을 채운다. 폼 필드(Field) 안에 두면 라벨·도움말·오류 문구와 저절로 이어진다.
  */
-export function Select({ variant, size, className, ...rest }: SelectProps) {
+export function Select({ variant, size, presentation, className, ...rest }: SelectProps) {
   const field = useFieldControl(
     rest,
     rest["aria-invalid"] === true || rest["aria-invalid"] === "true",
@@ -37,6 +42,7 @@ export function Select({ variant, size, className, ...rest }: SelectProps) {
       className={className ? `hkui-select ${className}` : "hkui-select"}
       data-variant={variant}
       data-size={size}
+      data-presentation={presentation}
     />
   );
 }

@@ -7,6 +7,8 @@ function block(item: ComboboxValues, impl: Impl, spread: string | null) {
   const look: string[] = [];
   if (spread === "variant" || item.variant !== "outlined") look.push(`variant="${item.variant}"`);
   if (spread === "size" || item.size !== "m") look.push(`size="${item.size}"`);
+  if (spread === "presentation" || item.presentation !== "auto")
+    look.push(`presentation="${item.presentation}"`);
   if (item.disabled) look.push("disabled");
   if (impl === "wc") {
     const host = look.length > 0 ? ` ${look.join(" ")}` : "";

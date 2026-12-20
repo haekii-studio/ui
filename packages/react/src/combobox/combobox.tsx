@@ -1,4 +1,11 @@
 import {
+  applySheetPositionerProps,
+  attachPopupSheetGestures,
+  isNarrowViewport,
+  resolvePresentation,
+  subscribeNarrowViewport,
+} from "@haekii-studio/ui/core/adaptive-presentation";
+import {
   COMBOBOX_DEFAULTS,
   connect,
   createComboboxCollection,
@@ -7,9 +14,11 @@ import {
 } from "@haekii-studio/ui/core/combobox";
 import type { Contract } from "@haekii-studio/ui/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 type ComboboxContract = Contract["combobox"];
+
+const subscribeNarrow = (callback: () => void) => subscribeNarrowViewport(() => callback());
 
 /** 보기 하나. */
 export interface ComboboxOption {
@@ -44,6 +53,11 @@ export interface ComboboxProps {
    * @default "m"
    */
   size?: ComboboxContract["size"];
+  /**
+   * 목록 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
+   * @default "auto"
+   */
+  presentation?: ComboboxContract["presentation"];
   /** 비활성 */
   disabled?: boolean;
 }
@@ -63,9 +77,15 @@ export function Combobox({
   name,
   variant,
   size,
+  presentation,
   disabled = false,
 }: ComboboxProps) {
   const id = useId();
+  const positionerRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLUListElement>(null);
+  const narrow = useSyncExternalStore(subscribeNarrow, isNarrowViewport, () => false);
+  const isSheet = resolvePresentation(presentation, narrow) === "sheet";
+
   // 입력한 글자로 목록을 좁힌다. 비면 전부 보인다.
   const [query, setQuery] = useState("");
   const visible = useMemo(() => filterComboboxItems(options, query), [options, query]);
@@ -73,6 +93,9 @@ export function Combobox({
 
   const service = useMachine(machine, {
     ...COMBOBOX_DEFAULTS,
+    positioning: isSheet
+      ? { ...COMBOBOX_DEFAULTS.positioning, applyStyles: false, listeners: false }
+      : COMBOBOX_DEFAULTS.positioning,
     id,
     collection,
     placeholder,
@@ -84,6 +107,23 @@ export function Combobox({
     onValueChange: ({ value: next }) => onValueChange?.(next[0] ?? null),
   });
   const api = connect(service, normalizeProps);
+
+  const isOpen = api.open;
+  useEffect(() => {
+    if (!isOpen || !isSheet) return;
+    const positioner = positionerRef.current;
+    const content = contentRef.current;
+    if (!positioner || !content) return;
+    return attachPopupSheetGestures(positioner, content, () => service.send({ type: "CLOSE" }), {
+      dismissOnBackdrop: false,
+    });
+  }, [isOpen, isSheet, service]);
+
+  const positionerProps = applySheetPositionerProps(
+    api.getPositionerProps() as Record<string, unknown>,
+    isSheet,
+    isOpen,
+  );
 
   return (
     <div {...api.getRootProps()} className="hkui-combobox" data-variant={variant} data-size={size}>
@@ -103,8 +143,8 @@ export function Combobox({
         {name && <input type="hidden" name={name} value={api.value[0] ?? ""} />}
       </div>
       {/* 목록을 뿌리 요소 안에 두어 크기 변수(--_height 등)를 그대로 물려받게 한다. */}
-      <div {...api.getPositionerProps()} className="hkui-combobox-positioner">
-        <ul {...api.getContentProps()} className="hkui-combobox-content">
+      <div {...positionerProps} ref={positionerRef} className="hkui-combobox-positioner">
+        <ul {...api.getContentProps()} ref={contentRef} className="hkui-combobox-content">
           {visible.length ? (
             visible.map((item) => (
               <li

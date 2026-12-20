@@ -27,7 +27,8 @@
  *   [data-disabled]      비활성 항목
  *
  * 속성
- *   data-material   solid · frost · glass   메뉴 면의 재질. 생략하면 테마 재질을 따른다
+ *   data-material      solid · frost · glass   메뉴 면의 재질. 생략하면 테마 재질을 따른다
+ *   data-presentation  auto(기본) · popover · sheet   좁은 화면에서 메뉴를 하단 시트로 전환
  *
  * 항목 속성
  *   data-color   danger   삭제처럼 되돌리기 어려운 동작. 위험 색으로 칠한다(항목에)
@@ -153,6 +154,89 @@
     height: var(--hkui-sys-border-width-s);
     margin: var(--hkui-sys-space-3xs) calc(var(--_pad) * -1);
     background: var(--hkui-sys-color-surface-border);
+  }
+
+  /* ---------- 시트 표시(좁은 화면 auto 또는 presentation="sheet") ---------- */
+  .hkui-dropdown-menu-positioner[data-sheet]:not([data-open]) {
+    display: none;
+  }
+
+  .hkui-dropdown-menu-positioner[data-sheet][data-open] {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--hkui-sys-color-overlay-modal);
+    touch-action: none;
+    overscroll-behavior: none;
+    transition: background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+  }
+
+  @starting-style {
+    .hkui-dropdown-menu-positioner[data-sheet][data-open] {
+      background: transparent;
+    }
+  }
+
+  .hkui-dropdown-menu-positioner[data-sheet] > .hkui-dropdown-menu-content {
+    --_pad: var(--hkui-sys-space-xs);
+
+    width: min(100%, calc(40rem * var(--hkui-sys-scale)));
+    min-width: 0;
+    max-width: none;
+    max-height: min(75dvh, calc(100dvh - 3rem));
+    padding: 0 var(--_pad) calc(var(--hkui-sys-space-m) + env(safe-area-inset-bottom, 0px));
+    border-bottom: 0;
+    border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+    corner-shape: var(--hkui-sys-corner-box);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    box-shadow:
+      0 -1px calc(2px * var(--hkui-sys-scale-shadow))
+        color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+      0 calc(-10px * var(--hkui-sys-scale-shadow)) calc(32px * var(--hkui-sys-scale-shadow))
+        calc(-6px * var(--hkui-sys-scale-shadow)) var(--hkui-sys-color-shadow);
+    translate: 0 0;
+    transition: translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing);
+  }
+
+  @starting-style {
+    .hkui-dropdown-menu-positioner[data-sheet][data-open] > .hkui-dropdown-menu-content {
+      translate: 0 100%;
+    }
+  }
+
+  .hkui-dropdown-menu-positioner[data-sheet] > .hkui-dropdown-menu-content::before {
+    content: "";
+    flex: none;
+    align-self: center;
+    width: calc(2.25rem * var(--hkui-sys-scale));
+    height: calc(0.25rem * var(--hkui-sys-scale));
+    margin: var(--hkui-sys-space-s) 0 var(--hkui-sys-space-xs);
+    border-radius: var(--hkui-sys-radius-pill);
+    background: var(--hkui-sys-color-surface-border);
+  }
+
+  .hkui-dropdown-menu-positioner[data-sheet] .hkui-dropdown-menu-item {
+    min-height: calc(3rem * var(--hkui-sys-scale));
+    padding: 0 var(--hkui-sys-space-m);
+    font-size: var(--hkui-sys-font-size-m);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-dropdown-menu-positioner[data-sheet] > .hkui-dropdown-menu-content {
+      transition: opacity var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+    }
+
+    @starting-style {
+      .hkui-dropdown-menu-positioner[data-sheet][data-open] > .hkui-dropdown-menu-content {
+        translate: 0 0;
+        opacity: 0;
+      }
+    }
   }
 
   @media (forced-colors: active) {

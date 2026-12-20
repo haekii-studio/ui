@@ -1,4 +1,22 @@
-import { booleanAttribute, Component, computed, input, model, signal } from "@angular/core";
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  model,
+  signal,
+} from "@angular/core";
+import {
+  applySheetPositionerProps,
+  attachPopupSheetGestures,
+  isNarrowViewport,
+  resolvePresentation,
+  subscribeNarrowViewport,
+} from "@haekii-studio/ui/core/adaptive-presentation";
 import {
   COMBOBOX_DEFAULTS,
   connect,
@@ -93,10 +111,20 @@ export class HkuiCombobox {
    * @default "m"
    */
   readonly size = input<ComboboxContract["size"]>();
+  /**
+   * 목록 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
+   * @default "auto"
+   */
+  readonly presentation = input<ComboboxContract["presentation"]>();
   /** 비활성 */
   readonly disabled = input(false, { transform: booleanAttribute });
 
   private readonly machineId = `hkui-combobox-${++nextId}`;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly narrow = signal(isNarrowViewport());
+  private readonly isSheet = computed(
+    () => resolvePresentation(this.presentation(), this.narrow()) === "sheet",
+  );
   /** 입력한 글자. 이 글자로 목록을 좁히고, 비우면 다시 전부 보인다. */
   private readonly query = signal("");
 
@@ -110,6 +138,9 @@ export class HkuiCombobox {
       const value = this.value();
       return {
         ...COMBOBOX_DEFAULTS,
+        positioning: this.isSheet()
+          ? { ...COMBOBOX_DEFAULTS.positioning, applyStyles: false, listeners: false }
+          : COMBOBOX_DEFAULTS.positioning,
         id: this.machineId,
         collection: this.collection(),
         placeholder: this.placeholder(),
@@ -122,6 +153,22 @@ export class HkuiCombobox {
     },
   ).api;
 
+  constructor() {
+    inject(DestroyRef).onDestroy(subscribeNarrowViewport((value) => this.narrow.set(value)));
+
+    effect((onCleanup) => {
+      const api = this.api();
+      if (!api?.open || !this.isSheet()) return;
+      const positioner = this.host.querySelector<HTMLElement>(".hkui-combobox-positioner");
+      const content = this.host.querySelector<HTMLElement>(".hkui-combobox-content");
+      if (!positioner || !content) return;
+      const detach = attachPopupSheetGestures(positioner, content, () => api.setOpen(false), {
+        dismissOnBackdrop: false,
+      });
+      onCleanup(detach);
+    });
+  }
+
   /** 요소마다 입힐 zag 속성. 기계 상태나 보이는 목록이 바뀔 때만 다시 만든다. */
   protected readonly parts = computed(() => {
     const api = this.api();
@@ -132,7 +179,7 @@ export class HkuiCombobox {
       // 보이는 label 요소를 두지 않으므로 이름은 aria-label로 준다.
       input: { ...omitAttrs(api.getInputProps(), ["aria-labelledby"]), "aria-label": this.label() },
       trigger: { ...api.getTriggerProps(), "aria-label": api.open ? "목록 닫기" : "목록 열기" },
-      positioner: api.getPositionerProps(),
+      positioner: applySheetPositionerProps(api.getPositionerProps(), this.isSheet(), api.open),
       content: api.getContentProps(),
       items: new Map(this.visible().map((item) => [item.value, api.getItemProps({ item })])),
     };

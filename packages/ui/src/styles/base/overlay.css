@@ -5,10 +5,19 @@
  * 들어가는 레이어: base
  */
 @layer base {
-  /* 모달 dialog가 하나라도 열려 있으면 뒤 문서 스크롤과 스크롤 체이닝을 잠근다. */
-  html:has(dialog:modal) {
+  /* 모달 dialog나 시트 모드 팝업이 열려 있으면 뒤 문서 스크롤과 스크롤 체이닝을 잠근다. */
+  html:has(dialog:modal),
+  html:has([data-hkui-sheet-open]),
+  html:has(.hkui-select:open[data-presentation="sheet"]) {
     overflow: hidden;
     overscroll-behavior: none;
+  }
+
+  @media (max-width: 767px) {
+    html:has(.hkui-select:open:not([data-presentation="popover"])) {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
   }
 
   /* 모달 백드롭 위 터치 드래그가 뒤 화면 스크롤로 번지거나 탭 닫기를 방해하지 않게 막는다. */

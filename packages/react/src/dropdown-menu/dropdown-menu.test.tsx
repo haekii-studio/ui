@@ -87,4 +87,17 @@ describe("DropdownMenu", () => {
     expect(copy.textContent).toBe("복사");
     expect((await axe.run(menu)).violations).toEqual([]);
   });
+
+  it("presentation='sheet'면 하단 시트로 열리고 가림막을 누르면 닫힌다", async () => {
+    const screen = await render(<DropdownMenu label="작업" items={ITEMS} presentation="sheet" />);
+    await screen.getByRole("button", { name: "작업" }).click();
+    const menu = screen.getByRole("menu").element() as HTMLElement;
+    const positioner = menu.parentElement!;
+    expect(positioner.hasAttribute("data-sheet")).toBe(true);
+    expect(positioner.hasAttribute("data-open")).toBe(true);
+    expect(positioner.hasAttribute("data-hkui-sheet-open")).toBe(true);
+    positioner.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    positioner.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await expect.element(screen.getByRole("menu")).not.toBeInTheDocument();
+  });
 });

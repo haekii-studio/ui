@@ -23,6 +23,7 @@ export const DROPDOWN_MENU_GUIDE: ComponentGuide = {
   accessibility: [
     "menu·menuitem 역할과 여는 버튼의 펼침 상태를 붙여, 스크린 리더가 메뉴임을 알립니다.",
     "열면 첫 항목에 초점이 가고, 닫으면 여는 버튼으로 돌아옵니다.",
+    "좁은 화면(<= 767px)에서는 presentation 기본값(auto)으로 메뉴가 하단 시트로 열리고, 가림막 누르기와 아래 끌기로 닫힙니다.",
     "삭제처럼 위험한 항목은 색과 함께 글자로도 일어날 일을 적습니다.",
   ],
   keyboard: [

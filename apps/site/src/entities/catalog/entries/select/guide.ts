@@ -21,6 +21,7 @@ export const SELECT_GUIDE: ComponentGuide = {
   accessibility: [
     "브라우저 기본 선택 상자라 키보드·첫 글자 이동·스크린 리더 지원이 그대로입니다.",
     "무엇을 고르는지 연결된 이름표나 이름을 꼭 줍니다.",
+    "좁은 화면(<= 767px)에서는 presentation 기본값(auto)으로 펼친 목록이 하단 시트 형태로 열려 엄지 조작이 편합니다.",
     "목록까지 꾸밀 수 없는 브라우저에서는 기본 목록으로 열리고 동작은 같습니다.",
   ],
   keyboard: [
