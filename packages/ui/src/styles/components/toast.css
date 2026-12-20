@@ -84,6 +84,7 @@
     color: var(--_fg);
     font-size: calc(0.875rem * var(--hkui-sys-scale));
     line-height: 1.5;
+    word-break: keep-all;
     pointer-events: auto;
     box-shadow: var(--_shadow);
     transition:

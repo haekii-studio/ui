@@ -27,10 +27,16 @@
     --hkui-sys-font-size-input-min: 0px;
   }
 
+  @media (pointer: coarse) {
+    :root {
+      /* 아이패드(펜슬·트랙패드 병행) 포함 터치 우선 기기 전반에서 iOS/iPadOS Safari 입력 자동 확대를 막는다. */
+      --hkui-sys-font-size-input-min: 1rem;
+    }
+  }
+
   @media (pointer: coarse) and (not (any-pointer: fine)) {
     :root {
       --hkui-sys-scale-pointer: 1.15;
-      --hkui-sys-font-size-input-min: 1rem;
     }
   }
 

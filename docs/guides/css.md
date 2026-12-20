@@ -73,7 +73,7 @@
 
 - **컬러 스킴 (`tokens/color-scheme.css`)**: 색 값은 두지 않고 `color-scheme`만 정합니다. 기본 `:root`는 `light dark`(운영체제 설정 따름)이며, `[data-hkui-color-scheme="light"]`·`[data-hkui-color-scheme="dark"]`로 고정합니다.
 - **배율 (`tokens/scale.css`)**: `--hkui-sys-scale` 숫자 하나를 상속으로 전합니다. 기본값은 `1`이고 `data-hkui-scale` 값 `90`·`95`·`100`·`105`·`110`이 각각 `0.9`~`1.1`에 대응합니다. 페이지 `:root`의 `font-size`는 건드리지 않아 쓰는 쪽 앱의 `rem` 화면에 영향을 주지 않습니다.
-- **입력 방식 (`tokens/scale.css`)**: `--hkui-sys-scale-pointer`가 조작 요소(`field` · `selector`)의 크기 배수에 한 번 더 곱해집니다. 기본은 `1`이고, 마우스·트랙패드 등 정밀 포인터 없이 터치만 있는 기기(`@media (pointer: coarse) and (not (any-pointer: fine))`)에서는 자동으로 `1.15`가 됩니다. `data-hkui-pointer="fine" | "coarse"`로 고정할 수도 있고, 입력 칸 글자가 터치에서 16px 아래로 내려가지 않도록 `--hkui-sys-font-size-input-min`도 함께 바뀝니다. 목록 행(메뉴 항목·선택 목록·콤보박스 항목)의 최소 높이도 `--hkui-sys-scale-field`를 고릅니다.
+- **입력 방식 (`tokens/scale.css`)**: `--hkui-sys-scale-pointer`가 조작 요소(`field` · `selector`)의 크기 배수에 한 번 더 곱해집니다. 기본은 `1`이고, 마우스·트랙패드 등 정밀 포인터 없이 터치만 있는 기기(`@media (pointer: coarse) and (not (any-pointer: fine))`)에서는 자동으로 `1.15`가 됩니다. `data-hkui-pointer="fine" | "coarse"`로 고정할 수도 있고, 입력 칸 글자 하한(`--hkui-sys-font-size-input-min: 1rem`)은 애플 펜슬·트랙패드를 함께 쓰는 태블릿까지 포함하도록 `@media (pointer: coarse)` 전체에 적용해 iOS/iPadOS 자동 확대를 막습니다. 목록 행(메뉴 항목·선택 목록·콤보박스 항목)의 최소 높이도 `--hkui-sys-scale-field`를 고릅니다.
 - **여백 배수와 배율**: 배율(`scale`)은 보는 사람의 설정이고, 여백 배수(`--hkui-thm-scale-space`)는 테마의 결입니다. 여백(`--hkui-sys-space-*`)은 둘을 곱하고, 글자 크기(`--hkui-sys-scale-font-size`)는 배율만 따릅니다. 그림자 배수(`--hkui-sys-scale-shadow`)는 기본 상수 `1`입니다.
 - **글꼴 (`themes/*.css` · `tokens/system.css`)**: CSS에는 글꼴 이름 목록만 두고 글꼴 파일 로딩은 쓰는 쪽에 맡깁니다.
   - 필수 설정값: `--hkui-thm-font-sans`, `--hkui-thm-font-mono`
