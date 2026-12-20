@@ -169,6 +169,49 @@ const { title = "Haekii UI" } = Astro.props;
 
       document.addEventListener("astro:before-preparation", startPending);
       document.addEventListener("astro:page-load", finishPending);
+
+      // 호스트 앱의 iframe 안에서 열렸을 때 컬러 스킴과 딥링크를 맞춘다(Den Tier 1 인앱 브리지).
+      // 단독 방문자의 localStorage 설정은 건드리지 않고 루트 data 속성만 즉시 동기화한다.
+      if (window.parent !== window) {
+        let hostOrigin: string | null = null;
+        const applyHostMode = (mode: unknown) => {
+          if (mode === "light" || mode === "dark") {
+            root.dataset.hkuiColorScheme = mode;
+          }
+        };
+
+        window.addEventListener("message", (event) => {
+          if (event.source !== window.parent) return;
+          if (hostOrigin && event.origin !== hostOrigin) return;
+          const data = event.data as Record<string, unknown> | null;
+          if (!data || typeof data !== "object" || typeof data.type !== "string") return;
+
+          if (data.type === "den:host:init") {
+            if (!hostOrigin) hostOrigin = event.origin;
+            const payload = data.payload as { mode?: unknown } | undefined;
+            applyHostMode(payload?.mode);
+            return;
+          }
+
+          if (data.type === "den:host:theme") {
+            const payload = data.payload as { mode?: unknown } | undefined;
+            applyHostMode(payload?.mode);
+            return;
+          }
+
+          if (
+            data.type === "den:host:deeplink" &&
+            typeof data.path === "string" &&
+            data.path.startsWith("/") &&
+            !data.path.startsWith("//") &&
+            data.path !== window.location.pathname
+          ) {
+            window.location.assign(data.path);
+          }
+        });
+
+        window.parent.postMessage({ type: "den:app:ready" }, "*");
+      }
     </script>
   </body>
 </html>
