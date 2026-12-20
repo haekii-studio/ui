@@ -1,10 +1,15 @@
 /*
- * 글 선택 영역과 입력 커서의 기본 색. 테마의 브랜드 색 토큰을 따른다.
+ * 글 선택 영역, 입력 커서, 모바일 브라우저 기본 탭 하이라이트.
  * @layer base에 두므로 쓰는 쪽 앱이나 유틸리티에서 쉽게 덮어쓸 수 있다.
  *
  * 들어가는 레이어: base
  */
 @layer base {
+  /* 모바일 Chrome·Safari가 터치 시 모서리(border-radius)를 무시하고 그리는 사각 파란 박스를 끈다. */
+  :where(:root) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   ::selection {
     background-color: var(--hkui-sys-color-brand-fill-normal);
     color: var(--hkui-sys-color-brand-on-normal);
