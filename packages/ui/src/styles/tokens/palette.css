@@ -2,7 +2,7 @@
  * 팔레트 토큰. 테마 설정값으로 색 계단을 계산한다. 값을 직접 적지 않는다.
  * 시스템 층이 대비 규칙을 세우는 데만 쓰는 중간 재료라, 컴포넌트는 이 층을 읽지 않는다.
  *
- *   neutral   100 · 99 · 98 · 95 · 90 · 80 · 70 · 60 · 50 · 40 · 30 · 20 · 15 · 10 · 05 · 00   (99·00은 라이트·다크 기본 바탕)
+ *   neutral   100 · 99 · 98 · 96 · 95 · 93 · 90 · 80 · 75 · 70 · 60 · 50 · 40 · 30 · 27 · 23 · 20 · 18 · 15 · 14 · 10 · 05 · 00   (99·18은 라이트·다크 기본 바탕)
  *   brand · success · warning · danger   95 · 90 · 80 · 70 · 60 · 50 · 40 · 30 · 20 · 10 · 05
  *   focus     70 · 50
  *
@@ -21,19 +21,28 @@
     /* neutral */
     --hkui-pal-neutral-100: oklch(1 0 0);
     --hkui-pal-neutral-99: oklch(
-      0.992 calc(var(--hkui-thm-neutral-chroma) * 0.04) var(--hkui-thm-neutral-hue)
+      0.996 calc(var(--hkui-thm-neutral-chroma) * 0.02) var(--hkui-thm-neutral-hue)
     );
     --hkui-pal-neutral-98: oklch(
       0.985 calc(var(--hkui-thm-neutral-chroma) * 0.08) var(--hkui-thm-neutral-hue)
     );
+    --hkui-pal-neutral-96: oklch(
+      0.962 calc(var(--hkui-thm-neutral-chroma) * 0.15) var(--hkui-thm-neutral-hue)
+    );
     --hkui-pal-neutral-95: oklch(
       0.95 calc(var(--hkui-thm-neutral-chroma) * 0.19) var(--hkui-thm-neutral-hue)
+    );
+    --hkui-pal-neutral-93: oklch(
+      0.932 calc(var(--hkui-thm-neutral-chroma) * 0.25) var(--hkui-thm-neutral-hue)
     );
     --hkui-pal-neutral-90: oklch(
       0.9 calc(var(--hkui-thm-neutral-chroma) * 0.36) var(--hkui-thm-neutral-hue)
     );
     --hkui-pal-neutral-80: oklch(
       0.8 calc(var(--hkui-thm-neutral-chroma) * 0.64) var(--hkui-thm-neutral-hue)
+    );
+    --hkui-pal-neutral-75: oklch(
+      0.75 calc(var(--hkui-thm-neutral-chroma) * 0.75) var(--hkui-thm-neutral-hue)
     );
     --hkui-pal-neutral-70: oklch(
       0.7 calc(var(--hkui-thm-neutral-chroma) * 0.84) var(--hkui-thm-neutral-hue)
@@ -50,11 +59,23 @@
     --hkui-pal-neutral-30: oklch(
       0.3 calc(var(--hkui-thm-neutral-chroma) * 0.84) var(--hkui-thm-neutral-hue)
     );
+    --hkui-pal-neutral-27: oklch(
+      0.27 calc(var(--hkui-thm-neutral-chroma) * 0.79) var(--hkui-thm-neutral-hue)
+    );
+    --hkui-pal-neutral-23: oklch(
+      0.23 calc(var(--hkui-thm-neutral-chroma) * 0.71) var(--hkui-thm-neutral-hue)
+    );
     --hkui-pal-neutral-20: oklch(
       0.2 calc(var(--hkui-thm-neutral-chroma) * 0.64) var(--hkui-thm-neutral-hue)
     );
+    --hkui-pal-neutral-18: oklch(
+      0.185 calc(var(--hkui-thm-neutral-chroma) * 0.6) var(--hkui-thm-neutral-hue)
+    );
     --hkui-pal-neutral-15: oklch(
       0.15 calc(var(--hkui-thm-neutral-chroma) * 0.51) var(--hkui-thm-neutral-hue)
+    );
+    --hkui-pal-neutral-14: oklch(
+      0.145 calc(var(--hkui-thm-neutral-chroma) * 0.5) var(--hkui-thm-neutral-hue)
     );
     --hkui-pal-neutral-10: oklch(
       0.1 calc(var(--hkui-thm-neutral-chroma) * 0.36) var(--hkui-thm-neutral-hue)

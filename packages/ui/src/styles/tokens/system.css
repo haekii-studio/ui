@@ -52,19 +52,19 @@
     /* 페이지 바탕, 그보다 떠 있는 면(창·메뉴), 그보다 들어간 면(사이드바·트랙), 면을 나누는 선. */
     --hkui-sys-color-surface-default: light-dark(
       var(--hkui-pal-neutral-99),
-      var(--hkui-pal-neutral-00)
+      var(--hkui-pal-neutral-18)
     );
     --hkui-sys-color-surface-raised: light-dark(
       var(--hkui-pal-neutral-100),
-      var(--hkui-pal-neutral-15)
+      var(--hkui-pal-neutral-23)
     );
     --hkui-sys-color-surface-lowered: light-dark(
-      var(--hkui-pal-neutral-98),
-      var(--hkui-pal-neutral-10)
+      var(--hkui-pal-neutral-96),
+      var(--hkui-pal-neutral-14)
     );
     --hkui-sys-color-surface-border: light-dark(
-      var(--hkui-pal-neutral-90),
-      var(--hkui-pal-neutral-30)
+      var(--hkui-pal-neutral-93),
+      var(--hkui-pal-neutral-27)
     );
 
     /* 본문 글자, 도움말처럼 한 단계 흐린 글자, 링크. */
@@ -72,17 +72,17 @@
       var(--hkui-pal-neutral-15),
       var(--hkui-pal-neutral-95)
     );
-    --hkui-sys-color-text-quiet: light-dark(var(--hkui-pal-neutral-40), var(--hkui-pal-neutral-70));
+    --hkui-sys-color-text-quiet: light-dark(var(--hkui-pal-neutral-40), var(--hkui-pal-neutral-75));
     --hkui-sys-color-text-link: light-dark(var(--hkui-pal-brand-40), var(--hkui-pal-brand-80));
 
     /* 비활성. 투명도(opacity) 대신 불투명한 중립 칸으로 칠해 뒤 배경이 비치지 않게 한다. */
     --hkui-sys-color-disabled-fill: light-dark(
       var(--hkui-pal-neutral-95),
-      var(--hkui-pal-neutral-15)
+      var(--hkui-pal-neutral-23)
     );
     --hkui-sys-color-disabled-border: light-dark(
-      var(--hkui-pal-neutral-90),
-      var(--hkui-pal-neutral-30)
+      var(--hkui-pal-neutral-93),
+      var(--hkui-pal-neutral-27)
     );
     --hkui-sys-color-disabled-text: light-dark(
       var(--hkui-pal-neutral-60),
@@ -165,19 +165,19 @@
 
     --hkui-sys-color-neutral-fill-quiet: light-dark(
       var(--hkui-pal-neutral-95),
-      var(--hkui-pal-neutral-15)
+      var(--hkui-pal-neutral-23)
     );
     --hkui-sys-color-neutral-fill-normal: light-dark(
       var(--hkui-pal-neutral-90),
-      var(--hkui-pal-neutral-20)
+      var(--hkui-pal-neutral-30)
     );
     --hkui-sys-color-neutral-fill-loud: light-dark(
       var(--hkui-pal-neutral-20),
       var(--hkui-pal-neutral-90)
     );
     --hkui-sys-color-neutral-border-quiet: light-dark(
-      var(--hkui-pal-neutral-90),
-      var(--hkui-pal-neutral-30)
+      var(--hkui-pal-neutral-93),
+      var(--hkui-pal-neutral-27)
     );
     --hkui-sys-color-neutral-border-normal: light-dark(
       var(--hkui-pal-neutral-80),
