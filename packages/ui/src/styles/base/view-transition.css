@@ -26,11 +26,14 @@
   ::view-transition-group(hkui-content) {
     animation-duration: var(--hkui-sys-transition-normal);
     animation-timing-function: var(--hkui-sys-transition-easing);
+    overflow: clip;
   }
 
   ::view-transition-image-pair(hkui-content) {
     isolation: isolate;
     overflow: clip;
+    border-radius: inherit;
+    corner-shape: inherit;
   }
 
   ::view-transition-old(hkui-content),
@@ -38,6 +41,8 @@
     animation-duration: var(--hkui-sys-transition-normal);
     animation-timing-function: var(--hkui-sys-transition-easing);
     mix-blend-mode: plus-lighter;
+    border-radius: inherit;
+    corner-shape: inherit;
   }
 
   /* 모바일 하단 떠 있는 막대·원형 버튼은 본문 전환 위에 고정해 깜박임과 블러 모서리 튐을 막는다. */
