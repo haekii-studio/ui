@@ -1,6 +1,6 @@
 ---
 name: haekii-ui
-description: "앱에서 @haekii-studio/ui-* 디자인 시스템(CSS 토큰·테마·재질, 웹 컴포넌트·React·Angular 36종, 빈 상태 일러스트·아바타 프리셋, 추천 아이콘 연동)을 도입·조합하거나 커스텀 테마를 설계할 때 사용한다."
+description: "앱에서 @haekii-studio/ui-* 디자인 시스템(CSS 토큰·테마·재질, 웹 컴포넌트·React·Angular 37종, SPA 전환·부트 스플래시 기본기, 빈 상태 일러스트·아바타 프리셋)을 도입·조합하거나 커스텀 테마를 설계할 때 사용한다."
 audience: dev
 autonomy: advisory
 tier: product
@@ -20,11 +20,11 @@ activation:
 
 ## 1. 패키지 구성과 진입 임포트
 
-| 패키지                      | 역할                                                                                     | 기본 임포트                                                                                                                                                            |
-| --------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@haekii-studio/ui`         | 공통 기반(OKLCH CSS·테마·Zag.js 코어·컴포넌트 기본 아이콘·일러스트/아바타) + 웹 컴포넌트 | `import "@haekii-studio/ui/hkui.js";`<br>`@import "@haekii-studio/ui/styles.css";`<br>`@haekii-studio/ui/core/icons`, `@haekii-studio/ui/assets/{avatars,empty-state}` |
-| `@haekii-studio/ui-react`   | React 19 어댑터 (네이티브 DOM + Zag.js, WC 래핑 없음)                                    | `import { Button } from "@haekii-studio/ui-react";`<br>`@import "@haekii-studio/ui-react/styles.css";`                                                                 |
-| `@haekii-studio/ui-angular` | Angular 22 디렉티브 어댑터 (`HkuiButton` 등)                                             | `import { HkuiButton } from "@haekii-studio/ui-angular";`<br>`@import "@haekii-studio/ui-angular/styles.css";`                                                         |
+| 패키지                      | 역할                                                                                                      | 기본 임포트                                                                                                                                                                                         |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@haekii-studio/ui`         | 공통 기반(OKLCH CSS·테마·Zag.js 코어·전환/부트 기본기·컴포넌트 기본 아이콘·일러스트/아바타) + 웹 컴포넌트 | `import "@haekii-studio/ui/hkui.js";`<br>`@import "@haekii-studio/ui/styles.css";`<br>`@haekii-studio/ui/core/{icons,page-transition,boot-cover}`, `@haekii-studio/ui/assets/{avatars,empty-state}` |
+| `@haekii-studio/ui-react`   | React 19 어댑터 (네이티브 DOM + Zag.js, WC 래핑 없음)                                                     | `import { Button } from "@haekii-studio/ui-react";`<br>`@import "@haekii-studio/ui-react/styles.css";`                                                                                              |
+| `@haekii-studio/ui-angular` | Angular 22 디렉티브 어댑터 (`HkuiButton` 등)                                                              | `import { HkuiButton } from "@haekii-studio/ui-angular";`<br>`@import "@haekii-studio/ui-angular/styles.css";`                                                                                      |
 
 > 주의: `@haekii-studio/ui`의 CSS 엔트리는 `@haekii-studio/ui/styles.css`입니다. React/Angular 패키지에서도 `@haekii-studio/ui-react/styles.css`, `@haekii-studio/ui-angular/styles.css`로 동일 스타일을 불러올 수 있습니다.
 
@@ -34,7 +34,7 @@ activation:
 2. **Tailwind v4 호환**: `@haekii-studio/ui`는 `theme`, `base`, `components`, `utilities` 캐스케이드 레이어를 사용하므로 Tailwind v4 유틸리티 레이어와 안전하게 공존합니다.
 3. **세 구현의 동일 DOM 계약**: 웹 컴포넌트·React·Angular 모두 동일한 `.hkui-<slug>` 클래스, `data-variant`, `data-color`, `data-size`, `data-material` 속성을 사용합니다.
 4. **외부 아이콘 라이브러리 선택 · 컴포넌트 전용 자산 서브패스**: 범용 UI 아이콘 묶음은 패키지에 포함하지 않습니다. 앱 환경에 맞는 검증된 외부 아이콘 라이브러리(**Lucide**, **Solar(Iconify)**, **Phosphor**, **Tabler** 등)를 하나 골라 쓰고, 컴포넌트가 자체적으로 그리는 기본 아이콘 10종(달력·닫기·상태·화살표)만 필요할 때 `@haekii-studio/ui/core/icons`의 `configureIcons()`로 맞춥니다. 빈 상태 일러스트와 아바타 프리셋은 해당 컴포넌트와 함께 `@haekii-studio/ui/assets/{empty-state,avatars}` 서브패스로만 불러옵니다.
-5. **컴포넌트 조합 우선**: 새 UI가 필요할 때는 먼저 36종 기본 컴포넌트 조합으로 해결하고, 시스템 공통 부품이 부족하거나 시각 결함이 보이면 앱 임시 패치로 굳히기 전에 `Haekii UI`에 피드백·개선으로 환류합니다.
+5. **컴포넌트 조합 우선**: 새 UI가 필요할 때는 먼저 37종 기본 컴포넌트 조합으로 해결하고, 시스템 공통 부품이 부족하거나 시각 결함이 보이면 앱 임시 패치로 굳히기 전에 `Haekii UI`에 피드백·개선으로 환류합니다.
 
 ## 3. 빠른 도입 체크리스트
 
@@ -49,6 +49,6 @@ activation:
 | 문서                                                                | 언제 읽는가                                                                                                                                       |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [tokens-and-themes.md](references/tokens-and-themes.md)             | OKLCH 테마 변수(`--hkui-thm-*`), 시스템 토큰(`--hkui-sys-*`), `modern`/`retro`/`soft` 테마, `frost`/`glass` 재질·`noise`, `data-hkui-*` 속성 제어 |
-| [components.md](references/components.md)                           | 36종 컴포넌트 전체 카탈로그, `<hkui-*>` / React / Angular 매핑, 공통 `variant`·`color`·`size`·슬롯 규약                                           |
+| [components.md](references/components.md)                           | 37종 컴포넌트 전체 카탈로그, `<hkui-*>` / React / Angular 매핑, 공통 `variant`·`color`·`size`·슬롯 규약                                           |
 | [assets.md](references/assets.md)                                   | 추천 외부 아이콘 라이브러리(Lucide·Solar·Phosphor·Tabler), `configureIcons()` 전역 교체, `EmptyState` 일러스트, `Avatar` 프리셋                   |
 | [dogfooding-and-patterns.md](references/dogfooding-and-patterns.md) | 커스텀 앱 테마 작성법, 로컬 `Haekii UI` 연결 도그푸딩, 앱 전용 래퍼 경계, 누락 컴포넌트 대응 패턴                                                 |

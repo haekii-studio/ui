@@ -22,6 +22,7 @@ export {
 export { EmptyState, type EmptyStateProps } from "./empty-state/empty-state.js";
 export { Field, FieldGroup, type FieldGroupProps, type FieldProps } from "./field/field.js";
 export { ModalDialog, type ModalDialogProps } from "./modal-dialog/modal-dialog.js";
+export { PageProgress, type PageProgressProps } from "./page-progress/page-progress.js";
 export { ProgressBar, type ProgressBarProps } from "./progress-bar/progress-bar.js";
 export { Popover, type PopoverProps } from "./popover/popover.js";
 export {

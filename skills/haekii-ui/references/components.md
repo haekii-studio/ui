@@ -1,4 +1,4 @@
-# 컴포넌트 36종 카탈로그
+# 컴포넌트 37종 카탈로그
 
 모든 컴포넌트는 **웹 컴포넌트(`<hkui-*>`) · React(`@haekii-studio/ui-react`) · Angular(`@haekii-studio/ui-angular`)** 세 구현을 동시 제공하며, 동일한 `.hkui-<slug>` 클래스와 `data-*` 속성을 공유합니다.
 
@@ -34,19 +34,20 @@
 | `radio-group` | `<hkui-radio-group>`                 | `RadioGroup`          | `HkuiRadioGroup`                        | `orientation="vertical\|horizontal"`, `size`, `value`, `change`                                                    |
 | `date-picker` | `<hkui-date-picker>`                 | `DatePicker`          | `HkuiDatePicker`                        | `value`/`min`/`max`(`YYYY-MM-DD`), `locale`(기본 `ko-KR`), `inline`, `variant`, `material`, `slot="icon"`          |
 
-## 3. 대화상자 · 피드백 (9종)
+## 3. 대화상자 · 피드백 (10종)
 
-| slug           | Web Component                | React                       | Angular                           | 핵심 속성 · 비고                                                                                                                               |
-| -------------- | ---------------------------- | --------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `modal-dialog` | `<hkui-modal-dialog>`        | `ModalDialog`               | `HkuiModalDialog`                 | 네이티브 `<dialog>`. `size="s\|m\|l\|xl"`, `placement="center\|top"`, `material`, `close` 이벤트                                               |
-| `alert-dialog` | `<hkui-alert-dialog>`        | `AlertDialog`               | `HkuiAlertDialog`                 | 파괴적 확인용(`role="alertdialog"`, 백드롭 클릭 닫기 불가). `material`                                                                         |
-| `tooltip`      | `<hkui-tooltip>`             | `Tooltip`                   | `HkuiTooltip`                     | Zag.js 호버/포커스 툴팁. `content` 속성                                                                                                        |
-| `toast`        | `<hkui-toaster>` + `toast()` | `ToastProvider`, `useToast` | `HkuiToaster`, `HkuiToastService` | Zag.js 대기열, `aria-live="polite"`, `color`, `icon`                                                                                           |
-| `spinner`      | `<hkui-spinner>`             | `Spinner`                   | `HkuiSpinner`                     | `role="status"`, `size="s\|m\|l"`, `label`                                                                                                     |
-| `progress-bar` | `<hkui-progress-bar>`        | `ProgressBar`               | `HkuiProgressBar`                 | 네이티브 `<progress>`. `value` 생략 시 불확정 애니메이션                                                                                       |
-| `skeleton`     | `<hkui-skeleton>`            | `Skeleton`                  | `HkuiSkeleton`                    | `shape="text\|circle\|rect"`, `width`, `height` (감싸는 영역에 `aria-busy="true"`)                                                             |
-| `callout`      | `<hkui-callout>`             | `Callout`                   | `HkuiCallout`                     | `color`(기본 `brand`), `variant`(기본 `filled-outlined`), `size`, `hide-icon`, `slot="icon"`, `.hkui-callout-body`                             |
-| `empty-state`  | `<hkui-empty-state>`         | `EmptyState`                | `HkuiEmptyState`                  | `size="s\|m\|l"`, `slot="illustration"`(`data-art="drawing\|modern-3d\|pixel-8bit"`, `@haekii-studio/ui/assets/empty-state`), `slot="actions"` |
+| slug            | Web Component                | React                       | Angular                           | 핵심 속성 · 비고                                                                                                                               |
+| --------------- | ---------------------------- | --------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `modal-dialog`  | `<hkui-modal-dialog>`        | `ModalDialog`               | `HkuiModalDialog`                 | 네이티브 `<dialog>`. `size="s\|m\|l\|xl"`, `placement="center\|top"`, `material`, `close` 이벤트                                               |
+| `alert-dialog`  | `<hkui-alert-dialog>`        | `AlertDialog`               | `HkuiAlertDialog`                 | 파괴적 확인용(`role="alertdialog"`, 백드롭 클릭 닫기 불가). `material`                                                                         |
+| `tooltip`       | `<hkui-tooltip>`             | `Tooltip`                   | `HkuiTooltip`                     | Zag.js 호버/포커스 툴팁. `content` 속성                                                                                                        |
+| `toast`         | `<hkui-toaster>` + `toast()` | `ToastProvider`, `useToast` | `HkuiToaster`, `HkuiToastService` | Zag.js 대기열, `aria-live="polite"`, `color`, `icon`                                                                                           |
+| `spinner`       | `<hkui-spinner>`             | `Spinner`                   | `HkuiSpinner`                     | `role="status"`, `size="s\|m\|l"`, `label`                                                                                                     |
+| `progress-bar`  | `<hkui-progress-bar>`        | `ProgressBar`               | `HkuiProgressBar`                 | 네이티브 `<progress>`. `value` 생략 시 불확정 애니메이션                                                                                       |
+| `page-progress` | `<hkui-page-progress>`       | `PageProgress`              | `HkuiPageProgress`                | 뷰포트 최상단(`fixed top: 0`) 지연 진행 막대. `active`, `color`(기본 `brand`), `delay`(기본 `150`), `minDuration`(기본 `280`), `label`         |
+| `skeleton`      | `<hkui-skeleton>`            | `Skeleton`                  | `HkuiSkeleton`                    | `shape="text\|circle\|rect"`, `width`, `height` (감싸는 영역에 `aria-busy="true"`)                                                             |
+| `callout`       | `<hkui-callout>`             | `Callout`                   | `HkuiCallout`                     | `color`(기본 `brand`), `variant`(기본 `filled-outlined`), `size`, `hide-icon`, `slot="icon"`, `.hkui-callout-body`                             |
+| `empty-state`   | `<hkui-empty-state>`         | `EmptyState`                | `HkuiEmptyState`                  | `size="s\|m\|l"`, `slot="illustration"`(`data-art="drawing\|modern-3d\|pixel-8bit"`, `@haekii-studio/ui/assets/empty-state`), `slot="actions"` |
 
 ## 4. 탐색 · 표시 (8종)
 

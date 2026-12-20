@@ -21,6 +21,7 @@ export { DROPDOWN_MENU_GUIDE } from "./entries/dropdown-menu/guide";
 export { TOOLTIP_GUIDE } from "./entries/tooltip/guide";
 export { SPINNER_GUIDE } from "./entries/spinner/guide";
 export { PROGRESS_BAR_GUIDE } from "./entries/progress-bar/guide";
+export { PAGE_PROGRESS_GUIDE } from "./entries/page-progress/guide";
 export { SKELETON_GUIDE } from "./entries/skeleton/guide";
 export { TOAST_GUIDE } from "./entries/toast/guide";
 export { TEXT_FIELD_GUIDE } from "./entries/text-field/guide";

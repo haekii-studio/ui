@@ -69,6 +69,8 @@ import {
   type TooltipValues,
   type SpinnerValues,
   type ProgressBarValues,
+  pageProgressActive,
+  type PageProgressValues,
   type SkeletonValues,
   type ToastValues,
   CHAT_THREAD_TEXT,
@@ -385,6 +387,24 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     box.style.width = "16rem";
     box.append(node);
     return box;
+  },
+
+  "page-progress"(values) {
+    const item = values as unknown as PageProgressValues;
+    const node = element("hkui-page-progress", {
+      color: item.color,
+      delay: "0",
+      label: "페이지를 불러오는 중",
+    });
+    if (pageProgressActive(item.state)) node.setAttribute("active", "");
+    // position: fixed 막대를 작은 뷰포트 틀 안에 가둬 상단 진행 모습을 바로 확인하게 한다.
+    const frame = document.createElement("div");
+    frame.style.cssText =
+      "position:relative;transform:translateZ(0);width:16rem;height:4.5rem;overflow:hidden;border-radius:var(--hkui-sys-radius-m);border:1px solid var(--hkui-sys-color-surface-border);background:var(--hkui-sys-color-surface-default);padding:1rem 0.75rem;display:grid;gap:0.45rem;align-content:center";
+    frame.innerHTML =
+      '<span style="display:block;width:54%;height:0.45rem;border-radius:999px;background:var(--hkui-sys-color-neutral-fill-normal)"></span><span style="display:block;width:82%;height:0.45rem;border-radius:999px;background:var(--hkui-sys-color-neutral-fill-quiet)"></span>';
+    frame.prepend(node);
+    return frame;
   },
 
   callout(values, { icon }) {

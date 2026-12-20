@@ -21,6 +21,7 @@ import {
   Field,
   FieldGroup,
   ModalDialog,
+  PageProgress,
   Popover,
   ProgressBar,
   RadioGroup,
@@ -108,6 +109,8 @@ import {
   type TooltipValues,
   type SpinnerValues,
   type ProgressBarValues,
+  pageProgressActive,
+  type PageProgressValues,
   type SkeletonValues,
   type ToastValues,
   CHAT_THREAD_TEXT,
@@ -376,6 +379,53 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
       // 막대는 줄 폭을 채우므로, 미리보기 가운데에서도 보이게 폭을 준다.
       <div style={{ width: "16rem" }}>
         <ProgressBar value={progressValue(item.progress)} label="파일 올리는 중" />
+      </div>
+    );
+  },
+
+  "page-progress"(values) {
+    const item = values as unknown as PageProgressValues;
+    return (
+      <div
+        style={{
+          position: "relative",
+          transform: "translateZ(0)",
+          width: "16rem",
+          height: "4.5rem",
+          overflow: "hidden",
+          borderRadius: "var(--hkui-sys-radius-m)",
+          border: "1px solid var(--hkui-sys-color-surface-border)",
+          background: "var(--hkui-sys-color-surface-default)",
+          padding: "1rem 0.75rem",
+          display: "grid",
+          gap: "0.45rem",
+          alignContent: "center",
+        }}
+      >
+        <PageProgress
+          active={pageProgressActive(item.state)}
+          color={item.color}
+          delay={0}
+          label="페이지를 불러오는 중"
+        />
+        <span
+          style={{
+            display: "block",
+            width: "54%",
+            height: "0.45rem",
+            borderRadius: "999px",
+            background: "var(--hkui-sys-color-neutral-fill-normal)",
+          }}
+        />
+        <span
+          style={{
+            display: "block",
+            width: "82%",
+            height: "0.45rem",
+            borderRadius: "999px",
+            background: "var(--hkui-sys-color-neutral-fill-quiet)",
+          }}
+        />
       </div>
     );
   },

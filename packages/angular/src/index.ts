@@ -18,6 +18,7 @@ export { HkuiDropdownMenu, type DropdownMenuItem } from "./dropdown-menu/dropdow
 export { HkuiEmptyState } from "./empty-state/empty-state";
 export { HkuiField, HkuiFieldGroup } from "./field/field";
 export { HkuiModalDialog } from "./modal-dialog/modal-dialog";
+export { HkuiPageProgress } from "./page-progress/page-progress";
 export { HkuiProgressBar } from "./progress-bar/progress-bar";
 export { HkuiPopover } from "./popover/popover";
 export { HkuiRadioGroup, type RadioGroupOption } from "./radio-group/radio-group";

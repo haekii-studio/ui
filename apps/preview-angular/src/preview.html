@@ -313,6 +313,50 @@
               ></progress>
             </div>
           }
+          @case ("page-progress") {
+            <div
+              style="
+                position: relative;
+                transform: translateZ(0);
+                width: 16rem;
+                height: 4.5rem;
+                overflow: hidden;
+                border-radius: var(--hkui-sys-radius-m);
+                border: 1px solid var(--hkui-sys-color-surface-border);
+                background: var(--hkui-sys-color-surface-default);
+                padding: 1rem 0.75rem;
+                display: grid;
+                gap: 0.45rem;
+                align-content: center;
+              "
+            >
+              <div
+                hkuiPageProgress
+                [active]="pageProgressActive(values.state)"
+                [color]="values.color"
+                [delay]="0"
+                label="페이지를 불러오는 중"
+              ></div>
+              <span
+                style="
+                  display: block;
+                  width: 54%;
+                  height: 0.45rem;
+                  border-radius: 999px;
+                  background: var(--hkui-sys-color-neutral-fill-normal);
+                "
+              ></span>
+              <span
+                style="
+                  display: block;
+                  width: 82%;
+                  height: 0.45rem;
+                  border-radius: 999px;
+                  background: var(--hkui-sys-color-neutral-fill-quiet);
+                "
+              ></span>
+            </div>
+          }
           @case ("callout") {
             @let text = calloutText[values.color];
             <div

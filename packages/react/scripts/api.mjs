@@ -27,6 +27,7 @@ const COMPONENTS = [
   { name: "Tooltip", file: "src/tooltip/tooltip.tsx", props: "TooltipProps" },
   { name: "Spinner", file: "src/spinner/spinner.tsx", props: "SpinnerProps" },
   { name: "ProgressBar", file: "src/progress-bar/progress-bar.tsx", props: "ProgressBarProps" },
+  { name: "PageProgress", file: "src/page-progress/page-progress.tsx", props: "PageProgressProps" },
   { name: "Skeleton", file: "src/skeleton/skeleton.tsx", props: "SkeletonProps" },
   { name: "Callout", file: "src/callout/callout.tsx", props: "CalloutProps" },
   { name: "Card", file: "src/card/card.tsx", props: "CardProps" },

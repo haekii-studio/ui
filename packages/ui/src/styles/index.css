@@ -39,6 +39,9 @@
 /* 모달 배경 스크롤 잠금과 백드롭 터치 잠금. */
 @import "./base/overlay.css";
 
+/* 옵트인 본문 범위 View Transitions. */
+@import "./base/view-transition.css";
+
 /* 컴포넌트. 클래스는 .hkui-<slug>, 이름은 컴포넌트 이름 기준표를 따른다. */
 @import "./components/button.css";
 @import "./components/segmented-control.css";
@@ -57,6 +60,7 @@
 @import "./components/tooltip.css";
 @import "./components/spinner.css";
 @import "./components/progress-bar.css";
+@import "./components/page-progress.css";
 @import "./components/skeleton.css";
 @import "./components/toast.css";
 @import "./components/callout.css";

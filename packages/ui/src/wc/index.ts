@@ -18,6 +18,7 @@ export { HkuiDropdownMenu } from "./dropdown-menu/hkui-dropdown-menu";
 export { HkuiTooltip } from "./tooltip/hkui-tooltip";
 export { HkuiSpinner } from "./spinner/hkui-spinner";
 export { HkuiProgressBar } from "./progress-bar/hkui-progress-bar";
+export { HkuiPageProgress } from "./page-progress/hkui-page-progress";
 export { HkuiSkeleton } from "./skeleton/hkui-skeleton";
 export { HkuiToaster, toast, type ToastOptions } from "./toast/hkui-toaster";
 export { HkuiCallout } from "./callout/hkui-callout";

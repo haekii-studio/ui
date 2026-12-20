@@ -1,0 +1,82 @@
+/*
+ * 옵트인 본문 범위 View Transitions.
+ * 라우터가 types: ["hkui-content"]로 화면을 전환할 때만 활성화되므로,
+ * 이 전환 타입을 쓰지 않는 앱의 기본 문서 전환에는 간섭하지 않는다.
+ *
+ * 사용 예:
+ *   <main data-hkui-transition-content>...</main>
+ *   <nav data-hkui-transition-pin="bar">...</nav>
+ *   <button data-hkui-transition-pin="action">...</button>
+ *
+ * 들어가는 레이어: base
+ */
+@layer base {
+  html:active-view-transition-type(hkui-content) {
+    view-transition-name: none;
+  }
+
+  html:active-view-transition-type(hkui-content)::view-transition {
+    pointer-events: none;
+  }
+
+  html:active-view-transition-type(hkui-content) [data-hkui-transition-content] {
+    view-transition-name: hkui-content;
+  }
+
+  ::view-transition-group(hkui-content) {
+    animation-duration: var(--hkui-sys-transition-normal);
+    animation-timing-function: var(--hkui-sys-transition-easing);
+  }
+
+  ::view-transition-image-pair(hkui-content) {
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  ::view-transition-old(hkui-content),
+  ::view-transition-new(hkui-content) {
+    animation-duration: var(--hkui-sys-transition-normal);
+    animation-timing-function: var(--hkui-sys-transition-easing);
+    mix-blend-mode: plus-lighter;
+  }
+
+  /* 모바일 하단 떠 있는 막대·원형 버튼은 본문 전환 위에 고정해 깜박임과 블러 모서리 튐을 막는다. */
+  html:active-view-transition-type(hkui-content) [data-hkui-transition-pin="bar"] {
+    view-transition-name: hkui-pin-bar;
+  }
+
+  html:active-view-transition-type(hkui-content) [data-hkui-transition-pin="action"] {
+    view-transition-name: hkui-pin-action;
+  }
+
+  ::view-transition-group(hkui-pin-bar),
+  ::view-transition-group(hkui-pin-action) {
+    animation: none;
+    overflow: hidden;
+    border-radius: var(--hkui-sys-radius-pill);
+  }
+
+  ::view-transition-image-pair(hkui-pin-bar),
+  ::view-transition-image-pair(hkui-pin-action) {
+    overflow: hidden;
+    border-radius: var(--hkui-sys-radius-pill);
+  }
+
+  ::view-transition-old(hkui-pin-bar),
+  ::view-transition-old(hkui-pin-action) {
+    display: none;
+  }
+
+  ::view-transition-new(hkui-pin-bar),
+  ::view-transition-new(hkui-pin-action) {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(hkui-content),
+    ::view-transition-old(hkui-content),
+    ::view-transition-new(hkui-content) {
+      animation-duration: 0.01ms;
+    }
+  }
+}

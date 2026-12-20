@@ -33,6 +33,7 @@ import {
   HkuiField,
   HkuiFieldGroup,
   HkuiModalDialog,
+  HkuiPageProgress,
   HkuiPopover,
   HkuiProgressBar,
   HkuiRadioGroup,
@@ -93,6 +94,7 @@ import {
 import { MENU_ITEMS } from "../../site/src/entities/catalog/entries/dropdown-menu/sandbox";
 import { MODAL_DIALOG_TEXT } from "../../site/src/entities/catalog/entries/modal-dialog/sandbox";
 import { progressValue } from "../../site/src/entities/catalog/entries/progress-bar/sandbox";
+import { pageProgressActive } from "../../site/src/entities/catalog/entries/page-progress/sandbox";
 import { skeletonWidth } from "../../site/src/entities/catalog/entries/skeleton/sandbox";
 import {
   toastOptions,
@@ -141,6 +143,7 @@ import type { StageDivided, StageItem } from "../../site/src/entities/catalog/mo
     HkuiField,
     HkuiFieldGroup,
     HkuiModalDialog,
+    HkuiPageProgress,
     HkuiPopover,
     HkuiProgressBar,
     HkuiRadioGroup,
@@ -189,6 +192,7 @@ export class Preview {
   protected readonly modalText = MODAL_DIALOG_TEXT;
   protected readonly menuItems = [...MENU_ITEMS];
   protected readonly progressValue = progressValue;
+  protected readonly pageProgressActive = pageProgressActive;
   protected readonly skeletonWidth = skeletonWidth;
   protected readonly toastText = toastText;
   protected readonly alertText = ALERT_DIALOG_TEXT;

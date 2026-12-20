@@ -40,6 +40,8 @@
     "./core/initials": "./src/core/utils/initials.ts",
     "./core/sheet-gestures": "./src/core/utils/sheet-gestures.ts",
     "./core/overlay-dismiss": "./src/core/utils/overlay-dismiss.ts",
+    "./core/page-transition": "./src/core/utils/page-transition.ts",
+    "./core/boot-cover": "./src/core/utils/boot-cover.ts",
     "./core/icon-only": "./src/core/utils/icon-only.ts",
     "./core/icons": "./src/core/utils/icons.ts",
     "./assets/avatars": "./src/assets/avatars.ts",
@@ -109,6 +111,14 @@
       "./core/overlay-dismiss": {
         "types": "./dist/core/utils/overlay-dismiss.d.ts",
         "default": "./dist/core/utils/overlay-dismiss.js"
+      },
+      "./core/page-transition": {
+        "types": "./dist/core/utils/page-transition.d.ts",
+        "default": "./dist/core/utils/page-transition.js"
+      },
+      "./core/boot-cover": {
+        "types": "./dist/core/utils/boot-cover.d.ts",
+        "default": "./dist/core/utils/boot-cover.js"
       },
       "./core/icon-only": {
         "types": "./dist/core/utils/icon-only.d.ts",

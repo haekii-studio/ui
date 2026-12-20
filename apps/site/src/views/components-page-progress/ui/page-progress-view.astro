@@ -1,0 +1,13 @@
+---
+import { PAGE_PROGRESS_GUIDE } from "@/entities/catalog";
+import { ComponentDoc } from "@/widgets/component-doc";
+
+// 페이지 진행 막대 문서. 틀과 샌드박스는 공통 위젯이 그리고, 여기서는 쓰임과 구현별 이름만 넘긴다.
+const IMPLS = {
+  wc: { name: "hkui-page-progress" },
+  react: { name: "PageProgress" },
+  angular: { name: "HkuiPageProgress" },
+};
+---
+
+<ComponentDoc guide={{ ...PAGE_PROGRESS_GUIDE, slug: "page-progress" }} impls={IMPLS} />

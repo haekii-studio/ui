@@ -31,6 +31,8 @@ import { spinnerCode } from "./entries/spinner/code";
 import { SPINNER_SANDBOX } from "./entries/spinner/sandbox";
 import { progressBarCode } from "./entries/progress-bar/code";
 import { PROGRESS_BAR_SANDBOX } from "./entries/progress-bar/sandbox";
+import { pageProgressCode } from "./entries/page-progress/code";
+import { PAGE_PROGRESS_SANDBOX } from "./entries/page-progress/sandbox";
 import { calloutCode } from "./entries/callout/code";
 import { cardCode } from "./entries/card/code";
 import { CARD_SANDBOX } from "./entries/card/sandbox";
@@ -95,6 +97,7 @@ export { MENU_ITEMS, type DropdownMenuValues } from "./entries/dropdown-menu/san
 export type { TooltipValues } from "./entries/tooltip/sandbox";
 export type { SpinnerValues } from "./entries/spinner/sandbox";
 export { progressValue, type ProgressBarValues } from "./entries/progress-bar/sandbox";
+export { pageProgressActive, type PageProgressValues } from "./entries/page-progress/sandbox";
 export { skeletonWidth, type SkeletonValues } from "./entries/skeleton/sandbox";
 export { toastOptions, toastText, type ToastValues } from "./entries/toast/sandbox";
 export { CALLOUT_TEXT, type CalloutValues } from "./entries/callout/sandbox";
@@ -160,6 +163,7 @@ export const SANDBOXES = {
   tooltip: { spec: TOOLTIP_SANDBOX, code: tooltipCode },
   spinner: { spec: SPINNER_SANDBOX, code: spinnerCode },
   "progress-bar": { spec: PROGRESS_BAR_SANDBOX, code: progressBarCode },
+  "page-progress": { spec: PAGE_PROGRESS_SANDBOX, code: pageProgressCode },
   skeleton: { spec: SKELETON_SANDBOX, code: skeletonCode },
   toast: { spec: TOAST_SANDBOX, code: toastCode },
   callout: { spec: CALLOUT_SANDBOX, code: calloutCode },

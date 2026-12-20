@@ -193,6 +193,14 @@ export const COMPONENTS = [
     description: "파일 올리기처럼 완료할 양을 아는 작업이 얼마나 진행됐는지 막대로 보입니다.",
   },
   {
+    href: "/components/page-progress/",
+    category: "status",
+    label: "페이지 진행 막대",
+    name: "페이지 진행 막대(Page Progress)",
+    description:
+      "화면 전환이나 데이터 준비가 길어질 때 이전 화면을 유지한 채 뷰포트 최상단에 얇게 띄우는 지연 진행 막대입니다.",
+  },
+  {
     href: "/components/skeleton/",
     category: "status",
     label: "스켈레톤",

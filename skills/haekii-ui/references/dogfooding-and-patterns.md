@@ -73,7 +73,22 @@
 | 단계 표시기 (`stepper`)  | `<ol>` + `Badge` / `Divider` + `--hkui-sys-color-success-*`                                         | 결재·온보딩 다단계 진행 표시가 공통 규격으로 굳을 때           |
 | 커맨드 팔레트 (`⌘K`)     | `ModalDialog` (`material="frost"`) + `TextField` + 키보드 목록                                      | 전역 단축키 검색·명령 실행이 공통 패턴이 될 때                 |
 
-## 3. 앱 개발과 동시 개선(도그푸딩) 워크플로
+## 3. SPA 무스켈레톤 전환 · 화이트라벨 0ms 부트 스플래시
+
+`@haekii-studio/ui`는 프레임워크·라우터에 묶이지 않는 SPA 전환 및 초기 부트 기본기를 함께 제공합니다.
+
+1. **브라우저 최상단 지연 진행 막대 (`PageProgress`)**:
+   - 콘텐츠 카드 안쪽이 아니라 앱 루트 레이아웃에 `<PageProgress active={isNavigating} />`(Angular `div[hkuiPageProgress]`, WC `<hkui-page-progress>`)를 둡니다.
+   - `150ms` 이내 캐시 전환에서는 표시되지 않고, 느린 전환에서만 표시된 뒤 최소 `280ms` 유지 후 스윕 정리됩니다. 초기 부트 스플래시(`#hkui-boot-cover`) 표시 중에는 자동으로 억제됩니다.
+2. **옵트인 본문 범위 View Transitions**:
+   - 앱 본문 래퍼에 `data-hkui-transition-content`를 붙이고, 모바일 하단 떠 있는 글래스 바·검색 버튼에는 `data-hkui-transition-pin="bar"` · `"action"`을 붙입니다.
+   - 라우터가 `types: ["hkui-content"]`로 전환을 시작할 때만 `@haekii-studio/ui/styles.css`의 `base/view-transition.css`가 사이드바·하단 바를 고정한 채 본문만 `plus-lighter`로 부드럽게 교차 페이드합니다.
+3. **화이트라벨 0ms 부트 스플래시 (`@haekii-studio/ui/core/boot-cover`, `page-transition`)**:
+   - 빌드 플러그인(예: Vite `transformIndexHtml` `order: "pre"`)에서 `createBootCoverMarkup()`과 `createBootInitScript()`를 호출해 `<head>`에 스타일·동기 테마 스크립트를, `#root` 바깥 형제 노드로 `#hkui-boot-cover`를 삽입합니다.
+   - 특정 제품명·이니셜 없이 3×3 기하학 도트 매트릭스를 기본 표시하고, 조직이 자체 로고를 등록한 경우 `localStorage` 캐시를 통해 재방문 0ms부터 해당 로고를 표시합니다.
+   - 첫 라우트와 필수 데이터가 준비되면 `dismissBootCover()`를 호출해 `whenDrawn()`(2프레임 페인트 + `longtask` 진정) 후 부드럽게 걷고 DOM과 스타일을 완전히 제거합니다.
+
+## 4. 앱 개발과 동시 개선(도그푸딩) 워크플로
 
 실제 앱을 만들면서 `Haekii UI`의 시각 완성도와 컴포넌트 결함을 가장 빠르게 고치는 흐름입니다.
 

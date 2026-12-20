@@ -23,6 +23,7 @@ const DIRECTIVES = [
   { name: "HkuiTooltip", file: "src/tooltip/tooltip.ts" },
   { name: "HkuiSpinner", file: "src/spinner/spinner.ts" },
   { name: "HkuiProgressBar", file: "src/progress-bar/progress-bar.ts" },
+  { name: "HkuiPageProgress", file: "src/page-progress/page-progress.ts" },
   { name: "HkuiSkeleton", file: "src/skeleton/skeleton.ts" },
   { name: "HkuiToaster", file: "src/toast/toast.ts" },
   { name: "HkuiCallout", file: "src/callout/callout.ts" },

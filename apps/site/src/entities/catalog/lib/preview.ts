@@ -23,6 +23,7 @@ const iconMarkup = (name: IconName) => {
 /** 개요 카드와 커스터마이징 타일이 함께 쓰는 모습. */
 const OVERRIDES: Partial<Record<Slug, string>> = {
   toast: `<div class="hkui-toast"><p class="hkui-toast-title">문서를 저장했습니다</p><p class="hkui-toast-description">방금 고친 내용이 반영되었습니다.</p></div>`,
+  "page-progress": `<div style="position:relative;transform:translateZ(0);width:100%;max-width:16rem;height:4.25rem;overflow:hidden;border-radius:var(--hkui-sys-radius-m);border:1px solid var(--hkui-sys-color-surface-border);background:var(--hkui-sys-color-surface-default);padding:0.9rem 0.75rem;display:grid;gap:0.45rem;align-content:center"><div class="hkui-page-progress" data-phase="running"><span class="hkui-page-progress-track" aria-hidden="true"><span class="hkui-page-progress-beam"></span></span></div><span style="display:block;width:52%;height:0.45rem;border-radius:999px;background:var(--hkui-sys-color-neutral-fill-normal)"></span><span style="display:block;width:82%;height:0.45rem;border-radius:999px;background:var(--hkui-sys-color-neutral-fill-quiet)"></span></div>`,
 };
 
 // 개요 카드의 미니 화면. 페이지 자리를 흐린 줄 몇 개로 그리고, 위에 백드롭과 열린 면을 얹는다.
@@ -250,6 +251,7 @@ const FLOATING = new Set<Slug>([
   "drawer",
   "dropdown-menu",
   "modal-dialog",
+  "page-progress",
   "popover",
   "toast",
   "tooltip",
