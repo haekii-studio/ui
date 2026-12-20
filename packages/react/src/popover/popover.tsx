@@ -1,5 +1,6 @@
+import { attachPopoverScrollDismiss } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
-import type { HTMLAttributes, ReactNode } from "react";
+import { useCallback, type HTMLAttributes, type ReactNode, type Ref } from "react";
 
 type PopoverContract = Contract["popover"];
 
@@ -17,11 +18,19 @@ export interface PopoverProps extends Omit<HTMLAttributes<HTMLDivElement>, "popo
   /** 면의 재질. 생략하면 테마 재질을 따른다 */
   material?: PopoverContract["material"];
   children?: ReactNode;
+  ref?: Ref<HTMLDivElement>;
+}
+
+/** 바깥에서 받은 ref에 요소를 넘긴다. 함수 ref와 객체 ref를 모두 받는다. */
+function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
+  if (typeof ref === "function") ref(value);
+  else if (ref) ref.current = value;
 }
 
 /**
  * 팝오버. 웹 컴포넌트와 같이 브라우저 popover 면(`<div class="hkui-popover" popover>`)을 그린다.
- * 여는 버튼에 popoverTarget={id}를 주면 열고 닫기·바깥 누르기·Esc 닫기를 브라우저가 맡는다.
+ * 여는 버튼에 popoverTarget={id}를 주면 열고 닫기·바깥 누르기·Esc 닫기를 브라우저가 맡고,
+ * 열려 있는 동안 바깥이 스크롤되면 자동으로 닫힌다.
  */
 export function Popover({
   id,
@@ -30,11 +39,25 @@ export function Popover({
   material,
   className,
   children,
+  ref,
   ...rest
 }: PopoverProps) {
+  const elementRef = useCallback(
+    (element: HTMLDivElement | null) => {
+      assignRef(ref, element);
+      if (!element) return;
+      const detach = attachPopoverScrollDismiss(element);
+      return () => {
+        detach();
+        assignRef(ref, null);
+      };
+    },
+    [ref],
+  );
   return (
     <div
       {...rest}
+      ref={elementRef}
       id={id}
       className={className ? `hkui-popover ${className}` : "hkui-popover"}
       popover="auto"

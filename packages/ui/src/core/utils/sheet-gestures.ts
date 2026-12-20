@@ -1,4 +1,5 @@
 // 바텀 시트의 끌어 닫기·막 누르기·비모달 Esc 처리. 웹 컴포넌트·React·Angular가 이 모듈 하나를 함께 쓴다.
+import { attachDialogDismiss } from "./overlay-dismiss.js";
 
 const INTERACTIVE = "input, select, textarea, button, a, label, [role='slider'], [contenteditable]";
 const BODY = ".hkui-bottom-sheet-body";
@@ -14,7 +15,6 @@ export function attachSheetGestures(dialog: HTMLDialogElement): () => void {
   let startY = 0;
   let tracking = false;
   let dragging = false;
-  let downOutside = false;
 
   /** 좌표가 시트 면 바깥(막 위)인지. */
   const isOutside = (x: number, y: number) => {
@@ -62,20 +62,7 @@ export function attachSheetGestures(dialog: HTMLDialogElement): () => void {
     if (dy > DISMISS_DISTANCE) dialog.close();
   };
 
-  // 막을 눌러 닫는다. closedby를 모르는 브라우저에서도 같게 동작하도록 직접 처리한다.
-  const outsideCandidate = (event: MouseEvent) =>
-    dialog.open &&
-    event.target === dialog &&
-    dialog.getAttribute("closedby") === "any" &&
-    isOutside(event.clientX, event.clientY);
-  const pointerdown = (event: PointerEvent) => {
-    downOutside = outsideCandidate(event);
-  };
-  const click = (event: MouseEvent) => {
-    if (!downOutside) return;
-    downOutside = false;
-    if (outsideCandidate(event)) dialog.close();
-  };
+  const detachDismiss = attachDialogDismiss(dialog);
 
   const escape = (event: KeyboardEvent) => {
     if (event.key === "Escape" && dialog.open && !dialog.matches(":modal")) dialog.close();
@@ -85,16 +72,13 @@ export function attachSheetGestures(dialog: HTMLDialogElement): () => void {
   dialog.addEventListener("touchmove", move, { passive: false });
   dialog.addEventListener("touchend", end);
   dialog.addEventListener("touchcancel", end);
-  dialog.addEventListener("pointerdown", pointerdown);
-  dialog.addEventListener("click", click);
   document.addEventListener("keydown", escape);
   return () => {
+    detachDismiss();
     document.removeEventListener("keydown", escape);
     dialog.removeEventListener("touchstart", start);
     dialog.removeEventListener("touchmove", move);
     dialog.removeEventListener("touchend", end);
     dialog.removeEventListener("touchcancel", end);
-    dialog.removeEventListener("pointerdown", pointerdown);
-    dialog.removeEventListener("click", click);
   };
 }

@@ -1,6 +1,7 @@
-import { Component, computed, inject, input, output } from "@angular/core";
+import { Component, computed, effect, ElementRef, inject, input, output } from "@angular/core";
 import { DomSanitizer, type SafeHtml } from "@angular/platform-browser";
 import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@haekii-studio/ui/core/dropdown-menu";
+import { attachOutsideScrollDismiss } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 import { createZagMachine, HkuiSpread } from "../shared/zag";
 
@@ -107,6 +108,7 @@ export class HkuiDropdownMenu {
   readonly itemSelected = output<string>();
 
   private readonly machineId = `hkui-dropdown-menu-${++nextId}`;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly sanitizer = inject(DomSanitizer);
   /** 쓰는 쪽이 믿고 넘긴 아이콘 SVG는 정화를 건너뛴다. 같은 문자열이면 같은 값을 돌려준다. */
   private readonly trusted = new Map<string, SafeHtml>();
@@ -120,6 +122,18 @@ export class HkuiDropdownMenu {
       onSelect: ({ value }) => this.itemSelected.emit(value),
     }),
   ).api;
+
+  constructor() {
+    effect((onCleanup) => {
+      const api = this.api();
+      if (!api?.open) return;
+      const detach = attachOutsideScrollDismiss(
+        () => this.host.querySelector(".hkui-dropdown-menu-content"),
+        () => api.setOpen(false),
+      );
+      onCleanup(detach);
+    });
+  }
 
   /** 요소마다 입힐 zag 속성. 기계 상태나 항목이 바뀔 때만 다시 만든다. */
   protected readonly parts = computed(() => {

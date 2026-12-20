@@ -79,6 +79,19 @@ describe("hkui-modal-dialog", () => {
     host.close();
   });
 
+  it("가림막(바깥 영역)을 누르면 닫히고, 열려 있는 동안 문서 스크롤이 잠긴다", async () => {
+    const host = find(await mount(MARKUP));
+    const dialog = host.dialog!;
+    host.show();
+    expect(getComputedStyle(document.documentElement).overflow).toBe("hidden");
+    dialog.dispatchEvent(
+      new PointerEvent("pointerdown", { clientX: 0, clientY: 0, pointerType: "mouse" }),
+    );
+    dialog.dispatchEvent(new MouseEvent("click", { clientX: 0, clientY: 0 }));
+    expect(dialog.open).toBe(false);
+    expect(getComputedStyle(document.documentElement).overflow).not.toBe("hidden");
+  });
+
   it("열린 상태에서 접근성 규칙 위반이 없다", async () => {
     const host = find(await mount(MARKUP));
     host.show();

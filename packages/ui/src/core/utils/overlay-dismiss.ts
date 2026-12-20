@@ -1,0 +1,136 @@
+// 모달 dialog 바깥 누르기 닫기(closedby 폴백 + 터치 보정)와 플로팅 면 바깥 스크롤 닫기.
+// 웹 컴포넌트·React·Angular 세 구현이 이 모듈 하나를 함께 쓴다.
+
+const TOUCH_TAP_TOLERANCE = 16;
+const SCROLL_DISMISS_GRACE_MS = 120;
+
+/** 좌표가 요소 경계 바깥인지 판별한다. */
+function isOutsideRect(element: Element, x: number, y: number): boolean {
+  const box = element.getBoundingClientRect();
+  return x < box.left || x > box.right || y < box.top || y > box.bottom;
+}
+
+/**
+ * 모달 dialog의 바깥 막(backdrop)을 눌러 닫는다.
+ * - closedby="any"를 아직 지원하지 않는 브라우저(Safari·Firefox·구형 모바일 브라우저)에서도 같게 동작한다.
+ * - 마우스는 막에서 누르고 막에서 뗄 때만 닫아, 창 안에서 글자를 드래그 선택하다 바깥에서 손을 놓는 오동작을 막는다.
+ * - 터치·펜은 손가락 미세 흔들림(16px 이내)을 허용해 모바일에서 바깥 탭이 씹히지 않게 한다.
+ * - AlertDialog·비모달 시트처럼 closedby가 "any"가 아닌 dialog는 닫지 않는다.
+ */
+export function attachDialogDismiss(dialog: HTMLDialogElement): () => void {
+  let downOutside = false;
+  let touchStart: { id: number; x: number; y: number } | null = null;
+
+  const canDismissAt = (target: EventTarget | null, x: number, y: number) =>
+    dialog.open &&
+    target === dialog &&
+    dialog.getAttribute("closedby") === "any" &&
+    isOutsideRect(dialog, x, y);
+
+  const onPointerDown = (event: PointerEvent) => {
+    downOutside = false;
+    touchStart = null;
+    if (!canDismissAt(event.target, event.clientX, event.clientY)) return;
+    downOutside = true;
+    if (event.pointerType === "touch" || event.pointerType === "pen") {
+      touchStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    }
+  };
+
+  const onPointerUp = (event: PointerEvent) => {
+    if (!touchStart || event.pointerId !== touchStart.id) return;
+    const { x, y } = touchStart;
+    touchStart = null;
+    const moved = Math.hypot(event.clientX - x, event.clientY - y);
+    if (moved <= TOUCH_TAP_TOLERANCE && canDismissAt(event.target, event.clientX, event.clientY)) {
+      downOutside = false;
+      dialog.close();
+    }
+  };
+
+  const onPointerCancel = () => {
+    downOutside = false;
+    touchStart = null;
+  };
+
+  const onClick = (event: MouseEvent) => {
+    if (!downOutside) return;
+    downOutside = false;
+    if (canDismissAt(event.target, event.clientX, event.clientY)) {
+      dialog.close();
+    }
+  };
+
+  dialog.addEventListener("pointerdown", onPointerDown);
+  dialog.addEventListener("pointerup", onPointerUp);
+  dialog.addEventListener("pointercancel", onPointerCancel);
+  dialog.addEventListener("click", onClick);
+  return () => {
+    dialog.removeEventListener("pointerdown", onPointerDown);
+    dialog.removeEventListener("pointerup", onPointerUp);
+    dialog.removeEventListener("pointercancel", onPointerCancel);
+    dialog.removeEventListener("click", onClick);
+  };
+}
+
+/**
+ * 플로팅 면(팝오버·드롭다운 메뉴 등)이 열려 있는 동안 바깥 문서나 스크롤 컨테이너가 스크롤되면 닫는다.
+ * - 면 자기 자신이나 그 안쪽 목록을 스크롤할 때는 닫지 않는다.
+ * - 열린 직후(120ms) 포커스 이동에 의한 브라우저 자동 스크롤은 무시한다.
+ * - 캡처 단계 passive 리스너 1개만 쓰며, 닫힐 때 즉시 거두어 평상시 성능 비용을 0으로 유지한다.
+ */
+export function attachOutsideScrollDismiss(
+  getSurface: () => Element | null,
+  onDismiss: () => void,
+): () => void {
+  const attachedAt = performance.now();
+
+  const onScroll = (event: Event) => {
+    if (performance.now() - attachedAt < SCROLL_DISMISS_GRACE_MS) return;
+    const surface = getSurface();
+    if (!surface) return;
+    const target = event.target;
+    if (target instanceof Node && (target === surface || surface.contains(target))) return;
+    onDismiss();
+  };
+
+  window.addEventListener("scroll", onScroll, { capture: true, passive: true });
+  return () => {
+    window.removeEventListener("scroll", onScroll, { capture: true });
+  };
+}
+
+/**
+ * HTML popover="auto" 요소가 열릴 때만 바깥 스크롤 닫기를 붙이고 닫히면 즉시 거둔다.
+ */
+export function attachPopoverScrollDismiss(popover: HTMLElement): () => void {
+  let detachScroll: (() => void) | undefined;
+
+  const stop = () => {
+    detachScroll?.();
+    detachScroll = undefined;
+  };
+
+  const start = () => {
+    stop();
+    detachScroll = attachOutsideScrollDismiss(
+      () => popover,
+      () => {
+        if (popover.matches(":popover-open")) popover.hidePopover();
+      },
+    );
+  };
+
+  const onToggle = (event: Event) => {
+    const state = (event as ToggleEvent).newState;
+    if (state === "open") start();
+    else stop();
+  };
+
+  popover.addEventListener("toggle", onToggle);
+  if (popover.matches(":popover-open")) start();
+  return () => {
+    popover.removeEventListener("toggle", onToggle);
+    stop();
+  };
+}

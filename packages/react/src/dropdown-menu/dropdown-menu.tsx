@@ -1,7 +1,8 @@
 import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@haekii-studio/ui/core/dropdown-menu";
+import { attachOutsideScrollDismiss } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useThemePortal } from "../shared/theme-portal.js";
 
@@ -59,6 +60,7 @@ export function DropdownMenu({
   defaultOpen,
 }: DropdownMenuProps) {
   const id = useId();
+  const contentRef = useRef<HTMLDivElement>(null);
   const service = useMachine(machine, {
     ...DROPDOWN_MENU_DEFAULTS,
     id,
@@ -69,10 +71,20 @@ export function DropdownMenu({
   // 부분 영역 테마([data-hkui-theme]) 안에 있으면 메뉴 면을 그 영역 안에 그려 테마 재질을 물려받게 한다.
   const { ref: anchorRef, mounted, container } = useThemePortal();
 
+  const isOpen = api.open;
+  useEffect(() => {
+    if (!isOpen) return;
+    return attachOutsideScrollDismiss(
+      () => contentRef.current,
+      () => service.send({ type: "CLOSE" }),
+    );
+  }, [isOpen, service]);
+
   const menu = (
     <div {...api.getPositionerProps()} className="hkui-dropdown-menu-positioner">
       <div
         {...api.getContentProps()}
+        ref={contentRef}
         className="hkui-dropdown-menu-content"
         data-material={material}
       >

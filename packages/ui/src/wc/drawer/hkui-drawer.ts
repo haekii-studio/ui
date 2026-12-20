@@ -1,10 +1,11 @@
+import { attachDialogDismiss } from "../../core/utils/overlay-dismiss";
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { HkuiElement } from "../shared/hkui-element";
 
 /**
  * `<hkui-drawer>` · 드로어. 안에 진짜 모달 `<dialog class="hkui-drawer">`를 그리고 쓰는 쪽 내용을 옮긴다.
- * 초점 가두기·뒤 화면 비활성·Esc 닫기는 브라우저 dialog가 맡는다.
+ * 초점 가두기·뒤 화면 비활성·Esc 닫기는 브라우저 dialog가 맡고, 가림막 누르기 닫기는 공용 폴백으로 모든 브라우저에서 같게 동작한다.
  *
  * command·commandfor는 dialog의 id를 가리켜야 하므로, 태그의 id는 안쪽 dialog로 옮긴다.
  *
@@ -24,6 +25,7 @@ export class HkuiDrawer extends HkuiElement {
   @property({ reflect: true }) material?: string;
 
   private dialogId?: string;
+  private detach?: () => void;
 
   override connectedCallback() {
     if (!this.hasUpdated && this.id) {
@@ -31,6 +33,7 @@ export class HkuiDrawer extends HkuiElement {
       this.removeAttribute("id");
     }
     super.connectedCallback();
+    if (this.hasUpdated) this.attach();
   }
 
   /** 안쪽 dialog. 스크립트로 열고 닫을 때 쓴다. */
@@ -59,6 +62,20 @@ export class HkuiDrawer extends HkuiElement {
 
   protected override firstUpdated() {
     this.dialog?.append(...this.content);
+    this.dialog?.addEventListener("close", () => this.dispatchEvent(new Event("close")));
+    this.attach();
+  }
+
+  private attach() {
+    this.detach?.();
+    const dialog = this.dialog;
+    if (dialog) this.detach = attachDialogDismiss(dialog);
+  }
+
+  override disconnectedCallback() {
+    this.detach?.();
+    this.detach = undefined;
+    super.disconnectedCallback();
   }
 }
 

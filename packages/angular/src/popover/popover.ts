@@ -1,11 +1,12 @@
-import { Directive, input } from "@angular/core";
+import { DestroyRef, Directive, ElementRef, inject, input } from "@angular/core";
+import { attachPopoverScrollDismiss } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 
 type PopoverContract = Contract["popover"];
 
 /**
  * 팝오버. 요소에 붙여 브라우저 popover 면(.hkui-popover)으로 만든다. 여는 버튼에 popovertarget="id"를 주면
- * 열고 닫기·바깥 누르기·Esc 닫기를 브라우저가 맡는다.
+ * 열고 닫기·바깥 누르기·Esc 닫기를 브라우저가 맡고, 열려 있는 동안 바깥이 스크롤되면 자동으로 닫힌다.
  *
  * @example
  * ```html
@@ -33,4 +34,9 @@ export class HkuiPopover {
   readonly placement = input<PopoverContract["placement"]>();
   /** 면의 재질. 생략하면 테마 재질을 따른다 */
   readonly material = input<PopoverContract["material"]>();
+
+  constructor() {
+    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    inject(DestroyRef).onDestroy(attachPopoverScrollDismiss(element));
+  }
 }

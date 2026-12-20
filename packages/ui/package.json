@@ -39,6 +39,7 @@
     "./core/date": "./src/core/utils/date.ts",
     "./core/initials": "./src/core/utils/initials.ts",
     "./core/sheet-gestures": "./src/core/utils/sheet-gestures.ts",
+    "./core/overlay-dismiss": "./src/core/utils/overlay-dismiss.ts",
     "./core/icon-only": "./src/core/utils/icon-only.ts",
     "./core/icons": "./src/core/utils/icons.ts",
     "./assets/avatars": "./src/assets/avatars.ts",
@@ -104,6 +105,10 @@
       "./core/sheet-gestures": {
         "types": "./dist/core/utils/sheet-gestures.d.ts",
         "default": "./dist/core/utils/sheet-gestures.js"
+      },
+      "./core/overlay-dismiss": {
+        "types": "./dist/core/utils/overlay-dismiss.d.ts",
+        "default": "./dist/core/utils/overlay-dismiss.js"
       },
       "./core/icon-only": {
         "types": "./dist/core/utils/icon-only.d.ts",

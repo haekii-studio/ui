@@ -1,5 +1,6 @@
+import { attachDialogDismiss } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
-import type { DialogHTMLAttributes, ReactNode, Ref } from "react";
+import { useCallback, type DialogHTMLAttributes, type ReactNode, type Ref } from "react";
 
 type ModalDialogContract = Contract["modalDialog"];
 
@@ -25,10 +26,16 @@ export interface ModalDialogProps extends DialogHTMLAttributes<HTMLDialogElement
   ref?: Ref<HTMLDialogElement>;
 }
 
+/** 바깥에서 받은 ref에 요소를 넘긴다. 함수 ref와 객체 ref를 모두 받는다. */
+function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
+  if (typeof ref === "function") ref(value);
+  else if (ref) ref.current = value;
+}
+
 /**
  * 모달 다이얼로그. 웹 컴포넌트와 같이 진짜 모달 `<dialog class="hkui-modal-dialog">`를 그린다.
  * 여는 버튼에 command="show-modal" commandfor={id}를 주거나 ref로 showModal()을 부른다.
- * 초점 가두기·뒤 화면 비활성·Esc 닫기는 브라우저 dialog가 맡는다.
+ * 초점 가두기·뒤 화면 비활성·Esc 닫기는 브라우저 dialog가 맡고, 가림막 누르기 닫기는 공용 폴백으로 모든 브라우저에서 같게 동작한다.
  */
 export function ModalDialog({
   id,
@@ -38,11 +45,25 @@ export function ModalDialog({
   label,
   className,
   children,
+  ref,
   ...rest
 }: ModalDialogProps) {
+  const elementRef = useCallback(
+    (element: HTMLDialogElement | null) => {
+      assignRef(ref, element);
+      if (!element) return;
+      const detach = attachDialogDismiss(element);
+      return () => {
+        detach();
+        assignRef(ref, null);
+      };
+    },
+    [ref],
+  );
   return (
     <dialog
       {...rest}
+      ref={elementRef}
       id={id}
       className={className ? `hkui-modal-dialog ${className}` : "hkui-modal-dialog"}
       data-size={size}

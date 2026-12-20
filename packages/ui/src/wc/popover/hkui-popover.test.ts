@@ -50,6 +50,21 @@ describe("hkui-popover", () => {
     expect(popover.matches(":popover-open")).toBe(false);
   });
 
+  it("열려 있을 때 안쪽 스크롤은 유지하고 바깥 스크롤이 일어나면 닫힌다", async () => {
+    await mount(MARKUP);
+    const popover = document.getElementById("view-options")!;
+    const outside = document.createElement("div");
+    document.body.append(outside);
+    popover.showPopover();
+    expect(popover.matches(":popover-open")).toBe(true);
+    // 열린 직후 포커스 자동 스크롤 유예(120ms)가 지난 뒤 검사한다.
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    popover.dispatchEvent(new Event("scroll"));
+    expect(popover.matches(":popover-open")).toBe(true);
+    outside.dispatchEvent(new Event("scroll"));
+    expect(popover.matches(":popover-open")).toBe(false);
+  });
+
   it("열린 상태에서 접근성 규칙 위반이 없다", async () => {
     await mount(MARKUP);
     const popover = document.getElementById("view-options")!;

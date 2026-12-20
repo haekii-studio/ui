@@ -1,0 +1,19 @@
+/*
+ * 모달 다이얼로그·얼럿·드로어·바텀시트의 배경 스크롤 잠금과 백드롭 터치 잠금.
+ * @layer base에 두므로 쓰는 쪽 앱에서 쉽게 확장하거나 덮어쓸 수 있다.
+ *
+ * 들어가는 레이어: base
+ */
+@layer base {
+  /* 모달 dialog가 하나라도 열려 있으면 뒤 문서 스크롤과 스크롤 체이닝을 잠근다. */
+  html:has(dialog:modal) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  /* 모달 백드롭 위 터치 드래그가 뒤 화면 스크롤로 번지거나 탭 닫기를 방해하지 않게 막는다. */
+  dialog:modal::backdrop {
+    touch-action: none;
+    overscroll-behavior: none;
+  }
+}

@@ -33,8 +33,11 @@
 /* 방향이 있는 아이콘의 RTL 뒤집기. */
 @import "./base/icons.css";
 
-/* 글 선택 영역과 입력 커서 기본 색. */
+/* 글 선택 영역, 입력 커서, 모바일 탭 하이라이트. */
 @import "./base/selection.css";
+
+/* 모달 배경 스크롤 잠금과 백드롭 터치 잠금. */
+@import "./base/overlay.css";
 
 /* 컴포넌트. 클래스는 .hkui-<slug>, 이름은 컴포넌트 이름 기준표를 따른다. */
 @import "./components/button.css";

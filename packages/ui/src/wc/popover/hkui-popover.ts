@@ -1,9 +1,10 @@
+import { attachPopoverScrollDismiss } from "../../core/utils/overlay-dismiss";
 import { customElement, property } from "lit/decorators.js";
 import { HkuiElement } from "../shared/hkui-element";
 
 /**
  * `<hkui-popover>` · 팝오버. 태그 자신이 popover 면이 된다. 안에 따로 그리지 않으므로 id·popovertarget 연결과
- * 바깥 누르기·Esc 닫기가 브라우저 기본 동작 그대로다.
+ * 바깥 누르기·Esc 닫기가 브라우저 기본 동작 그대로이고, 열려 있는 동안 바깥이 스크롤되면 자동으로 닫힌다.
  *
  * ```html
  * <hkui-button popovertarget="view-options">보기</hkui-button>
@@ -20,6 +21,8 @@ export class HkuiPopover extends HkuiElement {
   @property({ reflect: true }) placement?: string;
   @property({ reflect: true }) material?: string;
 
+  private detachScroll?: () => void;
+
   override connectedCallback() {
     // 자기 자신이 면이라 내용을 옮기지 않는다. 바탕 클래스가 내용을 떼어 내기 전에 표시해 둔다.
     this.keepContent = true;
@@ -28,6 +31,14 @@ export class HkuiPopover extends HkuiElement {
     this.classList.add("hkui-popover");
     if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
     super.connectedCallback();
+    this.detachScroll?.();
+    this.detachScroll = attachPopoverScrollDismiss(this);
+  }
+
+  override disconnectedCallback() {
+    this.detachScroll?.();
+    this.detachScroll = undefined;
+    super.disconnectedCallback();
   }
 
   protected override updated() {

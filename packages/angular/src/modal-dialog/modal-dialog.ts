@@ -1,4 +1,5 @@
-import { Directive, input } from "@angular/core";
+import { DestroyRef, Directive, ElementRef, inject, input } from "@angular/core";
+import { attachDialogDismiss } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 
 type ModalDialogContract = Contract["modalDialog"];
@@ -6,7 +7,7 @@ type ModalDialogContract = Contract["modalDialog"];
 /**
  * 모달 다이얼로그. 원래 dialog 요소에 붙여 디자인 시스템 CSS(.hkui-modal-dialog)의 창으로 만든다.
  * 여는 버튼에 command="show-modal" commandfor="id"를 주거나 dialog의 showModal()을 부른다.
- * 초점 가두기·뒤 화면 비활성·Esc 닫기는 브라우저 dialog가 맡는다.
+ * 초점 가두기·뒤 화면 비활성·Esc 닫기는 브라우저 dialog가 맡고, 가림막 누르기 닫기는 공용 폴백으로 모든 브라우저에서 같게 동작한다.
  *
  * @example
  * ```html
@@ -40,4 +41,9 @@ export class HkuiModalDialog {
   readonly label = input.required<string>();
   /** 면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 재질을 입힌다 */
   readonly material = input<ModalDialogContract["material"]>();
+
+  constructor() {
+    const element = inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement;
+    inject(DestroyRef).onDestroy(attachDialogDismiss(element));
+  }
 }

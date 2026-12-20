@@ -1,4 +1,5 @@
 import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "../../core/machines/dropdown-menu";
+import { attachOutsideScrollDismiss } from "../../core/utils/overlay-dismiss";
 import { normalizeProps } from "@zag-js/vanilla";
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
@@ -51,6 +52,7 @@ export class HkuiDropdownMenu extends HkuiElement {
 
   private entries: Entry[] = [];
   private readonly machineId = `hkui-dropdown-menu-${++nextId}`;
+  private detachScroll?: () => void;
 
   private readonly zag = new ZagController(this, {
     machine,
@@ -58,11 +60,27 @@ export class HkuiDropdownMenu extends HkuiElement {
     props: () => ({
       ...DROPDOWN_MENU_DEFAULTS,
       id: this.machineId,
+      onOpenChange: ({ open }) => {
+        this.detachScroll?.();
+        this.detachScroll = undefined;
+        if (open) {
+          this.detachScroll = attachOutsideScrollDismiss(
+            () => this.querySelector(".hkui-dropdown-menu-content"),
+            () => this.zag.api?.setOpen(false),
+          );
+        }
+      },
       onSelect: ({ value }) => {
         this.dispatchEvent(new CustomEvent("select", { detail: { value }, bubbles: true }));
       },
     }),
   });
+
+  override disconnectedCallback() {
+    this.detachScroll?.();
+    this.detachScroll = undefined;
+    super.disconnectedCallback();
+  }
 
   override connectedCallback() {
     super.connectedCallback();
