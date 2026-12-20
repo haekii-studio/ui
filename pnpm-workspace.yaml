@@ -9,4 +9,6 @@ catalog:
   astro: "^7.4.14"
   typescript: "^6.0.2"
 overrides:
+  css-what@>=2.0.0 <8.1.0: ">=8.1.0"
+  css-what@>=3.0.0 <8.1.0: ">=8.1.0"
   minimatch@>=7.0.0 <11.0.1: ">=11.0.1"

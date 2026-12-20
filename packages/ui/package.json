@@ -148,24 +148,24 @@
     "prepublishOnly": "pnpm build"
   },
   "dependencies": {
-    "@zag-js/combobox": "1.49.0",
-    "@zag-js/menu": "1.49.0",
-    "@zag-js/popover": "1.49.0",
-    "@zag-js/tabs": "1.49.0",
-    "@zag-js/toast": "1.49.0",
-    "@zag-js/tooltip": "1.49.0"
+    "@zag-js/combobox": "1.49.5",
+    "@zag-js/menu": "1.49.5",
+    "@zag-js/popover": "1.49.5",
+    "@zag-js/tabs": "1.49.5",
+    "@zag-js/toast": "1.49.5",
+    "@zag-js/tooltip": "1.49.5"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
     "@types/node": "22.20.7",
-    "@vitest/browser-playwright": "5.1.1",
-    "@zag-js/vanilla": "1.49.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "@zag-js/vanilla": "1.49.5",
     "axe-core": "4.14.1",
     "lightningcss": "1.33.0",
     "lit": "3.3.3",
     "playwright": "1.65.1",
     "typescript": "catalog:",
     "vite": "8.3.8",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   }
 }
