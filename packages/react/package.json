@@ -1,6 +1,6 @@
 {
   "name": "@haekii-studio/ui-react",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "hkui 디자인 시스템의 React 어댑터. 웹 컴포넌트를 감싸지 않고 같은 .hkui-* 마크업을 @haekii-studio/ui의 Zag.js 코어 기계로 직접 그린다.",
   "license": "MIT",
   "author": "Haekii Studio",
