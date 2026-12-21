@@ -56,37 +56,43 @@ configureIcons({
 resetIcons();
 ```
 
-## 2. 빈 상태(`EmptyState`) 일러스트 (`@haekii-studio/ui/assets/empty-state`)
+## 2. 빈 상태(`EmptyState`) 8종 순수 SVG 라인 필드 (`@haekii-studio/ui/assets/empty-state`, v0.8.0+)
 
-`EmptyState` 컴포넌트 전용 투명 배경 WebP(640×427, 3:2) — **3개 스타일 × 5개 상태 × 3종 = 45장**. 번들러가 필요한 파일만 개별 임포트하며, 확인 사이트 `/components/empty-state/#empty-state-assets`에서 필터·재착색·복사할 수 있습니다.
+`EmptyState`는 `v0.8.0`부터 이미지 로딩 지연이나 다크 모드 반전 필터 없이 테마 토큰에 실시간 연동되는 **순수 SVG 라인 필드(`line-field`) 8종**을 기본 표현으로 제공합니다.
 
-- **스타일 (`EMPTY_STATE_STYLES`) 및 테마 권장 매칭**:
-  - `drawing` (**`modern` 테마 권장**): 검은 펜 선 + 코발트 포인트 1곳. 다크 모드에서 CSS 자동 반전되며 `drawingRecolorMatrix(inkHex, accentHex)` / `renderDrawingRecolorFilterSvg(id, inkHex, accentHex)`로 브랜드 색 재착색 가능.
-  - `modern-3d` (**`soft` 테마 권장**): 매트 포슬린·샌드우드·코발트 포인트의 스튜디오 3D 디오라마.
-  - `pixel-8bit` (**`retro` 테마 권장**): 큼직한 도트 블록 (`image-rendering: pixelated` 권장).
-- **상태 (`EMPTY_STATE_KINDS`) × 변형 (`01` · `02` · `03`)**:
-  - `empty`: 빈 화면 (`창고·선반`, `온실·화분`, `가판대·트레이`)
-  - `search`: 검색 결과 없음 (`서류함·돋보기`, `망원경·지도`, `빈 책장·사다리`)
-  - `not-found`: 404 (`빈 우편함·길`, `초원의 열린 문`, `빈 간이역 플랫폼`)
-  - `error`: 50X (`열린 배전함·공구`, `점검 중인 풍차`, `멈춘 배송 트럭`)
-  - `unselected`: 분할 보기 미선택 (`알림함·편지`, `회의록·마이크`, `공지사항·확성기`)
+- **상태 8종 (`EMPTY_STATE_LINE_KINDS`)**:
+  - `empty`: 빈 화면 (초기 상태·데이터 없음)
+  - `search`: 검색·필터 결과 없음
+  - `not-found`: 404 · 존재하지 않는 페이지/항목
+  - `error`: 50X · 서버/불러오기 오류
+  - `unselected`: 목록-상세 분할 보기 미선택
+  - `all-done`: 할 일·알림·검토 모두 완료
+  - `no-access`: 403 · 접근 권한 없음
+  - `offline`: 오프라인 · 네트워크 연결 대기
+- **테마·컬러 자동 연동**: 포인트 색상은 기본적으로 `--hkui-sys-color-brand-fill-loud`를 따르며, 컴포넌트에 `color="success" | "warning" | "danger" | "neutral"`를 지정하면 `--hkui-sys-color-fill-loud`로 자동 전환됩니다. 라이트·다크 및 `modern`/`retro`/`soft`/커스텀 테마 모두 하드코딩 색 없이 즉시 대응합니다.
 
 ```tsx
-import art from "@haekii-studio/ui/assets/empty-state/drawing/unselected-01.webp";
 import { EmptyState } from "@haekii-studio/ui-react";
 
+// 권장: scene 속성만으로 8종 라인 필드 렌더링 (포인트 색은 테마 자동 연동)
 <EmptyState
-  illustration={
-    <div data-art="drawing">
-      <img src={art} alt="" />
-    </div>
-  }
-  title="항목을 선택해 주세요"
-  description="왼쪽 목록에서 문서를 고르면 상세 내용이 열립니다."
+  scene="all-done"
+  color="success"
+  title="모든 알림을 확인했습니다"
+  description="새 알림이 도착하면 여기에 표시됩니다."
 />;
 ```
 
-주요 내보내기: `EMPTY_STATE_STYLES`, `EMPTY_STATE_KINDS`, `EMPTY_STATE_VARIANTS`, `EMPTY_STATE_ASSETS`, `emptyStateAssetRelativePath`, `emptyStateAssetSpecifier`, `pickEmptyStateVariant`, `drawingRecolorMatrix`, `renderDrawingRecolorFilterSvg`.
+```ts
+// 커스텀 래퍼가 필요할 때 순수 SVG 헬퍼 직접 사용
+import {
+  EMPTY_STATE_LINE_KINDS,
+  EMPTY_STATE_LINE_META,
+  renderEmptyStateLineSvg,
+} from "@haekii-studio/ui/assets/empty-state";
+```
+
+> 레거시 정적 WebP(45장 — `drawing` · `modern-3d` · `pixel-8bit`)와 `EMPTY_STATE_STYLES` / `EMPTY_STATE_ASSETS` / `drawingRecolorMatrix` 내보내기도 하위 호환을 위해 계속 제공됩니다. 신규 화면에서는 `scene` 기반 순수 SVG 라인 필드를 우선 사용합니다.
 
 ## 3. 아바타(`Avatar`) 기본 프리셋 (`@haekii-studio/ui/assets/avatars`)
 

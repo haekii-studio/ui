@@ -47,7 +47,7 @@
 | `page-progress` | `<hkui-page-progress>`       | `PageProgress`              | `HkuiPageProgress`                | 뷰포트 최상단(`fixed top: 0`) 지연 진행 막대. `active`, `color`(기본 `brand`), `delay`(기본 `150`), `minDuration`(기본 `280`), `label`         |
 | `skeleton`      | `<hkui-skeleton>`            | `Skeleton`                  | `HkuiSkeleton`                    | `shape="text\|circle\|rect"`, `width`, `height` (감싸는 영역에 `aria-busy="true"`)                                                             |
 | `callout`       | `<hkui-callout>`             | `Callout`                   | `HkuiCallout`                     | `color`(기본 `brand`), `variant`(기본 `filled-outlined`), `size`, `hide-icon`, `slot="icon"`, `.hkui-callout-body`                             |
-| `empty-state`   | `<hkui-empty-state>`         | `EmptyState`                | `HkuiEmptyState`                  | `size="s\|m\|l"`, `slot="illustration"`(`data-art="drawing\|modern-3d\|pixel-8bit"`, `@haekii-studio/ui/assets/empty-state`), `slot="actions"` |
+| `empty-state`   | `<hkui-empty-state>`         | `EmptyState`                | `HkuiEmptyState`                  | `size="s\|m\|l"`, `scene="empty\|search\|not-found\|error\|unselected\|all-done\|no-access\|offline"`(v0.8.0 순수 SVG 라인 필드 기본), `color`, `slot="illustration"`, `slot="actions"` |
 
 ## 4. 탐색 · 표시 (8종)
 
