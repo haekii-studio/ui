@@ -47,9 +47,15 @@
     padding: var(--hkui-sys-space-2xs);
     border-radius: var(--hkui-sys-radius-field);
     corner-shape: var(--hkui-sys-corner-field);
-    /* 불투명하게 한 단계 들어간 면을 깔고, 채움 카드 위에서도 윤곽이 남도록 높이에 영향 없는 안쪽 경계선을 둔다. */
-    background: var(--hkui-sys-color-surface-lowered);
-    box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-surface-border);
+    /*
+     * 반투명하게 한 단계 들어간 면을 깔아 흰 바탕(surface-default)뿐 아니라
+     * 틴트 그룹(surface-lowered) 위에서도 배경과 섞이지 않고 자연스럽게 패여 보인다.
+     */
+    background: light-dark(
+      color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 18%, transparent),
+      color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 56%, transparent)
+    );
+    box-shadow: none;
   }
 
   /* 글자 길이 차이가 큰 한글·짧은 라벨이 섞일 때 각 칸을 내용 폭에 맞춘다. */
@@ -102,9 +108,15 @@
 
   .hkui-segmented-control > label:has(:checked) {
     background-color: var(--hkui-sys-color-surface-raised);
-    border-color: var(--hkui-sys-color-surface-border);
+    border-color: transparent;
     color: var(--hkui-sys-color-text-normal);
-    box-shadow: var(--hkui-sys-shadow-s);
+    box-shadow:
+      var(--hkui-sys-shadow-s),
+      inset 0 1px 0
+        light-dark(
+          transparent,
+          color-mix(in oklch, var(--hkui-sys-color-text-normal) 8%, transparent)
+        );
   }
 
   .hkui-segmented-control > label:has(:focus-visible) {
@@ -112,8 +124,13 @@
     outline-offset: var(--hkui-sys-focus-ring-offset);
   }
 
-  /* 판판한 테마. 색을 뒤집지 않고 그림자만 빼며 테두리 선을 또렷하게 둔다. */
+  /* 판판한 테마. 그림자 없이 트랙과 고른 칸을 테두리 선으로 또렷하게 구분한다. */
   @container style(--hkui-sys-depth: flat) {
+    .hkui-segmented-control {
+      background: var(--hkui-sys-color-surface-lowered);
+      box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-surface-border);
+    }
+
     .hkui-segmented-control > label:has(:checked) {
       border-color: var(--hkui-sys-color-neutral-border-loud);
       box-shadow: none;
