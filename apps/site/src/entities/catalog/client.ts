@@ -135,6 +135,7 @@ export {
 } from "./entries/date-picker/sandbox";
 export {
   emptyStateArtPath,
+  emptyStateLineScene,
   emptyStateText,
   type EmptyStateIcon,
   type EmptyStateValues,

@@ -114,4 +114,27 @@ describe("hkui-empty-state", () => {
     expect(getComputedStyle(body.querySelector("p")!).maxWidth).not.toBe("none");
     expect(await axeViolations()).toEqual([]);
   });
+
+  it("scene을 주면 라인 필드 SVG가 배경으로 깔리고 color와 scene 변경에 반응한다", async () => {
+    const [host] = (await mount(
+      `<hkui-empty-state scene="empty" color="success"><h2>비어 있습니다</h2><p>첫 항목을 만들어 보세요.</p></hkui-empty-state>`,
+    )) as HkuiEmptyState[];
+    const body = box(host);
+    expect(body.dataset.color).toBe("success");
+    const slot = body.querySelector<HTMLElement>('[slot="illustration"][data-art="line-field"]')!;
+    expect(slot).not.toBeNull();
+    expect(getComputedStyle(slot).position).toBe("absolute");
+    expect(slot.querySelector("svg.hkui-empty-state-canvas")).not.toBeNull();
+    expect(body.querySelector("h2")?.textContent).toBe("비어 있습니다");
+
+    host.scene = "offline";
+    host.color = "warning";
+    await host.updateComplete;
+    expect(body.dataset.color).toBe("warning");
+    expect(body.querySelector("svg.hkui-empty-state-canvas")?.innerHTML).toContain(
+      "translate(360, 74)",
+    );
+    expect(body.querySelector("h2")?.textContent).toBe("비어 있습니다");
+    expect(await axeViolations()).toEqual([]);
+  });
 });

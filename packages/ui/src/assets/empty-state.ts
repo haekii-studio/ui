@@ -174,3 +174,133 @@ export function renderDrawingRecolorFilterSvg(
   const safeId = id.replace(/[^\w-]/g, "");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="${safeId}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${drawingRecolorMatrix(inkHex, accentHex)}" /></filter></svg>`;
 }
+
+/* ==========================================================================
+ * 라인 필드(line-field) · 넓은 공간을 채우는 순수 SVG 8종
+ * 선 색과 포인트 색을 CSS 변수(--_line-*, --_accent, --_surface)로 받아,
+ * 테마의 브랜드 색과 라이트·다크 컬러 스킴 변화에 실시간으로 반응한다.
+ * ========================================================================== */
+
+export const EMPTY_STATE_LINE_KINDS = [
+  "empty",
+  "search",
+  "not-found",
+  "error",
+  "unselected",
+  "all-done",
+  "no-access",
+  "offline",
+] as const;
+
+export type EmptyStateLineKind = (typeof EMPTY_STATE_LINE_KINDS)[number];
+
+export const EMPTY_STATE_LINE_VIEWBOX = "0 0 720 396";
+
+/** 라인 필드 8종의 분류와 화면 장면 이름. */
+export const EMPTY_STATE_LINE_META: Readonly<
+  Record<EmptyStateLineKind, { title: string; tier: "core" | "extended"; scene: string }>
+> = {
+  empty: { title: "빈 화면", tier: "core", scene: "뻗어 오르는 줄기 · 새싹" },
+  search: { title: "검색 결과 없음", tier: "core", scene: "루프 선 · 돋보기" },
+  "not-found": { title: "찾을 수 없음(404)", tier: "core", scene: "종이비행기 점선 궤적" },
+  error: { title: "오류 · 장애(50X)", tier: "core", scene: "대각선 전선 · 빠진 플러그" },
+  unselected: { title: "분할 보기 미선택", tier: "core", scene: "안내 선 · 열린 폴더 탭" },
+  "all-done": { title: "모두 완료", tier: "extended", scene: "여백 리본 · 따뜻한 찻잔" },
+  "no-access": { title: "권한 없음(403)", tier: "extended", scene: "경계 선 · 잠긴 자물쇠" },
+  offline: { title: "오프라인 · 연결 끊김", tier: "extended", scene: "구름 · 끊어진 실과 전파" },
+};
+
+/**
+ * 라인 필드 8종의 SVG 내부 패스.
+ * 색 리터럴을 넣지 않고 컴포넌트 CSS가 채우는 var(--_line-* · --_accent · --_surface)만 참조한다.
+ */
+export const EMPTY_STATE_LINE_SCENES: Readonly<Record<EmptyStateLineKind, string>> = {
+  empty: [
+    '<path class="hkui-es-draw" d="M -22 324 C 52 308, 108 264, 152 192 C 192 126, 256 64, 344 76" stroke="var(--_line-strong)" stroke-width="2" stroke-linecap="round"/>',
+    '<path class="hkui-es-accent" d="M 146 202 C 110 190, 106 154, 138 148 C 162 144, 166 178, 146 202 Z" stroke="var(--_line-strong)" stroke-width="1.8" fill="var(--_surface)"/>',
+    '<path class="hkui-es-accent" d="M 146 200 C 138 184, 134 168, 136 154" stroke="var(--_line-soft)" stroke-width="1.2" stroke-linecap="round"/>',
+    '<path class="hkui-es-accent" d="M 218 118 C 242 88, 274 92, 268 122 C 264 140, 234 134, 218 118 Z" stroke="var(--_line-mid)" stroke-width="1.6" fill="var(--_surface)"/>',
+    '<path class="hkui-es-accent" d="M 220 118 C 236 112, 250 110, 262 114" stroke="var(--_line-soft)" stroke-width="1.2" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent" transform="translate(358, 76) rotate(-18)"><path d="M -12 0 C -4 -11, 10 -11, 16 0 C 10 11, -4 11, -12 0 Z" fill="var(--_accent)"/><path d="M -14 0 H 4" stroke="var(--_surface)" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/></g>',
+    '<path class="hkui-es-draw" d="M 442 306 C 512 328, 578 272, 628 242 C 668 218, 704 228, 744 206" stroke="var(--_line-mid)" stroke-width="1.8" stroke-linecap="round"/>',
+    '<path class="hkui-es-draw" d="M 548 56 C 588 30, 624 84, 666 56 C 694 36, 718 46, 742 32" stroke="var(--_line-soft)" stroke-width="1.7" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent"><path d="M 390 52 Q 395 52 395 45 Q 395 52 401 52 Q 395 52 395 59 Q 395 52 390 52 Z" fill="var(--_accent)"/><path d="M 92 104 Q 97 104 97 97 Q 97 104 103 104 Q 97 104 97 111 Q 97 104 92 104 Z" stroke="var(--_line-mid)" stroke-width="1.4"/><circle cx="622" cy="128" r="3" stroke="var(--_line-mid)" stroke-width="1.5"/><circle cx="510" cy="318" r="3" fill="var(--_accent)" opacity="0.5"/><circle cx="114" cy="292" r="2.5" fill="var(--_line-mid)"/></g>',
+  ].join(""),
+  search: [
+    '<path class="hkui-es-draw" d="M -20 62 C 44 36, 94 110, 152 72 C 202 38, 256 106, 336 86" stroke="var(--_line-strong)" stroke-width="1.9" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent" transform="translate(362, 76)"><circle cx="0" cy="0" r="22" fill="var(--_accent-soft)" stroke="var(--_line-strong)" stroke-width="2"/><path d="M -9 -8 C -4 -13, 4 -13, 9 -8" stroke="var(--_accent)" stroke-width="2" stroke-linecap="round"/><path d="M 16 16 L 28 28" stroke="var(--_line-strong)" stroke-width="2.4" stroke-linecap="round"/></g>',
+    '<path class="hkui-es-draw" d="M 432 304 C 498 332, 558 272, 608 298 C 646 318, 686 286, 744 294" stroke="var(--_line-mid)" stroke-width="1.7" stroke-dasharray="6 6" stroke-linecap="round"/>',
+    '<path class="hkui-es-draw" d="M -16 284 C 42 266, 86 318, 146 286 C 174 270, 180 242, 160 240 C 142 238, 144 268, 184 278" stroke="var(--_line-soft)" stroke-width="1.7" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent"><path d="M 596 92 Q 601 92 601 85 Q 601 92 607 92 Q 601 92 601 99 Q 601 92 596 92 Z" fill="var(--_accent)"/><path d="M 412 52 Q 416 52 416 47 Q 416 52 420 52 Q 416 52 416 57 Q 416 52 412 52 Z" stroke="var(--_line-strong)" stroke-width="1.4"/><circle cx="116" cy="172" r="3" stroke="var(--_line-mid)" stroke-width="1.5"/><circle cx="644" cy="186" r="3.5" fill="var(--_accent)" opacity="0.45"/></g>',
+  ].join(""),
+  "not-found": [
+    '<path class="hkui-es-draw" d="M -22 284 C 58 264, 128 214, 158 148 C 188 82, 120 52, 112 108 C 104 162, 206 154, 272 108 C 304 86, 326 82, 342 82" stroke="var(--_line-mid)" stroke-width="1.8" stroke-dasharray="6 6" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent" transform="translate(364, 78) rotate(-10)"><path d="M -20 9 L 24 -4 L -10 -14 L -4 1 Z" stroke="var(--_line-strong)" stroke-width="2" stroke-linejoin="round" fill="var(--_surface)"/><path d="M -4 1 L 24 -4 L -8 13 Z" fill="var(--_accent)"/></g>',
+    '<path class="hkui-es-draw" d="M 456 294 C 530 322, 594 266, 628 218 C 654 180, 688 156, 744 150" stroke="var(--_line-soft)" stroke-width="1.7" stroke-dasharray="4 7" stroke-linecap="round"/>',
+    '<path class="hkui-es-draw" d="M 552 84 C 556 66, 582 62, 592 74 C 606 62, 632 72, 628 88" stroke="var(--_line-mid)" stroke-width="1.6" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent"><path d="M 648 64 Q 653 64 653 57 Q 653 64 659 64 Q 653 64 653 71 Q 653 64 648 64 Z" fill="var(--_accent)"/><circle cx="88" cy="186" r="3" stroke="var(--_line-mid)" stroke-width="1.5"/><circle cx="526" cy="316" r="3" fill="var(--_accent)" opacity="0.5"/></g>',
+  ].join(""),
+  error: [
+    '<path class="hkui-es-draw" d="M 38 -12 C 48 36, 98 38, 128 8 C 148 -10, 92 66, 118 76 C 148 88, 188 18, 214 32 C 234 44, 152 106, 182 114 C 220 124, 294 34, 344 50 C 362 56, 360 66, 360 76" stroke="var(--_line-strong)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<g class="hkui-es-accent" transform="translate(360, 76)"><rect x="-10" y="0" width="20" height="14" rx="4" stroke="var(--_line-strong)" stroke-width="1.9" fill="var(--_surface)"/><path d="M -14 14 H 14" stroke="var(--_line-strong)" stroke-width="1.9" stroke-linecap="round"/><path d="M -5 14 V 22 M 5 14 V 22" stroke="var(--_line-strong)" stroke-width="1.9" stroke-linecap="round"/></g>',
+    '<g class="hkui-es-accent" stroke="var(--_accent)" stroke-width="2" stroke-linecap="round"><path d="M 330 104 L 320 99"/><path d="M 390 104 L 400 99"/><path d="M 360 107 L 360 115"/></g>',
+    '<path class="hkui-es-draw" d="M 360 326 C 360 356, 444 328, 488 296 C 514 278, 464 352, 498 352 C 530 352, 574 284, 600 300 C 620 312, 574 366, 616 362 C 646 358, 662 332, 672 384" stroke="var(--_line-strong)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<circle class="hkui-es-accent" cx="360" cy="322" r="4.5" stroke="var(--_accent)" stroke-width="1.9" fill="var(--_surface)"/>',
+    '<path class="hkui-es-accent" d="M 608 72 L 598 86 H 608 L 599 102" stroke="var(--_accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<path class="hkui-es-draw" d="M -14 288 C 34 270, 74 318, 128 292" stroke="var(--_line-soft)" stroke-width="1.7" stroke-linecap="round"/>',
+    '<circle class="hkui-es-accent" cx="98" cy="222" r="3" stroke="var(--_line-mid)" stroke-width="1.5"/>',
+    '<circle class="hkui-es-accent" cx="648" cy="156" r="2.5" fill="var(--_line-mid)"/>',
+  ].join(""),
+  unselected: [
+    '<path class="hkui-es-draw" d="M -20 198 C 44 198, 76 140, 126 112 C 186 78, 256 118, 326 84" stroke="var(--_line-strong)" stroke-width="1.9" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent" transform="translate(360, 78)"><path d="M -24 -12 H -6 L 0 -5 H 24 V 16 H -24 Z" stroke="var(--_line-strong)" stroke-width="1.9" stroke-linejoin="round" fill="var(--_surface)"/><path d="M -16 -12 H -6 L 0 -5 H 14 V -18 H -16 Z" fill="var(--_accent)" opacity="0.88"/></g>',
+    '<path class="hkui-es-draw" d="M 410 78 C 474 56, 540 124, 608 82 C 652 54, 694 78, 744 62" stroke="var(--_line-mid)" stroke-width="1.7" stroke-linecap="round"/>',
+    '<path class="hkui-es-draw" d="M -16 322 C 56 302, 118 336, 184 302" stroke="var(--_line-soft)" stroke-width="1.6" stroke-linecap="round"/>',
+    '<path class="hkui-es-draw" d="M 526 308 C 584 278, 636 332, 744 294" stroke="var(--_line-soft)" stroke-width="1.6" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent"><path d="M 618 158 Q 623 158 623 151 Q 623 158 629 158 Q 623 158 623 165 Q 623 158 618 158 Z" fill="var(--_accent)"/><circle cx="118" cy="246" r="3.5" stroke="var(--_line-mid)" stroke-width="1.5"/><circle cx="566" cy="242" r="3" fill="var(--_accent)" opacity="0.45"/></g>',
+  ].join(""),
+  "all-done": [
+    '<path class="hkui-es-draw" d="M -18 76 C 44 48, 86 114, 134 86 C 176 62, 148 18, 118 40 C 92 60, 142 128, 206 102" stroke="var(--_line-strong)" stroke-width="1.9" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent" transform="translate(360, 92)"><path d="M -18 -4 H 14 V 10 C 14 19, -18 19, -18 10 Z" stroke="var(--_line-strong)" stroke-width="1.9" stroke-linejoin="round" fill="var(--_surface)"/><path d="M 14 0 C 23 0, 23 11, 14 11" stroke="var(--_line-strong)" stroke-width="1.9" stroke-linecap="round"/><path d="M -22 20 H 20" stroke="var(--_line-mid)" stroke-width="1.7" stroke-linecap="round"/><path d="M -6 -12 C -10 -20, -2 -24, -6 -32" stroke="var(--_accent)" stroke-width="1.9" stroke-linecap="round"/><path d="M 5 -10 C 2 -17, 9 -21, 5 -28" stroke="var(--_accent)" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/></g>',
+    '<path class="hkui-es-draw" d="M 526 78 C 574 44, 628 112, 668 72 C 696 44, 714 58, 740 42" stroke="var(--_line-strong)" stroke-width="1.9" stroke-linecap="round"/>',
+    '<path class="hkui-es-draw" d="M -16 318 C 46 296, 98 336, 158 298 C 178 286, 192 272, 200 256" stroke="var(--_line-mid)" stroke-width="1.7" stroke-linecap="round"/>',
+    '<path class="hkui-es-draw" d="M 520 302 C 558 330, 610 272, 638 304 C 664 334, 694 282, 740 310" stroke="var(--_line-mid)" stroke-width="1.7" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent"><g transform="translate(206, 246) rotate(-38)"><path d="M -9 0 C -3 -7, 7 -7, 11 0 C 7 7, -3 7, -9 0 Z" fill="var(--_accent)"/></g><path d="M 588 134 Q 594 134 594 126 Q 594 134 602 134 Q 594 134 594 142 Q 594 134 588 134 Z" fill="var(--_accent)"/><path d="M 142 178 Q 147 178 147 171 Q 147 178 153 178 Q 147 178 147 185 Q 147 178 142 178 Z" stroke="var(--_line-strong)" stroke-width="1.5"/><circle cx="638" cy="206" r="3.5" fill="var(--_accent)" opacity="0.5"/><circle cx="88" cy="212" r="3" stroke="var(--_line-mid)" stroke-width="1.5"/></g>',
+  ].join(""),
+  "no-access": [
+    '<path class="hkui-es-draw" d="M -20 96 C 64 62, 134 114, 212 78 C 266 54, 314 36, 346 58" stroke="var(--_line-strong)" stroke-width="1.9" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent" transform="translate(360, 80)"><path d="M -11 -8 V -16 C -11 -24, 11 -24, 11 -16 V -8" stroke="var(--_line-strong)" stroke-width="2" stroke-linecap="round"/><rect x="-18" y="-8" width="36" height="26" rx="7" stroke="var(--_line-strong)" stroke-width="2" fill="var(--_surface)"/><circle cx="0" cy="3" r="3.5" fill="var(--_accent)"/><path d="M 0 6 V 12" stroke="var(--_accent)" stroke-width="2.2" stroke-linecap="round"/></g>',
+    '<path class="hkui-es-draw" d="M 412 80 C 482 104, 548 54, 622 86 C 668 106, 704 82, 744 88" stroke="var(--_line-mid)" stroke-width="1.7" stroke-linecap="round"/>',
+    '<path class="hkui-es-draw" d="M -16 312 C 66 332, 128 286, 198 312" stroke="var(--_line-soft)" stroke-width="1.6" stroke-linecap="round"/>',
+    '<path class="hkui-es-draw" d="M 498 316 C 562 292, 624 334, 744 302" stroke="var(--_line-mid)" stroke-width="1.7" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent"><circle cx="132" cy="188" r="4" stroke="var(--_line-mid)" stroke-width="1.6"/><path d="M 596 168 Q 601 168 601 161 Q 601 168 607 168 Q 601 168 601 175 Q 601 168 596 168 Z" fill="var(--_accent)"/><circle cx="520" cy="308" r="3" fill="var(--_accent)" opacity="0.55"/></g>',
+  ].join(""),
+  offline: [
+    '<path class="hkui-es-draw" d="M -20 82 C 62 106, 128 42, 208 76 C 254 96, 294 74, 326 70" stroke="var(--_line-mid)" stroke-width="1.8" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent" transform="translate(360, 74)"><path d="M -24 12 H 22 C 30 12, 32 0, 22 -2 C 22 -14, 4 -18, -4 -8 C -14 -14, -28 -4, -24 12 Z" stroke="var(--_line-strong)" stroke-width="2" stroke-linejoin="round" fill="var(--_surface)"/><path d="M 0 12 C 4 22, -6 26, -2 34" stroke="var(--_line-strong)" stroke-width="1.8" stroke-linecap="round"/><path d="M -12 40 L -18 38 M 10 38 L 16 36" stroke="var(--_accent)" stroke-width="1.9" stroke-linecap="round"/></g>',
+    '<path class="hkui-es-draw" d="M 366 322 C 388 348, 456 296, 514 316 C 574 338, 636 276, 744 304" stroke="var(--_line-strong)" stroke-width="1.8" stroke-linecap="round"/>',
+    '<circle class="hkui-es-accent" cx="364" cy="318" r="3.5" fill="var(--_accent)"/>',
+    '<path class="hkui-es-draw" d="M -18 286 C 48 266, 108 318, 174 282" stroke="var(--_line-soft)" stroke-width="1.6" stroke-linecap="round"/>',
+    '<g class="hkui-es-accent" transform="translate(612, 92)"><path d="M -12 4 C -6 -4, 6 -4, 12 4" stroke="var(--_line-mid)" stroke-width="1.7" stroke-linecap="round"/><path d="M -20 -4 C -9 -16, 9 -16, 20 -4" stroke="var(--_line-soft)" stroke-width="1.6" stroke-linecap="round"/><circle cx="0" cy="10" r="2.8" fill="var(--_accent)"/></g>',
+    '<circle class="hkui-es-accent" cx="122" cy="182" r="3" stroke="var(--_line-mid)" stroke-width="1.5"/>',
+  ].join(""),
+};
+
+/** 문자열이 라인 필드 8종 장면 이름인지 확인한다. */
+export function isEmptyStateLineKind(value: string): value is EmptyStateLineKind {
+  return (EMPTY_STATE_LINE_KINDS as readonly string[]).includes(value);
+}
+
+/**
+ * 라인 필드 배경 일러스트 `<svg>` 마크업을 돌려 준다.
+ * 외부 이미지 요청 없이 CSS 토큰(--_line-*, --_accent, --_surface)만으로 테마 색과 다크 모드를 자동 추종한다.
+ */
+export function renderEmptyStateLineSvg(
+  kind: EmptyStateLineKind,
+  options?: { className?: string },
+): string {
+  const cls = options?.className
+    ? `hkui-empty-state-canvas ${options.className}`
+    : "hkui-empty-state-canvas";
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="${EMPTY_STATE_LINE_VIEWBOX}" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false">${EMPTY_STATE_LINE_SCENES[kind]}</svg>`;
+}

@@ -5,12 +5,18 @@ import {
   EMPTY_STATE_ASSETS,
   EMPTY_STATE_KIND_META,
   EMPTY_STATE_KINDS,
+  EMPTY_STATE_LINE_KINDS,
+  EMPTY_STATE_LINE_META,
+  EMPTY_STATE_LINE_SCENES,
+  EMPTY_STATE_LINE_VIEWBOX,
   EMPTY_STATE_STYLE_META,
   EMPTY_STATE_STYLES,
   emptyStateAssetRelativePath,
   emptyStateAssetSpecifier,
+  isEmptyStateLineKind,
   pickEmptyStateVariant,
   renderDrawingRecolorFilterSvg,
+  renderEmptyStateLineSvg,
 } from "./empty-state";
 
 const ROOT = new URL("../../assets/empty-state/", import.meta.url);
@@ -87,5 +93,21 @@ describe("빈 상태 일러스트", () => {
     expect(svg).toContain(
       `<feColorMatrix type="matrix" values="${drawingRecolorMatrix("#1f2937", "#2563eb")}" />`,
     );
+  });
+
+  it("라인 필드 8종 SVG는 하드코딩 색 없이 컴포넌트 색 변수(--_line-*, --_accent)만 참조한다", () => {
+    expect(EMPTY_STATE_LINE_KINDS).toHaveLength(8);
+    expect(Object.keys(EMPTY_STATE_LINE_META)).toEqual([...EMPTY_STATE_LINE_KINDS]);
+    expect(Object.keys(EMPTY_STATE_LINE_SCENES)).toEqual([...EMPTY_STATE_LINE_KINDS]);
+    expect(isEmptyStateLineKind("all-done")).toBe(true);
+    expect(isEmptyStateLineKind("unknown")).toBe(false);
+    for (const kind of EMPTY_STATE_LINE_KINDS) {
+      const svg = renderEmptyStateLineSvg(kind);
+      expect(svg).toContain(`viewBox="${EMPTY_STATE_LINE_VIEWBOX}"`);
+      expect(svg).toContain('aria-hidden="true"');
+      expect(svg).toContain("var(--_accent)");
+      expect(svg).toContain("var(--_line-strong)");
+      expect(svg).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+    }
   });
 });

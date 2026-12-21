@@ -38,6 +38,7 @@ import {
   datePickerRange,
   type DatePickerValues,
   emptyStateArtPath,
+  emptyStateLineScene,
   emptyStateText,
   type EmptyStateValues,
   MENU_ITEMS,
@@ -433,8 +434,13 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
   "empty-state"(values, { icon }) {
     const item = values as unknown as EmptyStateValues;
     const text = emptyStateText(item);
+    const lineScene = emptyStateLineScene(item);
     const path = emptyStateArtPath(item);
-    const node = element("hkui-empty-state", { size: item.size });
+    const node = element("hkui-empty-state", {
+      size: item.size,
+      color: lineScene && item.color !== "brand" ? item.color : undefined,
+      scene: lineScene ?? undefined,
+    });
     if (path) {
       const slot = element("div", { slot: "illustration", "data-art": item.art });
       slot.append(element("img", { src: emptyStateArtUrl(path), alt: "" }));

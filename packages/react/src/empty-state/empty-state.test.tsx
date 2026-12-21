@@ -80,4 +80,24 @@ describe("EmptyState", () => {
     expect(getComputedStyle(container.querySelector("img")!).imageRendering).toBe("pixelated");
     expect(await violations(container)).toEqual([]);
   });
+
+  it("scene을 주면 라인 필드 SVG가 배경으로 깔리고 color를 data-color로 옮긴다", async () => {
+    const { container } = await render(
+      <main>
+        <EmptyState
+          scene="all-done"
+          color="success"
+          title="모든 알림을 확인했습니다"
+          description="대기 중인 항목이 없습니다."
+        />
+      </main>,
+    );
+    const box = container.querySelector<HTMLElement>(".hkui-empty-state")!;
+    expect(box.dataset.color).toBe("success");
+    const slot = box.querySelector<HTMLElement>('[slot="illustration"][data-art="line-field"]')!;
+    expect(slot).not.toBeNull();
+    expect(getComputedStyle(slot).position).toBe("absolute");
+    expect(slot.querySelector("svg.hkui-empty-state-canvas")).not.toBeNull();
+    expect(await violations(container)).toEqual([]);
+  });
 });

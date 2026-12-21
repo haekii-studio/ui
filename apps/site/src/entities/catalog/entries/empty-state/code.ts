@@ -1,12 +1,13 @@
 // 미리보기에 놓인 빈 상태 예시를 구현마다 옮겨 쓸 코드로 바꾼다.
-// 웹 컴포넌트·Angular는 패키지 그림 폴더를 내보낸 경로(EMPTY_STATE_ART_BASE)를 적고,
-// React는 번들러가 그림 파일을 가져오는 지정자(@haekii-studio/ui/assets/empty-state/…)로 import 한다.
+// 라인 필드(scene)는 외부 이미지 없이 속성 한 줄로 바로 쓰고,
+// WebP 일러스트는 웹 컴포넌트·Angular에서 정적 경로를, React에서 패키지 지정자 import를 쓴다.
 import contract from "@haekii-studio/ui/contract";
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import {
   EMPTY_STATE_ART_BASE,
   emptyStateArtPath,
+  emptyStateLineScene,
   emptyStateText,
   type EmptyStateValues,
 } from "./sandbox";
@@ -14,6 +15,8 @@ import {
 const ICON = '<svg slot="illustration" aria-hidden="true">…</svg>';
 const sizeDefault =
   contract.emptyState.size.kind === "enum" ? contract.emptyState.size.default : null;
+const colorDefault =
+  contract.emptyState.color.kind === "enum" ? contract.emptyState.color.default : null;
 
 /** 그림 경로를 import 이름으로 바꾼다. "modern-3d/not-found-02.webp" → modern3dNotFound02 */
 const artName = (path: string) =>
@@ -24,12 +27,16 @@ const artName = (path: string) =>
     .join("");
 
 function sizeAttr(item: EmptyStateValues, spread: string | null) {
-  // 기본값은 적지 않는다. 다만 펼쳐 비교하는 축은 줄마다 차이가 보이도록 늘 적는다.
   return spread === "size" || item.size !== sizeDefault ? ` size="${item.size}"` : "";
+}
+
+function colorAttr(item: EmptyStateValues, spread: string | null) {
+  return spread === "color" || item.color !== colorDefault ? ` color="${item.color}"` : "";
 }
 
 function markup(item: EmptyStateValues, impl: "wc" | "angular", spread: string | null) {
   const text = emptyStateText(item);
+  const lineScene = emptyStateLineScene(item);
   const path = emptyStateArtPath(item);
   const lines: string[] = [];
   if (path)
@@ -47,21 +54,25 @@ function markup(item: EmptyStateValues, impl: "wc" | "angular", spread: string |
   if (item.secondary) buttons.push(button('variant="outlined"', text.secondary));
   if (buttons.length > 0)
     lines.push(`  <div slot="actions">`, ...buttons.map((line) => `    ${line}`), `  </div>`);
-  const open =
-    impl === "wc"
-      ? `<hkui-empty-state${sizeAttr(item, spread)}>`
-      : `<div hkuiEmptyState${sizeAttr(item, spread)}>`;
+  const sceneAttr = lineScene ? ` scene="${lineScene}"` : "";
+  const attrs = `${sizeAttr(item, spread)}${lineScene ? colorAttr(item, spread) : ""}${sceneAttr}`;
+  const open = impl === "wc" ? `<hkui-empty-state${attrs}>` : `<div hkuiEmptyState${attrs}>`;
   const close = impl === "wc" ? "</hkui-empty-state>" : "</div>";
   return [open, ...lines, close].join("\n");
 }
 
 function react(item: EmptyStateValues, spread: string | null) {
   const text = emptyStateText(item);
+  const lineScene = emptyStateLineScene(item);
   const path = emptyStateArtPath(item);
   const props: string[] = [];
   const size = sizeAttr(item, spread).trim();
+  const color = lineScene ? colorAttr(item, spread).trim() : "";
   if (size) props.push(size);
-  if (path) {
+  if (color) props.push(color);
+  if (lineScene) {
+    props.push(`scene="${lineScene}"`);
+  } else if (path) {
     props.push(`art="${item.art}"`, `illustration={<img src={${artName(path)}} alt="" />}`);
   } else if (item.icon) {
     props.push(`illustration={<svg aria-hidden="true">…</svg>}`);
@@ -81,7 +92,6 @@ function react(item: EmptyStateValues, spread: string | null) {
 export function emptyStateCode(items: Values[], impl: Impl, spread: string | null) {
   const values = items.map((item) => item as unknown as EmptyStateValues);
   if (impl !== "react") return values.map((item) => markup(item, impl, spread)).join("\n\n");
-  // 그림은 파일 단위로 가져온다. 같은 그림은 한 번만 import 한다.
   const paths = [
     ...new Set(values.map(emptyStateArtPath).filter((path): path is string => path !== null)),
   ];

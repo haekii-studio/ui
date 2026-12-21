@@ -89,6 +89,7 @@ import { drawerId } from "../../site/src/entities/catalog/entries/drawer/sandbox
 import {
   EMPTY_STATE_ICONS,
   emptyStateArtPath,
+  emptyStateLineScene,
   emptyStateText,
 } from "../../site/src/entities/catalog/entries/empty-state/sandbox";
 import { MENU_ITEMS } from "../../site/src/entities/catalog/entries/dropdown-menu/sandbox";
@@ -216,6 +217,7 @@ export class Preview {
   protected readonly tableData = tableData;
   protected readonly tabsData = tabsData;
   protected readonly emptyStateText = emptyStateText;
+  protected readonly emptyStateLineScene = emptyStateLineScene;
   protected readonly chatThreadText = CHAT_THREAD_TEXT;
   protected readonly chatMessageText: Record<string, { body: string; footer: string }> =
     CHAT_MESSAGE_TEXT;

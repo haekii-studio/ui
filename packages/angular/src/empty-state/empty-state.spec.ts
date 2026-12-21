@@ -22,7 +22,7 @@ const ART =
           <button hkuiButton color="brand">새 프로젝트</button>
         </div>
       </div>
-      <div hkuiEmptyState>
+      <div hkuiEmptyState [scene]="scene()" [color]="color()">
         <h2>알림이 없습니다</h2>
         <p>새 소식이 오면 여기에 모입니다.</p>
       </div>
@@ -32,6 +32,8 @@ const ART =
 class Host {
   readonly art = ART;
   readonly size = signal<"s" | "m" | "l" | undefined>("s");
+  readonly scene = signal<"empty" | "offline" | undefined>(undefined);
+  readonly color = signal<"brand" | "danger" | undefined>(undefined);
 }
 
 describe("HkuiEmptyState", () => {
@@ -49,17 +51,29 @@ describe("HkuiEmptyState", () => {
     expect((await axe.run(element)).violations).toEqual([]);
   });
 
-  it("크기를 바꾸면 data-size를 고치고, 거두면 지운다", async () => {
+  it("크기와 scene·color를 바꾸면 속성과 라인 필드 SVG를 함께 갱신한다", async () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
-    const box = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(
+    const [first, second] = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>(
       ".hkui-empty-state",
-    )!;
+    );
     fixture.componentInstance.size.set("l");
+    fixture.componentInstance.scene.set("offline");
+    fixture.componentInstance.color.set("danger");
     await fixture.whenStable();
-    expect(box.dataset["size"]).toBe("l");
+    expect(first.dataset["size"]).toBe("l");
+    expect(second.dataset["color"]).toBe("danger");
+    expect(
+      second.querySelector('[data-art="line-field"] svg.hkui-empty-state-canvas'),
+    ).not.toBeNull();
+
     fixture.componentInstance.size.set(undefined);
+    fixture.componentInstance.scene.set(undefined);
+    fixture.componentInstance.color.set(undefined);
     await fixture.whenStable();
-    expect(box.hasAttribute("data-size")).toBe(false);
+    expect(first.hasAttribute("data-size")).toBe(false);
+    expect(second.hasAttribute("data-color")).toBe(false);
+    expect(second.querySelector('[data-art="line-field"]')).toBeNull();
+    expect((await axe.run(fixture.nativeElement as HTMLElement)).violations).toEqual([]);
   });
 });

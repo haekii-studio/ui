@@ -383,8 +383,14 @@
           }
           @case ("empty-state") {
             @let text = emptyStateText(values);
+            @let lineScene = emptyStateLineScene(values);
             @let art = emptyStateArt(values);
-            <div hkuiEmptyState [size]="values.size">
+            <div
+              hkuiEmptyState
+              [size]="values.size"
+              [color]="lineScene && values.color !== 'brand' ? values.color : undefined"
+              [scene]="lineScene ?? undefined"
+            >
               @if (art) {
                 <div slot="illustration" [attr.data-art]="values.art">
                   <img [src]="art" alt="" />

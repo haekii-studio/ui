@@ -80,6 +80,7 @@ import {
   datePickerRange,
   type DatePickerValues,
   emptyStateArtPath,
+  emptyStateLineScene,
   emptyStateText,
   type EmptyStateValues,
   MENU_ITEMS,
@@ -453,13 +454,16 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
   "empty-state"(values, { icons }) {
     const item = values as unknown as EmptyStateValues;
     const text = emptyStateText(item);
+    const lineScene = emptyStateLineScene(item);
     const path = emptyStateArtPath(item);
     const primary = item.withoutAction ? null : <Button color="brand">{text.action}</Button>;
     const secondary = item.secondary ? <Button variant="outlined">{text.secondary}</Button> : null;
     return (
       <EmptyState
         size={item.size}
-        art={path && item.art !== "none" ? item.art : undefined}
+        color={lineScene && item.color !== "brand" ? item.color : undefined}
+        scene={lineScene ?? undefined}
+        art={path && item.art !== "none" && item.art !== "line-field" ? item.art : undefined}
         illustration={
           path ? (
             <img src={emptyStateArtUrl(path)} alt="" />
