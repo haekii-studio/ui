@@ -25,7 +25,7 @@ const parts = (container: HTMLElement) => ({
 });
 
 describe("DatePicker", () => {
-  it("웹 컴포넌트와 같은 마크업으로 고른 날짜를 보이고 팝업 연결을 갖는다", async () => {
+  it("디자인 시스템 마크업으로 고른 날짜를 보이고 팝업 연결을 갖는다", async () => {
     const { container } = await render(
       <DatePicker label="마감일" defaultValue="2026-06-15" size="s" variant="filled" />,
     );

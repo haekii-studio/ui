@@ -11,14 +11,6 @@ function block(item: DrawerValues, impl: Impl, spread: string | null) {
   const material = item.material ? ` material="${item.material}"` : "";
   const open = `command="show-modal" commandfor="${id}"`;
   const close = `command="close" commandfor="${id}"`;
-  if (impl === "wc")
-    return [
-      `<hkui-button variant="filled" ${open}>필터</hkui-button>`,
-      `<hkui-drawer id="${id}"${side}${material} label="필터">`,
-      `  <h2>필터</h2>`,
-      `  <hkui-button ${close}>닫기</hkui-button>`,
-      `</hkui-drawer>`,
-    ].join("\n");
   if (impl === "react")
     return [
       `<Button variant="filled" ${open}>필터</Button>`,

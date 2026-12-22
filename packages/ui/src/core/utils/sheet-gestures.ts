@@ -1,4 +1,4 @@
-// 바텀 시트의 끌어 닫기·막 누르기·비모달 Esc 처리. 웹 컴포넌트·React·Angular가 이 모듈 하나를 함께 쓴다.
+// 바텀 시트의 끌어 닫기·막 누르기·비모달 Esc 처리. React·Angular 구현이 이 모듈 하나를 함께 쓴다.
 import { attachDialogDismiss } from "./overlay-dismiss.js";
 
 const INTERACTIVE = "input, select, textarea, button, a, label, [role='slider'], [contenteditable]";

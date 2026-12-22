@@ -196,7 +196,7 @@ function renderItems(items: readonly SidebarNavigationItemData[]) {
 }
 
 /**
- * 사이드바. 웹 컴포넌트와 같이 `<nav class="hkui-sidebar-navigation">`을 그린다.
+ * 사이드바. `<nav class="hkui-sidebar-navigation">`을 그린다.
  * groups로 간단히 그리거나, 라우터 링크를 쓸 때는 children에 SidebarNavigationGroup · SidebarNavigationItem을 직접 넣는다.
  */
 export function SidebarNavigation({

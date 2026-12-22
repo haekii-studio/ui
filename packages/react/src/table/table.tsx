@@ -20,7 +20,7 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
 }
 
 /**
- * 표. 웹 컴포넌트와 같이 가로 스크롤 상자(.hkui-table-scroll) 안에 `<table class="hkui-table">`을 그린다.
+ * 표. 가로 스크롤 상자(.hkui-table-scroll) 안에 `<table class="hkui-table">`을 그린다.
  * 머리 칸·정렬(aria-sort)·행 선택은 표준 표 마크업(thead·th·tr)으로 children에 적는다.
  */
 export function Table({

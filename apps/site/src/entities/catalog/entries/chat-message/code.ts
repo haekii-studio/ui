@@ -19,14 +19,6 @@ function block(item: ChatMessageValues, impl: Impl, spread: string | null) {
     item.withFooter && text.footer
       ? [`  <div slot="footer"><span>${text.footer}</span></div>`]
       : [];
-  if (impl === "wc") {
-    return [
-      `<hkui-chat-message${attrs}>`,
-      `  <p>${text.body}</p>`,
-      ...footerLine,
-      `</hkui-chat-message>`,
-    ].join("\n");
-  }
   return [
     `<article hkuiChatMessage${attrs}>`,
     `  <p>${text.body}</p>`,

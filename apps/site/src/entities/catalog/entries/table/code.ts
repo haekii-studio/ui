@@ -1,5 +1,4 @@
 // 미리보기에 놓인 표 예시를 구현마다 옮겨 쓸 코드로 바꾼다.
-// 웹 컴포넌트 코드는 개요 카드에서 그대로 HTML로 쓰이므로 올바른 표 마크업이어야 한다.
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import { TABLE_TEXT, tableData, type TableValues } from "./sandbox";
@@ -49,7 +48,7 @@ function block(item: TableValues, impl: Impl, spread: string | null) {
   const parts: string[] = [];
   if (spread === "size" || item.size !== "m") parts.push(`size="${item.size}"`);
   if (item.striped) parts.push("striped");
-  if (item.stickyHeader) parts.push(impl === "wc" ? "sticky-header" : "stickyHeader");
+  if (item.stickyHeader) parts.push("stickyHeader");
   const attrs = parts.length > 0 ? ` ${parts.join(" ")}` : "";
 
   if (impl === "react") {
@@ -57,16 +56,6 @@ function block(item: TableValues, impl: Impl, spread: string | null) {
       ? ` scrollProps={{ style: { maxHeight: "${TABLE_TEXT.scrollHeight}" }, tabIndex: 0, role: "region", "aria-label": "${TABLE_TEXT.caption}" }}`
       : "";
     return [`<Table${attrs}${scroll}>`, ...body(item, impl, "  "), "</Table>"].join("\n");
-  }
-  if (impl === "wc") {
-    const scroll = item.stickyHeader ? ` ${SCROLL_ATTRS}` : "";
-    return [
-      `<hkui-table${attrs}${scroll}>`,
-      "  <table>",
-      ...body(item, impl, "    "),
-      "  </table>",
-      "</hkui-table>",
-    ].join("\n");
   }
   const scroll = item.stickyHeader ? ` ${SCROLL_ATTRS}` : "";
   return [

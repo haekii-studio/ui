@@ -4,7 +4,7 @@ import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { MATERIAL_LABEL, SIZE_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
-/** 예시 창의 문구. 세 구현의 미리보기와 코드가 같은 글을 쓴다. */
+/** 예시 창의 문구. React·Angular 구현의 미리보기와 코드가 같은 글을 쓴다. */
 export const MODAL_DIALOG_TEXT = {
   id: "rename",
   trigger: "이름 바꾸기",

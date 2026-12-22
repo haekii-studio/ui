@@ -1,16 +1,16 @@
-// 카드에 놓을 컴포넌트 기본 모습. 작업대 첫 프리셋의 웹 컴포넌트 코드를 그대로 HTML로 쓴다(카드는 iframe 없이 문서에 바로 그린다).
+// 카드와 커스터마이징 화면에 놓을 컴포넌트 기본 모습.
+// 빌드 시점에 React 어댑터 렌더러를 정적 마크업(.hkui-*)으로 펼쳐 문서에 바로 그린다.
 // 코드가 스크립트로 띄우는 컴포넌트(토스트)처럼 마크업만으로 모습이 안 나오는 것은 여기서 따로 적는다.
+import { ToastProvider } from "@haekii-studio/ui-react";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import type { IconName } from "@/shared/config/site-icons";
-import { emptyStateArtUrl } from "@/shared/lib/empty-state-art";
 import { iconSvg } from "@/shared/lib/icon-svg";
 import { SANDBOXES } from "../client";
-import { EMPTY_STATE_ART_BASE, type EmptyStateValues } from "../entries/empty-state/sandbox";
-import {
-  sidebarNavigationIconNames,
-  type SidebarNavigationValues,
-} from "../entries/sidebar-navigation/sandbox";
-import { tabsIconNames, type TabsValues } from "../entries/tabs/sandbox";
+import { BUTTON_LINK } from "../entries/button/sandbox";
 import { defaultValues, stageItems, type Values } from "../model/sandbox";
+import { RENDERERS } from "../ui/react-renderers";
+import { EXAMPLE_ICONS } from "./example-icons";
 
 type Slug = keyof typeof SANDBOXES;
 
@@ -69,35 +69,59 @@ const VALUES: Partial<Record<Slug, Values>> = {
   "sidebar-navigation": { compact: true, badges: true },
 };
 
-/** 항목마다 다른 아이콘을 쓰는 컴포넌트가 예시 값으로 아이콘 이름을 놓이는 순서대로 돌려준다. */
-const ICON_NAMES: Partial<Record<Slug, (values: Values) => IconName[]>> = {
-  "sidebar-navigation": (values) =>
-    sidebarNavigationIconNames(values as unknown as SidebarNavigationValues),
-  tabs: (values) => tabsIconNames(values as unknown as TabsValues),
-  "empty-state": (values) => ((values as unknown as EmptyStateValues).icon ? ["inbox"] : []),
-};
+// 다른 요소의 id를 가리키는 속성. 공백으로 여러 id를 나열하는 속성도 있다.
+const ID_ATTRIBUTES = [
+  "id",
+  "for",
+  "list",
+  "commandfor",
+  "popovertarget",
+  "aria-labelledby",
+  "aria-describedby",
+  "aria-controls",
+];
+const ID_ATTRIBUTE = new RegExp(`(\\s)(${ID_ATTRIBUTES.join("|")})="([^"]*)"`, "g");
 
-// 코드 보기의 아이콘 자리(<svg …>…</svg>)를 실제 아이콘으로 바꾼다. 이름 목록을 받으면 순서대로 쓰고,
-// 아니면 앞 아이콘 자리는 안내, 나머지는 찾기 아이콘이다.
-const fillIcons = (html: string, names: readonly IconName[] = []) => {
-  let index = 0;
-  return html.replace(/<svg([^>]*)>…<\/svg>/g, (_, attributes: string) => {
-    const name = names[index++] ?? (attributes.includes('slot="icon"') ? "info" : "search");
-    const icon = iconSvg(name);
-    return `<svg${attributes} width="1em" height="1em" viewBox="${icon.viewBox}">${icon.body}</svg>`;
+/**
+ * 한 페이지에 견본 여러 개를 함께 놓을 때 id 연결과 라디오 묶음이 서로 엇갈리지 않게,
+ * 정적 렌더 결과의 id·참조 속성과 라디오 이름에 접두사를 붙인다.
+ */
+function scopeHtmlIds(html: string, prefix: string) {
+  const definitions = new Map<string, number[]>();
+  for (const match of html.matchAll(/\sid="([^"]*)"/g))
+    definitions.set(match[1], [...(definitions.get(match[1]) ?? []), match.index]);
+  const scoped = (id: string, at: number) => {
+    const places = definitions.get(id);
+    if (!places) return id;
+    let nearest = 0;
+    places.forEach((place, index) => {
+      if (Math.abs(place - at) < Math.abs(places[nearest] - at)) nearest = index;
+    });
+    return nearest === 0 ? `${prefix}${id}` : `${prefix}${id}-${nearest + 1}`;
+  };
+  const withIds = html.replace(
+    ID_ATTRIBUTE,
+    (_, space: string, name: string, value: string, at: number) => {
+      const ids = value
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((id) => scoped(id, at));
+      return `${space}${name}="${ids.join(" ")}"`;
+    },
+  );
+  return withIds.replace(/<input\b[^>]*>/g, (tag: string) => {
+    if (!/\stype="radio"/.test(tag)) return tag;
+    return tag.replace(/(\s)name="([^"]*)"/, `$1name="${prefix}$2"`);
   });
-};
+}
 
-// 코드 보기의 일러스트 주소(쓰는 쪽이 내보낸 경로)를 사이트 번들러가 내보낸 주소로 바꾼다.
-const ART = new RegExp(`src="${EMPTY_STATE_ART_BASE}([^"]+)"`, "g");
-const fillArt = (html: string) =>
-  html.replace(ART, (_, path: string) => `src="${emptyStateArtUrl(path)}"`);
-
-/** 코드 보기의 자리 표시(아이콘·일러스트 주소)를 실제 그림으로 채운다. */
-const fill = (html: string, names: readonly IconName[] = []) => fillArt(fillIcons(html, names));
-
-const iconNames = (slug: Slug, items: Values[]) =>
-  items.flatMap((values) => ICON_NAMES[slug]?.(values) ?? []);
+function renderStatic(slug: Slug, values: Values, prefix: string): string {
+  const render = RENDERERS[slug];
+  if (!render) return "";
+  const element = render(values, { prefix, icons: EXAMPLE_ICONS, link: BUTTON_LINK });
+  const wrapped = slug === "toast" ? createElement(ToastProvider, null, element) : element;
+  return scopeHtmlIds(renderToStaticMarkup(wrapped), `${prefix}-`);
+}
 
 /** 개요 카드가 격자에서 차지하는 칸. wide는 가로 두 칸, tall은 세로 두 칸이다. 적지 않은 컴포넌트는 한 칸이다. */
 export type PreviewSpan = "wide" | "tall";
@@ -134,63 +158,14 @@ export const previewSpan = (slug: Slug): PreviewSpan | undefined => CARDS[slug]?
 export function previewHtml(slug: Slug) {
   const override = PREVIEW_OVERRIDES[slug];
   if (override) return override;
-  const { spec, code } = SANDBOXES[slug];
+  const { spec } = SANDBOXES[slug];
   const values = {
     ...defaultValues(spec),
     ...spec.scenes[0].values,
     ...VALUES[slug],
     ...CARDS[slug]?.values,
   };
-  return fill(code([values], "wc", null), iconNames(slug, [values]));
-}
-
-// 다른 요소의 id를 가리키는 속성. 공백으로 여러 id를 나열하는 속성도 있다.
-const ID_ATTRIBUTES = [
-  "id",
-  "for",
-  "list",
-  "commandfor",
-  "popovertarget",
-  "aria-labelledby",
-  "aria-describedby",
-  "aria-controls",
-];
-const ID_ATTRIBUTE = new RegExp(`(\\s)(${ID_ATTRIBUTES.join("|")})="([^"]*)"`, "g");
-
-/**
- * 한 페이지에 견본 여러 개를 함께 놓을 때 id 연결과 라디오 묶음이 서로 엇갈리지 않게, 견본 HTML의 id와 그 id를
- * 가리키는 속성, 라디오 이름에 접두사를 붙인다. 같은 견본을 펼쳐 같은 id가 여러 번 나오면 두 번째부터 순번을 더
- * 붙이고, 가리키는 속성은 가장 가까이 놓인 같은 id를 따른다(견본 하나가 자기 id를 곁에 두기 때문이다).
- */
-function scopeHtmlIds(html: string, prefix: string) {
-  const definitions = new Map<string, number[]>();
-  for (const match of html.matchAll(/\sid="([^"]*)"/g))
-    definitions.set(match[1], [...(definitions.get(match[1]) ?? []), match.index]);
-  const scoped = (id: string, at: number) => {
-    const places = definitions.get(id) ?? [];
-    let nearest = 0;
-    places.forEach((place, index) => {
-      if (Math.abs(place - at) < Math.abs(places[nearest] - at)) nearest = index;
-    });
-    return nearest === 0 ? `${prefix}${id}` : `${prefix}${id}-${nearest + 1}`;
-  };
-  const withIds = html.replace(
-    ID_ATTRIBUTE,
-    (_, space: string, name: string, value: string, at: number) => {
-      const ids = value
-        .split(/\s+/)
-        .filter(Boolean)
-        .map((id) => scoped(id, at));
-      return `${space}${name}="${ids.join(" ")}"`;
-    },
-  );
-  // 라디오 묶음 요소는 하나가 한 묶음이라 나올 때마다 다른 이름을, 낱개 라디오는 같은 이름끼리 한 묶음으로 둔다.
-  let group = 0;
-  return withIds.replace(/<(hkui-radio-group|input)\b[^>]*>/g, (tag: string, name: string) => {
-    if (name === "input" && !/\stype="radio"/.test(tag)) return tag;
-    const suffix = name === "input" || group++ === 0 ? "" : `-${group}`;
-    return tag.replace(/(\s)name="([^"]*)"/, `$1name="${prefix}$2${suffix}"`);
-  });
+  return renderStatic(slug, values, `preview-${slug}`);
 }
 
 /**
@@ -222,14 +197,12 @@ const TILE_SCENES: Partial<Record<Slug, string>> = {
 export function tileHtml(slug: Slug) {
   const override = OVERRIDES[slug];
   if (override) return override;
-  const { spec, code } = SANDBOXES[slug];
+  const { spec } = SANDBOXES[slug];
   const scene = spec.scenes.find((item) => item.id === TILE_SCENES[slug]) ?? spec.scenes[0];
   const items = stageItems(spec, { ...defaultValues(spec), ...scene.values }, scene.spread);
-  const values = items.map((item) => item.values);
-  return scopeHtmlIds(
-    fill(code(values, "wc", scene.spread), iconNames(slug, values)),
-    `cust-tile-${slug}-`,
-  );
+  return items
+    .map((item, index) => renderStatic(slug, item.values, `cust-tile-${slug}-${index}`))
+    .join("\n");
 }
 
 /** 변형 표의 한 줄. label은 줄 이름(색이나 스타일), cells는 크기마다 그린 HTML이다. */
@@ -263,7 +236,7 @@ const FLOATING = new Set<Slug>([
  */
 export function variantTable(slug: Slug): VariantTable | null {
   if (FLOATING.has(slug)) return null;
-  const { spec, code } = SANDBOXES[slug];
+  const { spec } = SANDBOXES[slug];
   const control = (name: string) =>
     spec.controls.find((item) => item.kind === "enum" && item.name === name) as
       Extract<(typeof spec.controls)[number], { kind: "enum" }> | undefined;
@@ -279,10 +252,7 @@ export function variantTable(slug: Slug): VariantTable | null {
   const cells = (values: Values, row: number) =>
     sizes.map((option, column) => {
       const cell = { ...base, ...values, ...(size ? { size: option.value } : {}) };
-      return scopeHtmlIds(
-        fill(code([cell], "wc", null), iconNames(slug, [cell])),
-        `cust-var-${slug}-${row}-${column}-`,
-      );
+      return renderStatic(slug, cell, `cust-var-${slug}-${row}-${column}`);
     });
 
   const looks: { label: string; values: Values }[] = [

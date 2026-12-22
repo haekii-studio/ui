@@ -126,55 +126,6 @@ export const AUTH_LOGIN_TEMPLATE: TemplateEntry = {
   ],
   components: ["card", "field", "text-field", "checkbox", "button", "divider", "callout"],
   code: {
-    wc: `<main class="login-page">
-  <section class="hkui-card login-card" data-variant="outlined" data-size="l">
-    <header class="login-header">
-      <h1>워크스페이스에 로그인</h1>
-      <p>팀 프로젝트와 문서를 한곳에서 이어갑니다.</p>
-    </header>
-
-    <form class="hkui-field-group" novalidate>
-      <hkui-field label="업무 이메일" required>
-        <hkui-text-field
-          type="email"
-          name="email"
-          autocomplete="email"
-          placeholder="name@example.com"
-        ></hkui-text-field>
-      </hkui-field>
-
-      <hkui-field label="비밀번호" required>
-        <hkui-text-field
-          type="password"
-          name="password"
-          autocomplete="current-password"
-          placeholder="비밀번호 입력"
-        ></hkui-text-field>
-      </hkui-field>
-
-      <div class="login-row">
-        <label>
-          <hkui-checkbox name="remember" size="s"></hkui-checkbox>
-          <span>로그인 상태 유지</span>
-        </label>
-        <a href="/forgot-password">비밀번호 찾기</a>
-      </div>
-
-      <hkui-button type="submit" color="brand" variant="accent">로그인</hkui-button>
-    </form>
-
-    <hkui-divider><span>또는</span></hkui-divider>
-
-    <div class="login-sso">
-      <hkui-button variant="outlined">패스키로 로그인</hkui-button>
-      <hkui-button variant="outlined">SSO로 계속하기</hkui-button>
-    </div>
-
-    <div slot="footer">
-      아직 계정이 없으신가요? <a href="/signup">워크스페이스 시작하기</a>
-    </div>
-  </section>
-</main>`,
     react: `import { Button, Card, Checkbox, Divider, Field, TextField } from "@haekii-studio/ui-react";
 
 export function LoginScreen() {
@@ -246,21 +197,23 @@ export function LoginScreen() {
 
     <form class="hkui-field-group" novalidate>
       <div hkuiField label="업무 이메일" [required]="true">
-        <hkui-text-field
+        <input
+          hkuiTextField
           type="email"
           name="email"
           autocomplete="email"
           placeholder="name@example.com"
-        ></hkui-text-field>
+        />
       </div>
 
       <div hkuiField label="비밀번호" [required]="true">
-        <hkui-text-field
+        <input
+          hkuiTextField
           type="password"
           name="password"
           autocomplete="current-password"
           placeholder="비밀번호 입력"
-        ></hkui-text-field>
+        />
       </div>
 
       <div class="login-row">

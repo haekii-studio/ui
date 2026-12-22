@@ -31,7 +31,7 @@ export interface TextFieldProps extends Omit<
 }
 
 /**
- * 텍스트 필드. 웹 컴포넌트와 같이 진짜 `<input class="hkui-text-field">`를 그린다.
+ * 텍스트 필드. 진짜 `<input class="hkui-text-field">`를 그린다.
  * 입력·폼 연결은 브라우저의 `<input>`이, 생김새는 디자인 시스템 CSS가 맡는다. 폭은 담는 칸을 채운다.
  * 폼 필드(Field) 안에 두면 라벨·도움말·오류 문구와 저절로 이어진다.
  * start·end를 주면 칸 안 앞뒤에 아이콘이나 버튼을 둔다. 꾸밈 아이콘은 aria-hidden으로, 버튼에는 이름을 준다.

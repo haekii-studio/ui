@@ -1,6 +1,6 @@
 // 미리보기에 놓인 빈 상태 예시를 구현마다 옮겨 쓸 코드로 바꾼다.
 // 라인 필드(scene)는 외부 이미지 없이 속성 한 줄로 바로 쓰고,
-// WebP 일러스트는 웹 컴포넌트·Angular에서 정적 경로를, React에서 패키지 지정자 import를 쓴다.
+// WebP 일러스트는 Angular에서 정적 경로를, React에서 패키지 지정자 import를 쓴다.
 import contract from "@haekii-studio/ui/contract";
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
@@ -34,7 +34,7 @@ function colorAttr(item: EmptyStateValues, spread: string | null) {
   return spread === "color" || item.color !== colorDefault ? ` color="${item.color}"` : "";
 }
 
-function markup(item: EmptyStateValues, impl: "wc" | "angular", spread: string | null) {
+function angular(item: EmptyStateValues, spread: string | null) {
   const text = emptyStateText(item);
   const lineScene = emptyStateLineScene(item);
   const path = emptyStateArtPath(item);
@@ -46,19 +46,14 @@ function markup(item: EmptyStateValues, impl: "wc" | "angular", spread: string |
   else if (item.icon) lines.push(`  ${ICON}`);
   lines.push(`  <h3>${text.title}</h3>`, `  <p>${text.description}</p>`);
   const buttons: string[] = [];
-  const button = (attrs: string, label: string) =>
-    impl === "wc"
-      ? `<hkui-button ${attrs}>${label}</hkui-button>`
-      : `<button hkuiButton ${attrs}>${label}</button>`;
+  const button = (attrs: string, label: string) => `<button hkuiButton ${attrs}>${label}</button>`;
   if (!item.withoutAction) buttons.push(button('color="brand"', text.action));
   if (item.secondary) buttons.push(button('variant="outlined"', text.secondary));
   if (buttons.length > 0)
     lines.push(`  <div slot="actions">`, ...buttons.map((line) => `    ${line}`), `  </div>`);
   const sceneAttr = lineScene ? ` scene="${lineScene}"` : "";
   const attrs = `${sizeAttr(item, spread)}${lineScene ? colorAttr(item, spread) : ""}${sceneAttr}`;
-  const open = impl === "wc" ? `<hkui-empty-state${attrs}>` : `<div hkuiEmptyState${attrs}>`;
-  const close = impl === "wc" ? "</hkui-empty-state>" : "</div>";
-  return [open, ...lines, close].join("\n");
+  return [`<div hkuiEmptyState${attrs}>`, ...lines, "</div>"].join("\n");
 }
 
 function react(item: EmptyStateValues, spread: string | null) {
@@ -91,7 +86,7 @@ function react(item: EmptyStateValues, spread: string | null) {
 
 export function emptyStateCode(items: Values[], impl: Impl, spread: string | null) {
   const values = items.map((item) => item as unknown as EmptyStateValues);
-  if (impl !== "react") return values.map((item) => markup(item, impl, spread)).join("\n\n");
+  if (impl !== "react") return values.map((item) => angular(item, spread)).join("\n\n");
   const paths = [
     ...new Set(values.map(emptyStateArtPath).filter((path): path is string => path !== null)),
   ];

@@ -20,7 +20,7 @@ export interface CardValues {
 /** 예시 미디어 자리. 이미지 파일 대신 브랜드 색 면으로 채운다. 세 미리보기가 같은 모양을 쓴다. */
 export const CARD_MEDIA_STYLE = "height: 8rem; background: var(--hkui-sys-color-brand-fill-normal)";
 
-/** 예시 문구. 세 구현의 미리보기와 코드가 같은 글을 쓴다. */
+/** 예시 문구. React·Angular 구현의 미리보기와 코드가 같은 글을 쓴다. */
 export const CARD_TEXT = {
   title: "주간 회의록",
   body: "지난주 결정 사항과 다음 할 일을 정리했습니다.",

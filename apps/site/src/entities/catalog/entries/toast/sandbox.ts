@@ -12,7 +12,7 @@ export interface ToastValues {
   open: boolean;
 }
 
-/** 색마다 띄울 문구. 세 구현의 미리보기와 코드가 같은 글을 쓴다. */
+/** 색마다 띄울 문구. React·Angular 구현의 미리보기와 코드가 같은 글을 쓴다. */
 const TEXT: Record<ToastValues["color"], { title: string; description: string; action: string }> = {
   neutral: {
     title: "문서를 저장했습니다",

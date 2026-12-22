@@ -17,7 +17,7 @@ export interface SkeletonProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
 }
 
 /**
- * 스켈레톤. 웹 컴포넌트와 같이 aria-hidden 자리 `<div class="hkui-skeleton">`를 그린다.
+ * 스켈레톤. aria-hidden 자리 `<div class="hkui-skeleton">`를 그린다.
  * 감싼 영역(이름 붙인 section 등)에 aria-busy를 주어 불러오는 중임을 알린다.
  */
 export function Skeleton({ shape, width, height, className, style, ...rest }: SkeletonProps) {

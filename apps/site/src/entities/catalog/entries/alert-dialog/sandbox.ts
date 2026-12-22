@@ -3,7 +3,7 @@ import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { MATERIAL_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
-/** 견본 창의 문구. 세 구현의 무대와 코드가 같은 글을 쓴다. */
+/** 견본 창의 문구. React·Angular 구현의 무대와 코드가 같은 글을 쓴다. */
 export const ALERT_DIALOG_TEXT = {
   id: "delete-project",
   trigger: "프로젝트 삭제",

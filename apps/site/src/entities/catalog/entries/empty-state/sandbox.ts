@@ -36,7 +36,7 @@ export interface EmptyStateValues {
   secondary: boolean;
 }
 
-/** 상태마다 넣을 문구. 세 구현의 미리보기와 코드가 같은 글을 쓴다. */
+/** 상태마다 넣을 문구. React·Angular 구현의 미리보기와 코드가 같은 글을 쓴다. */
 const EMPTY_STATE_TEXT: Record<
   EmptyStateLineKind,
   { title: string; description: string; action: string; secondary: string }

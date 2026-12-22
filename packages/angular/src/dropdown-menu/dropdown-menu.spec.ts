@@ -67,7 +67,7 @@ async function setup() {
 describe("HkuiDropdownMenu", () => {
   afterEach(() => document.body.replaceChildren());
 
-  it("웹 컴포넌트와 같은 마크업으로 항목·구분선을 그리고 메뉴 역할을 준다", async () => {
+  it("디자인 시스템 마크업으로 항목·구분선을 그리고 메뉴 역할을 준다", async () => {
     const { element, trigger, content, items } = await setup();
     expect(trigger.className).toContain("hkui-button");
     expect(trigger.dataset["variant"]).toBe("outlined");

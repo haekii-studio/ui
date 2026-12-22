@@ -16,7 +16,7 @@ export interface AlertDialogProps extends DialogHTMLAttributes<HTMLDialogElement
 }
 
 /**
- * 얼럿 다이얼로그. 웹 컴포넌트와 같이 진짜 모달 `<dialog class="hkui-alert-dialog" role="alertdialog">`를 그린다.
+ * 얼럿 다이얼로그. 진짜 모달 `<dialog class="hkui-alert-dialog" role="alertdialog">`를 그린다.
  * Esc로만 닫히고 백드롭을 눌러서는 닫히지 않는다. 취소 버튼을 앞에 두면 열 때 처음 초점이 그리로 간다.
  */
 export function AlertDialog({

@@ -2,7 +2,7 @@
 
 이 문서는 Haekii UI에서 사용하는 컴포넌트 이름의 기준입니다.
 
-- 새 컴포넌트를 만들 때는 먼저 이 표에 한 줄을 추가하고, 정한 `slug`를 CSS 클래스(`.hkui-<slug>`), CSS·변형 타입 파일명, React 어댑터 파일명, 검증 앱 slug에 똑같이 씁니다.
+- 새 컴포넌트를 만들 때는 먼저 이 표에 한 줄을 추가하고, 정한 `slug`를 CSS 클래스(`.hkui-<slug>`), CSS·변형 타입 파일명, React·Angular 어댑터 파일명, 검증 앱 slug에 똑같이 씁니다.
 - 이름(`slug`·영문·한국어 표기)은 [UI Pattern Atlas](https://ui-pattern-atlas.pages.dev/)(MIT 라이선스)를 따릅니다. Atlas는 이름과 설명만 참고하고, 분류는 Apple HIG를 따릅니다(ADR 0025).
 - UI Pattern Atlas에 없어 자체적으로 정한 이름이 생기면 `slug` 옆에 `(자체)`를 붙여 구분합니다.
 - `상태` 열은 구현을 마친 항목을 `만듦`, 만들기로 정했으나 아직 구현 전인 항목을 `예정`으로 표시합니다.

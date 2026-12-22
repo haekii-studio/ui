@@ -17,7 +17,6 @@ import { ComponentDoc } from "@/widgets/component-doc";
 
 // 빈 상태 문서. 틀과 예시는 공통 위젯이 그리고, 그 아래에 @haekii-studio/ui/assets/empty-state의 드로잉 재착색 체험과 전체 일러스트 갤러리를 둔다.
 const IMPLS = {
-  wc: { name: "hkui-empty-state" },
   react: { name: "EmptyState" },
   angular: { name: "HkuiEmptyState" },
 };
@@ -304,7 +303,6 @@ emptyStateAssetSpecifier("modern-3d", "not-found", variant);
             </li>
           ))}
         </ul>
-        <hkui-toaster></hkui-toaster>
       </div>
     </div>
 
@@ -321,10 +319,8 @@ emptyStateAssetSpecifier("modern-3d", "not-found", variant);
 
 <script>
   import { drawingRecolorMatrix } from "@haekii-studio/ui/assets/empty-state";
+  import { showSiteToast } from "@/shared/lib/site-toast";
 
-  type Toaster = HTMLElement & {
-    show(options: { title: string; description?: string; color?: string }): string;
-  };
   type Colors = { ink: string; accent: string };
 
   let controller: AbortController | null = null;
@@ -482,7 +478,7 @@ document.body.insertAdjacentHTML(
         );
         if (!button) return;
         if (!(await copy(`import art from "${button.dataset.artCopy}";`))) return;
-        root.querySelector<Toaster>("hkui-toaster")?.show({
+        showSiteToast({
           title: "import 코드를 복사했습니다",
           description: button.dataset.artName,
           color: "success",
@@ -506,7 +502,7 @@ document.body.insertAdjacentHTML(
         if (!button) return;
         const kind = button.dataset.lineCopy ?? "empty";
         if (!(await copy(`<EmptyState scene="${kind}" title="…" />`))) return;
-        document.querySelector<Toaster>("hkui-toaster")?.show({
+        showSiteToast({
           title: "라인 필드 코드를 복사했습니다",
           description: `${button.dataset.lineName ?? kind} (scene="${kind}")`,
           color: "success",

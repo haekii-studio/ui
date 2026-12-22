@@ -20,12 +20,7 @@ function block(item: TextareaValues, impl: Impl, spread: string | null) {
     if (item.value) native.push(reactValue(item.value));
     return `<Textarea ${[...look, ...native].join(" ")} />`;
   }
-  const textarea = (attrs: string) => `<textarea ${attrs}>${item.value}</textarea>`;
-  if (impl === "wc") {
-    const host = look.length > 0 ? ` ${look.join(" ")}` : "";
-    return `<hkui-textarea${host}>\n  ${textarea(native.join(" "))}\n</hkui-textarea>`;
-  }
-  return textarea(["hkuiTextarea", ...look, ...native].join(" "));
+  return `<textarea ${["hkuiTextarea", ...look, ...native].join(" ")}>${item.value}</textarea>`;
 }
 
 export const textareaCode = (items: Values[], impl: Impl, spread: string | null) =>

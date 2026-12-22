@@ -4,7 +4,7 @@ import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { PRESENTATION_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
-/** 예시 보기. 세 구현의 미리보기와 코드가 같은 목록을 쓴다. */
+/** 예시 보기. React·Angular 구현의 미리보기와 코드가 같은 목록을 쓴다. */
 export const SELECT_OPTIONS = [
   { value: "todo", label: "할 일" },
   { value: "doing", label: "진행 중" },

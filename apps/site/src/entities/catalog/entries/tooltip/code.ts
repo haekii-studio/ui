@@ -4,14 +4,6 @@ import type { Impl } from "../../model/types";
 import type { TooltipValues } from "./sandbox";
 
 function block(item: TooltipValues, impl: Impl) {
-  if (impl === "wc")
-    return [
-      `<hkui-tooltip content="${item.text}">`,
-      `  <hkui-button variant="filled" label="${item.text}">`,
-      `    <svg aria-hidden="true">…</svg>`,
-      `  </hkui-button>`,
-      `</hkui-tooltip>`,
-    ].join("\n");
   if (impl === "react")
     return [
       `<Tooltip content="${item.text}">`,

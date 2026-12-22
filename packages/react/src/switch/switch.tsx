@@ -18,7 +18,7 @@ export interface SwitchProps extends Omit<
 }
 
 /**
- * 스위치. 웹 컴포넌트와 같이 진짜 `<input type="checkbox" role="switch" class="hkui-switch">`를 그린다.
+ * 스위치. 진짜 `<input type="checkbox" role="switch" class="hkui-switch">`를 그린다.
  * 켬·끔으로 읽히고, Space로 켜고 끄기·폼 제출은 브라우저가 맡는다. 글자와 함께 label로 감싼다.
  */
 export function Switch({ size, className, ...rest }: SwitchProps) {

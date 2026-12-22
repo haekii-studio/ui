@@ -23,17 +23,6 @@ function block(item: ChatComposerValues, impl: Impl, spread: string | null) {
       `/>`,
     ].join("\n");
   }
-  const slots = item.withToolbar
-    ? [
-        `  <hkui-button slot="start" size="xs" variant="plain">${T.startLabel}</hkui-button>`,
-        `  <hkui-button slot="end" size="xs" variant="plain">${T.endLabel}</hkui-button>`,
-        `  <span slot="footer">${T.footer}</span>`,
-      ]
-    : [];
-  if (impl === "wc") {
-    if (!slots.length) return `<hkui-chat-composer${attrs}></hkui-chat-composer>`;
-    return [`<hkui-chat-composer${attrs}>`, ...slots, `</hkui-chat-composer>`].join("\n");
-  }
   const ngSlots = item.withToolbar
     ? [
         `  <button hkuiButton slot="start" size="xs" variant="plain">${T.startLabel}</button>`,

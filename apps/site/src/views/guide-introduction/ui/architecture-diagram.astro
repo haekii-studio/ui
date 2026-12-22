@@ -1,21 +1,10 @@
 ---
-// 쓰는 사람이 고르는 패키지 3종과 공통 기반(한손 스케치 스타일).
-// 웹 컴포넌트·CDN은 @haekii-studio/ui 하나로 끝내고, 리액트·앵귤러 패키지는 @haekii-studio/ui를 공통 기반으로 함께 쓴다.
+// 쓰는 사람이 고르는 프레임워크 어댑터 2종과 공통 기반(한손 스케치 스타일).
+// 리액트·앵귤러 패키지는 @haekii-studio/ui(표준 CSS·테마·Zag.js 코어·자산)를 공통 기반으로 함께 쓴다.
 import { sketchBox, sketchCurve } from "@/shared/lib/sketch-svg";
 import { DocDiagram } from "@/shared/ui";
 
 const PICKS = [
-  {
-    title: "웹 컴포넌트 · CDN",
-    code: "@haekii-studio/ui",
-    sub: "HTML에서 바로",
-    cardClass: "dg-brand-card",
-    titleClass: "dg-on-brand",
-    shadowClass: "dg-shadow-brand",
-    lineClass: "dg-line-brand",
-    marker: "sk-arch-brand",
-    bend: 8,
-  },
   {
     title: "리액트",
     code: "@haekii-studio/ui-react",
@@ -25,7 +14,7 @@ const PICKS = [
     shadowClass: "arch-react-shadow",
     lineClass: "arch-react-line",
     marker: "sk-arch-react",
-    bend: 2,
+    bend: 8,
   },
   {
     title: "앵귤러",
@@ -41,17 +30,18 @@ const PICKS = [
 ] as const;
 
 const PAD = 8;
-const PICK_W = 192;
-const PICK_H = 82;
-const PICK_GAP = 18;
-const pickX = (index: number) => PAD + index * (PICK_W + PICK_GAP);
-const INNER_W = PICKS.length * PICK_W + (PICKS.length - 1) * PICK_GAP;
+const INNER_W = 612;
 const WIDTH = INNER_W + PAD * 2;
+const PICK_W = 264;
+const PICK_H = 82;
+const PICK_GAP = 32;
+const pickStart = PAD + (INNER_W - (PICKS.length * PICK_W + (PICKS.length - 1) * PICK_GAP)) / 2;
+const pickX = (index: number) => pickStart + index * (PICK_W + PICK_GAP);
 const BASE_Y = 166;
 const BASE_H = 104;
-const PILLS = ["CSS · 테마 · 토큰", "Zag.js 코어", "아이콘 · 일러스트 · 아바타"];
-const PILL_W = 176;
-const PILL_GAP = 16;
+const PILLS = ["CSS · 테마 · 토큰", "Zag.js 코어", "기본 아이콘 · 일러스트 · 아바타"];
+const PILL_W = 186;
+const PILL_GAP = 14;
 const pillStart = PAD + (INNER_W - (PILLS.length * PILL_W + (PILLS.length - 1) * PILL_GAP)) / 2;
 ---
 
@@ -59,20 +49,9 @@ const pillStart = PAD + (INNER_W - (PILLS.length * PILL_W + (PILLS.length - 1) *
   <svg
     viewBox={`0 0 ${WIDTH} 284`}
     role="img"
-    aria-label="패키지 구성도. 쓰는 환경에 맞춰 웹 컴포넌트·CDN(@haekii-studio/ui), 리액트(@haekii-studio/ui-react), 앵귤러(@haekii-studio/ui-angular) 가운데 하나를 고릅니다. 어느 것을 골라도 @haekii-studio/ui의 공통 스타일, 토큰, 코어, 에셋이 함께 들어와 같은 디자인과 테마, 접근성을 냅니다."
+    aria-label="패키지 구성도. 쓰는 환경에 맞춰 리액트(@haekii-studio/ui-react) 또는 앵귤러(@haekii-studio/ui-angular) 가운데 하나를 고릅니다. 어느 것을 골라도 @haekii-studio/ui의 공통 스타일, 토큰, 코어, 에셋이 함께 들어와 같은 디자인과 테마, 접근성을 냅니다."
   >
     <defs>
-      <marker
-        id="sk-arch-brand"
-        markerWidth="13"
-        markerHeight="13"
-        refX="10.5"
-        refY="6.5"
-        orient="auto"
-        markerUnits="userSpaceOnUse"
-      >
-        <path class="dg-head-brand" d="M2 2 Q6.5 5 10.5 6.5 Q6.5 8 2 11"></path>
-      </marker>
       <marker
         id="sk-arch-react"
         markerWidth="13"
@@ -98,7 +77,7 @@ const pillStart = PAD + (INNER_W - (PILLS.length * PILL_W + (PILLS.length - 1) *
     </defs>
 
     <text class="dg-quiet" x={PAD} y="16">
-      환경에 맞춰 패키지 하나를 고릅니다
+      환경에 맞춰 어댑터 패키지 하나를 고릅니다
     </text>
 
     {PICKS.map((pick, index) => {

@@ -49,7 +49,7 @@ function useImageLoaded(src: string | undefined) {
 }
 
 /**
- * 아바타. 웹 컴포넌트와 같이 `<span class="hkui-avatar">`을 그린다. 사진을 다 불러오기 전과 불러오지 못했을 때는
+ * 아바타. `<span class="hkui-avatar">`을 그린다. 사진을 다 불러오기 전과 불러오지 못했을 때는
  * 이니셜(.hkui-avatar-fallback)을 보이고, 그동안 겉 요소가 role="img"와 이름을 받는다.
  * 사진은 미리 불러 본 뒤 성공했을 때만 `<img>`로 그리고, 주소가 바뀌면 다시 이니셜부터 보인다.
  */
@@ -96,7 +96,7 @@ export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 
-/** 아바타 묶음. 웹 컴포넌트와 같이 role="group"인 `<div class="hkui-avatar-group">`에 아바타를 조금씩 겹쳐 놓는다. */
+/** 아바타 묶음. role="group"인 `<div class="hkui-avatar-group">`에 아바타를 조금씩 겹쳐 놓는다. */
 export function AvatarGroup({ label, className, children, ...rest }: AvatarGroupProps) {
   return (
     <div

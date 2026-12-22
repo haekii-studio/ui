@@ -7,7 +7,7 @@ import { Skeleton } from "../skeleton/skeleton";
 import { Spinner } from "./spinner";
 
 describe("Spinner · ProgressBar · Skeleton", () => {
-  it("웹 컴포넌트와 같은 마크업을 그리고 접근성 규칙 위반이 없다", async () => {
+  it("디자인 시스템 마크업을 그리고 접근성 규칙 위반이 없다", async () => {
     const { container } = await render(
       <main>
         <Spinner size="l" label="문서 불러오는 중" />

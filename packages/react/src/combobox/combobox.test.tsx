@@ -15,7 +15,7 @@ const OPTIONS = [
 const settle = () => new Promise((resolve) => setTimeout(resolve, 50));
 
 describe("Combobox", () => {
-  it("웹 컴포넌트와 같은 마크업과 이름을 갖는다", async () => {
+  it("디자인 시스템 마크업과 이름을 갖는다", async () => {
     const { container } = await render(
       <Combobox options={OPTIONS} label="담당자" placeholder="이름으로 찾기" size="s" />,
     );

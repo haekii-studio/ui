@@ -45,7 +45,7 @@ function auditVulnerabilities() {
   }
 }
 
-// 고정 버전(예: lit 3.3.3)과 범위 버전이 섞여 있어 current와 latest를 직접 비교한다.
+// 고정 버전(예: lightningcss 1.33.0)과 범위 버전이 섞여 있어 current와 latest를 직접 비교한다.
 function outdatedPackages() {
   const { stdout } = run("pnpm outdated -r --format json");
   let data;

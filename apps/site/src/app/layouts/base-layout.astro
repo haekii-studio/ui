@@ -96,11 +96,6 @@ const { title = "Haekii UI" } = Astro.props;
     ></div>
     <slot />
     <script>
-      // hkui 웹 컴포넌트(<hkui-*>)를 등록한다. 디자인 시스템 CSS는 global.css가 이미 불러온다.
-      // 빌드 뒤 integrations/render-blocking-web-components.mjs가 이 스크립트를 <head>의 렌더 차단으로 옮겨,
-      // 첫 그림에 등록 전 태그가 보이지 않는다.
-      import "@haekii-studio/ui";
-
       const root = document.documentElement;
 
       // 사이트 안 이동은 새 문서의 <html> 속성으로 루트를 바꾼다. 사용자가 고른 보기 설정(data-hkui-*)과

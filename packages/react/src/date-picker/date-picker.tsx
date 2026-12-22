@@ -233,7 +233,7 @@ function Calendar({
 }
 
 /**
- * 날짜 선택기. 웹 컴포넌트와 같은 마크업(.hkui-date-picker)을 그리고, 달력 팝업의 열고 닫기·위치·바깥 누르기·Esc·초점
+ * 날짜 선택기. 디자인 시스템 마크업(.hkui-date-picker)을 그리고, 달력 팝업의 열고 닫기·위치·바깥 누르기·Esc·초점
  * 되돌리기는 `@haekii-studio/ui`의 Zag.js 팝오버 기계가 맡는다. 날짜 계산과 표시는 `@haekii-studio/ui/core/date`(표준 Date와 Intl)가 맡는다.
  * inline을 주면 여는 칸 없이 달력을 바로 그린다. 폼 필드(Field) 안에 두면 라벨·도움말·오류·비활성이 저절로 이어진다.
  */

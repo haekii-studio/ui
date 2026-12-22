@@ -27,9 +27,6 @@
 @import "./tokens/system.css";
 @import "./tokens/scale.css";
 
-/* 웹 컴포넌트 태그 자신의 배치. */
-@import "./base/web-components.css";
-
 /* 방향이 있는 아이콘의 RTL 뒤집기. */
 @import "./base/icons.css";
 
@@ -83,6 +80,3 @@
 
 /* 재질(테마 자동 추종과 컴포넌트 개별 data-material 덮어쓰기). */
 @import "./tokens/material.css";
-
-/* 유틸리티. */
-@import "./utilities/cloak.css";

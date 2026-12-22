@@ -1,4 +1,4 @@
-// 툴팁 · 가리키거나 초점이 가면 뜨는 짧은 이름표. 상태 기계는 @zag-js/tooltip이고, 여기서는 세 구현이 함께 쓸 기본값만 더한다.
+// 툴팁 · 가리키거나 초점이 가면 뜨는 짧은 이름표. 상태 기계는 @zag-js/tooltip이고, 여기서는 React·Angular 구현이 함께 쓸 기본값만 더한다.
 export {
   anatomy,
   connect,

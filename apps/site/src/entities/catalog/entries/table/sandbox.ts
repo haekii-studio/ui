@@ -54,7 +54,7 @@ const MORE_ROWS: readonly TableRow[] = [
   { name: "릴리스 노트", status: "대기", progress: 0 },
 ];
 
-/** 예시 문구. 세 구현의 미리보기와 코드가 같은 표를 쓴다. */
+/** 예시 문구. React·Angular 구현의 미리보기와 코드가 같은 표를 쓴다. */
 export const TABLE_TEXT = {
   caption: "프로젝트 목록",
   footer: "평균",

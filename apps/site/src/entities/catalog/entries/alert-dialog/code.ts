@@ -8,18 +8,6 @@ function block(item: AlertDialogValues, impl: Impl) {
   const open = `command="show-modal" commandfor="${T.id}"`;
   const close = `command="close" commandfor="${T.id}"`;
   const material = item.material ? ` material="${item.material}"` : "";
-  if (impl === "wc")
-    return [
-      `<hkui-button color="danger" variant="filled" ${open}>${T.trigger}</hkui-button>`,
-      `<hkui-alert-dialog id="${T.id}"${material} label="${T.label}">`,
-      `  <h2>${T.title}</h2>`,
-      `  <p>${T.body}</p>`,
-      `  <footer>`,
-      `    <hkui-button variant="outlined" ${close}>취소</hkui-button>`,
-      `    <hkui-button color="danger" ${close}>${T.confirm}</hkui-button>`,
-      `  </footer>`,
-      `</hkui-alert-dialog>`,
-    ].join("\n");
   if (impl === "react")
     return [
       `<Button color="danger" variant="filled" ${open}>${T.trigger}</Button>`,

@@ -19,7 +19,7 @@ function block(item: CalloutValues, impl: Impl, spread: string | null) {
   const text = CALLOUT_TEXT[item.color];
   const body = [`  <strong>${text.title}</strong>`, `  <p>${text.body}</p>`];
   // 아이콘을 빼면 색에 맞춰 저절로 들어가는 기본 아이콘도 숨긴다.
-  if (item.withoutIcon) parts.push(impl === "wc" ? "hide-icon" : "hideIcon");
+  if (item.withoutIcon) parts.push("hideIcon");
   if (impl === "react") {
     if (!item.withoutIcon) parts.push(`icon={${ICON}}`);
     const attrs = parts.length > 0 ? ` ${parts.join(" ")}` : "";
@@ -27,8 +27,6 @@ function block(item: CalloutValues, impl: Impl, spread: string | null) {
   }
   const attrs = parts.length > 0 ? ` ${parts.join(" ")}` : "";
   const icon = item.withoutIcon ? [] : [`  <svg slot="icon" aria-hidden="true">…</svg>`];
-  if (impl === "wc")
-    return [`<hkui-callout${attrs}>`, ...icon, ...body, `</hkui-callout>`].join("\n");
   return [`<div hkuiCallout${attrs}>`, ...icon, ...body, `</div>`].join("\n");
 }
 

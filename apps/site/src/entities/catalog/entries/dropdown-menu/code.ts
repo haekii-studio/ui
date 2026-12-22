@@ -1,7 +1,7 @@
 // 미리보기에 놓인 드롭다운 메뉴 예시를 구현마다 옮겨 쓸 코드로 바꾼다.
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
-import { MENU_ITEMS, type DropdownMenuValues } from "./sandbox";
+import type { DropdownMenuValues } from "./sandbox";
 
 function block(item: DropdownMenuValues, impl: Impl, spread: string | null) {
   const parts = ['label="작업"'];
@@ -12,16 +12,6 @@ function block(item: DropdownMenuValues, impl: Impl, spread: string | null) {
   if (spread === "presentation" || item.presentation !== "auto")
     parts.push(`presentation="${item.presentation}"`);
   const attrs = parts.join(" ");
-  if (impl === "wc") {
-    const children = MENU_ITEMS.map((entry) =>
-      entry === "separator"
-        ? "  <hr />"
-        : `  <option value="${entry.value}"${entry.disabled ? " disabled" : ""}${
-            entry.color ? ` data-color="${entry.color}"` : ""
-          }>${entry.label}</option>`,
-    ).join("\n");
-    return `<hkui-dropdown-menu ${attrs}>\n${children}\n</hkui-dropdown-menu>`;
-  }
   if (impl === "react") return `<DropdownMenu ${attrs} items={actions} onSelect={run} />`;
   return `<hkui-dropdown-menu ${attrs} [items]="actions" (itemSelected)="run($event)" />`;
 }

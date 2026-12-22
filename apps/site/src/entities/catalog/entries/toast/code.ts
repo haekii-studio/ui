@@ -14,17 +14,6 @@ function options(item: ToastValues, indent: string, spread: string | null) {
 }
 
 function block(item: ToastValues, impl: Impl, spread: string | null) {
-  if (impl === "wc")
-    return [
-      `<hkui-toaster></hkui-toaster>`,
-      ``,
-      `<script type="module">`,
-      `  import { toast } from "@haekii-studio/ui";`,
-      `  toast({`,
-      options(item, "    ", spread),
-      `  });`,
-      `</script>`,
-    ].join("\n");
   if (impl === "react")
     return [
       `// 앱을 한 번 감싼다`,

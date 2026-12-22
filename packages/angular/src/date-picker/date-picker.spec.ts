@@ -96,7 +96,7 @@ async function setup<T>(type: new () => T) {
 }
 
 describe("HkuiDatePicker", () => {
-  it("웹 컴포넌트와 같은 마크업으로 고른 날짜를 보이고 팝업 연결을 갖는다", async () => {
+  it("디자인 시스템 마크업으로 고른 날짜를 보이고 팝업 연결을 갖는다", async () => {
     const { element, trigger, popup } = await setup(Host);
     const root = element.querySelector<HTMLElement>(".hkui-date-picker")!;
     expect(root.dataset["size"]).toBe("s");

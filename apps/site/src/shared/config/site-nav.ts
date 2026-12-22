@@ -39,7 +39,9 @@ const SITE_SECTIONS: readonly SiteSection[] = [
         items: [
           { href: "/guide/introduction/", label: "소개", icon: "book" },
           { href: "/guide/installation/", label: "설치", icon: "download" },
+          { href: "/guide/page-settings/", label: "페이지 설정", icon: "sliders" },
           { href: "/guide/accessibility/", label: "접근성 · 적응형", icon: "accessibility" },
+          { href: "/guide/llms/", label: "LLM 안내 (llms.txt)", icon: "sparkles" },
         ],
       },
       {
@@ -60,18 +62,6 @@ const SITE_SECTIONS: readonly SiteSection[] = [
           { href: "/guide/layout-spacing/", label: "여백과 비례", icon: "ruler" },
           { href: "/guide/layout-structure/", label: "구조 선택과 경계", icon: "layout" },
           { href: "/guide/layout-responsive/", label: "반응형과 모바일 전환", icon: "smartphone" },
-        ],
-      },
-      {
-        group: "웹 컴포넌트",
-        items: [
-          { href: "/guide/web-components/getting-started/", label: "시작하기", icon: "code" },
-          {
-            href: "/guide/web-components/page-settings/",
-            label: "페이지 설정",
-            icon: "sliders",
-          },
-          { href: "/guide/web-components/llms/", label: "LLM 안내 (llms.txt)", icon: "sparkles" },
         ],
       },
       {

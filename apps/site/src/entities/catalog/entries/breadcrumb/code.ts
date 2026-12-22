@@ -14,12 +14,6 @@ function block(item: BreadcrumbValues, impl: Impl, spread: string | null) {
     );
     return [`<Breadcrumb${attrs}`, "  items={[", ...lines, "  ]}", "/>"].join("\n");
   }
-  if (impl === "wc") {
-    const lines = entries.map((entry) =>
-      entry.href ? `  <a href="${entry.href}">${entry.label}</a>` : `  <span>${entry.label}</span>`,
-    );
-    return [`<hkui-breadcrumb${attrs}>`, ...lines, "</hkui-breadcrumb>"].join("\n");
-  }
   const lines = entries.map((entry) =>
     entry.href
       ? `    <li><a routerLink="${entry.href}">${entry.label}</a></li>`

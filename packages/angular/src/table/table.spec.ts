@@ -51,7 +51,7 @@ const render = async () => {
 };
 
 describe("HkuiTable", () => {
-  it("원래 table을 웹 컴포넌트와 같은 마크업으로 만든다", async () => {
+  it("원래 table을 디자인 시스템 마크업으로 만든다", async () => {
     const [table, plain] = (await render()).querySelectorAll<HTMLElement>("table[hkuiTable]");
     expect(table.className).toBe("hkui-table");
     expect(table.dataset["size"]).toBe("l");

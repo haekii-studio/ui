@@ -1,15 +1,15 @@
-// AI가 hkui 태그를 바로 쓰도록 dist/llms.txt를 만든다. 목록은 손으로 적지 않고 원천에서 읽는다.
-//   - 태그·속성·이벤트: 소스에서 뽑은 요소 명세(dist/custom-elements.json)
-//   - 속성 값 목록: 디자인 시스템 컴포넌트 CSS 머리말의 "속성" 묶음(data-<속성> 줄)
-//   - 테마 이름: 디자인 시스템 themes/*.css 파일 이름
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+// AI가 Haekii UI 디자인 시스템(표준 CSS·토큰·React·Angular 어댑터·내장 자산)을 바로 쓰도록
+// dist/api.json과 dist/llms.txt를 만든다. 목록은 손으로 적지 않고 원천에서 읽는다.
+//   - 컴포넌트·속성 값 목록: 컴포넌트 CSS 머리말(src/styles/components/*.css)
+//   - 테마 이름: 테마 CSS 파일(src/styles/themes/*.css)
+//   - 내장 자산·기본 아이콘: 직전에 빌드한 dist/assets·dist/core 모듈
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cssRoot = join(root, "src/styles");
 const { name, version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const manifest = JSON.parse(readFileSync(join(root, "dist/custom-elements.json"), "utf8"));
 
 // 내장 자산 요약도 손으로 적지 않고 직전에 빌드한 dist/assets·dist/core 모듈에서 직접 읽는다.
 const [emptyStateAsset, avatarsAsset, coreIcons] = await Promise.all([
@@ -17,33 +17,6 @@ const [emptyStateAsset, avatarsAsset, coreIcons] = await Promise.all([
   import(pathToFileURL(join(root, "dist/assets/avatars.js")).href),
   import(pathToFileURL(join(root, "dist/core/utils/icons.js")).href),
 ]);
-
-/** CSS 머리말 "속성" 묶음에서 data-<이름> 줄의 값 설명을 읽는다. 없으면 빈 Map. */
-function attributeValues(slug) {
-  let css;
-  try {
-    css = readFileSync(join(cssRoot, "components", `${slug}.css`), "utf8").replace(/\r\n/g, "\n");
-  } catch {
-    return new Map();
-  }
-  const block = css.match(/\* 속성\n([\s\S]*?)\n \*\n/)?.[1] ?? "";
-  const values = new Map();
-  for (const line of block.split("\n")) {
-    const match = line.match(/^\s*\*\s+data-([\w-]+)\s+(.*)$/);
-    if (match) values.set(match[1], match[2].replace(/\s{2,}/g, " — ").trim());
-  }
-  return values;
-}
-
-const themes = readdirSync(join(cssRoot, "themes"))
-  .filter((file) => file.endsWith(".css"))
-  .map((file) => file.replace(/\.css$/, ""))
-  .sort((a, b) => Number(b === "modern") - Number(a === "modern") || a.localeCompare(b));
-
-const tags = manifest.modules
-  .flatMap((module) => module.declarations ?? [])
-  .filter((declaration) => declaration.tagName)
-  .sort((a, b) => a.tagName.localeCompare(b.tagName));
 
 /** CSS 머리말 줄("fill(기본) · soft — 뜻")을 값 목록과 뜻으로 나눈다. 값 모양이 아니면 전부 뜻이다. */
 const VALUE_LIST = /^[\w-]+(\(기본\))?( · [\w-]+(\(기본\))?)*$/;
@@ -55,41 +28,67 @@ function splitValues(text) {
     : { values: null, meaning: text };
 }
 
-// 사이트의 속성 표가 읽는 데이터. llms.txt와 같은 원천을 쓴다.
-const api = tags.map((tag) => {
-  const values = attributeValues(tag.tagName.replace(/^hkui-/, ""));
+/** 컴포넌트 CSS 머리말에서 요약 문장과 data-* 속성 목록을 읽는다. */
+function readComponentDoc(file) {
+  const slug = file.replace(/\.css$/, "");
+  const css = readFileSync(join(cssRoot, "components", file), "utf8").replace(/\r\n/g, "\n");
+  const header = css.match(/^\/\*([\s\S]*?)\*\//)?.[1] ?? "";
+  const firstParagraph = header
+    .split(/\n \*\n/)[0]
+    .split("\n")
+    .map((line) => line.replace(/^\s*\*\s?/, "").trim())
+    .filter(Boolean)
+    .join(" ");
+  const summary = firstParagraph.replace(new RegExp(`^${slug}\\s*·\\s*`), "");
+
+  const block = css.match(/\* 속성\n([\s\S]*?)\n \*\n/)?.[1] ?? "";
+  const attributes = [];
+  for (const line of block.split("\n")) {
+    const match = line.match(/^\s*\*\s+data-([\w-]+)(?:\s{2,}(.*))?$/);
+    if (!match) continue;
+    const raw = (match[2] ?? "").replace(/\s{2,}/g, " — ").trim();
+    const parsed = splitValues(raw);
+    attributes.push({
+      name: `data-${match[1]}`,
+      values: parsed.values,
+      description: parsed.meaning,
+    });
+  }
+
   return {
-    tag: tag.tagName,
-    attributes: (tag.attributes ?? []).map((attribute) => {
-      // 값 목록은 CSS 머리말이 원천이고, CSS에 없는 속성(예: type)은 태그 소스 설명에서 나눈다.
-      const fromCss = splitValues(values.get(attribute.name));
-      const fromSource = splitValues(attribute.description);
-      return {
-        name: attribute.name,
-        // 값 목록이 없는 속성(boolean·string 등)도 표가 형식을 보이도록 요소 명세의 형식을 함께 싣는다.
-        type: attribute.type?.text?.replace(/\s*\|\s*undefined/g, "").trim() || null,
-        values: fromCss.values ?? fromSource.values,
-        description: fromCss.meaning ?? fromSource.meaning,
-      };
-    }),
-    events: (tag.events ?? []).map((event) => ({
-      name: event.name,
-      description: event.description ?? null,
-    })),
+    slug,
+    className: `hkui-${slug}`,
+    summary,
+    attributes,
   };
-});
-writeFileSync(join(root, "dist/api.json"), `${JSON.stringify(api, null, 2)}\n`);
+}
+
+const themes = readdirSync(join(cssRoot, "themes"))
+  .filter((file) => file.endsWith(".css"))
+  .map((file) => file.replace(/\.css$/, ""))
+  .sort((a, b) => Number(b === "modern") - Number(a === "modern") || a.localeCompare(b));
+
+const components = readdirSync(join(cssRoot, "components"))
+  .filter((file) => file.endsWith(".css"))
+  .sort()
+  .map(readComponentDoc);
+
+mkdirSync(join(root, "dist"), { recursive: true });
+writeFileSync(join(root, "dist/api.json"), `${JSON.stringify(components, null, 2)}\n`);
 
 const lines = [
-  "# hkui 웹 컴포넌트",
+  `# Haekii UI (${name}@${version})`,
   "",
-  "hkui.js 하나를 불러오면 디자인 시스템 CSS가 문서에 적용되고 <hkui-*> 태그가 등록된다.",
-  "Shadow DOM을 쓰지 않으므로 태그 안의 진짜 요소(button·input·dialog 등)에 일반 CSS가 닿고, 폼·id 연결이 그대로 동작한다.",
+  "표준 CSS 토큰·컴포넌트 스타일(.hkui-*)과 Zag.js 상태 기계 코어를 공통 기반으로 두고,",
+  "React(@haekii-studio/ui-react)와 Angular(@haekii-studio/ui-angular) 어댑터를 제공한다.",
   "",
-  `  <script type="module" src="https://cdn.jsdelivr.net/npm/${name}@${version}/dist/hkui.js"></script>`,
+  "## 설치와 스타일 불러오기",
   "",
-  `외부 스타일시트를 불러올 수 있으면 <head>에 ${name}의 dist/hkui.css를 링크하고 <html class="hkui-cloak">를 붙인다.`,
-  "그러면 컴포넌트가 모두 등록될 때까지 화면을 가렸다가 완성된 모습으로 보여 준다(1.5초가 지나면 그대로 보임).",
+  '- React 앱: `pnpm add @haekii-studio/ui-react` → `@import "@haekii-studio/ui-react/styles.css";`',
+  '- Angular 앱: `pnpm add @haekii-studio/ui-angular` → `@import "@haekii-studio/ui-angular/styles.css";`',
+  `- CSS·코어·자산만 직접 쓸 때: \`pnpm add ${name}\` → \`@import "${name}/styles.css";\``,
+  `- 추가 테마(옵트인): \`@import "${name}/themes/<테마>.css";\``,
+  "- 프레임워크별 상세 Props/Input API: `@haekii-studio/ui-react/api.json`, `@haekii-studio/ui-angular/api.json`",
   "",
   "## 페이지 설정 (html 또는 아무 요소에 두면 그 안쪽만 바뀐다)",
   "",
@@ -98,26 +97,18 @@ const lines = [
   "- data-hkui-scale: 컴포넌트 크기 배율(예: 90, 110). 없으면 100",
   "- data-hkui-pointer: fine · coarse (마우스·터치 크기로 고정. 없으면 기기의 입력 방식을 따름)",
   "",
+  `## 컴포넌트 CSS 계약 (${components.length}종)`,
+  "",
 ];
 
-for (const tag of tags) {
-  const slug = tag.tagName.replace(/^hkui-/, "");
-  const values = attributeValues(slug);
-  lines.push(`## <${tag.tagName}>`, "", (tag.description ?? "").trim(), "");
-  if (tag.attributes?.length) {
+for (const component of components) {
+  lines.push(`### .${component.className} (${component.slug})`, "", component.summary, "");
+  if (component.attributes.length > 0) {
     lines.push("속성:");
-    for (const attribute of tag.attributes) {
-      const value = values.get(attribute.name);
-      // CSS 머리말 줄이 값과 뜻을 함께 담으므로 있으면 그것을, 없으면 태그 소스의 설명을 쓴다.
-      const summary = value ?? attribute.description;
-      lines.push(`- ${attribute.name}${summary ? `: ${summary}` : ""}`);
+    for (const attribute of component.attributes) {
+      const detail = [attribute.values, attribute.description].filter(Boolean).join(" — ");
+      lines.push(`- ${attribute.name}${detail ? `: ${detail}` : ""}`);
     }
-    lines.push("");
-  }
-  if (tag.events?.length) {
-    lines.push("이벤트:");
-    for (const event of tag.events)
-      lines.push(`- ${event.name}: ${event.description ?? ""}`.trimEnd());
     lines.push("");
   }
 }
@@ -140,7 +131,7 @@ lines.push(
   `### 빈 상태 라인 필드 SVG ${emptyStateAsset.EMPTY_STATE_LINE_KINDS.length}종 + 일러스트 ${emptyStateAsset.EMPTY_STATE_ASSETS.length}장 (${name}/assets/empty-state)`,
   "",
   `라인 필드(line-field): 화면 끝까지 펼쳐지는 순수 SVG ${emptyStateAsset.EMPTY_STATE_LINE_KINDS.length}종(${emptyStateAsset.EMPTY_STATE_LINE_KINDS.join(" · ")}). 테마 브랜드 색(--hkui-sys-color-brand-fill-loud 또는 data-color)과 라이트·다크 컬러 스킴을 자동 추종한다.`,
-  '- 간편 사용: `<hkui-empty-state scene="empty">`, React `<EmptyState scene="empty" />`, Angular `<div hkuiEmptyState scene="empty">`, 직접 렌더 `renderEmptyStateLineSvg("empty")`',
+  '- 간편 사용: React `<EmptyState scene="empty" />`, Angular `<div hkuiEmptyState scene="empty">`, 직접 렌더 `renderEmptyStateLineSvg("empty")`',
   `투명 배경 WebP(640x427, 3:2) — 스타일 ${emptyStateAsset.EMPTY_STATE_STYLES.length}종(${emptyStateAsset.EMPTY_STATE_STYLES.join(" · ")}) x 상태 ${emptyStateAsset.EMPTY_STATE_KINDS.length}종(${emptyStateAsset.EMPTY_STATE_KINDS.join(" · ")}) x ${emptyStateAsset.EMPTY_STATE_VARIANTS.length}종(01~03).`,
   `- 개별 임포트: ${name}/assets/empty-state/<style>/<kind>-0<n>.webp`,
   "- 주요 API: EMPTY_STATE_LINE_KINDS, EMPTY_STATE_LINE_META, renderEmptyStateLineSvg, EMPTY_STATE_ASSETS, emptyStateAssetSpecifier, pickEmptyStateVariant, drawingRecolorMatrix, renderDrawingRecolorFilterSvg",
@@ -153,4 +144,4 @@ lines.push(
 );
 
 writeFileSync(join(root, "dist/llms.txt"), `${lines.join("\n").trimEnd()}\n`);
-console.log(`dist/llms.txt: 태그 ${tags.length}개`);
+console.log(`dist/llms.txt: 컴포넌트 ${components.length}개`);

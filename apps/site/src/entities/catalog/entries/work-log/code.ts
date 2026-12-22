@@ -23,9 +23,6 @@ function block(item: WorkLogValues, impl: Impl, spread: string | null) {
     (entry) =>
       `  <li class="hkui-work-log-item" data-status="${entry.status}"><div class="hkui-work-log-item-content"><div class="hkui-work-log-item-row"><span class="hkui-work-log-item-label">${entry.label}</span><span class="hkui-work-log-item-meta">${entry.meta}</span></div></div></li>`,
   );
-  if (impl === "wc") {
-    return [`<hkui-work-log${attrs}>`, ...rows, `</hkui-work-log>`].join("\n");
-  }
   return [`<details hkuiWorkLog${attrs}>`, ...rows, `</details>`].join("\n");
 }
 

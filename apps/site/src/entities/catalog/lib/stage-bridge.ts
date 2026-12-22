@@ -1,7 +1,7 @@
 import type { StageDivided, StageItem, StageMessage } from "../model/sandbox";
 
 /**
- * 무대 iframe 쪽 연결. 세 구현의 견본 문서가 같은 함수를 써서 같은 방식으로 부모와 이야기한다.
+ * 무대 iframe 쪽 연결. Angular 견본 문서가 이 함수로 부모 문서와 이야기한다.
  *   - 부모가 보낸 견본 목록(hkui:stage)과 견본 사이 구분선(divided)을 render로 넘긴다. render는 다 그린 뒤 rendered()를 불러
  *     부모에 hkui:rendered(받은 장면 id)를 알린다. 부모는 그 신호를 받고 나서 이 무대를 보인다.
  *   - 견본 높이가 바뀌면 부모에 알린다(hkui:height). 부모는 그만큼 무대를 늘린다.

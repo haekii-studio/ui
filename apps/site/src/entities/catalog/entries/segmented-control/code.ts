@@ -12,15 +12,6 @@ function block(item: SegmentedControlValues, impl: Impl, spread: string | null) 
     parts.push(impl === "react" ? 'style={{ width: "100%" }}' : 'style="width: 100%"');
   if (item.disabled) parts.push("disabled");
   const attrs = parts.join(" ");
-  if (impl === "wc") {
-    const options = set.options
-      .map(
-        (option, index) =>
-          `  <option value="${option.value}"${index === 0 ? " selected" : ""}>${option.label}</option>`,
-      )
-      .join("\n");
-    return `<hkui-segmented-control ${attrs}>\n${options}\n</hkui-segmented-control>`;
-  }
   if (impl === "react") return `<SegmentedControl ${attrs} options={${item.set}Options} />`;
   return `<hkui-segmented-control ${attrs} [options]="${item.set}Options" />`;
 }

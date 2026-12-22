@@ -13,7 +13,7 @@ export interface SegmentedControlOption {
 let nextId = 0;
 
 /**
- * 세그먼트 컨트롤. 짧은 선택지 중 하나를 고른다. 웹 컴포넌트와 같이 진짜 라디오 묶음을 그려
+ * 세그먼트 컨트롤. 짧은 선택지 중 하나를 고른다. 진짜 라디오 묶음을 그려
  * 방향키 이동·선택은 브라우저가, 생김새는 디자인 시스템 CSS(.hkui-segmented-control)가 맡는다.
  *
  * @example

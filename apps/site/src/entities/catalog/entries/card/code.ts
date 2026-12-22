@@ -31,7 +31,6 @@ function block(item: CardValues, impl: Impl, spread: string | null) {
   if (item.media) lines.push(`  <img slot="media" src="cover.jpg" alt="" />`);
   lines.push(`  <h3 slot="header">${title}</h3>`, `  <p>${T.body}</p>`);
   if (item.footer) lines.push(`  <div slot="footer">${T.footer}</div>`);
-  if (impl === "wc") return [`<hkui-card${hostAttrs}>`, ...lines, `</hkui-card>`].join("\n");
   return [`<article hkuiCard${hostAttrs}>`, ...lines, `</article>`].join("\n");
 }
 

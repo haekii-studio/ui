@@ -13,7 +13,7 @@ export interface CalloutValues {
   withoutIcon: boolean;
 }
 
-/** 색마다 넣을 문구. 세 구현의 미리보기와 코드가 같은 글을 쓴다. */
+/** 색마다 넣을 문구. React·Angular 구현의 미리보기와 코드가 같은 글을 쓴다. */
 export const CALLOUT_TEXT: Record<CalloutValues["color"], { title: string; body: string }> = {
   neutral: { title: "설정은 다음 로그인부터 반영됩니다", body: "지금 열린 화면은 그대로 둡니다." },
   brand: {

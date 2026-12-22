@@ -15,10 +15,6 @@ function block(item: SelectValues, impl: Impl, spread: string | null) {
   if (spread === "presentation" || item.presentation !== "auto")
     look.push(`presentation="${item.presentation}"`);
   const native = `name="status" aria-label="상태"${item.disabled ? " disabled" : ""}`;
-  if (impl === "wc") {
-    const host = look.length > 0 ? ` ${look.join(" ")}` : "";
-    return `<hkui-select${host}>\n  <select ${native}>\n${options("    ")}\n  </select>\n</hkui-select>`;
-  }
   const attrs = [...look, native].join(" ");
   if (impl === "react") return `<Select ${attrs}>\n${options("  ")}\n</Select>`;
   return `<select hkuiSelect ${attrs}>\n${options("  ")}\n</select>`;

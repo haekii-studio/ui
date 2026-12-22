@@ -1,15 +1,14 @@
 ---
-// 구현 하나의 속성·이벤트 표. 각 패키지 빌드가 소스에서 뽑은 api.json을 읽는다.
+// 구현 하나의 속성 표. 각 패키지 빌드가 소스에서 뽑은 api.json을 읽는다.
 // 좁은 컨테이너(2단 보조 사이드바 기본 폭)에서는 가로 스크롤 없이 읽히는 카드형 행으로 접히고,
 // 패널을 넓히면 4열 표로 자연스럽게 펼쳐진다.
 import angularApi from "@haekii-studio/ui-angular/api.json";
 import reactApi from "@haekii-studio/ui-react/api.json";
-import wcApi from "@haekii-studio/ui/api.json";
 import type { Impl } from "../model/types";
 
 interface Props {
   impl: Impl;
-  /** 웹 컴포넌트는 태그 이름, React는 컴포넌트 이름, Angular는 디렉티브 클래스 이름. */
+  /** React는 컴포넌트 이름, Angular는 디렉티브·컴포넌트 클래스 이름. api.json에서 찾는 열쇠다. */
   name: string;
 }
 
@@ -23,10 +22,9 @@ interface Row {
 }
 
 interface Table {
-  /** 표 머리에 보이는 구현 식별자(태그·컴포넌트·선택자). */
+  /** 표 머리에 보이는 구현 식별자(컴포넌트·선택자). */
   ident: string;
   props: Row[];
-  events: { name: string; description: string | null }[];
 }
 
 const { impl, name } = Astro.props;
@@ -43,21 +41,6 @@ function literalUnion(type: string | null): string[] | null {
 }
 
 function tableOf(): Table {
-  if (impl === "wc") {
-    const entry = wcApi.find((item) => item.tag === name);
-    if (!entry) throw new Error(`웹 컴포넌트 api.json에 없는 태그입니다: ${name}`);
-    return {
-      ident: `<${entry.tag}>`,
-      props: entry.attributes.map((attribute) => ({
-        name: attribute.name,
-        enums: attribute.values?.split(" · ").map((value) => value.replace("(기본)", "")) ?? null,
-        type: attribute.type,
-        defaultValue: attribute.values?.match(/([\w-]+)\(기본\)/)?.[1] ?? null,
-        description: attribute.description,
-      })),
-      events: entry.events,
-    };
-  }
   const react = impl === "react" ? reactApi.find((item) => item.name === name) : undefined;
   const angular = impl === "angular" ? angularApi.find((item) => item.name === name) : undefined;
   const entry = react ?? angular;
@@ -71,20 +54,17 @@ function tableOf(): Table {
       defaultValue: prop.default?.replace(QUOTED, "$2") ?? null,
       description: prop.description,
     })),
-    events: [],
   };
 }
 
-const { ident, props, events } = tableOf();
+const { ident, props } = tableOf();
 
 const outputs = impl === "angular" ? props.filter((row) => row.name.startsWith("(")).length : 0;
 const counts =
-  impl === "wc"
-    ? [`속성 ${props.length}`]
-    : impl === "react"
-      ? [`prop ${props.length}`]
-      : [`input ${props.length - outputs}`, ...(outputs > 0 ? [`output ${outputs}`] : [])];
-const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input";
+  impl === "react"
+    ? [`prop ${props.length}`]
+    : [`input ${props.length - outputs}`, ...(outputs > 0 ? [`output ${outputs}`] : [])];
+const nameHeader = impl === "react" ? "prop" : "input";
 ---
 
 <div class="api">
@@ -171,44 +151,6 @@ const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input
       </table>
     </div>
   </section>
-  {events.length > 0 && (
-    <section class="api-card">
-      <header class="api-head">
-        <code class="api-ident">{ident}</code>
-        <span class="api-counts">
-          <span class="hkui-badge" data-variant="filled" data-size="s">
-            이벤트 {events.length}
-          </span>
-        </span>
-      </header>
-      <div class="hkui-table-scroll" role="region" tabindex="0" aria-label={`${ident} 이벤트`}>
-        <table class="hkui-table api-events-table">
-          <thead>
-            <tr>
-              <th scope="col">이벤트</th>
-              <th scope="col">설명</th>
-            </tr>
-          </thead>
-          <tbody>
-            {events.map((event) => (
-              <tr>
-                <th scope="row" data-col="name">
-                  <code class="api-name">{event.name}</code>
-                </th>
-                <td
-                  class="api-desc"
-                  data-col="desc"
-                  data-empty={!event.description ? "" : undefined}
-                >
-                  {event.description ?? ""}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  )}
 </div>
 
 <style>

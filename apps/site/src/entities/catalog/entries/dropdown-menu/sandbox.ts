@@ -4,7 +4,7 @@ import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { MATERIAL_LABEL, PRESENTATION_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
 import { contractControls, type Control, type SandboxSpec } from "../../model/sandbox";
 
-/** 예시 항목. 구분선은 "separator"다. 세 구현의 미리보기와 코드가 같은 목록을 쓴다. */
+/** 예시 항목. 구분선은 "separator"다. React·Angular 구현의 미리보기와 코드가 같은 목록을 쓴다. */
 export const MENU_ITEMS: readonly (
   { value: string; label: string; color?: "danger"; disabled?: boolean } | "separator"
 )[] = [

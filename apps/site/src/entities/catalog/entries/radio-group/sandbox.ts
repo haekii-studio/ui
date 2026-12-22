@@ -4,7 +4,7 @@ import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { SIZE_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
-/** 견본 선택지. 세 구현의 무대와 코드가 같은 목록을 쓴다. */
+/** 견본 선택지. React·Angular 구현의 무대와 코드가 같은 목록을 쓴다. */
 export const RADIO_OPTIONS: readonly { value: string; label: string }[] = [
   { value: "private", label: "나만 보기" },
   { value: "team", label: "팀에 공개" },

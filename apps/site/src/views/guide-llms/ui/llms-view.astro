@@ -1,0 +1,81 @@
+---
+import llms from "@haekii-studio/ui/llms.txt?raw";
+import { CodeBlock, DocArticle } from "@/shared/ui";
+
+// 실제 빌드 결과(llms.txt)의 앞부분을 그대로 보여 준다. 머리말과 첫 컴포넌트 하나까지만 자른다.
+const STRUCTURE_SNIPPET = (() => {
+  const lines = llms.trimEnd().split("\n");
+  const compStarts = lines.flatMap((line, index) => (line.startsWith("### .hkui-") ? [index] : []));
+  return lines
+    .slice(0, compStarts[1] ?? lines.length)
+    .join("\n")
+    .trimEnd();
+})();
+
+const PROMPT_SNIPPET = `첨부한 llms.txt와 @haekii-studio/ui-react/api.json 규칙에 맞춰 화면을 만들어 주세요.
+임의 CSS 색 리터럴 대신 Haekii UI 컴포넌트와 --hkui-sys-* 토큰만 사용합니다.`;
+---
+
+<DocArticle eyebrow="시작하기" title="LLM 안내 (llms.txt)">
+  <Fragment slot="lead">
+    <code>@haekii-studio/ui</code>를 빌드하면 AI 코딩 도구가 바로 읽고 화면을 구성할 수 있는 짧은
+    텍스트 안내 문서(<code>llms.txt</code>)와 기계 판독 API(<code>api.json</code>)가 함께
+    생성됩니다. 디자인 시스템 원천에서 자동으로 뽑아 만들므로 문서와 코드가 어긋나지 않습니다.
+  </Fragment>
+
+  <section aria-labelledby="what-it-is">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="what-it-is">원천에서 자동으로 만들어지는 요약 문서</h2>
+    <p>
+      <code>llms.txt</code>는 사람이 따로 옮겨 적지 않고 빌드 과정에서 자동 생성됩니다. 컴포넌트
+      스타일 원천에서 클래스·속성 값 목록을, 테마 파일에서 테마 목록을, 내장 자산 모듈에서 아이콘·빈
+      상태·아바타 요약을 읽어 하나로 묶습니다.
+    </p>
+    <p>
+      프레임워크별 상세 속성은 <code>@haekii-studio/ui-react/api.json</code>과{" "}
+      <code>@haekii-studio/ui-angular/api.json</code>에서 같은 방식으로 자동 추출되며, 이 사이트의
+      컴포넌트 API 표와 동일한 원천을 공유합니다.
+    </p>
+    <CodeBlock code={STRUCTURE_SNIPPET} lang="markdown" />
+  </section>
+
+  <section aria-labelledby="how-to-pass">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="how-to-pass">AI 도구에 건네는 방법</h2>
+    <p>
+      AI 코딩 도구나 에이전트로 화면을 작성할 때{" "}
+      <code>node_modules/@haekii-studio/ui/dist/llms.txt</code>와 사용 중인 프레임워크 패키지의{" "}
+      <code>api.json</code>을 컨텍스트나 프로젝트 규칙에 연결합니다. 모델이 컴포넌트 이름과 속성
+      값을 추측하지 않고 실제 계약에 맞춰 코드를 작성합니다.
+    </p>
+    <CodeBlock code={PROMPT_SNIPPET} lang="plaintext" />
+  </section>
+
+  <section aria-labelledby="what-is-inside">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="what-is-inside">설명서에 담기는 내용</h2>
+    <p>설치 해설 대신 AI가 화면을 조립하는 데 꼭 필요한 사실만 짧은 형식으로 담습니다.</p>
+    <ul class="summary-list">
+      <li>리액트·앵귤러 어댑터와 표준 CSS 스타일·옵트인 테마 불러오기 경로</li>
+      <li>페이지 전체와 특정 구역에 테마·컬러 스킴·배율·입력 방식을 거는 방법</li>
+      <li>각 컴포넌트의 CSS 계약(클래스·속성 값)과 내장 자산(기본 아이콘·빈 상태·아바타) 사용법</li>
+    </ul>
+  </section>
+</DocArticle>
+
+<style>
+  .summary-list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    line-height: 1.7;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+</style>

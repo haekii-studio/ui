@@ -48,7 +48,7 @@ const settle = async (fixture: { detectChanges(): void; whenStable(): Promise<un
 };
 
 describe("HkuiCallout", () => {
-  it("원래 div를 웹 컴포넌트와 같은 마크업으로 만든다", async () => {
+  it("원래 div를 디자인 시스템 마크업으로 만든다", async () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     const box = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>("div")!;

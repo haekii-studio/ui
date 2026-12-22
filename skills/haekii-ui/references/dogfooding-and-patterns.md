@@ -78,7 +78,7 @@
 `@haekii-studio/ui`는 프레임워크·라우터에 묶이지 않는 SPA 전환 및 초기 부트 기본기를 함께 제공합니다.
 
 1. **브라우저 최상단 지연 진행 막대 (`PageProgress`)**:
-   - 콘텐츠 카드 안쪽이 아니라 앱 루트 레이아웃에 `<PageProgress active={isNavigating} />`(Angular `div[hkuiPageProgress]`, WC `<hkui-page-progress>`)를 둡니다.
+   - 콘텐츠 카드 안쪽이 아니라 앱 루트 레이아웃에 `<PageProgress active={isNavigating} />`(Angular `div[hkuiPageProgress]`)를 둡니다.
    - `150ms` 이내 캐시 전환에서는 표시되지 않고, 느린 전환에서만 표시된 뒤 최소 `280ms` 유지 후 스윕 정리됩니다. 초기 부트 스플래시(`#hkui-boot-cover`) 표시 중에는 자동으로 억제됩니다.
 2. **옵트인 본문 범위 View Transitions**:
    - 앱 본문 래퍼에 `data-hkui-transition-content`를 붙이고, 모바일 하단 떠 있는 글래스 바·검색 버튼에는 `data-hkui-transition-pin="bar"` · `"action"`을 붙입니다.

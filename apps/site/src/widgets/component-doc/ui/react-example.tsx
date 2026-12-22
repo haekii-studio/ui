@@ -1,15 +1,14 @@
 import { ToastProvider } from "@haekii-studio/ui-react";
 import { Fragment, useLayoutEffect, useRef } from "react";
 import type { StageDivided, StageItem } from "@/entities/catalog/client";
-import { RENDERERS } from "./react-renderers";
-import type { ExampleIcons } from "./react-stage-parts";
+import { RENDERERS, type ExampleIcons } from "@/entities/catalog/react";
 
 interface Props {
   slug: string;
   sectionId: string;
   items: StageItem[];
   fill?: boolean;
-  /** 견본 사이에 긋는 구분선. 웹 컴포넌트·Angular 무대와 같은 마크업이다. */
+  /** 견본 사이에 긋는 구분선. Angular 무대와 같은 마크업이다. */
   divided?: StageDivided;
   icons: ExampleIcons;
   link: string;

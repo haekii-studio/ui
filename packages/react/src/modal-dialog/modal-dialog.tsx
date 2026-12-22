@@ -33,7 +33,7 @@ function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
 }
 
 /**
- * 모달 다이얼로그. 웹 컴포넌트와 같이 진짜 모달 `<dialog class="hkui-modal-dialog">`를 그린다.
+ * 모달 다이얼로그. 진짜 모달 `<dialog class="hkui-modal-dialog">`를 그린다.
  * 여는 버튼에 command="show-modal" commandfor={id}를 주거나 ref로 showModal()을 부른다.
  * 초점 가두기·뒤 화면 비활성·Esc 닫기는 브라우저 dialog가 맡고, 가림막 누르기 닫기는 공용 폴백으로 모든 브라우저에서 같게 동작한다.
  */

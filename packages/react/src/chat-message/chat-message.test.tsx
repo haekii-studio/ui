@@ -5,7 +5,7 @@ import { render } from "vitest-browser-react";
 import { ChatMessage } from "./chat-message";
 
 describe("ChatMessage", () => {
-  it("웹 컴포넌트와 같은 마크업을 그리고 접근성 규칙 위반이 없다", async () => {
+  it("디자인 시스템 마크업을 그리고 접근성 규칙 위반이 없다", async () => {
     const { container } = await render(
       <main>
         <ChatMessage sender="user" size="s" grouped actions={<button type="button">복사</button>}>

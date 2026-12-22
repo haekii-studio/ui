@@ -30,7 +30,7 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, "color">
 }
 
 /**
- * 카드. 웹 컴포넌트와 같이 `<div class="hkui-card">`을 그리고, 미디어·제목·푸터는 slot 자리에 둔다.
+ * 카드. `<div class="hkui-card">`을 그리고, 미디어·제목·푸터는 slot 자리에 둔다.
  */
 export function Card({
   variant,

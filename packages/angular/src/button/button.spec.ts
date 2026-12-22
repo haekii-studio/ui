@@ -23,7 +23,7 @@ const render = async () => {
 };
 
 describe("HkuiButton", () => {
-  it("웹 컴포넌트와 같은 클래스와 data 속성을 단다", async () => {
+  it("디자인 시스템 클래스와 data 속성을 단다", async () => {
     const button = (await render()).querySelector("button")!;
     expect(button.className).toBe("hkui-button");
     expect(button.dataset["color"]).toBe("danger");

@@ -1,5 +1,5 @@
 // 좁은 화면(모바일)에서 팝오버·목록을 바텀 시트 형태로 전환하는 공용 판별·제스처·속성 도우미.
-// Select·Combobox·DropdownMenu의 웹 컴포넌트·React·Angular 세 구현이 이 모듈 하나를 함께 쓴다.
+// Select·Combobox·DropdownMenu의 React·Angular 구현이 이 모듈 하나를 함께 쓴다.
 
 export type OverlayPresentation = "auto" | "popover" | "sheet";
 export type ResolvedPresentation = "popover" | "sheet";
@@ -52,7 +52,7 @@ export function applySheetPositionerProps<T extends Record<string, unknown>>(
     if (options?.lockScroll) next["data-hkui-sheet-open"] = "";
   }
   if (typeof props.style === "string") {
-    // @zag-js/vanilla(WC·Angular)는 style을 문자열로 넘긴다. Floating UI 좌표·변환을 비워 CSS가 배치하게 한다.
+    // @zag-js/vanilla(Angular)는 style을 문자열로 넘긴다. Floating UI 좌표·변환을 비워 CSS가 배치하게 한다.
     next.style = "";
   } else if (props.style && typeof props.style === "object") {
     // @zag-js/react는 style을 객체로 넘긴다.

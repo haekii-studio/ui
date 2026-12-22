@@ -5,7 +5,7 @@ import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { MATERIAL_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
-/** 세 구현의 예시와 코드가 함께 쓰는 글과 날짜. */
+/** React·Angular 구현의 예시와 코드가 함께 쓰는 글과 날짜. */
 export const DATE_PICKER_TEXT = {
   label: "마감일",
   name: "due",

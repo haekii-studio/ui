@@ -1,5 +1,5 @@
 // 팝오버 · 날짜 선택기 팝업 같은 띄운 면의 열고 닫기·위치 계산. 상태 기계는 @zag-js/popover이고,
-// 여기서는 세 구현이 함께 쓸 기본값만 더한다. 단순 팝오버 컴포넌트(popover)는 브라우저 popover 속성을 쓰고 이 기계를 쓰지 않는다.
+// 여기서는 React·Angular 구현이 함께 쓸 기본값만 더한다. 단순 팝오버 컴포넌트(popover)는 브라우저 popover 속성을 쓰고 이 기계를 쓰지 않는다.
 export {
   anatomy,
   connect,

@@ -76,8 +76,6 @@ const entry = TEMPLATE_ENTRIES[slug];
     {slug === "settings/account" && <SettingsAccountPreview />}
 
     <script>
-      import "@haekii-studio/ui";
-
       const root = document.documentElement;
       const apply = (attr: string, value: string | undefined, fallback: string) => {
         if (!value || value === fallback) delete root.dataset[attr];

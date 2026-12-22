@@ -26,7 +26,7 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
 }
 
 /**
- * 셀렉트. 웹 컴포넌트와 같이 브라우저 기본 선택 상자(`<select class="hkui-select">`)를 그대로 그린다.
+ * 셀렉트. 브라우저 기본 선택 상자(`<select class="hkui-select">`)를 그대로 그린다.
  * 키보드·폼 제출·change 이벤트는 브라우저가, 생김새는 디자인 시스템 CSS가 맡는다. 보기는 `<option>`으로 넣는다.
  * 폭은 담는 칸을 채운다. 폼 필드(Field) 안에 두면 라벨·도움말·오류 문구와 저절로 이어진다.
  */

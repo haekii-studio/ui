@@ -1,5 +1,5 @@
 // SPA 화면 전환 지연 진행 막대 상태 기계, 페인트 안정 대기(whenDrawn), 부트 스플래시 정리.
-// 웹 컴포넌트·React·Angular 세 구현과 바닐라 앱이 이 모듈 하나를 함께 쓴다.
+// React·Angular 구현과 바닐라 앱이 이 모듈 하나를 함께 쓴다.
 
 export type PageProgressPhase = "idle" | "running" | "finishing";
 

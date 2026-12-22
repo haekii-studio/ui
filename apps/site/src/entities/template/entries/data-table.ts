@@ -138,70 +138,6 @@ export const DATA_TABLE_TEMPLATE: TemplateEntry = {
     "divider",
   ],
   code: {
-    wc: `<section class="dt-page">
-  <header class="dt-header">
-    <div>
-      <h1>프로젝트 과제 목록</h1>
-      <hkui-badge color="neutral" size="s">8건</hkui-badge>
-    </div>
-    <hkui-button color="brand" variant="accent" size="s">새 과제</hkui-button>
-  </header>
-
-  <div class="dt-toolbar">
-    <hkui-button variant="outlined" size="s" with-caret popovertarget="task-filters">
-      필터
-    </hkui-button>
-    <hkui-popover id="task-filters" placement="bottom" label="필터 조건">
-      <fieldset>
-        <legend>상태</legend>
-        <label><hkui-checkbox size="s" value="in-progress"></hkui-checkbox> 진행 중</label>
-        <label><hkui-checkbox size="s" value="review"></hkui-checkbox> 검토</label>
-        <label><hkui-checkbox size="s" value="done"></hkui-checkbox> 완료</label>
-      </fieldset>
-    </hkui-popover>
-
-    <div class="dt-toolbar-end">
-      <div class="hkui-text-field-control" data-size="s">
-        <input class="hkui-text-field" type="search" aria-label="과제 검색" placeholder="과제·담당자 검색" />
-      </div>
-      <hkui-select size="s" aria-label="정렬 기준">
-        <select>
-          <option value="id-asc">ID 오름차순</option>
-          <option value="updated-desc">최근 수정순</option>
-          <option value="status">상태순</option>
-        </select>
-      </hkui-select>
-    </div>
-  </div>
-
-  <div class="hkui-table-scroll" tabindex="0" role="region" aria-label="프로젝트 과제 목록 표">
-    <table class="hkui-table" data-size="m" data-sticky-header>
-      <thead>
-        <tr>
-          <th scope="col"><input type="checkbox" class="hkui-checkbox" data-size="s" aria-label="전체 선택" /></th>
-          <th scope="col" aria-sort="ascending"><button type="button" class="hkui-table-sort">ID</button></th>
-          <th scope="col">제목</th>
-          <th scope="col">상태</th>
-          <th scope="col">담당자</th>
-          <th scope="col" data-align="end">수정일</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><input type="checkbox" class="hkui-checkbox" data-size="s" aria-label="TSK-101 선택" /></td>
-          <td>TSK-101</td>
-          <td>온보딩 빈 상태 문구 정리</td>
-          <td><hkui-badge color="brand" size="s">진행 중</hkui-badge></td>
-          <td>
-            <hkui-avatar size="xs" color="brand" aria-hidden="true">서연</hkui-avatar>
-            김서연
-          </td>
-          <td data-align="end">2026-12-18</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>`,
     react: `import {
   Avatar,
   Badge,
@@ -301,7 +237,7 @@ export function ProjectTaskTable() {
     </div>
 
     <div class="dt-toolbar-end">
-      <hkui-text-field size="s" type="search" aria-label="과제 검색" placeholder="과제·담당자 검색"></hkui-text-field>
+      <input hkuiTextField size="s" type="search" aria-label="과제 검색" placeholder="과제·담당자 검색" />
       <select hkuiSelect size="s" aria-label="정렬 기준">
         <option value="id-asc">ID 오름차순</option>
         <option value="updated-desc">최근 수정순</option>

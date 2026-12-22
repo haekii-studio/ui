@@ -33,7 +33,7 @@ import { Button } from "@haekii-studio/ui-react";
 ```
 
 - 글자 옆 장식 아이콘에는 `aria-hidden="true"`를 붙입니다.
-- 아이콘 전용 버튼에는 반드시 버튼에 `aria-label`(웹 컴포넌트는 `label`)을 부여합니다.
+- 아이콘 전용 버튼에는 반드시 버튼에 `aria-label`을 부여합니다.
 
 ### 컴포넌트 자체 기본 아이콘 10종 전역 교체 (`@haekii-studio/ui/core/icons`)
 

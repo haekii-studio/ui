@@ -18,13 +18,13 @@ FSD v2.1을 따르며 Astro 라우터(`src/pages/`)와 화면 슬라이스(`src/
 - **업무를 아는 앱 셸은 `app`**: kit FSD 기준에 따라 메뉴 구성을 아는 사이트 셸은 `app/shell/`에 둡니다.
 - **상위 → 하위 단방향**: `pages` → `app` / `views` → `widgets` → `features` → `entities` → `shared` 방향으로만 참조합니다.
 - **공개 API와 경계**: 하위 레이어는 공개 API(`index.ts` 또는 단위 파일)로만 참조합니다. 같은 레이어 슬라이스 간 참조와 하위 레이어(`widgets` 등)의 `app` 역참조는 금지합니다.
-- **예시 미리보기와 Angular 무대**: 컴포넌트 문서의 예시는 `widgets/component-doc/ui/sandbox-viewer.astro` 카드 하나의 무대에 그립니다. 웹 컴포넌트는 그 스크립트가 문서 DOM에 직접 그리고, React는 `react-sandbox.tsx` `client:only` 아일랜드가 React를 고르거나 무대가 아직 React를 보이는 동안에만 마운트합니다. Angular는 `apps/preview-angular`가 `public/preview/angular/`로 내보낸 앱을 문서마다 `&embedded=1` `iframe` 하나로 Angular를 고르거나 그 탭에 포인터·초점이 올 때 불러오고, 장면만 바꿔 보냅니다. iframe 안은 `shared/ui/stage.css`와 `entities/catalog/lib/stage-bridge.ts`를 씁니다(ADR 0045). 그 밖의 화면은 Zero-JS를 기본으로 둡니다.
+- **예시 미리보기와 Angular 무대**: 컴포넌트 문서의 예시는 `widgets/component-doc/ui/component-doc.astro`의 우측 무대에 그립니다. React는 `react-sandbox.tsx` `client:only` 아일랜드가 공용 렌더러(`entities/catalog/react.ts`)로 그리고, Angular는 `apps/preview-angular`가 `public/preview/angular/`로 내보낸 앱을 문서마다 `&embedded=1` `iframe` 하나로 Angular를 고르거나 그 탭에 포인터·초점이 올 때 불러오고 장면만 바꿔 보냅니다. iframe 안은 `shared/ui/stage.css`와 `entities/catalog/lib/stage-bridge.ts`를 씁니다(ADR 0045 · 0068). 그 밖의 화면은 Zero-JS를 기본으로 둡니다.
 
 ## 2. 스타일과 점진적 교체
 
 - **Tailwind 미사용**: 각 `.astro`의 scoped `<style>`과 디자인 시스템 시스템 토큰(`--hkui-sys-*`)만 씁니다. 테마 설정값(`--hkui-thm-*`)과 팔레트(`--hkui-pal-*`)는 화면에서 직접 쓰지 않습니다(테마 편집기 제외).
 - **바깥 틀(Level 1)**: 셸 `<style>`의 `grid-template-areas`로 짭니다(ADR 0016). Grid 영역 설계도는 Tailwind로 쓰면 임의 값 클래스가 되어 읽기 어렵고, Astro scoped style이 이미 마크업 곁에 스타일을 두며, 레이아웃 작성 방식을 하나로 유지합니다.
-- **디자인 시스템 도그푸딩**: 사이트 UI는 디자인 시스템에 있는 컴포넌트(`.hkui-*` 클래스나 `<hkui-*>` 태그)로 그립니다. 예: 사이드바·드로어 메뉴는 `app/shell/site-nav-list.astro`가 `.hkui-sidebar-navigation` 마크업으로 그리고, 한 페이지에 두 번 놓이므로 묶음 제목 id 앞에 `idPrefix`를 붙입니다.
+- **디자인 시스템 도그푸딩**: 사이트 UI는 디자인 시스템에 있는 컴포넌트(`.hkui-*` 클래스 또는 React 컴포넌트)로 그립니다. 예: 사이드바·드로어 메뉴는 `app/shell/site-nav-list.astro`가 `.hkui-sidebar-navigation` 마크업으로 그리고, 한 페이지에 두 번 놓이므로 묶음 제목 id 앞에 `idPrefix`를 붙입니다.
 - **임시 표준 HTML 교체**: 디자인 시스템에 아직 없는 UI는 표준 HTML로 임시 구현하고 컴포넌트가 생기면 순서대로 교체합니다.
 
 ## 3. 보기 설정 초기화와 저장
@@ -42,12 +42,12 @@ FSD v2.1을 따르며 Astro 라우터(`src/pages/`)와 화면 슬라이스(`src/
 - **스크립트 생애주기**: 페이지 모듈 스크립트(`<script>`)는 사이트를 연 동안 한 번만 돕니다. 페이지마다 할 일은 `astro:page-load`(처음 열 때도 옴)에서 하고, 이미 연결한 요소는 `data-bound`로 건너뜁니다. 문서·창에 건 리스너나 감시는 `AbortController`로 묶어 `astro:before-swap`에서 끊습니다(예: `sandbox-viewer.astro`). 버튼 복사처럼 단순한 조작은 문서에 한 번 건 위임 리스너로 처리합니다. 같은 내용의 인라인 스크립트(`is:inline`)도 다시 돌지 않으므로, 첫 그림 전에 할 일은 `astro:before-swap`에서 새 문서에 미리 적용합니다(예: `impl-choice.astro`).
 - **방문 기록**: `history.pushState`·`replaceState`를 쓸 때는 라우터가 둔 상태(`history.state`)를 이어 받습니다. 지우면 뒤로가기로 그 기록에 돌아왔을 때 라우터가 이동을 처리하지 못합니다. 같은 페이지 안에서만 주소를 바꾸는 기록(전체화면 샌드박스)은 `popstate`를 라우터보다 먼저(capture) 받아 처리합니다.
 - **빠른 목차**: 목차 마크업은 빌드 때 `astro-better-toc`가 채우고, 현재 절 강조는 라이브러리 스크립트 대신 `site-shell.astro`가 페이지마다 제목을 다시 모아 맡습니다. 라이브러리 스크립트는 첫 문서의 제목만 모으기 때문입니다.
-- **첫 진입**: 화면을 가리지 않습니다. 웹 컴포넌트 등록 스크립트는 빌드 뒤 `integrations/render-blocking-web-components.mjs`가 `<head>`로 옮겨 `blocking="render"`를 붙여, 등록이 끝난 뒤 첫 화면을 그립니다. 개발 서버에는 적용되지 않으므로 첫 진입 모습은 빌드한 사이트(`astro preview`)에서 확인합니다.
+- **첫 진입**: 화면을 가리지 않고, 별도 커스텀 요소 등록 스크립트 없이 정적 HTML과 CSS만으로 바로 첫 화면을 그립니다(ADR 0068). 보기 설정(`data-hkui-*`)은 `base-layout.astro`의 `<head>` 인라인 스크립트가 첫 그림 전에 적용합니다.
 
 ## 5. 컴포넌트 문서와 예시
 
-- 개요(`/components/overview/`)는 `ComponentMenu`(1단 컴포넌트 목록 사이드바)와 `entities/catalog/ui/preview-card.astro`(디자인 시스템 카드 벤토 격자)로 그립니다. 그림 자리 예시는 `entities/catalog/lib/preview.ts`가 첫 프리셋의 웹 컴포넌트 코드로 만들고, 마크업만으로 모습이 안 나오는 컴포넌트는 거기에 따로 적습니다.
-- 컴포넌트 페이지(`/components/<slug>/`)는 `SiteShell`의 `nav={false} flush` 위에 `widgets/component-doc/ui/component-doc.astro`가 1단 컴포넌트 목록(`ComponentMenu`, 검색·스크롤 `transition:persist`) + 2단 보조 패널(`가이드 · 옵션 · 코드 · API`) + 우측 실시간 플레이그라운드 무대를 구성합니다. 우측 무대는 `buildExamples` 장면 비교와 `옵션` 실시간 속성 조작을 웹 컴포넌트·React(`ReactSandbox`)·Angular(`&embedded=1` `iframe`) 세 구현에 동시 반영하며, 데스크톱·모바일 폭 전환, 예시 반전, 전체화면을 지원합니다. `ApiTable`은 좁은 보조 패널 폭에서는 가로 스크롤 없는 스택 카드로 접히고, 패널을 넓히면 4열 표로 펼쳐집니다. 예전 `/components/<slug>/sandbox/` 주소는 컴포넌트 페이지로 이동시키는 최소 리다이렉트 페이지가 받습니다.
+- 개요(`/components/overview/`)는 `ComponentMenu`(1단 컴포넌트 목록 사이드바)와 `entities/catalog/ui/preview-card.astro`(디자인 시스템 카드 벤토 격자)로 그립니다. 그림 자리 예시는 `entities/catalog/lib/preview.ts`가 공용 React 렌더러(`entities/catalog/react.ts`)의 정적 마크업(`renderToStaticMarkup`)으로 만들고, 마크업만으로 모습이 안 나오는 컴포넌트는 거기에 따로 적습니다.
+- 컴포넌트 페이지(`/components/<slug>/`)는 `SiteShell`의 `nav={false} flush` 위에 `widgets/component-doc/ui/component-doc.astro`가 1단 컴포넌트 목록(`ComponentMenu`, 검색·스크롤 `transition:persist`) + 2단 보조 패널(`가이드 · 옵션 · 코드 · API`) + 우측 실시간 플레이그라운드 무대를 구성합니다. 우측 무대는 `buildExamples` 장면 비교와 `옵션` 실시간 속성 조작을 React(`ReactSandbox`)·Angular(`&embedded=1` `iframe`) 두 구현에 동시 반영하며, 데스크톱·모바일 폭 전환, 예시 반전, 전체화면을 지원합니다. `ApiTable`은 좁은 보조 패널 폭에서는 가로 스크롤 없는 스택 카드로 접히고, 패널을 넓히면 4열 표로 펼쳐집니다. 예전 `/components/<slug>/sandbox/` 주소는 컴포넌트 페이지로 이동시키는 최소 리다이렉트 페이지가 받습니다.
 - 커스터마이징(`/customize/`)은 ADR 0039의 바텀 시트 규칙을 유지합니다. 좁은 화면에서는 미리보기를 먼저 보이고, 테마 목록(모달)과 편집기(비모달)를 하단 고정 도크 버튼으로 여는 바텀 시트에 담습니다.
 
 ## 6. 문서 다이어그램 (한손 스케치 통일)

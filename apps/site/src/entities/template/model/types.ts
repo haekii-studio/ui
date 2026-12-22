@@ -35,7 +35,6 @@ interface TemplateVisualRule {
 }
 
 interface TemplateCode {
-  readonly wc: string;
   readonly react: string;
   readonly angular: string;
 }

@@ -13,7 +13,6 @@ function block(item: PageProgressValues, impl: Impl) {
   }
   parts.push('label="페이지를 불러오는 중"');
   const attrs = parts.join(" ");
-  if (impl === "wc") return `<hkui-page-progress ${attrs}></hkui-page-progress>`;
   if (impl === "react") return `<PageProgress ${attrs} />`;
   return `<div hkuiPageProgress ${attrs}></div>`;
 }

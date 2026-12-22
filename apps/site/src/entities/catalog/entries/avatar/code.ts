@@ -24,7 +24,6 @@ function avatar(item: AvatarValues, impl: Impl, spread: string | null, name: str
     if (axis === spread || item[axis] !== defaultOf(axis)) parts.push(`${axis}="${item[axis]}"`);
   }
   const attrs = parts.join(" ");
-  if (impl === "wc") return `<hkui-avatar ${attrs}></hkui-avatar>`;
   if (impl === "react") return `<Avatar ${attrs} />`;
   return `<span hkuiAvatar ${attrs}></span>`;
 }
@@ -35,8 +34,6 @@ function block(item: AvatarValues, impl: Impl, spread: string | null) {
     (name) => `  ${avatar({ ...item, photo: false }, impl, spread, name)}`,
   );
   const label = `label="${AVATAR_GROUP_LABEL}"`;
-  if (impl === "wc")
-    return [`<hkui-avatar-group ${label}>`, ...members, `</hkui-avatar-group>`].join("\n");
   if (impl === "react") return [`<AvatarGroup ${label}>`, ...members, `</AvatarGroup>`].join("\n");
   return [`<div hkuiAvatarGroup ${label}>`, ...members, `</div>`].join("\n");
 }

@@ -37,7 +37,7 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "t
 
 /**
  * 빈 상태. 보여 줄 내용이 없을 때 그 자리에 이유와 다음 행동을 안내한다.
- * 웹 컴포넌트와 같이 `<div class="hkui-empty-state">`를 그리고 그림 자리(slot="illustration") · 제목 · 설명 ·
+ * `<div class="hkui-empty-state">`를 그리고 그림 자리(slot="illustration") · 제목 · 설명 ·
  * children · 동작 묶음(slot="actions")을 그 순서로 둔다.
  */
 export function EmptyState({

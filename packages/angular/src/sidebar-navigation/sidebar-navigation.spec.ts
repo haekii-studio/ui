@@ -69,7 +69,7 @@ const render = async () => {
 };
 
 describe("HkuiSidebarNavigation", () => {
-  it("원래 nav를 웹 컴포넌트와 같은 마크업으로 만든다", async () => {
+  it("원래 nav를 디자인 시스템 마크업으로 만든다", async () => {
     const element = (await render()).nativeElement as HTMLElement;
     const [nav, other] = element.querySelectorAll<HTMLElement>("nav[hkuiSidebarNavigation]");
     expect(nav.className).toBe("hkui-sidebar-navigation");

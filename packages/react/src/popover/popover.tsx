@@ -28,7 +28,7 @@ function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
 }
 
 /**
- * 팝오버. 웹 컴포넌트와 같이 브라우저 popover 면(`<div class="hkui-popover" popover>`)을 그린다.
+ * 팝오버. 브라우저 popover 면(`<div class="hkui-popover" popover>`)을 그린다.
  * 여는 버튼에 popoverTarget={id}를 주면 열고 닫기·바깥 누르기·Esc 닫기를 브라우저가 맡고,
  * 열려 있는 동안 바깥이 스크롤되면 자동으로 닫힌다.
  */

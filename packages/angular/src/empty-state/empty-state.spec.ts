@@ -37,7 +37,7 @@ class Host {
 }
 
 describe("HkuiEmptyState", () => {
-  it("원래 div를 웹 컴포넌트와 같은 마크업으로 만들고 접근성 규칙 위반이 없다", async () => {
+  it("원래 div를 디자인 시스템 마크업으로 만들고 접근성 규칙 위반이 없다", async () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;

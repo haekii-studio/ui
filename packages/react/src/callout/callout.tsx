@@ -33,7 +33,7 @@ export interface CalloutProps extends Omit<HTMLAttributes<HTMLDivElement>, "colo
 }
 
 /**
- * 콜아웃. 본문 속에 두는 참고·주의 상자다. 웹 컴포넌트와 같이 `<div class="hkui-callout">`을 그리고
+ * 콜아웃. 본문 속에 두는 참고·주의 상자다. `<div class="hkui-callout">`을 그리고
  * 아이콘은 slot="icon" 자리에, 제목·문단·목록은 그 옆 한 열에 둔다.
  * 아이콘을 주지 않으면 색에 맞는 기본 아이콘을 그린다. neutral에는 기본 아이콘이 없다.
  */

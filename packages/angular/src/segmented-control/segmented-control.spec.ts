@@ -23,7 +23,7 @@ class Host {
 }
 
 describe("HkuiSegmentedControl", () => {
-  it("웹 컴포넌트와 같이 라디오 묶음을 그리고, 고르면 값이 바뀐다", async () => {
+  it("라디오 묶음을 그리고, 고르면 값이 바뀐다", async () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;

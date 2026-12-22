@@ -4,6 +4,7 @@ export { buildExamples } from "./model/examples";
 export { defaultValues, type Control } from "./model/sandbox";
 export { default as ApiTable } from "./ui/api-table.astro";
 export { default as PreviewCard } from "./ui/preview-card.astro";
+export { EXAMPLE_ICONS } from "./lib/example-icons";
 export { previewSpan, tileHtml, variantTable } from "./lib/preview";
 export { BUTTON_GUIDE } from "./entries/button/guide";
 export { CHECKBOX_GUIDE } from "./entries/checkbox/guide";
@@ -42,11 +43,5 @@ export { CHAT_THREAD_GUIDE } from "./entries/chat-thread/guide";
 export { CHAT_MESSAGE_GUIDE } from "./entries/chat-message/guide";
 export { CHAT_COMPOSER_GUIDE } from "./entries/chat-composer/guide";
 export { WORK_LOG_GUIDE } from "./entries/work-log/guide";
-export { BUTTON_ICONS, BUTTON_LINK } from "./entries/button/sandbox";
-export {
-  SIDEBAR_NAVIGATION_ICONS,
-  type SidebarNavigationIcon,
-} from "./entries/sidebar-navigation/sandbox";
-export { TABS_ICONS, type TabsIcon } from "./entries/tabs/sandbox";
-export { EMPTY_STATE_ICONS, type EmptyStateIcon } from "./entries/empty-state/sandbox";
+export { BUTTON_LINK } from "./entries/button/sandbox";
 export { SANDBOXES } from "./client";

@@ -1,25 +1,25 @@
 ---
 // 컴포넌트 2단 사이드바 + 우측 플레이그라운드 워크벤치.
 // 1단: 컴포넌트 목록(검색·분류·스크롤 유지), 2단: 가이드·실시간 옵션·코드·API 보조 패널,
-// 우측: 구현 전환·뷰포트 전환·장면 비교·실시간 미리보기 무대(웹 컴포넌트·React·Angular).
+// 우측: 구현 전환·뷰포트 전환·장면 비교·실시간 미리보기 무대(React·Angular).
 import {
   ApiTable,
   buildExamples,
   BUTTON_LINK,
   defaultValues,
+  EXAMPLE_ICONS,
   SANDBOXES,
   type ComponentGuide,
   type Control,
   type Impl,
 } from "@/entities/catalog";
 import { CodeBlock, Icon } from "@/shared/ui";
-import { EXAMPLE_ICONS } from "../lib/example-icons";
 import { IMPL_LABELS } from "../lib/impl-labels";
 import ComponentMenu from "./component-menu.astro";
 import { ReactSandbox } from "./react-sandbox";
 
 interface ImplInfo {
-  /** 웹 컴포넌트는 태그, React는 컴포넌트, Angular는 디렉티브 클래스 이름. api.json에서 찾는 열쇠다. */
+  /** React는 컴포넌트 이름, Angular는 디렉티브·컴포넌트 클래스 이름. api.json에서 찾는 열쇠다. */
   name: string;
 }
 
@@ -41,7 +41,6 @@ const shortName = guide.name.replace(/\([^)]*\)$/, "").trim();
 const englishName = guide.name.match(/\(([^)]+)\)$/)?.[1] ?? "";
 
 const IMPLS = [
-  { value: "wc", label: IMPL_LABELS.wc, short: "WC", lang: "html" as const },
   { value: "react", label: IMPL_LABELS.react, short: "React", lang: "tsx" as const },
   { value: "angular", label: IMPL_LABELS.angular, short: "Angular", lang: "html" as const },
 ] as const;
@@ -110,8 +109,6 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
   data-scenes={JSON.stringify(scenes)}
   data-initial-values={JSON.stringify(initialValues)}
   data-stage-fill={first.fill ? "true" : "false"}
-  data-icons={JSON.stringify(EXAMPLE_ICONS)}
-  data-link={BUTTON_LINK}
 >
   <div class="cp-workspace">
     <!-- 1단: 컴포넌트 목록 사이드바 (transition:persist 공유) -->
@@ -418,7 +415,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
         >
           <div class="pane-meta-bar">
             <span class="pane-impl-badge" data-cp-impl-label>
-              {IMPL_LABELS.wc}
+              {IMPL_LABELS.react}
             </span>
             <span class="pane-context" data-cp-code-context>
               {first.title}
@@ -441,7 +438,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
             <div class="live-code-block">
               <div class="live-code-head">
                 <span class="live-code-lang" data-cp-custom-lang>
-                  HTML
+                  TSX
                 </span>
                 <button
                   type="button"
@@ -471,7 +468,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
         >
           <div class="pane-meta-bar">
             <span class="pane-impl-badge" data-cp-impl-label>
-              {IMPL_LABELS.wc}
+              {IMPL_LABELS.react}
             </span>
             <span class="pane-context">속성 · 이벤트</span>
           </div>
@@ -549,7 +546,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
                 class="seg-btn"
                 data-cp-impl-btn={impl.value}
                 aria-label={impl.label}
-                aria-pressed={impl.value === "wc" ? "true" : "false"}
+                aria-pressed={impl.value === "react" ? "true" : "false"}
               >
                 <span class="impl-full" aria-hidden="true">
                   {impl.label}
@@ -594,65 +591,62 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
         </div>
 
         <div class="cp-bar-end cp-stage-only">
-          <hkui-tooltip content="예시만 반대 컬러 스킴으로 보기">
-            <button
-              type="button"
-              class="hkui-button cp-icon-btn"
-              data-variant="plain"
-              data-size="s"
-              data-icon-only
-              aria-label="예시만 반대 컬러 스킴으로 보기"
-              aria-pressed="false"
-              data-sandbox-invert
+          <button
+            type="button"
+            class="hkui-button cp-icon-btn"
+            data-variant="plain"
+            data-size="s"
+            data-icon-only
+            aria-label="예시만 반대 컬러 스킴으로 보기"
+            title="예시만 반대 컬러 스킴으로 보기"
+            aria-pressed="false"
+            data-sandbox-invert
+          >
+            <svg
+              aria-hidden="true"
+              width="1em"
+              height="1em"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
             >
-              <svg
-                aria-hidden="true"
-                width="1em"
-                height="1em"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <circle cx="12" cy="12" r="9"></circle>
-                <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path>
-              </svg>
-            </button>
-          </hkui-tooltip>
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path>
+            </svg>
+          </button>
 
-          <hkui-tooltip content="기본 상태로 초기화">
-            <button
-              type="button"
-              class="hkui-button cp-icon-btn"
-              data-variant="plain"
-              data-size="s"
-              data-icon-only
-              aria-label="기본 상태로 초기화"
-              data-cp-reset
-            >
-              <Icon name="refresh" />
-            </button>
-          </hkui-tooltip>
+          <button
+            type="button"
+            class="hkui-button cp-icon-btn"
+            data-variant="plain"
+            data-size="s"
+            data-icon-only
+            aria-label="기본 상태로 초기화"
+            title="기본 상태로 초기화"
+            data-cp-reset
+          >
+            <Icon name="refresh" />
+          </button>
 
-          <hkui-tooltip content="전체화면으로 확대" data-sandbox-fullscreen-tip>
-            <button
-              type="button"
-              class="hkui-button cp-icon-btn cp-fs-btn"
-              data-variant="plain"
-              data-size="s"
-              data-icon-only
-              aria-label="전체화면으로 확대"
-              aria-pressed="false"
-              data-sandbox-fullscreen
-            >
-              <span class="fs-icon" data-when="closed">
-                <Icon name="maximize" />
-              </span>
-              <span class="fs-icon" data-when="open">
-                <Icon name="minimize" />
-              </span>
-            </button>
-          </hkui-tooltip>
+          <button
+            type="button"
+            class="hkui-button cp-icon-btn cp-fs-btn"
+            data-variant="plain"
+            data-size="s"
+            data-icon-only
+            aria-label="전체화면으로 확대"
+            title="전체화면으로 확대"
+            aria-pressed="false"
+            data-sandbox-fullscreen
+          >
+            <span class="fs-icon" data-when="closed">
+              <Icon name="maximize" />
+            </span>
+            <span class="fs-icon" data-when="open">
+              <Icon name="minimize" />
+            </span>
+          </button>
         </div>
       </div>
 
@@ -716,22 +710,13 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
           <div
             class="sandbox-stage"
             data-example-stage
-            data-stage-impl="wc"
+            data-stage-impl="react"
             data-hkui-theme=""
             data-material-stage={first.materialBackdrop ? "" : undefined}
             data-align={first.align}
             style={first.minHeight ? `--stage-min: ${first.minHeight}` : undefined}
           >
-            <div class="stage-panel" data-stage-panel="wc">
-              <div
-                class="example-items"
-                data-sandbox-wc
-                data-fill={first.fill ? "" : undefined}
-                data-single={first.items.length === 1 ? "" : undefined}
-                data-divided={first.divided}
-              />
-            </div>
-            <div class="stage-panel example-react" data-stage-panel="react" inert>
+            <div class="stage-panel example-react" data-stage-panel="react">
               <ReactSandbox
                 client:only="react"
                 slug={slug}
@@ -748,7 +733,12 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
               />
             </div>
             <div class="stage-loading" data-stage-loading hidden>
-              <hkui-spinner size="s" label="미리보기 불러오는 중"></hkui-spinner>
+              <span
+                class="hkui-spinner"
+                data-size="s"
+                role="status"
+                aria-label="미리보기 불러오는 중"
+              ></span>
             </div>
           </div>
         </div>
@@ -772,12 +762,12 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
       if (!root.dataset.siteImpl) {
         try {
           const saved = localStorage.getItem("hkui-site-impl");
-          if (saved === "react" || saved === "angular") root.dataset.siteImpl = saved;
+          if (saved === "angular") root.dataset.siteImpl = saved;
         } catch {
           // ignore
         }
       }
-      const impl = root.dataset.siteImpl ?? "wc";
+      const impl = root.dataset.siteImpl === "angular" ? "angular" : "react";
       const pg = document.currentScript?.closest("[data-cp-playground]");
       if (pg) {
         for (const btn of pg.querySelectorAll("[data-cp-impl-btn]")) {
@@ -798,7 +788,6 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     type Values,
   } from "@/entities/catalog/client";
   import { IMPL_LABELS } from "../lib/impl-labels";
-  import { RENDERERS } from "../lib/wc-renderers";
 
   interface Scene {
     id: string;
@@ -811,17 +800,16 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
   }
 
   type InspectorTab = "guide" | "options" | "code" | "api";
-  type ToasterElement = HTMLElement & { show(options: unknown): string };
 
   const IMPL_KEY = "hkui-site-impl";
   const INSPECTOR_W_KEY = "hkui-cp-inspector-w";
   const INSPECTOR_OPEN_KEY = "hkui-cp-inspector-open";
   const TAB_KEY = "hkui-cp-tab";
   const INSPECTOR_LIMITS = { defaultPx: 400, min: 300, max: 600 } as const;
-  const LANG_LABELS: Record<Impl, string> = { wc: "HTML", react: "TSX", angular: "Angular" };
+  const LANG_LABELS: Record<Impl, string> = { react: "TSX", angular: "Angular" };
 
   const docRoot = document.documentElement;
-  const currentImpl = () => (docRoot.dataset.siteImpl ?? "wc") as Impl;
+  const currentImpl = (): Impl => (docRoot.dataset.siteImpl === "angular" ? "angular" : "react");
   const isRootDark = () =>
     docRoot.dataset.hkuiColorScheme === "dark" ||
     (!docRoot.dataset.hkuiColorScheme && matchMedia("(prefers-color-scheme: dark)").matches);
@@ -833,11 +821,6 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     const scenes = JSON.parse(pg.dataset.scenes ?? "[]") as Scene[];
     const initialValues = JSON.parse(pg.dataset.initialValues ?? "{}") as Values;
     const stageFill = pg.dataset.stageFill === "true";
-    const icons = JSON.parse(pg.dataset.icons ?? "{}") as Record<
-      string,
-      { viewBox: string; body: string }
-    >;
-    const link = pg.dataset.link ?? "#";
     const sandboxEntry = SANDBOXES[slug as keyof typeof SANDBOXES];
 
     const overlayMq = matchMedia("(max-width: 63.99rem)");
@@ -864,12 +847,10 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
 
     const note = pg.querySelector<HTMLElement>("[data-sandbox-note]");
     const stage = pg.querySelector<HTMLElement>("[data-example-stage]");
-    const wcHost = pg.querySelector<HTMLElement>("[data-sandbox-wc]");
     const frame = pg.querySelector<HTMLIFrameElement>("[data-sandbox-frame]");
     const invertButton = pg.querySelector<HTMLButtonElement>("[data-sandbox-invert]");
     const resetButton = pg.querySelector<HTMLButtonElement>("[data-cp-reset]");
     const fullscreenButton = pg.querySelector<HTMLButtonElement>("[data-sandbox-fullscreen]");
-    const fullscreenTip = pg.querySelector<HTMLElement>("[data-sandbox-fullscreen-tip]");
     const codePresets = pg.querySelector<HTMLElement>("[data-cp-code-presets]");
     const codePanels = [...pg.querySelectorAll<HTMLElement>("[data-scene-code]")];
     const customCodeWrap = pg.querySelector<HTMLElement>("[data-cp-custom-code]");
@@ -894,11 +875,10 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     let inverted = false;
     let frameReady = false;
     let frameRenderedScene: string | null = null;
-    let stageImpl: Impl = "wc";
+    let stageImpl: Impl = "react";
     let pendingImpl: Impl | null = null;
     let loadingTimer: number | undefined;
     let fallbackTimer: number | undefined;
-    let sharedToaster: ToasterElement | null = null;
 
     const activeSceneId = () => (mode === "custom" ? "custom" : scene.id);
     const activeItems = (): StageItem[] =>
@@ -911,13 +891,6 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
           customValues.material !== "" &&
           customValues.material !== "solid"
         : Boolean(scene.materialBackdrop);
-
-    const icon = (role: string) => {
-      const data = icons[role];
-      return data
-        ? `<svg aria-hidden="true" width="1em" height="1em" viewBox="${data.viewBox}">${data.body}</svg>`
-        : "";
-    };
 
     const invertedScheme = () => (inverted ? (isRootDark() ? "light" : "dark") : undefined);
 
@@ -985,71 +958,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
 
     const syncScheme = () => {
       setScheme(stage);
-      if (sharedToaster) setScheme(sharedToaster);
       syncFrame();
-    };
-
-    const getToaster = () => {
-      if (!sharedToaster) {
-        sharedToaster = document.createElement("hkui-toaster") as ToasterElement;
-        document.body.append(sharedToaster);
-        setScheme(sharedToaster);
-      }
-      return sharedToaster;
-    };
-
-    const divider = (divided: StageDivided) => {
-      if (divided === "horizontal") {
-        const line = document.createElement("hr");
-        line.className = "hkui-divider";
-        return line;
-      }
-      const line = document.createElement("div");
-      line.className = "hkui-divider";
-      line.setAttribute("role", "separator");
-      line.setAttribute("aria-orientation", "vertical");
-      line.dataset.orientation = "vertical";
-      return line;
-    };
-
-    const renderWc = () => {
-      const render = RENDERERS[slug];
-      if (!wcHost || !render) return;
-      const items = activeItems();
-      const divided = activeDivided();
-      const fill = activeFill();
-      const id = activeSceneId();
-      wcHost.toggleAttribute("data-fill", fill);
-      wcHost.toggleAttribute("data-single", items.length === 1);
-      if (divided) wcHost.dataset.divided = divided;
-      else delete wcHost.dataset.divided;
-      wcHost.replaceChildren(
-        ...items.flatMap((item, index) => {
-          const cell = document.createElement("div");
-          cell.className = "example-item";
-          if (item.values.fullWidth) cell.setAttribute("data-full", "");
-          cell.append(
-            render(item.values, {
-              prefix: `wc-${id}-${index}`,
-              icon,
-              link,
-              toaster: slug === "toast" ? getToaster : undefined,
-            }),
-          );
-          if (item.caption) {
-            const caption = document.createElement("small");
-            caption.className = "example-caption";
-            caption.append(item.caption.text);
-            if (item.caption.code) {
-              const codeEl = document.createElement("code");
-              codeEl.textContent = item.caption.code;
-              caption.append("(", codeEl, ")");
-            }
-            cell.append(caption);
-          }
-          return divided && index > 0 ? [divider(divided), cell] : [cell];
-        }),
-      );
     };
 
     const postFrameScene = () => {
@@ -1130,7 +1039,6 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
 
     const broadcastStage = () => {
       syncSceneUi();
-      renderWc();
       postFrameScene();
       document.dispatchEvent(
         new CustomEvent("hkui:sandbox-scene", {
@@ -1171,7 +1079,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
       broadcastStage();
     };
 
-    // ---------- 구현 전환 (웹 컴포넌트 · React · Angular) ----------
+    // ---------- 구현 전환 (React · Angular) ----------
     const loadFrame = () => {
       if (frame && !frame.getAttribute("src")) frame.src = frame.dataset.src ?? "";
     };
@@ -1212,10 +1120,6 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
         clearPending();
         return;
       }
-      if (impl === "wc") {
-        showStage("wc");
-        return;
-      }
       const targetScene = activeSceneId();
       if (impl === "react") {
         if (pg.dataset.reactScene === targetScene) showStage("react");
@@ -1237,10 +1141,10 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     };
 
     const chooseImpl = (impl: Impl) => {
-      if (impl === "wc") delete docRoot.dataset.siteImpl;
+      if (impl === "react") delete docRoot.dataset.siteImpl;
       else docRoot.dataset.siteImpl = impl;
       try {
-        if (impl === "wc") localStorage.removeItem(IMPL_KEY);
+        if (impl === "react") localStorage.removeItem(IMPL_KEY);
         else localStorage.setItem(IMPL_KEY, impl);
       } catch {
         // ignore
@@ -1575,8 +1479,6 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
       rootObserver.disconnect();
       stageObserver.disconnect();
       clearPending();
-      sharedToaster?.remove();
-      sharedToaster = null;
     });
 
     // React · Angular 준비 메시지 수신
@@ -1724,7 +1626,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
         const label = open ? "전체화면 닫기" : "전체화면으로 확대";
         fullscreenButton.setAttribute("aria-pressed", String(open));
         fullscreenButton.setAttribute("aria-label", label);
-        fullscreenTip?.setAttribute("content", label);
+        fullscreenButton.title = label;
       }
       syncFrameHeight();
     };
@@ -1802,7 +1704,6 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
 
     if (isFullscreenInUrl()) setFullscreen(true);
 
-    renderWc();
     requestImpl(currentImpl());
   };
 
@@ -2856,7 +2757,6 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
       visibility 170ms ease-out;
   }
 
-  .sandbox-stage[data-stage-impl="wc"] > [data-stage-panel="wc"],
   .sandbox-stage[data-stage-impl="react"] > [data-stage-panel="react"],
   .sandbox-stage[data-stage-impl="angular"] > [data-stage-panel="angular"] {
     position: relative;
@@ -3147,7 +3047,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
   }
 
   /* 고른 구현의 코드·API만 보인다. */
-  :global(:root:not([data-site-impl])) [data-impl-panel]:not([data-impl-panel="wc"]),
+  :global(:root:not([data-site-impl])) [data-impl-panel]:not([data-impl-panel="react"]),
   :global(:root[data-site-impl="react"]) [data-impl-panel]:not([data-impl-panel="react"]),
   :global(:root[data-site-impl="angular"]) [data-impl-panel]:not([data-impl-panel="angular"]) {
     display: none;

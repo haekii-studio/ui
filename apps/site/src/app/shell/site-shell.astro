@@ -162,18 +162,17 @@ const sectionNav = section?.nav ?? [];
 
     <!-- 맨 위로. 어느 페이지든 어느 정도 내려가면 오른쪽 아래에 뜬다. 보이고 숨기는 일은 아래 스크립트가 맡는다. -->
     <div class="scroll-top" data-scroll-top>
-      <hkui-tooltip content="맨 위로">
-        <button
-          type="button"
-          class="hkui-button scroll-top-fab"
-          data-variant="outlined"
-          data-icon-only
-          aria-label="맨 위로"
-          data-scroll-top-fab
-        >
-          <Icon name="rocket" />
-        </button>
-      </hkui-tooltip>
+      <button
+        type="button"
+        class="hkui-button scroll-top-fab"
+        data-variant="outlined"
+        data-icon-only
+        aria-label="맨 위로"
+        title="맨 위로"
+        data-scroll-top-fab
+      >
+        <Icon name="rocket" />
+      </button>
     </div>
   </div>
 </BaseLayout>

@@ -8,11 +8,6 @@ function block(item: SwitchValues, impl: Impl, spread: string | null) {
   const native: string[] = [];
   if (item.checked) native.push(impl === "react" ? "defaultChecked" : "checked");
   if (item.disabled) native.push("disabled");
-  if (impl === "wc") {
-    const host = look.length > 0 ? ` ${look.join(" ")}` : "";
-    const input = ['type="checkbox"', 'name="alerts"', ...native].join(" ");
-    return `<label>\n  <hkui-switch${host}><input ${input} /></hkui-switch>\n  ${item.text}\n</label>`;
-  }
   if (impl === "react")
     return `<label>\n  <Switch ${['name="alerts"', ...look, ...native].join(" ")} />\n  ${item.text}\n</label>`;
   return `<label>\n  <input type="checkbox" hkuiSwitch ${['name="alerts"', ...look, ...native].join(" ")} />\n  ${item.text}\n</label>`;

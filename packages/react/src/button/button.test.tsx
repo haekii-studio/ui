@@ -18,7 +18,7 @@ describe("Button", () => {
     expect(container.querySelector<HTMLElement>("a")!.dataset.material).toBe("glass");
   });
 
-  it("웹 컴포넌트와 같은 클래스와 data 속성을 단다", async () => {
+  it("디자인 시스템 클래스와 data 속성을 단다", async () => {
     const { container } = await render(
       <Button color="danger" variant="filled" size="s">
         삭제

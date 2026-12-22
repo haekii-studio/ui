@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Impl, StageDivided, StageItem } from "@/entities/catalog/client";
+import type { ExampleIcons } from "@/entities/catalog/react";
 import { ReactExample } from "./react-example";
-import type { ExampleIcons } from "./react-stage-parts";
 
 interface Scene {
   id: string;
@@ -26,11 +26,14 @@ interface Props {
 /** 무대가 다른 구현으로 넘어간 뒤 React 무대를 남겨 두는 시간. 겹침 전환(170ms)이 끝날 만큼 둔다. */
 const FADE_OUT_MS = 200;
 
-const readSiteImpl = () => (document.documentElement.dataset.siteImpl ?? "wc") as Impl;
+const readSiteImpl = (): Impl =>
+  document.documentElement.dataset.siteImpl === "angular" ? "angular" : "react";
 const findCard = (slug: string) => document.querySelector<HTMLElement>(`[data-sandbox="${slug}"]`);
-const readStageImpl = (slug: string) =>
-  (findCard(slug)?.querySelector<HTMLElement>("[data-example-stage]")?.dataset.stageImpl ??
-    "wc") as Impl;
+const readStageImpl = (slug: string): Impl =>
+  findCard(slug)?.querySelector<HTMLElement>("[data-example-stage]")?.dataset.stageImpl ===
+  "angular"
+    ? "angular"
+    : "react";
 
 /**
  * 컴포넌트 플레이그라운드의 React 무대.

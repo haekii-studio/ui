@@ -75,7 +75,7 @@ export interface FieldProps extends Omit<HTMLAttributes<HTMLDivElement>, "childr
 }
 
 /**
- * 폼 필드. 웹 컴포넌트와 같이 `<div class="hkui-field">` 안에 라벨·입력 칸·도움말·오류 문구를 그린다.
+ * 폼 필드. `<div class="hkui-field">` 안에 라벨·입력 칸·도움말·오류 문구를 그린다.
  * 안에 둔 TextField·Textarea·Select는 따로 적지 않아도 라벨의 for, aria-describedby, aria-invalid, required, disabled가 이어진다.
  * 다른 입력 칸을 넣을 때는 htmlFor·descriptionId·errorId로 정한 id를 그 칸에 직접 준다.
  */

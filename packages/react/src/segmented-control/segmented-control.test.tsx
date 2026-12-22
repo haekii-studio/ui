@@ -12,7 +12,7 @@ const OPTIONS = [
 ];
 
 describe("SegmentedControl", () => {
-  it("웹 컴포넌트와 같이 라디오 묶음을 그리고 첫 선택지를 고른다", async () => {
+  it("라디오 묶음을 그리고 첫 선택지를 고른다", async () => {
     const { container } = await render(
       <SegmentedControl options={OPTIONS} label="보기" size="s" />,
     );

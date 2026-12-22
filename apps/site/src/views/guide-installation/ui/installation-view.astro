@@ -5,13 +5,11 @@ import uiPackage from "@haekii-studio/ui/package.json";
 import { THEMES } from "@/shared/lib/design-tokens";
 import { CodeBlock, DocArticle } from "@/shared/ui";
 
-// 패키지 이름과 CDN 주소의 버전은 패키지 설정에서 읽는다. 배포할 때마다 문서를 고치지 않게 하려는 것이다.
+// 패키지 이름은 패키지 설정에서 읽는다.
 const UI = uiPackage.name;
-const CDN_ROOT = `https://cdn.jsdelivr.net/npm/${UI}@${uiPackage.version}/dist`;
 // 기본 번들 밖의 테마 하나를 예로 든다. 테마 목록은 테마 파일(themes/*.css)이 원천이다.
 const OPTIONAL_THEME = THEMES.find((theme) => theme.value !== "modern")?.value ?? "modern";
 
-const CDN_SNIPPET = `<link rel="stylesheet" href="${CDN_ROOT}/hkui.css" />`;
 const NPM_INSTALL = `pnpm add ${UI}`;
 const CSS_IMPORT = `@import "${UI}/styles.css";`;
 const TAILWIND_SNIPPET = `@import "tailwindcss";
@@ -24,14 +22,12 @@ const SCHEME_SNIPPET = `<!-- 페이지 전체는 다크 컬러 스킴 -->
   </body>
 </html>`;
 const THEME_IMPORT = `/* 리액트·앵귤러 패키지에서도 같은 경로로 불러올 수 있습니다 */
-@import "@haekii-studio/ui-react/styles.css";
-@import "@haekii-studio/ui-react/themes/${OPTIONAL_THEME}.css";
+@import "${reactPackage.name}/styles.css";
+@import "${reactPackage.name}/themes/${OPTIONAL_THEME}.css";
 
 /* 기본 패키지(@haekii-studio/ui)에서 직접 불러올 때 */
 @import "${UI}/styles.css";
 @import "${UI}/themes/${OPTIONAL_THEME}.css";`;
-const THEME_CDN = `<link rel="stylesheet" href="${CDN_ROOT}/hkui.css" />
-<link rel="stylesheet" href="${CDN_ROOT}/themes/${OPTIONAL_THEME}.css" />`;
 const THEME_ATTRIBUTE = `<!-- 페이지 전체 -->
 <html data-hkui-theme="${OPTIONAL_THEME}">
 
@@ -47,15 +43,6 @@ const PLAIN_CSS_SNIPPET = `<button class="hkui-button" data-variant="outlined" d
 <button class="hkui-button" data-color="brand" data-variant="accent" data-size="s">저장</button>`;
 
 const IMPLEMENTATIONS = [
-  {
-    title: "웹 컴포넌트",
-    summary:
-      "빌드 도구 없이 HTML에서 바로 씁니다. 스크립트 하나에 스타일까지 들어 있어 따로 설정할 것이 없습니다.",
-    code: `pnpm add ${UI}
-
-import "${UI}/hkui.js";`,
-    href: "/guide/web-components/getting-started/",
-  },
   {
     title: "리액트",
     summary:
@@ -87,8 +74,8 @@ import { HkuiButton } from "${angularPackage.name}";`,
 
 <DocArticle eyebrow="시작하기" title="설치">
   <Fragment slot="lead">
-    쓰는 환경에 맞는 패키지 하나만 설치하면 바로 시작할 수 있습니다. 단일 HTML 프로토타입에서는 CDN
-    한 줄로 가볍게 열고, 프로젝트에서는 웹 컴포넌트·리액트·앵귤러 중 필요한 패키지를 골라 씁니다.
+    쓰는 환경에 맞는 패키지 하나만 설치하면 바로 시작할 수 있습니다. 프로젝트에 따라 리액트·앵귤러
+    어댑터 중 하나를 고르거나, 공통 기반 패키지에서 표준 CSS·코어·자산만 직접 불러와 쓸 수 있습니다.
   </Fragment>
 
   <section aria-labelledby="implementations">
@@ -97,8 +84,8 @@ import { HkuiButton } from "${angularPackage.name}";`,
     </p>
     <h2 id="implementations">환경에 맞는 패키지 설치</h2>
     <p>
-      각 패키지에 스타일과 테마가 함께 포함되어 있어, 별도 CSS 패키지를 추가로 설치하지 않아도
-      됩니다. 어느 패키지를 골라도 같은 디자인과 키보드·접근성 동작을 씁니다.
+      각 어댑터 패키지에 스타일과 테마가 함께 포함되어 있어, 별도 CSS 패키지를 추가로 설치하지
+      않아도 됩니다. 어느 패키지를 골라도 같은 디자인과 키보드·접근성 동작을 씁니다.
     </p>
     <ul class="impl-list">
       {IMPLEMENTATIONS.map((impl) => (
@@ -114,21 +101,9 @@ import { HkuiButton } from "${angularPackage.name}";`,
     </ul>
   </section>
 
-  <section aria-labelledby="cdn">
-    <p class="section-index" aria-hidden="true">
-      02
-    </p>
-    <h2 id="cdn">프로토타입에서 바로 쓰기 (CDN)</h2>
-    <p>
-      빌드 설정 없이 HTML 파일 하나로 화면을 확인하고 싶을 때 스타일시트 한 줄만 넣으면 됩니다.
-      나중에 프로젝트로 옮겨도 클래스와 토큰 이름은 그대로 유지됩니다.
-    </p>
-    <CodeBlock code={CDN_SNIPPET} lang="html" />
-  </section>
-
   <section aria-labelledby="npm">
     <p class="section-index" aria-hidden="true">
-      03
+      02
     </p>
     <h2 id="npm">CSS만 불러와 쓰기</h2>
     <p>
@@ -145,19 +120,19 @@ import { HkuiButton } from "${angularPackage.name}";`,
 
   <section aria-labelledby="tailwind">
     <p class="section-index" aria-hidden="true">
-      04
+      03
     </p>
     <h2 id="tailwind">Tailwind CSS와 함께 쓰기</h2>
     <p>
       Tailwind v4와 같은 순서로 스타일 레이어가 선언되어 있어, 어느 쪽을 먼저 불러와도
-      토큰·컴포넌트· 유틸리티 우선순위가 자연스럽게 맞습니다.
+      토큰·컴포넌트·유틸리티 우선순위가 자연스럽게 맞습니다.
     </p>
     <CodeBlock code={TAILWIND_SNIPPET} lang="css" />
   </section>
 
   <section aria-labelledby="scheme">
     <p class="section-index" aria-hidden="true">
-      05
+      04
     </p>
     <h2 id="scheme">컬러 스킴 고르기</h2>
     <p>
@@ -169,7 +144,7 @@ import { HkuiButton } from "${angularPackage.name}";`,
 
   <section aria-labelledby="themes">
     <p class="section-index" aria-hidden="true">
-      06
+      05
     </p>
     <h2 id="themes">추가 테마 불러오기</h2>
     <p>
@@ -177,7 +152,6 @@ import { HkuiButton } from "${angularPackage.name}";`,
       뒤 페이지나 영역에 테마 이름을 지정합니다.
     </p>
     <CodeBlock code={THEME_IMPORT} lang="css" />
-    <CodeBlock code={THEME_CDN} lang="html" />
     <CodeBlock code={THEME_ATTRIBUTE} lang="html" />
     <p class="note">
       테마 비교와 새 테마 만들기는 <a href="/tokens/themes/">테마와 프리셋</a>에서 볼 수 있습니다.
@@ -186,7 +160,7 @@ import { HkuiButton } from "${angularPackage.name}";`,
 
   <section aria-labelledby="assets">
     <p class="section-index" aria-hidden="true">
-      07
+      06
     </p>
     <h2 id="assets">아이콘과 내장 그림 자산</h2>
     <p>
@@ -209,7 +183,7 @@ import { HkuiButton } from "${angularPackage.name}";`,
 
   <section aria-labelledby="other">
     <p class="section-index" aria-hidden="true">
-      08
+      07
     </p>
     <h2 id="other">다른 프레임워크 · AI 도구에서 쓰기</h2>
     <p>
@@ -218,12 +192,11 @@ import { HkuiButton } from "${angularPackage.name}";`,
     </p>
     <CodeBlock code={PLAIN_CSS_SNIPPET} lang="html" />
     <p>
-      AI 도구로 화면을 만들 때는 함께 제공되는 LLM 안내 문서를 건네면, 실제로 존재하는 태그와 속성만
-      정확하게 사용해 화면을 구성할 수 있습니다.
+      AI 도구로 화면을 만들 때는 함께 제공되는 LLM 안내 문서를 건네면, 실제로 존재하는 컴포넌트와
+      속성만 정확하게 사용해 화면을 구성할 수 있습니다.
     </p>
     <p class="note">
-      자세한 방법은 <a href="/guide/web-components/llms/">LLM 안내 (llms.txt)</a>에서 볼 수
-      있습니다.
+      자세한 방법은 <a href="/guide/llms/">LLM 안내 (llms.txt)</a>에서 볼 수 있습니다.
     </p>
   </section>
 </DocArticle>

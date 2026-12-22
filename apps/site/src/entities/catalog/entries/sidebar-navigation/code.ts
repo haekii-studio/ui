@@ -12,11 +12,11 @@ const REACT_ICON = "<svg>…</svg>";
 
 const pad = (depth: number) => "  ".repeat(depth);
 
-/** 웹 컴포넌트·Angular의 항목 하나(li). Angular는 라우터 링크로 적는다. */
-function htmlItem(link: SidebarNavigationLink, impl: Impl, depth: number): string[] {
+/** Angular 항목 하나(li). 라우터 링크로 적는다. */
+function angularItem(link: SidebarNavigationLink, depth: number): string[] {
   const attrs = ['class="hkui-sidebar-navigation-item"'];
   if (link.disabled) attrs.push('role="link"', 'aria-disabled="true"');
-  else attrs.push(impl === "angular" ? `routerLink="${link.href}"` : `href="${link.href}"`);
+  else attrs.push(`routerLink="${link.href}"`);
   if (link.current) attrs.push('aria-current="page"');
   const lines = [
     `${pad(depth)}<li>`,
@@ -31,23 +31,23 @@ function htmlItem(link: SidebarNavigationLink, impl: Impl, depth: number): strin
       : []),
     `${pad(depth + 1)}</a>`,
   ];
-  if (link.items) lines.push(...htmlList(link.items, impl, depth + 1));
+  if (link.items) lines.push(...angularList(link.items, depth + 1));
   lines.push(`${pad(depth)}</li>`);
   return lines;
 }
 
-function htmlList(links: readonly SidebarNavigationLink[], impl: Impl, depth: number) {
+function angularList(links: readonly SidebarNavigationLink[], depth: number) {
   return [
     `${pad(depth)}<ul class="hkui-sidebar-navigation-list">`,
-    ...links.flatMap((link) => htmlItem(link, impl, depth + 1)),
+    ...links.flatMap((link) => angularItem(link, depth + 1)),
     `${pad(depth)}</ul>`,
   ];
 }
 
-function htmlBlock(item: SidebarNavigationValues, impl: Impl, attrs: string) {
+function angularBlock(item: SidebarNavigationValues, attrs: string) {
   const data = sidebarNavigationData(item);
   const body = data.groups.flatMap((group) => {
-    const list = htmlList(group.items, impl, 3);
+    const list = angularList(group.items, 3);
     if (!group.heading)
       return ['    <div class="hkui-sidebar-navigation-group">', ...list, "    </div>"];
     if (group.collapsible)
@@ -64,12 +64,8 @@ function htmlBlock(item: SidebarNavigationValues, impl: Impl, attrs: string) {
       "    </section>",
     ];
   });
-  const [open, close] =
-    impl === "wc"
-      ? [`<hkui-sidebar-navigation${attrs}>`, "</hkui-sidebar-navigation>"]
-      : [`<nav hkuiSidebarNavigation${attrs}>`, "</nav>"];
   return [
-    open,
+    `<nav hkuiSidebarNavigation${attrs}>`,
     ...(data.header ? [`  <div class="hkui-sidebar-navigation-header">${data.header}</div>`] : []),
     '  <div class="hkui-sidebar-navigation-body">',
     ...body,
@@ -77,11 +73,11 @@ function htmlBlock(item: SidebarNavigationValues, impl: Impl, attrs: string) {
     ...(data.footer
       ? [
           '  <div class="hkui-sidebar-navigation-footer">',
-          ...htmlList([data.footer], impl, 2),
+          ...angularList([data.footer], 2),
           "  </div>",
         ]
       : []),
-    close,
+    "</nav>",
   ].join("\n");
 }
 
@@ -143,7 +139,7 @@ function block(item: SidebarNavigationValues, impl: Impl, spread: string | null)
   if (spread === "size" || item.size !== "m") parts.push(`size="${item.size}"`);
   if (item.collapsed) parts.push("collapsed");
   const attrs = parts.length > 0 ? ` ${parts.join(" ")}` : "";
-  return impl === "react" ? reactBlock(item, attrs) : htmlBlock(item, impl, attrs);
+  return impl === "react" ? reactBlock(item, attrs) : angularBlock(item, attrs);
 }
 
 export const sidebarNavigationCode = (items: Values[], impl: Impl, spread: string | null) =>

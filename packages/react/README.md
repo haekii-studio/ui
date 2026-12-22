@@ -1,6 +1,6 @@
 # @haekii-studio/ui-react
 
-**Haekii UI** 디자인 시스템의 React 어댑터 패키지입니다. 웹 컴포넌트를 감싸지 않고 React 컴포넌트가 같은 `.hkui-*` 마크업과 접근성 동작을 직접 그리며, 스타일과 테마도 이 패키지 하나로 함께 설치·불러오기할 수 있습니다.
+**Haekii UI** 디자인 시스템의 React 어댑터 패키지입니다. 표준 HTML 요소와 `.hkui-*` 마크업, 접근성 동작을 React 컴포넌트로 직접 그리며, 스타일과 테마도 이 패키지 하나로 함께 설치·불러오기할 수 있습니다.
 
 - 문서 · 확인 사이트: <https://ui.haekii.org/guide/react/>
 - 저장소: <https://github.com/haekii-studio/ui>

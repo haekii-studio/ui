@@ -9,23 +9,7 @@ function block(item: BottomSheetValues, impl: Impl) {
   const backdrop = item.backdrop !== "dimmed" ? ` backdrop="${item.backdrop}"` : "";
   const material = item.material ? ` material="${item.material}"` : "";
   const close = `command="close" commandfor="${T.id}"`;
-  const wide = (impl: Impl) =>
-    impl === "react" ? 'style={{ width: "100%" }}' : 'style="width: 100%"';
-  if (impl === "wc") {
-    const open = item.nonModal
-      ? `onclick="document.getElementById('${T.id}').show()"`
-      : `command="show-modal" commandfor="${T.id}"`;
-    return [
-      `<hkui-button variant="filled" ${open}>${T.trigger}</hkui-button>`,
-      `<hkui-bottom-sheet id="${T.id}"${backdrop}${material}${item.nonModal ? " non-modal" : ""} label="${T.title}">`,
-      `  <h2>${T.title}</h2>`,
-      `  <p>${T.body}</p>`,
-      ...options.map(
-        (option) => `  <hkui-button variant="plain" ${wide(impl)} ${close}>${option}</hkui-button>`,
-      ),
-      `</hkui-bottom-sheet>`,
-    ].join("\n");
-  }
+  const wide = impl === "react" ? 'style={{ width: "100%" }}' : 'style="width: 100%"';
   if (impl === "react") {
     const open = item.nonModal
       ? "onClick={() => sheet.current?.show()}"
@@ -35,9 +19,7 @@ function block(item: BottomSheetValues, impl: Impl) {
       `<BottomSheet${item.nonModal ? " ref={sheet}" : ""} id="${T.id}"${backdrop}${material}${item.nonModal ? " nonModal" : ""} label="${T.title}">`,
       `  <h2>${T.title}</h2>`,
       `  <p>${T.body}</p>`,
-      ...options.map(
-        (option) => `  <Button variant="plain" ${wide(impl)} ${close}>${option}</Button>`,
-      ),
+      ...options.map((option) => `  <Button variant="plain" ${wide} ${close}>${option}</Button>`),
       `</BottomSheet>`,
     ].join("\n");
   }
@@ -50,7 +32,7 @@ function block(item: BottomSheetValues, impl: Impl) {
     `  <h2>${T.title}</h2>`,
     `  <p>${T.body}</p>`,
     ...options.map(
-      (option) => `  <button hkuiButton variant="plain" ${wide(impl)} ${close}>${option}</button>`,
+      (option) => `  <button hkuiButton variant="plain" ${wide} ${close}>${option}</button>`,
     ),
     `</dialog>`,
   ].join("\n");

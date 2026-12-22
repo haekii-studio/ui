@@ -16,7 +16,7 @@ export interface BadgeValues {
   count: boolean;
 }
 
-/** 색마다 넣을 상태 글. 세 구현의 미리보기와 코드가 같은 글을 쓴다. */
+/** 색마다 넣을 상태 글. React·Angular 구현의 미리보기와 코드가 같은 글을 쓴다. */
 const BADGE_STATUS: Record<BadgeValues["color"], string> = {
   neutral: "초안",
   brand: "새 기능",

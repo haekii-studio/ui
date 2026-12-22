@@ -7,7 +7,6 @@ function block(item: SpinnerValues, impl: Impl, spread: string | null) {
   const parts = [`label="${item.label}"`];
   if (spread === "size" || item.size !== "m") parts.unshift(`size="${item.size}"`);
   const attrs = parts.join(" ");
-  if (impl === "wc") return `<hkui-spinner ${attrs}></hkui-spinner>`;
   if (impl === "react") return `<Spinner ${attrs} />`;
   return `<span hkuiSpinner ${attrs}></span>`;
 }

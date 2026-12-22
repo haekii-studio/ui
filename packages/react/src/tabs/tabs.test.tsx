@@ -20,7 +20,7 @@ const selected = (container: HTMLElement) =>
   tabsOf(container).find((tab) => tab.getAttribute("aria-selected") === "true")?.textContent;
 
 describe("Tabs", () => {
-  it("웹 컴포넌트와 같이 탭 목록과 패널을 그리고 서로 잇는다", async () => {
+  it("탭 목록과 패널을 그리고 서로 잇는다", async () => {
     const { container } = await render(<Tabs items={ITEMS} label="문서 보기" size="s" />);
     const root = container.querySelector<HTMLElement>(".hkui-tabs")!;
     const list = container.querySelector<HTMLElement>(".hkui-tabs-list")!;

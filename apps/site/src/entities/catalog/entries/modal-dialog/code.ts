@@ -12,21 +12,6 @@ function block(item: ModalDialogValues, impl: Impl, spread: string | null) {
   const attrs = `${size}${placement}${material}`;
   const open = `command="show-modal" commandfor="${T.id}"`;
   const close = `command="close" commandfor="${T.id}"`;
-  if (impl === "wc")
-    return [
-      `<hkui-button variant="filled" ${open}>${T.trigger}</hkui-button>`,
-      `<hkui-modal-dialog id="${T.id}"${attrs} label="${T.title}">`,
-      `  <h2>${T.title}</h2>`,
-      `  <p>${T.body}</p>`,
-      `  <hkui-text-field>`,
-      `    <input name="name" aria-label="${T.field}" value="${T.value}" />`,
-      `  </hkui-text-field>`,
-      `  <footer>`,
-      `    <hkui-button variant="outlined" ${close}>취소</hkui-button>`,
-      `    <hkui-button ${close}>저장</hkui-button>`,
-      `  </footer>`,
-      `</hkui-modal-dialog>`,
-    ].join("\n");
   if (impl === "react")
     return [
       `<Button variant="filled" ${open}>${T.trigger}</Button>`,

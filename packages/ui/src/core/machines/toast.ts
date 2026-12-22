@@ -1,5 +1,5 @@
 // 토스트 · 방금 한 동작의 결과를 잠깐 띄우는 알림. 상태 기계는 @zag-js/toast(저장소 createStore, 알림판 group, 토스트 하나 machine)이고,
-// 여기서는 세 구현이 함께 쓸 알림판 기본값과 hkui 옵션 → zag 옵션 변환을 더한다.
+// 여기서는 React·Angular 구현이 함께 쓸 알림판 기본값과 hkui 옵션 → zag 옵션 변환을 더한다.
 import { createStore, type Options, type Store, type StoreProps, type Type } from "@zag-js/toast";
 
 export {
@@ -30,7 +30,7 @@ export {
 export const TOAST_DEFAULT_DURATION = 5000;
 
 /**
- * 세 구현이 함께 쓰는 알림판 기본값. .hkui-toaster처럼 화면 아래 끝 쪽에 겹치지 않고 세로로 쌓고,
+ * React·Angular 구현이 함께 쓰는 알림판 기본값. .hkui-toaster처럼 화면 아래 끝 쪽에 겹치지 않고 세로로 쌓고,
  * 토스트 사이는 8px이다. 기본 지속 시간을 5000ms로 두어 zag의 종류별 기본값(성공 2000ms 등)을 따르지 않는다.
  * 올려 두거나 초점이 들어가 있는 동안 멈추는 것은 zag 알림판(group)이 늘 하고, 탭을 떠났을 때는 멈추지 않는다.
  * 닫힐 때의 나가는 움직임을 위해 200ms 뒤에 지운다.
@@ -56,7 +56,7 @@ export interface HkuiToastAction {
   onClick: () => void;
 }
 
-/** 띄울 토스트 하나. 세 구현의 toast()·show()가 받는 옵션이다. */
+/** 띄울 토스트 하나. React·Angular의 show()가 받는 옵션이다. */
 export interface HkuiToastOptions {
   /** 무엇이 일어났는지 한 줄로 */
   title: string;

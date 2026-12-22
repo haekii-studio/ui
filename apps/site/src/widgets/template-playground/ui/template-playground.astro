@@ -30,7 +30,6 @@ const TEMPLATE_OPTIONS = TEMPLATE_GROUPS.map((group) => ({
 })).filter((g) => g.items.length > 0);
 
 const IMPLS = [
-  { value: "wc", label: "웹 컴포넌트", lang: "html" as const, code: entry.code.wc },
   { value: "react", label: "리액트", lang: "tsx" as const, code: entry.code.react },
   { value: "angular", label: "앵귤러", lang: "html" as const, code: entry.code.angular },
 ] as const;
@@ -324,16 +323,24 @@ const usedComponents = entry.components.flatMap((slug) => {
 
         <div class="pane-code" data-pg-pane="code" hidden>
           <div class="impl-bar">
-            <hkui-tabs variant="plain" size="s" label="코드 구현 선택" data-pg-impl-tabs value="wc">
-              {IMPLS.map((impl) => (
-                <button slot="tab" value={impl.value}>
-                  {impl.label}
-                </button>
-              ))}
-            </hkui-tabs>
+            <div class="hkui-tabs" data-variant="plain" data-size="s">
+              <div class="hkui-tabs-list" role="tablist" aria-label="코드 구현 선택">
+                {IMPLS.map((impl) => (
+                  <button
+                    type="button"
+                    class="hkui-tabs-tab"
+                    role="tab"
+                    data-pg-impl-btn={impl.value}
+                    aria-selected={impl.value === "react" ? "true" : "false"}
+                  >
+                    {impl.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
           {IMPLS.map((impl) => (
-            <div class="code-slot" data-pg-code={impl.value} hidden={impl.value !== "wc"}>
+            <div class="code-slot" data-pg-code={impl.value} hidden={impl.value !== "react"}>
               <CodeBlock code={impl.code} lang={impl.lang} />
             </div>
           ))}
@@ -461,7 +468,6 @@ const usedComponents = entry.components.flatMap((slug) => {
 </div>
 
 <script>
-  type TabsEl = HTMLElement & { value?: string };
   type InspectorTab = "guide" | "options" | "code";
 
   const IMPL_KEY = "hkui-site-impl";
@@ -491,15 +497,13 @@ const usedComponents = entry.components.flatMap((slug) => {
   };
 
   const currentImpl = () => {
-    const saved = document.documentElement.dataset.siteImpl;
-    if (saved === "react" || saved === "angular") return saved;
+    if (document.documentElement.dataset.siteImpl === "angular") return "angular";
     try {
-      const local = localStorage.getItem(IMPL_KEY);
-      if (local === "react" || local === "angular") return local;
+      if (localStorage.getItem(IMPL_KEY) === "angular") return "angular";
     } catch {
       // ignore
     }
-    return "wc";
+    return "react";
   };
 
   const init = () => {
@@ -538,7 +542,7 @@ const usedComponents = entry.components.flatMap((slug) => {
     const optionButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-option-control]")];
     const optionsResetBtn = root.querySelector<HTMLButtonElement>("[data-pg-options-reset]");
     const vpButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-vp]")];
-    const implTabs = root.querySelector<TabsEl>("[data-pg-impl-tabs]");
+    const implButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-impl-btn]")];
     const codeSlots = [...root.querySelectorAll<HTMLElement>("[data-pg-code]")];
 
     const initialOptions = JSON.parse(root.dataset.initialOptions ?? "{}") as Record<
@@ -637,7 +641,11 @@ const usedComponents = entry.components.flatMap((slug) => {
     };
 
     const syncImpl = (impl: string) => {
-      if (implTabs && implTabs.value !== impl) implTabs.setAttribute("value", impl);
+      for (const btn of implButtons) {
+        const selected = btn.dataset.pgImplBtn === impl;
+        btn.setAttribute("aria-selected", String(selected));
+        btn.tabIndex = selected ? 0 : -1;
+      }
       for (const slot of codeSlots) {
         slot.hidden = slot.dataset.pgCode !== impl;
       }
@@ -815,23 +823,45 @@ const usedComponents = entry.components.flatMap((slug) => {
     );
 
     // 코드 탭 구현 전환
-    implTabs?.addEventListener(
-      "change",
-      (event) => {
-        const value = (event as CustomEvent<{ value?: string }>).detail?.value;
-        if (!value) return;
-        if (value === "wc") delete document.documentElement.dataset.siteImpl;
-        else document.documentElement.dataset.siteImpl = value;
-        try {
-          if (value === "wc") localStorage.removeItem(IMPL_KEY);
-          else localStorage.setItem(IMPL_KEY, value);
-        } catch {
-          // ignore
-        }
-        syncImpl(value);
-      },
-      { signal },
-    );
+    const selectImpl = (value: string) => {
+      if (value === "react") delete document.documentElement.dataset.siteImpl;
+      else document.documentElement.dataset.siteImpl = value;
+      try {
+        if (value === "react") localStorage.removeItem(IMPL_KEY);
+        else localStorage.setItem(IMPL_KEY, value);
+      } catch {
+        // ignore
+      }
+      syncImpl(value);
+    };
+
+    for (const btn of implButtons) {
+      btn.addEventListener(
+        "click",
+        () => {
+          const value = btn.dataset.pgImplBtn;
+          if (value) selectImpl(value);
+        },
+        { signal },
+      );
+      btn.addEventListener(
+        "keydown",
+        (event) => {
+          const idx = implButtons.indexOf(btn);
+          let nextIdx = -1;
+          if (event.key === "ArrowRight") nextIdx = (idx + 1) % implButtons.length;
+          else if (event.key === "ArrowLeft")
+            nextIdx = (idx - 1 + implButtons.length) % implButtons.length;
+          if (nextIdx < 0) return;
+          event.preventDefault();
+          const nextBtn = implButtons[nextIdx];
+          const value = nextBtn.dataset.pgImplBtn;
+          if (value) selectImpl(value);
+          nextBtn.focus();
+        },
+        { signal },
+      );
+    }
 
     // 좌측 1단·2단 패널 경계 드래그 리사이즈 (저장·복원·키보드·더블클릭 초기화 지원)
     const setPanelWidth = (which: keyof typeof PANEL_LIMITS, px: number, persist = true) => {

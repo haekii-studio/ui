@@ -1,7 +1,7 @@
 {
   "name": "@haekii-studio/ui",
   "version": "0.8.0",
-  "description": "Haekii UI 디자인 시스템의 공통 기반과 웹 컴포넌트. 일반 CSS·테마·Zag.js 코어·일러스트·아바타 자산과 CDN 단일 번들(hkui.js·hkui.css)을 함께 제공한다.",
+  "description": "Haekii UI 디자인 시스템의 공통 기반. 표준 CSS·테마·Zag.js 코어·일러스트·아바타 자산을 제공한다.",
   "license": "MIT",
   "author": "Haekii Studio",
   "homepage": "https://ui.haekii.org",
@@ -19,11 +19,8 @@
     "assets"
   ],
   "exports": {
-    ".": "./src/wc/index.ts",
-    "./hkui.js": "./dist/hkui.js",
     "./api.json": "./dist/api.json",
     "./llms.txt": "./dist/llms.txt",
-    "./custom-elements.json": "./dist/custom-elements.json",
     "./styles.css": "./src/styles/index.css",
     "./themes/*.css": "./src/styles/themes/*.css",
     "./contract": {
@@ -51,22 +48,14 @@
     "./package.json": "./package.json"
   },
   "style": "dist/hkui.css",
-  "jsdelivr": "dist/hkui.js",
-  "unpkg": "dist/hkui.js",
-  "customElements": "dist/custom-elements.json",
   "sideEffects": [
-    "./src/wc/**/*.ts",
-    "./dist/hkui.js",
     "**/*.css"
   ],
   "publishConfig": {
     "access": "public",
     "exports": {
-      ".": "./dist/hkui.js",
-      "./hkui.js": "./dist/hkui.js",
       "./api.json": "./dist/api.json",
       "./llms.txt": "./dist/llms.txt",
-      "./custom-elements.json": "./dist/custom-elements.json",
       "./styles.css": "./dist/hkui.css",
       "./themes/*.css": "./dist/themes/*.css",
       "./contract": {
@@ -146,8 +135,7 @@
     }
   },
   "scripts": {
-    "build": "node scripts/build-styles.mjs && node scripts/contract.mjs && tsc -p tsconfig.build.json && vite build && pnpm manifest && node scripts/llms.mjs",
-    "manifest": "custom-elements-manifest analyze --litelement --globs \"src/wc/**/hkui-*.ts\" --exclude \"src/wc/**/*.test.ts\" --outdir dist",
+    "build": "node scripts/build-styles.mjs && node scripts/contract.mjs && tsc -p tsconfig.build.json && node scripts/llms.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "prepublishOnly": "pnpm build"
@@ -161,16 +149,9 @@
     "@zag-js/tooltip": "1.49.0"
   },
   "devDependencies": {
-    "@custom-elements-manifest/analyzer": "0.11.0",
     "@types/node": "22.20.7",
-    "@vitest/browser-playwright": "5.1.1",
-    "@zag-js/vanilla": "1.49.0",
-    "axe-core": "4.14.1",
     "lightningcss": "1.33.0",
-    "lit": "3.3.3",
-    "playwright": "1.65.1",
     "typescript": "catalog:",
-    "vite": "8.3.8",
     "vitest": "5.1.1"
   }
 }

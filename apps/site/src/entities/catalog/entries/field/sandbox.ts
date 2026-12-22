@@ -17,7 +17,7 @@ export interface FieldValues {
   group: boolean;
 }
 
-/** 입력 칸 종류마다 쓰는 문구. 세 구현의 미리보기와 코드가 같은 글을 쓴다. */
+/** 입력 칸 종류마다 쓰는 문구. React·Angular 구현의 미리보기와 코드가 같은 글을 쓴다. */
 const FIELD_TEXT: Record<
   ControlKind,
   { label: string; name: string; description: string; error: string; placeholder?: string }

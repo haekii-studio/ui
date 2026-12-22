@@ -31,7 +31,7 @@ const settle = async (fixture: { detectChanges(): void; whenStable(): Promise<un
 };
 
 describe("HkuiCombobox", () => {
-  it("웹 컴포넌트와 같은 마크업과 이름을 갖고, 여는 버튼으로 목록이 열린다", async () => {
+  it("디자인 시스템 마크업과 이름을 갖고, 여는 버튼으로 목록이 열린다", async () => {
     const fixture = TestBed.createComponent(Host);
     await settle(fixture);
     const element = fixture.nativeElement as HTMLElement;

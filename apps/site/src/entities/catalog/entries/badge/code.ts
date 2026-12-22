@@ -24,7 +24,6 @@ function line(item: BadgeValues, impl: Impl, spread: string | null) {
   }
   const attrs = parts.length > 0 ? ` ${parts.join(" ")}` : "";
   const icon = item.icon ? `<svg slot="start" aria-hidden="true">…</svg>` : "";
-  if (impl === "wc") return `<hkui-badge${attrs}>${icon}${text}</hkui-badge>`;
   return `<span hkuiBadge${attrs}>${icon}${text}</span>`;
 }
 

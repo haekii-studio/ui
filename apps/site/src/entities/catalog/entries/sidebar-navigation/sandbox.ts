@@ -56,7 +56,7 @@ interface SidebarNavigationGroupEntry {
   items: readonly SidebarNavigationLink[];
 }
 
-/** 예시 문구. 세 구현의 미리보기와 코드가 같은 메뉴를 쓴다. */
+/** 예시 문구. React·Angular 구현의 미리보기와 코드가 같은 메뉴를 쓴다. */
 export const SIDEBAR_NAVIGATION_TEXT = {
   label: "주 메뉴",
   header: "작업 공간",
@@ -141,17 +141,3 @@ export const SIDEBAR_NAVIGATION_SANDBOX: SandboxSpec = {
     { id: "sizes", label: "크기 비교", spread: "size", values: {} },
   ],
 };
-
-/** 예시 하나의 아이콘 이름을 마크업에 놓이는 순서대로 돌려준다. 미리보기 카드가 코드의 아이콘 자리를 채울 때 쓴다. */
-export function sidebarNavigationIconNames(item: SidebarNavigationValues): IconName[] {
-  const data = sidebarNavigationData(item);
-  const walk = (links: readonly SidebarNavigationLink[]): IconName[] =>
-    links.flatMap((link) => [
-      ...(link.icon ? [SIDEBAR_NAVIGATION_ICONS[link.icon]] : []),
-      ...walk(link.items ?? []),
-    ]);
-  return [
-    ...data.groups.flatMap((group) => walk(group.items)),
-    ...(data.footer ? walk([data.footer]) : []),
-  ];
-}

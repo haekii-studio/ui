@@ -5,7 +5,7 @@ import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { MATERIAL_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
-/** 견본 시트의 문구. 세 구현의 무대와 코드가 같은 글을 쓴다. */
+/** 견본 시트의 문구. React·Angular 구현의 무대와 코드가 같은 글을 쓴다. */
 export const BOTTOM_SHEET_TEXT = {
   id: "share-sheet",
   trigger: "공유 방법",
@@ -32,7 +32,7 @@ export const BOTTOM_SHEET_TEXT = {
   ],
 } as const;
 
-/** 예시 값에 맞는 선택지 목록. 세 구현의 무대와 코드가 같은 목록을 쓴다. */
+/** 예시 값에 맞는 선택지 목록. React·Angular 구현의 무대와 코드가 같은 목록을 쓴다. */
 export const bottomSheetOptions = (values: { long?: boolean }): readonly string[] =>
   values.long ? BOTTOM_SHEET_TEXT.longOptions : BOTTOM_SHEET_TEXT.options;
 

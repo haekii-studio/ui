@@ -1,6 +1,6 @@
 // 날짜 선택기의 순수 날짜 도우미. 외부 날짜 라이브러리 없이 표준 Date와 Intl.DateTimeFormat만 쓴다.
 // 값은 "YYYY-MM-DD" 문자열이고, 계산은 모두 현지 연·월·일(new Date(year, month - 1, day))로 해서
-// UTC 변환으로 하루가 밀리지 않게 한다. 웹 컴포넌트·React·Angular가 이 모듈 하나를 함께 쓴다.
+// UTC 변환으로 하루가 밀리지 않게 한다. React·Angular 구현이 이 모듈 하나를 함께 쓴다.
 
 /** 연·월·일 하나. month는 1~12다. */
 export interface CalendarDate {

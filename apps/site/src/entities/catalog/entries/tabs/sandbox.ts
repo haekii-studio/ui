@@ -40,7 +40,7 @@ export interface TabsEntry {
   content?: string;
 }
 
-/** 예시 하나에 놓을 탭 목록 이름·처음 고른 값·탭. 세 구현의 미리보기와 코드가 같은 탭을 쓴다. */
+/** 예시 하나에 놓을 탭 목록 이름·처음 고른 값·탭. React·Angular 구현의 미리보기와 코드가 같은 탭을 쓴다. */
 export function tabsData(item: TabsValues) {
   if (item.set === "period") {
     const tabs: TabsEntry[] = [
@@ -81,10 +81,6 @@ export function tabsData(item: TabsValues) {
   ];
   return { label: "문서 보기", value: "overview", tabs };
 }
-
-/** 예시 하나의 아이콘 이름을 마크업에 놓이는 순서대로 돌려준다. 미리보기 카드가 코드의 아이콘 자리를 채울 때 쓴다. */
-export const tabsIconNames = (item: TabsValues): IconName[] =>
-  tabsData(item).tabs.flatMap((tab) => (tab.icon ? [TABS_ICONS[tab.icon]] : []));
 
 export const TABS_SANDBOX: SandboxSpec = {
   slug: "tabs",

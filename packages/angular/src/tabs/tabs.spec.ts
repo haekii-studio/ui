@@ -90,7 +90,7 @@ async function setup() {
 }
 
 describe("HkuiTabs", () => {
-  it("웹 컴포넌트와 같이 탭 목록과 패널을 잇고 처음 쓸 수 있는 탭을 고른다", async () => {
+  it("탭 목록과 패널을 잇고 처음 쓸 수 있는 탭을 고른다", async () => {
     const { element, tabs, panels } = await setup();
     const root = element.querySelector<HTMLElement>(".hkui-tabs")!;
     const list = element.querySelector<HTMLElement>(".hkui-tabs-list")!;

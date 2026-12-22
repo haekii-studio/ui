@@ -50,7 +50,7 @@ function renderItem(item: BreadcrumbItem, current: boolean) {
 }
 
 /**
- * 브레드크럼. 웹 컴포넌트와 같이 `<nav class="hkui-breadcrumb">``<ol>`을 그린다.
+ * 브레드크럼. `<nav class="hkui-breadcrumb">``<ol>`을 그린다.
  * items로 간단히 그리거나, 라우터 링크를 쓸 때는 children에 항목을 직접 넣는다.
  */
 export function Breadcrumb({

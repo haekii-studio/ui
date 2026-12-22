@@ -8,7 +8,7 @@ type Value = string | boolean;
 export type Values = Record<string, Value>;
 
 /**
- * 조작 하나. prop은 이름표 옆 괄호에 보일 속성 이름(React·Angular 표기, 웹 컴포넌트는 kebab-case로 옮겨 보인다)이고,
+ * 조작 하나. prop은 이름표 옆 괄호에 보일 속성 이름(React·Angular 표기)이고,
  * 속성이 아닌 내용(글자·아이콘)이면 비운다. 켜고 끄는 조작은 group으로 묶어 보인다.
  */
 export type Control =

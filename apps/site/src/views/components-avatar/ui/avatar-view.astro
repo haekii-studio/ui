@@ -11,7 +11,6 @@ import { ComponentDoc } from "@/widgets/component-doc";
 
 // 아바타 문서. 틀과 예시는 공통 위젯이 그리고, 그 아래에 @haekii-studio/ui/assets/avatars의 시드 미리보기와 전체 프리셋을 둔다.
 const IMPLS = {
-  wc: { name: "hkui-avatar" },
   react: { name: "Avatar" },
   angular: { name: "HkuiAvatar" },
 };
@@ -61,10 +60,7 @@ const teamSrc = avatarPresetDataUri({ style: "tile", index: 3 });
 // 이름이나 SVG 문자열이 함께 필요하면 pickAvatar를 씁니다.
 const { name, index, svg } = pickAvatar(member.id, "aura");`;
 
-const MARKUP = `<!-- 웹 컴포넌트: 위에서 만든 data URI를 src로 준다 -->
-<hkui-avatar src="data:image/svg+xml;charset=utf-8,…" name="김지현" size="l"></hkui-avatar>
-
-<!-- React -->
+const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
 <Avatar src={src} name="김지현" size="l" />
 
 <!-- Angular -->
@@ -206,7 +202,6 @@ const MARKUP = `<!-- 웹 컴포넌트: 위에서 만든 data URI를 src로 준�
           </div>
         ))}
       </div>
-      <hkui-toaster></hkui-toaster>
     </div>
 
     <div class="subsection">
@@ -222,10 +217,7 @@ const MARKUP = `<!-- 웹 컴포넌트: 위에서 만든 data URI를 src로 준�
 
 <script>
   import { pickAvatar, type AvatarPresetStyle } from "@haekii-studio/ui/assets/avatars";
-
-  type Toaster = HTMLElement & {
-    show(options: { title: string; description?: string; color?: string }): string;
-  };
+  import { showSiteToast } from "@/shared/lib/site-toast";
 
   const IMPORT = `import { avatarPresetDataUri } from "@haekii-studio/ui/assets/avatars";`;
   const DEFAULT_SEED = "member-01";
@@ -316,7 +308,7 @@ const MARKUP = `<!-- 웹 컴포넌트: 위에서 만든 data URI를 src로 준�
         const { presetStyle: style, presetIndex: index, presetName: name } = button.dataset;
         const code = `${IMPORT}\n\nconst src = avatarPresetDataUri({ style: "${style}", index: ${index} });`;
         if (!(await copy(code))) return;
-        gallery.querySelector<Toaster>("hkui-toaster")?.show({
+        showSiteToast({
           title: "코드를 복사했습니다",
           description: `${name} · ${style} #${index}`,
           color: "success",

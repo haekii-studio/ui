@@ -13,10 +13,6 @@ function block(item: TextFieldValues, impl: Impl, spread: string | null) {
   if (item.value) native.push(`${impl === "react" ? "defaultValue" : "value"}="${item.value}"`);
   if (item.readOnly) native.push(impl === "react" ? "readOnly" : "readonly");
   if (item.disabled) native.push("disabled");
-  if (impl === "wc") {
-    const host = look.length > 0 ? ` ${look.join(" ")}` : "";
-    return `<hkui-text-field${host}>\n  <input name="title" ${native.join(" ")} />\n</hkui-text-field>`;
-  }
   const attrs = [...look, ...native].join(" ");
   if (impl === "react") return `<TextField ${attrs} />`;
   return `<input hkuiTextField ${attrs} />`;

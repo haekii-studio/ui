@@ -29,7 +29,7 @@ let nextId = 0;
  * 탭. 원래 div 요소에 붙여 디자인 시스템 CSS(.hkui-tabs)의 탭 묶음으로 만든다.
  * 안의 탭 목록(hkuiTabsList)·탭(hkuiTabsTab)·패널(hkuiTabsPanel)을 value로 잇고, 고른 탭의 패널만 보인다.
  * 방향키·Home·End로 탭 사이를 옮기며 바로 고르고, 비활성 탭은 건너뛴다. 패널을 두지 않으면 탭 목록만 쓴다.
- * 키보드 이동·고르기·ARIA 연결은 `@haekii-studio/ui`의 Zag.js 탭 기계가 맡는다. 웹 컴포넌트·React와 같은 기계다.
+ * 키보드 이동·고르기·ARIA 연결은 `@haekii-studio/ui`의 Zag.js 탭 기계가 맡는다. React와 같은 기계다.
  *
  * @example
  * ```html

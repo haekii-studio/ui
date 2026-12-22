@@ -27,7 +27,7 @@ const render = async () => {
 };
 
 describe("HkuiBadge", () => {
-  it("원래 span을 웹 컴포넌트와 같은 마크업으로 만든다", async () => {
+  it("원래 span을 디자인 시스템 마크업으로 만든다", async () => {
     const [badge, plain] = (await render()).querySelectorAll<HTMLElement>("span[hkuiBadge]");
     expect(badge.className).toBe("hkui-badge");
     expect(badge.dataset["color"]).toBe("success");

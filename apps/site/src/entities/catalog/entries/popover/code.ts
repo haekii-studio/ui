@@ -9,13 +9,6 @@ function block(item: PopoverValues, impl: Impl, spread: string | null) {
     spread === "placement" || item.placement !== "bottom" ? ` placement="${item.placement}"` : "";
   const material = item.material ? ` material="${item.material}"` : "";
   const attrs = `${placement}${material}`;
-  if (impl === "wc")
-    return [
-      `<hkui-button variant="filled" popovertarget="view-options">${item.trigger}</hkui-button>`,
-      `<hkui-popover id="view-options"${attrs} label="${item.trigger}">`,
-      body,
-      `</hkui-popover>`,
-    ].join("\n");
   if (impl === "react")
     return [
       `<Button variant="filled" popoverTarget="view-options">${item.trigger}</Button>`,

@@ -32,7 +32,7 @@ export interface TextareaProps extends Omit<
 }
 
 /**
- * 텍스트 영역. 웹 컴포넌트와 같이 진짜 `<textarea class="hkui-textarea">`를 그린다.
+ * 텍스트 영역. 진짜 `<textarea class="hkui-textarea">`를 그린다.
  * 입력·폼 제출은 브라우저가, 생김새는 디자인 시스템 CSS가 맡는다. 폭은 담는 칸을 채운다.
  * 폼 필드(Field) 안에 두면 라벨·도움말·오류 문구와 저절로 이어진다.
  */

@@ -6,42 +6,20 @@ import { tabsData, type TabsEntry, type TabsValues } from "./sandbox";
 const HTML_ICON = '<svg aria-hidden="true">…</svg>';
 const REACT_ICON = "<svg>…</svg>";
 
-/** 웹 컴포넌트·Angular 탭 하나의 안쪽(아이콘·이름·배지). */
-function htmlTabInner(tab: TabsEntry, impl: Impl) {
+/** Angular 탭 하나의 안쪽(아이콘·이름·배지). */
+function angularTabInner(tab: TabsEntry) {
   const parts: string[] = [];
   if (tab.icon) parts.push(HTML_ICON);
   parts.push(tab.label);
-  if (tab.badge)
-    parts.push(
-      impl === "wc"
-        ? `<hkui-badge size="s" color="brand">${tab.badge}</hkui-badge>`
-        : `<span hkuiBadge size="s" color="brand">${tab.badge}</span>`,
-    );
+  if (tab.badge) parts.push(`<span hkuiBadge size="s" color="brand">${tab.badge}</span>`);
   return parts.join("");
-}
-
-function wcBlock(item: TabsValues, attrs: string) {
-  const data = tabsData(item);
-  const tabs = data.tabs.map(
-    (tab) =>
-      `  <button slot="tab" value="${tab.value}"${tab.disabled ? " disabled" : ""}>${htmlTabInner(tab, "wc")}</button>`,
-  );
-  const panels = data.tabs
-    .filter((tab) => tab.content)
-    .map((tab) => `  <div data-panel="${tab.value}">${tab.content}</div>`);
-  return [
-    `<hkui-tabs value="${data.value}" label="${data.label}"${attrs}>`,
-    ...tabs,
-    ...panels,
-    "</hkui-tabs>",
-  ].join("\n");
 }
 
 function angularBlock(item: TabsValues, attrs: string) {
   const data = tabsData(item);
   const tabs = data.tabs.map(
     (tab) =>
-      `    <button hkuiTabsTab value="${tab.value}"${tab.disabled ? " disabled" : ""}>${htmlTabInner(tab, "angular")}</button>`,
+      `    <button hkuiTabsTab value="${tab.value}"${tab.disabled ? " disabled" : ""}>${angularTabInner(tab)}</button>`,
   );
   const panels = data.tabs
     .filter((tab) => tab.content)
@@ -84,7 +62,6 @@ function block(item: TabsValues, impl: Impl, spread: string | null) {
   if (spread === "orientation" || item.orientation !== "horizontal")
     parts.push(`orientation="${item.orientation}"`);
   const attrs = parts.length ? ` ${parts.join(" ")}` : "";
-  if (impl === "wc") return wcBlock(item, attrs);
   if (impl === "react") return reactBlock(item, attrs);
   return angularBlock(item, attrs);
 }

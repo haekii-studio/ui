@@ -6,7 +6,7 @@ import { render } from "vitest-browser-react";
 import { TextField } from "./text-field";
 
 describe("TextField", () => {
-  it("웹 컴포넌트와 같이 진짜 input에 디자인 시스템 클래스와 data 속성을 단다", async () => {
+  it("진짜 input에 디자인 시스템 클래스와 data 속성을 단다", async () => {
     const { container } = await render(
       <TextField size="s" variant="filled" invalid aria-label="제목" defaultValue="주간 회의" />,
     );

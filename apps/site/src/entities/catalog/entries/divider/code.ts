@@ -12,15 +12,13 @@ function block(item: DividerValues, impl: Impl, spread: string | null) {
   const attrs = orientation + variant;
   const label = !vertical && item.label ? `<span>${DIVIDER_TEXT.label}</span>` : "";
   const line =
-    impl === "wc"
-      ? `<hkui-divider${attrs}>${label}</hkui-divider>`
-      : impl === "react"
-        ? label
-          ? `<Divider${attrs}>${label}</Divider>`
-          : `<Divider${attrs} />`
-        : label || vertical
-          ? `<div hkuiDivider${attrs}>${label}</div>`
-          : `<hr hkuiDivider${attrs} />`;
+    impl === "react"
+      ? label
+        ? `<Divider${attrs}>${label}</Divider>`
+        : `<Divider${attrs} />`
+      : label || vertical
+        ? `<div hkuiDivider${attrs}>${label}</div>`
+        : `<hr hkuiDivider${attrs} />`;
   if (!vertical) return line;
   const [before, after] = DIVIDER_TEXT.sides;
   const style =

@@ -4,11 +4,11 @@
 
 ## 절차
 
-1. `AGENTS.md`, `docs/adr/` 전체, `docs/guides/css.md`, `docs/guides/web-components.md`를 읽어 지금 쓰는 기능과 이미 기각한 대안을 파악합니다.
+1. `AGENTS.md`, `docs/adr/` 전체, `docs/guides/css.md`를 읽어 지금 쓰는 기능과 이미 기각한 대안을 파악합니다.
 2. `gh issue list --state all --label inbox:upgrade --json number,title,state`로 이미 다룬 주제를 확인해 중복을 피합니다.
 3. 1차 출처만 근거로 삼습니다.
    - 브라우저 지원: web.dev Baseline, MDN, 각 브라우저 공식 릴리스 노트
-   - 의존성: Lit, Zag.js, Astro, lightningcss의 공식 문서·릴리스 노트
+   - 의존성: Zag.js, Astro, lightningcss의 공식 문서·릴리스 노트
    - 프레임워크 어댑터: React(react.dev 블로그·릴리스 노트), Angular(angular.dev 릴리스 노트·지원 일정)
 4. 아래 질문에 해당하는 것만 고릅니다.
    - 지금 직접 구현하거나 라이브러리(Zag.js 등)에 맡긴 동작을 브라우저 기본 기능으로 바꿀 수 있게 되었는가

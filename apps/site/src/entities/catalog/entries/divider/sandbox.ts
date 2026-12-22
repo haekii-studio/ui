@@ -11,7 +11,7 @@ export interface DividerValues {
   label: boolean;
 }
 
-/** 예시 문구. 세 구현의 미리보기와 코드가 같은 글을 쓴다. */
+/** 예시 문구. React·Angular 구현의 미리보기와 코드가 같은 글을 쓴다. */
 export const DIVIDER_TEXT = {
   label: "또는",
   /** 세로선이 나누는 양옆 글. 도구 막대의 두 묶음처럼 보인다. */

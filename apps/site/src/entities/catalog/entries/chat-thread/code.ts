@@ -27,24 +27,6 @@ function block(item: ChatThreadValues, impl: Impl, spread: string | null) {
     ].join("\n");
   }
 
-  if (impl === "wc") {
-    if (item.empty) {
-      return [
-        `<hkui-chat-thread${attrs}>`,
-        `  <div slot="empty"><strong>${T.emptyTitle}</strong></div>`,
-        `  <div slot="composer"><hkui-chat-composer placeholder="${T.placeholder}"></hkui-chat-composer></div>`,
-        `</hkui-chat-thread>`,
-      ].join("\n");
-    }
-    return [
-      `<hkui-chat-thread${attrs}>`,
-      `  <hkui-chat-message sender="user"><p>${T.userMessage}</p></hkui-chat-message>`,
-      `  <hkui-chat-message sender="assistant"><p>${T.assistantMessage}</p></hkui-chat-message>`,
-      `  <div slot="composer"><hkui-chat-composer placeholder="${T.placeholder}"></hkui-chat-composer></div>`,
-      `</hkui-chat-thread>`,
-    ].join("\n");
-  }
-
   if (item.empty) {
     return [
       `<section hkuiChatThread${attrs}>`,

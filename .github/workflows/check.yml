@@ -1,4 +1,4 @@
-# pnpm check와 같은 검사를 main 푸시와 PR마다 돌린다. 웹 컴포넌트 테스트를 위해 Chromium을 설치한다.
+# pnpm check와 같은 검사를 main 푸시와 PR마다 돌린다. React·Angular 브라우저 테스트를 위해 Chromium을 설치한다.
 name: Check
 on:
   push:
@@ -25,5 +25,5 @@ jobs:
         with:
           node-version: 24
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @haekii-studio/ui exec playwright install --with-deps chromium
+      - run: pnpm --filter @haekii-studio/ui-react exec playwright install --with-deps chromium
       - run: pnpm check

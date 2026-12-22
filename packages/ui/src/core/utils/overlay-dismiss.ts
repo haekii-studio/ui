@@ -1,5 +1,5 @@
 // 모달 dialog 바깥 누르기 닫기(closedby 폴백 + 터치 보정)와 플로팅 면 바깥 스크롤 닫기.
-// 웹 컴포넌트·React·Angular 세 구현이 이 모듈 하나를 함께 쓴다.
+// React·Angular 구현이 이 모듈 하나를 함께 쓴다.
 
 const TOUCH_TAP_TOLERANCE = 16;
 const SCROLL_DISMISS_GRACE_MS = 120;

@@ -17,7 +17,7 @@ interface BreadcrumbEntry {
   href?: string;
 }
 
-/** 예시 문구. 세 구현의 미리보기와 코드가 같은 경로를 쓴다. */
+/** 예시 문구. React·Angular 구현의 미리보기와 코드가 같은 경로를 쓴다. */
 const BREADCRUMB_TEXT = {
   short: [
     { label: "홈", href: "/" },

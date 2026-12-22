@@ -28,25 +28,21 @@ function control(field: FieldItem, impl: Impl) {
       (option) => `  <option value="${option.value}">${option.label}</option>`,
     ).join("\n");
     if (impl === "react") return `<Select ${name}>\n${options}\n</Select>`;
-    if (impl === "angular") return `<select hkuiSelect ${name}>\n${options}\n</select>`;
-    return `<hkui-select>\n  <select ${name}>\n${indent(options)}\n  </select>\n</hkui-select>`;
+    return `<select hkuiSelect ${name}>\n${options}\n</select>`;
   }
   if (field.control === "textarea") {
     if (impl === "react") return `<Textarea ${name} />`;
-    if (impl === "angular") return `<textarea hkuiTextarea ${name}></textarea>`;
-    return `<hkui-textarea>\n  <textarea ${name}></textarea>\n</hkui-textarea>`;
+    return `<textarea hkuiTextarea ${name}></textarea>`;
   }
   if (impl === "react") return `<TextField ${name}${placeholder} />`;
-  if (impl === "angular") return `<input hkuiTextField ${name}${placeholder} />`;
-  return `<hkui-text-field>\n  <input ${name}${placeholder} />\n</hkui-text-field>`;
+  return `<input hkuiTextField ${name}${placeholder} />`;
 }
 
 function fieldBlock(field: FieldItem, impl: Impl, spread: string | null) {
   const attrs = fieldAttributes(field, spread);
   const body = indent(control(field, impl));
   if (impl === "react") return `<Field ${attrs}>\n${body}\n</Field>`;
-  if (impl === "angular") return `<div hkuiField ${attrs}>\n${body}\n</div>`;
-  return `<hkui-field ${attrs}>\n${body}\n</hkui-field>`;
+  return `<div hkuiField ${attrs}>\n${body}\n</div>`;
 }
 
 function block(item: FieldValues, impl: Impl, spread: string | null) {
@@ -54,8 +50,7 @@ function block(item: FieldValues, impl: Impl, spread: string | null) {
   if (!item.group) return fields[0];
   const body = indent(fields.join("\n"));
   if (impl === "react") return `<FieldGroup>\n${body}\n</FieldGroup>`;
-  if (impl === "angular") return `<div hkuiFieldGroup>\n${body}\n</div>`;
-  return `<hkui-field-group>\n${body}\n</hkui-field-group>`;
+  return `<div hkuiFieldGroup>\n${body}\n</div>`;
 }
 
 export const fieldCode = (items: Values[], impl: Impl, spread: string | null) =>

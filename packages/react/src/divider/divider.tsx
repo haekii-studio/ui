@@ -22,7 +22,7 @@ export interface DividerProps extends Omit<HTMLAttributes<HTMLElement>, "childre
 }
 
 /**
- * 구분선. 웹 컴포넌트와 같이 글자 없는 가로선은 `<hr class="hkui-divider">`로,
+ * 구분선. 글자 없는 가로선은 `<hr class="hkui-divider">`로,
  * 세로선이나 글자를 넣은 가로선은 role="separator"인 `<div class="hkui-divider">`로 그린다.
  */
 export function Divider({

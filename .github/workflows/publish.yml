@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: 24
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @haekii-studio/ui exec playwright install --with-deps chromium
+      - run: pnpm --filter @haekii-studio/ui-react exec playwright install --with-deps chromium
       - run: pnpm check
       - name: Publish to npm (OIDC + Provenance)
         run: |

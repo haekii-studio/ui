@@ -11,11 +11,6 @@ function block(item: CheckboxValues, impl: Impl, spread: string | null) {
   const native: string[] = [];
   if (item.checked) native.push(impl === "react" ? "defaultChecked" : "checked");
   if (item.disabled) native.push("disabled");
-  if (impl === "wc") {
-    const host = look.length > 0 ? ` ${look.join(" ")}` : "";
-    const input = ['type="checkbox"', 'name="notify"', ...native].join(" ");
-    return `<label>\n  <hkui-checkbox${host}><input ${input} /></hkui-checkbox>\n  ${item.text}\n</label>`;
-  }
   if (impl === "react")
     return `<label>\n  <Checkbox ${['name="notify"', ...look, ...native].join(" ")} />\n  ${item.text}\n</label>`;
   return `<label>\n  <input type="checkbox" hkuiCheckbox ${['name="notify"', ...look, ...native].join(" ")} />\n  ${item.text}\n</label>`;

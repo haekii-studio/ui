@@ -111,466 +111,499 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
     두 열 폭에서는 목록과 편집기를 이 묶음 하나로 화면에 고정한다. 다른 폭에서는 묶음이 배치에 끼어들지 않는다.
   -->
   <div class="customize-rail">
-    <hkui-bottom-sheet class="library-sheet" label="테마 목록" data-library-sheet>
-      <nav class="library" aria-labelledby="library-title">
-        <header class="library-head">
-          <div class="sheet-title-row">
-            <h2 id="library-title">Customize</h2>
-            <button
-              type="button"
-              class="hkui-button sheet-close"
-              data-variant="plain"
-              data-size="s"
-              data-icon-only
-              aria-label="테마 목록 닫기"
-              data-sheet-close
-            >
-              <Icon name="close" />
-            </button>
-          </div>
-          <button
-            type="button"
-            class="hkui-button"
-            data-variant="outlined"
-            data-size="s"
-            data-add-theme
-          >
-            <Icon name="plus-circle" />
-            지금 조합을 새 테마로
-          </button>
-        </header>
-        <p class="library-label" id="my-themes-label">
-          내 테마
-        </p>
-        <ul class="library-list" aria-labelledby="my-themes-label" data-my-themes></ul>
-        <p class="library-empty" data-themes-empty>
-          아직 없습니다. 고른 조합을 새 테마로 남기면 이 브라우저에 저장됩니다.
-        </p>
-        <p class="library-label" id="built-in-label">
-          기본 제공
-        </p>
-        <ul class="library-list" aria-labelledby="built-in-label">
-          {BUILT_IN.map((theme) => (
-            <li>
-              <button
-                type="button"
-                class="library-item"
-                data-theme-id={theme.value}
-                aria-current={theme.value === DEFAULT_THEME ? "true" : undefined}
-              >
-                <span class="dots" aria-hidden="true">
-                  {theme.dots.map((color) => (
-                    <i style={`background: ${color}`} />
-                  ))}
-                </span>
-                {theme.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </hkui-bottom-sheet>
-
-    <hkui-bottom-sheet
-      class="workbench-sheet"
-      backdrop="transparent"
-      label="테마 편집"
-      data-workbench-sheet
+    <dialog
+      class="hkui-bottom-sheet library-sheet"
+      closedby="any"
+      aria-label="테마 목록"
+      data-library-sheet
     >
-      <aside class="workbench" aria-labelledby="workbench-title">
-        <header class="workbench-head">
-          <div class="sheet-bar">
-            <h2 id="workbench-title" class="sheet-title">
-              테마 편집
-            </h2>
-            <div class="sheet-actions">
+      <div class="hkui-bottom-sheet-body">
+        <nav class="library" aria-labelledby="library-title">
+          <header class="library-head">
+            <div class="sheet-title-row">
+              <h2 id="library-title">Customize</h2>
               <button
                 type="button"
-                class="hkui-button"
-                data-variant="plain"
-                data-size="s"
-                data-sheet-size
-                aria-pressed="false"
-              >
-                크게
-              </button>
-              <button
-                type="button"
-                class="hkui-button"
+                class="hkui-button sheet-close"
                 data-variant="plain"
                 data-size="s"
                 data-icon-only
-                aria-label="편집 닫기"
+                aria-label="테마 목록 닫기"
                 data-sheet-close
               >
                 <Icon name="close" />
               </button>
             </div>
-          </div>
-          <label class="name-row">
-            <span>이름</span>
-            <input
-              type="text"
-              class="hkui-text-field"
-              data-size="s"
-              data-theme-name
-              maxlength="40"
-              value="기본"
-              disabled
-            />
-          </label>
-          <div class="workbench-actions">
             <button
               type="button"
               class="hkui-button"
               data-variant="outlined"
               data-size="s"
-              data-shuffle
+              data-add-theme
             >
-              <Icon name="shuffle" />
-              무작위
+              <Icon name="plus-circle" />
+              지금 조합을 새 테마로
             </button>
-            <button
-              type="button"
-              class="hkui-button"
-              data-color="brand"
-              data-size="s"
-              command="show-modal"
-              commandfor="customize-code"
-              data-show-code
-            >
-              <Icon name="code" />
-              CSS
-            </button>
-            <button type="button" class="hkui-button" data-variant="plain" data-size="s" data-reset>
-              초기화
-            </button>
-          </div>
-        </header>
-
-        <form class="controls" data-workbench>
-          <section class="group" aria-labelledby="group-scheme">
-            <h2 id="group-scheme" class="group-title">
-              <Icon name="moon" />
-              컬러 스킴
-            </h2>
-            <div
-              class="hkui-segmented-control"
-              data-size="s"
-              role="radiogroup"
-              aria-labelledby="group-scheme"
-              style="width: 100%"
-            >
-              <label>
-                <input type="radio" name="scheme" value="system" checked />
-                기본
-              </label>
-              <label>
-                <input type="radio" name="scheme" value="light" />
-                라이트
-              </label>
-              <label>
-                <input type="radio" name="scheme" value="dark" />
-                다크
-              </label>
-            </div>
-          </section>
-
-          <section class="group" aria-labelledby="group-color">
-            <h2 id="group-color" class="group-title">
-              <Icon name="palette" />색
-            </h2>
-            <!-- 색 칸은 미리보기와 같은 설정값을 덮어, 고른 색이 여기서도 바로 보인다. -->
-            <div class="swatches" data-hkui-theme="modern" data-swatches>
-              {COLORS.map((color) => (
-                <div class="color">
-                  <button
-                    type="button"
-                    class="color-head"
-                    aria-expanded={color.editable ? "false" : undefined}
-                    aria-controls={color.editable ? `color-${color.value}` : undefined}
-                    data-color-toggle={color.editable ? "" : undefined}
-                    disabled={!color.editable}
-                    title={
-                      color.editable
-                        ? undefined
-                        : "상태 색은 뜻이 흐려지지 않도록 기본 테마 값을 씁니다"
-                    }
-                  >
-                    <span
-                      class="chip"
-                      style={`--chip-bg: var(--hkui-sys-color-${color.value}-fill-quiet); --chip-fg: var(--hkui-sys-color-${color.value}-on-quiet)`}
-                    >
-                      A
-                    </span>
-                    <span
-                      class="chip"
-                      style={`--chip-bg: var(--hkui-sys-color-${color.value}-fill-loud); --chip-fg: var(--hkui-sys-color-${color.value}-on-loud)`}
-                    >
-                      A
-                    </span>
-                    <span class="color-name">{color.label}</span>
-                    {color.editable && <Icon name="edit" />}
-                  </button>
-                  <span class="ramp" aria-hidden="true">
-                    {color.steps.map((step) => (
-                      <i style={`background: var(--hkui-pal-${color.value}-${step})`} />
+          </header>
+          <p class="library-label" id="my-themes-label">
+            내 테마
+          </p>
+          <ul class="library-list" aria-labelledby="my-themes-label" data-my-themes></ul>
+          <p class="library-empty" data-themes-empty>
+            아직 없습니다. 고른 조합을 새 테마로 남기면 이 브라우저에 저장됩니다.
+          </p>
+          <p class="library-label" id="built-in-label">
+            기본 제공
+          </p>
+          <ul class="library-list" aria-labelledby="built-in-label">
+            {BUILT_IN.map((theme) => (
+              <li>
+                <button
+                  type="button"
+                  class="library-item"
+                  data-theme-id={theme.value}
+                  aria-current={theme.value === DEFAULT_THEME ? "true" : undefined}
+                >
+                  <span class="dots" aria-hidden="true">
+                    {theme.dots.map((color) => (
+                      <i style={`background: ${color}`} />
                     ))}
                   </span>
-                  {color.value === "brand" && (
-                    <div class="color-panel" id="color-brand" hidden>
-                      <label class="switch-row">
-                        <span>직접 고르기</span>
-                        <input
-                          type="checkbox"
-                          role="switch"
-                          class="hkui-switch"
-                          data-size="s"
-                          name="brandOn"
-                        />
-                      </label>
-                      <label class="slider" data-needs="brandOn">
-                        <span>색상</span>
-                        <input
-                          type="range"
-                          class="hue"
-                          name="brandHue"
-                          min="0"
-                          max="360"
-                          step="1"
-                          value="250"
-                        />
-                      </label>
-                      <label class="slider" data-needs="brandOn">
-                        <span>진하기</span>
-                        <input
-                          type="range"
-                          name="brandChroma"
-                          min="0"
-                          max="0.2"
-                          step="0.002"
-                          value="0.14"
-                        />
-                      </label>
-                    </div>
-                  )}
-                  {color.value === "neutral" && (
-                    <div class="color-panel" id="color-neutral" hidden>
-                      <label class="switch-row">
-                        <span>색 온도 기울이기</span>
-                        <input
-                          type="checkbox"
-                          role="switch"
-                          class="hkui-switch"
-                          data-size="s"
-                          name="neutralOn"
-                        />
-                      </label>
-                      <label class="slider" data-needs="neutralOn">
-                        <span>차갑게 · 따뜻하게</span>
-                        <input
-                          type="range"
-                          class="temperature"
-                          name="neutral"
-                          min="-1"
-                          max="1"
-                          step="0.1"
-                          value="0.4"
-                        />
-                      </label>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
+                  {theme.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </dialog>
 
-          <section class="group" aria-labelledby="group-radius">
-            <h2 id="group-radius" class="group-title">
-              <Icon name="grid" />
-              둥글기
-            </h2>
-            {RADIUS_GROUPS.map((group) => (
+    <dialog
+      class="hkui-bottom-sheet workbench-sheet"
+      data-backdrop="transparent"
+      closedby="any"
+      aria-label="테마 편집"
+      data-workbench-sheet
+    >
+      <div class="hkui-bottom-sheet-body">
+        <aside class="workbench" aria-labelledby="workbench-title">
+          <header class="workbench-head">
+            <div class="sheet-bar">
+              <h2 id="workbench-title" class="sheet-title">
+                테마 편집
+              </h2>
+              <div class="sheet-actions">
+                <button
+                  type="button"
+                  class="hkui-button"
+                  data-variant="plain"
+                  data-size="s"
+                  data-sheet-size
+                  aria-pressed="false"
+                >
+                  크게
+                </button>
+                <button
+                  type="button"
+                  class="hkui-button"
+                  data-variant="plain"
+                  data-size="s"
+                  data-icon-only
+                  aria-label="편집 닫기"
+                  data-sheet-close
+                >
+                  <Icon name="close" />
+                </button>
+              </div>
+            </div>
+            <label class="name-row">
+              <span>이름</span>
+              <input
+                type="text"
+                class="hkui-text-field"
+                data-size="s"
+                data-theme-name
+                maxlength="40"
+                value="기본"
+                disabled
+              />
+            </label>
+            <div class="workbench-actions">
+              <button
+                type="button"
+                class="hkui-button"
+                data-variant="outlined"
+                data-size="s"
+                data-shuffle
+              >
+                <Icon name="shuffle" />
+                무작위
+              </button>
+              <button
+                type="button"
+                class="hkui-button"
+                data-color="brand"
+                data-size="s"
+                command="show-modal"
+                commandfor="customize-code"
+                data-show-code
+              >
+                <Icon name="code" />
+                CSS
+              </button>
+              <button
+                type="button"
+                class="hkui-button"
+                data-variant="plain"
+                data-size="s"
+                data-reset
+              >
+                초기화
+              </button>
+            </div>
+          </header>
+
+          <form class="controls" data-workbench>
+            <section class="group" aria-labelledby="group-scheme">
+              <h2 id="group-scheme" class="group-title">
+                <Icon name="moon" />
+                컬러 스킴
+              </h2>
+              <div
+                class="hkui-segmented-control"
+                data-size="s"
+                role="radiogroup"
+                aria-labelledby="group-scheme"
+                style="width: 100%"
+              >
+                <label>
+                  <input type="radio" name="scheme" value="system" checked />
+                  기본
+                </label>
+                <label>
+                  <input type="radio" name="scheme" value="light" />
+                  라이트
+                </label>
+                <label>
+                  <input type="radio" name="scheme" value="dark" />
+                  다크
+                </label>
+              </div>
+            </section>
+
+            <section class="group" aria-labelledby="group-color">
+              <h2 id="group-color" class="group-title">
+                <Icon name="palette" />색
+              </h2>
+              <!-- 색 칸은 미리보기와 같은 설정값을 덮어, 고른 색이 여기서도 바로 보인다. -->
+              <div class="swatches" data-hkui-theme="modern" data-swatches>
+                {COLORS.map((color) => (
+                  <div class="color">
+                    <button
+                      type="button"
+                      class="color-head"
+                      aria-expanded={color.editable ? "false" : undefined}
+                      aria-controls={color.editable ? `color-${color.value}` : undefined}
+                      data-color-toggle={color.editable ? "" : undefined}
+                      disabled={!color.editable}
+                      title={
+                        color.editable
+                          ? undefined
+                          : "상태 색은 뜻이 흐려지지 않도록 기본 테마 값을 씁니다"
+                      }
+                    >
+                      <span
+                        class="chip"
+                        style={`--chip-bg: var(--hkui-sys-color-${color.value}-fill-quiet); --chip-fg: var(--hkui-sys-color-${color.value}-on-quiet)`}
+                      >
+                        A
+                      </span>
+                      <span
+                        class="chip"
+                        style={`--chip-bg: var(--hkui-sys-color-${color.value}-fill-loud); --chip-fg: var(--hkui-sys-color-${color.value}-on-loud)`}
+                      >
+                        A
+                      </span>
+                      <span class="color-name">{color.label}</span>
+                      {color.editable && <Icon name="edit" />}
+                    </button>
+                    <span class="ramp" aria-hidden="true">
+                      {color.steps.map((step) => (
+                        <i style={`background: var(--hkui-pal-${color.value}-${step})`} />
+                      ))}
+                    </span>
+                    {color.value === "brand" && (
+                      <div class="color-panel" id="color-brand" hidden>
+                        <label class="switch-row">
+                          <span>직접 고르기</span>
+                          <input
+                            type="checkbox"
+                            role="switch"
+                            class="hkui-switch"
+                            data-size="s"
+                            name="brandOn"
+                          />
+                        </label>
+                        <label class="slider" data-needs="brandOn">
+                          <span>색상</span>
+                          <input
+                            type="range"
+                            class="hue"
+                            name="brandHue"
+                            min="0"
+                            max="360"
+                            step="1"
+                            value="250"
+                          />
+                        </label>
+                        <label class="slider" data-needs="brandOn">
+                          <span>진하기</span>
+                          <input
+                            type="range"
+                            name="brandChroma"
+                            min="0"
+                            max="0.2"
+                            step="0.002"
+                            value="0.14"
+                          />
+                        </label>
+                      </div>
+                    )}
+                    {color.value === "neutral" && (
+                      <div class="color-panel" id="color-neutral" hidden>
+                        <label class="switch-row">
+                          <span>색 온도 기울이기</span>
+                          <input
+                            type="checkbox"
+                            role="switch"
+                            class="hkui-switch"
+                            data-size="s"
+                            name="neutralOn"
+                          />
+                        </label>
+                        <label class="slider" data-needs="neutralOn">
+                          <span>차갑게 · 따뜻하게</span>
+                          <input
+                            type="range"
+                            class="temperature"
+                            name="neutral"
+                            min="-1"
+                            max="1"
+                            step="0.1"
+                            value="0.4"
+                          />
+                        </label>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section class="group" aria-labelledby="group-radius">
+              <h2 id="group-radius" class="group-title">
+                <Icon name="grid" />
+                둥글기
+              </h2>
+              {RADIUS_GROUPS.map((group) => (
+                <fieldset class="sub">
+                  <legend>
+                    {group.label}
+                    <small>{group.hint}</small>
+                  </legend>
+                  <div class="picks">
+                    {RADII.map((radius) => (
+                      <label class="pick" title={radius === "0px" ? "각지게" : radius}>
+                        <input
+                          type="radio"
+                          name={`radius${group.key}`}
+                          value={radius}
+                          aria-label={`${group.label} 둥글기 ${radius}`}
+                        />
+                        <span class="corner" style={`--r: ${radius}`} data-corner-of={group.key} />
+                      </label>
+                    ))}
+                  </div>
+                  <div
+                    class="hkui-segmented-control"
+                    data-size="s"
+                    role="radiogroup"
+                    aria-label={`${group.label} 곡선`}
+                  >
+                    <label>
+                      <input type="radio" name={`corner${group.key}`} value="round" />
+                      둥근 모서리
+                    </label>
+                    <label>
+                      <input type="radio" name={`corner${group.key}`} value="squircle" />
+                      스쿼클
+                    </label>
+                  </div>
+                </fieldset>
+              ))}
+            </section>
+
+            <section class="group" aria-labelledby="group-effect">
+              <h2 id="group-effect" class="group-title">
+                <Icon name="wand" />
+                효과
+              </h2>
+              <label class="switch-row">
+                <span>
+                  입체감
+                  <small>떠 있는 면에 그림자를 드리웁니다. 끄면 선으로 나눕니다.</small>
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  class="hkui-switch"
+                  data-size="s"
+                  name="depth"
+                />
+              </label>
+              <label class="slider">
+                <span>
+                  그림자 진하기 <output data-output="shadowStrength"></output>
+                  <small>떠 있는 면 그림자의 진하기입니다. 입체감을 끄면 쓰이지 않습니다.</small>
+                </span>
+                <input type="range" name="shadowStrength" min="0" max="100" step="5" value="45" />
+              </label>
+              <label class="switch-row">
+                <span>
+                  노이즈
+                  <small>색이 채워진 면에 고운 입자 질감을 얹습니다.</small>
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  class="hkui-switch"
+                  data-size="s"
+                  name="noise"
+                />
+              </label>
               <fieldset class="sub">
                 <legend>
-                  {group.label}
-                  <small>{group.hint}</small>
+                  재질
+                  <small>모달·팝오버·메뉴·토스트처럼 떠 있는 면의 투명도와 배경 흐림입니다.</small>
                 </legend>
-                <div class="picks">
-                  {RADII.map((radius) => (
-                    <label class="pick" title={radius === "0px" ? "각지게" : radius}>
-                      <input
-                        type="radio"
-                        name={`radius${group.key}`}
-                        value={radius}
-                        aria-label={`${group.label} 둥글기 ${radius}`}
-                      />
-                      <span class="corner" style={`--r: ${radius}`} data-corner-of={group.key} />
-                    </label>
-                  ))}
-                </div>
                 <div
                   class="hkui-segmented-control"
                   data-size="s"
                   role="radiogroup"
-                  aria-label={`${group.label} 곡선`}
+                  aria-label="재질"
                 >
                   <label>
-                    <input type="radio" name={`corner${group.key}`} value="round" />
-                    둥근 모서리
+                    <input type="radio" name="material" value="solid" checked />
+                    솔리드
                   </label>
                   <label>
-                    <input type="radio" name={`corner${group.key}`} value="squircle" />
-                    스쿼클
+                    <input type="radio" name="material" value="frost" />
+                    프로스트
+                  </label>
+                  <label>
+                    <input type="radio" name="material" value="glass" />
+                    글래스
                   </label>
                 </div>
               </fieldset>
-            ))}
-          </section>
-
-          <section class="group" aria-labelledby="group-effect">
-            <h2 id="group-effect" class="group-title">
-              <Icon name="wand" />
-              효과
-            </h2>
-            <label class="switch-row">
-              <span>
-                입체감
-                <small>떠 있는 면에 그림자를 드리웁니다. 끄면 선으로 나눕니다.</small>
-              </span>
-              <input type="checkbox" role="switch" class="hkui-switch" data-size="s" name="depth" />
-            </label>
-            <label class="slider">
-              <span>
-                그림자 진하기 <output data-output="shadowStrength"></output>
-                <small>떠 있는 면 그림자의 진하기입니다. 입체감을 끄면 쓰이지 않습니다.</small>
-              </span>
-              <input type="range" name="shadowStrength" min="0" max="100" step="5" value="45" />
-            </label>
-            <label class="switch-row">
-              <span>
-                노이즈
-                <small>색이 채워진 면에 고운 입자 질감을 얹습니다.</small>
-              </span>
-              <input type="checkbox" role="switch" class="hkui-switch" data-size="s" name="noise" />
-            </label>
-            <fieldset class="sub">
-              <legend>
-                재질
-                <small>모달·팝오버·메뉴·토스트처럼 떠 있는 면의 투명도와 배경 흐림입니다.</small>
-              </legend>
-              <div class="hkui-segmented-control" data-size="s" role="radiogroup" aria-label="재질">
-                <label>
-                  <input type="radio" name="material" value="solid" checked />
-                  솔리드
-                </label>
-                <label>
-                  <input type="radio" name="material" value="frost" />
-                  프로스트
-                </label>
-                <label>
-                  <input type="radio" name="material" value="glass" />
-                  글래스
-                </label>
-              </div>
-            </fieldset>
-            <label class="slider">
-              <span>
-                테두리 진하기 <output data-output="lineStrength"></output>
-                <small>0%면 박스 경계선과 같고, 높일수록 폼·테두리 버튼 선이 진해집니다.</small>
-              </span>
-              <input type="range" name="lineStrength" min="0" max="100" step="5" value="0" />
-            </label>
-          </section>
-
-          <section class="group" aria-labelledby="group-size">
-            <h2 id="group-size" class="group-title">
-              <Icon name="ruler" />
-              크기 배율
-            </h2>
-            {SIZE_GROUPS.map((group) => (
               <label class="slider">
                 <span>
-                  {group.label} <output data-output={group.key}></output>
-                  <small>{group.hint}</small>
+                  테두리 진하기 <output data-output="lineStrength"></output>
+                  <small>0%면 박스 경계선과 같고, 높일수록 폼·테두리 버튼 선이 진해집니다.</small>
                 </span>
-                <input
-                  type="range"
-                  name={group.key}
-                  min="0.75"
-                  max="1.25"
-                  step="0.01"
-                  value="0.82"
-                />
-                <span class="size-steps" data-size-steps={group.key}>
-                  {group.steps.map((step, index) => (
-                    <span>
-                      <b>{SIZE_NAMES[index]}</b>
-                      <span data-base={step}>{step}</span>
-                    </span>
-                  ))}
-                </span>
+                <input type="range" name="lineStrength" min="0" max="100" step="5" value="0" />
               </label>
-            ))}
-            <label class="slider">
-              <span>
-                여백 배율 <output data-output="density"></output>
-                <small>안쪽 여백만 바꿉니다. 글자 크기는 그대로입니다.</small>
-              </span>
-              <input type="range" name="density" min="0.75" max="1.25" step="0.01" value="0.85" />
-            </label>
-            <fieldset class="sub">
-              <legend>
-                테두리 두께
-                <small>모든 컴포넌트의 테두리</small>
-              </legend>
-              <div class="picks">
-                {BORDER_WIDTHS.map((width) => (
-                  <label class="pick" title={`${width}px`}>
-                    <input
-                      type="radio"
-                      name="borderWidth"
-                      value={width}
-                      aria-label={`테두리 두께 ${width}px`}
-                    />
-                    <span class="line" style={`--w: ${width}px`} />
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          </section>
+            </section>
 
-          <section class="group" aria-labelledby="group-type">
-            <h2 id="group-type" class="group-title">
-              <Icon name="text" />
-              글자
-            </h2>
-            {(["fontBody", "fontHeading", "fontLatin"] as const).map((name, index) => (
+            <section class="group" aria-labelledby="group-size">
+              <h2 id="group-size" class="group-title">
+                <Icon name="ruler" />
+                크기 배율
+              </h2>
+              {SIZE_GROUPS.map((group) => (
+                <label class="slider">
+                  <span>
+                    {group.label} <output data-output={group.key}></output>
+                    <small>{group.hint}</small>
+                  </span>
+                  <input
+                    type="range"
+                    name={group.key}
+                    min="0.75"
+                    max="1.25"
+                    step="0.01"
+                    value="0.82"
+                  />
+                  <span class="size-steps" data-size-steps={group.key}>
+                    {group.steps.map((step, index) => (
+                      <span>
+                        <b>{SIZE_NAMES[index]}</b>
+                        <span data-base={step}>{step}</span>
+                      </span>
+                    ))}
+                  </span>
+                </label>
+              ))}
+              <label class="slider">
+                <span>
+                  여백 배율 <output data-output="density"></output>
+                  <small>안쪽 여백만 바꿉니다. 글자 크기는 그대로입니다.</small>
+                </span>
+                <input type="range" name="density" min="0.75" max="1.25" step="0.01" value="0.85" />
+              </label>
+              <fieldset class="sub">
+                <legend>
+                  테두리 두께
+                  <small>모든 컴포넌트의 테두리</small>
+                </legend>
+                <div class="picks">
+                  {BORDER_WIDTHS.map((width) => (
+                    <label class="pick" title={`${width}px`}>
+                      <input
+                        type="radio"
+                        name="borderWidth"
+                        value={width}
+                        aria-label={`테두리 두께 ${width}px`}
+                      />
+                      <span class="line" style={`--w: ${width}px`} />
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="group" aria-labelledby="group-type">
+              <h2 id="group-type" class="group-title">
+                <Icon name="text" />
+                글자
+              </h2>
+              {(["fontBody", "fontHeading", "fontLatin"] as const).map((name, index) => (
+                <label class="row">
+                  <span>{FONTS[index].label}</span>
+                  <select class="hkui-select" data-size="s" name={name}>
+                    {FONTS[index].options.map((option) => (
+                      <option value={option.value}>
+                        {option.value === "theme" ? "테마 기본" : option.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ))}
               <label class="row">
-                <span>{FONTS[index].label}</span>
-                <select class="hkui-select" data-size="s" name={name}>
-                  {FONTS[index].options.map((option) => (
-                    <option value={option.value}>
-                      {option.value === "theme" ? "테마 기본" : option.label}
+                <span>배율</span>
+                <select class="hkui-select" data-size="s" name="scale">
+                  {SCALE.options.map((option) => (
+                    <option value={option.value} selected={option.value === SCALE.fallback}>
+                      {option.label}
                     </option>
                   ))}
                 </select>
               </label>
-            ))}
-            <label class="row">
-              <span>배율</span>
-              <select class="hkui-select" data-size="s" name="scale">
-                {SCALE.options.map((option) => (
-                  <option value={option.value} selected={option.value === SCALE.fallback}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </section>
-        </form>
-      </aside>
-    </hkui-bottom-sheet>
+            </section>
+          </form>
+        </aside>
+      </div>
+    </dialog>
   </div>
 
   <section class="preview" aria-label="미리보기" data-hkui-theme="modern" data-preview>
@@ -793,6 +826,7 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
 </div>
 
 <script>
+  import { attachSheetGestures } from "@haekii-studio/ui/core/sheet-gestures";
   import {
     baseState,
     DEFAULT_STATE,
@@ -831,9 +865,14 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
     const preview = root.querySelector<HTMLElement>("[data-preview]")!;
     const swatches = root.querySelector<HTMLElement>("[data-swatches]")!;
     const wide = matchMedia("(min-width: 64rem)");
-    type Sheet = HTMLElement & { show(): void; close(): void; dialog: HTMLDialogElement | null };
-    const librarySheet = root.querySelector<Sheet>("[data-library-sheet]")!;
-    const workbenchSheet = root.querySelector<Sheet>("[data-workbench-sheet]")!;
+    const librarySheet = root.querySelector<HTMLDialogElement>("[data-library-sheet]")!;
+    const workbenchSheet = root.querySelector<HTMLDialogElement>("[data-workbench-sheet]")!;
+    const detachLibraryGestures = attachSheetGestures(librarySheet);
+    const detachWorkbenchGestures = attachSheetGestures(workbenchSheet);
+    signal.addEventListener("abort", () => {
+      detachLibraryGestures();
+      detachWorkbenchGestures();
+    });
     const dockTheme = root.querySelector<HTMLElement>("[data-dock-theme]")!;
     const openWorkbench = root.querySelector<HTMLButtonElement>("[data-open-workbench]")!;
     const presets = JSON.parse(root.dataset.presets ?? "{}") as Presets;
@@ -1098,7 +1137,7 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
       if (item) {
         select(item.dataset.themeId!);
         // 좁은 화면에서는 테마를 고르면 시트를 닫아 바뀔 미리보기를 바로 본다.
-        if (!wide.matches && librarySheet.dialog?.open) librarySheet.close();
+        if (!wide.matches && librarySheet.open) librarySheet.close();
       }
     });
 
@@ -1201,23 +1240,23 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
     // ---------- 좁은 화면의 바텀 시트 ----------
     // 테마 목록은 어둡게, 편집기는 투명 백드롭 모달로 연다. 편집기를 열어 둔 채 위쪽 미리보기를 보며 값을 바꾸고,
     // 시트 밖(미리보기)을 누르면 뒤 화면이 눌리지 않고 시트만 닫힌다.
-    root.querySelector("[data-open-library]")!.addEventListener("click", async () => {
-      await customElements.whenDefined("hkui-bottom-sheet");
-      librarySheet.show();
+    root.querySelector("[data-open-library]")!.addEventListener("click", () => {
+      if (!librarySheet.open) librarySheet.showModal();
     });
     const markWorkbench = (open: boolean) =>
       openWorkbench.setAttribute("aria-expanded", String(open));
-    openWorkbench.addEventListener("click", async () => {
-      await customElements.whenDefined("hkui-bottom-sheet");
-      if (workbenchSheet.dialog?.open) workbenchSheet.close();
+    openWorkbench.addEventListener("click", () => {
+      if (workbenchSheet.open) workbenchSheet.close();
       else {
-        workbenchSheet.show();
+        workbenchSheet.showModal();
         markWorkbench(true);
       }
     });
     workbenchSheet.addEventListener("close", () => markWorkbench(false));
     for (const button of root.querySelectorAll("[data-sheet-close]"))
-      button.addEventListener("click", () => button.closest<Sheet>("hkui-bottom-sheet")?.close());
+      button.addEventListener("click", () =>
+        button.closest<HTMLDialogElement>("dialog.hkui-bottom-sheet")?.close(),
+      );
     // 편집기 시트의 높이를 반높이와 크게 사이에서 바꾼다. 시트 높이는 이 화면의 스타일(data-expanded)이 정한다.
     const sizeToggle = root.querySelector<HTMLButtonElement>("[data-sheet-size]")!;
     sizeToggle.addEventListener("click", () => {
@@ -1230,7 +1269,7 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
       "change",
       (event) => {
         if (!event.matches) return;
-        for (const sheet of [librarySheet, workbenchSheet]) if (sheet.dialog?.open) sheet.close();
+        for (const sheet of [librarySheet, workbenchSheet]) if (sheet.open) sheet.close();
       },
       { signal },
     );
@@ -1307,8 +1346,8 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
     }
 
     /* 바텀 시트를 화면 안의 패널 자리에 그대로 펼쳐 둔다. 시트의 위치·그림자·손잡이를 모두 걷어 낸다. */
-    .library-sheet :global(.hkui-bottom-sheet),
-    .workbench-sheet :global(.hkui-bottom-sheet) {
+    .library-sheet,
+    .workbench-sheet {
       position: static;
       inset: auto;
       display: block;
@@ -1325,16 +1364,16 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
       transition: none;
     }
 
-    .library-sheet :global(.hkui-bottom-sheet)::before,
-    .workbench-sheet :global(.hkui-bottom-sheet)::before,
+    .library-sheet::before,
+    .workbench-sheet::before,
     .sheet-bar,
     .sheet-close,
     .mobile-dock {
       display: none;
     }
 
-    .library-sheet :global(.hkui-bottom-sheet-body),
-    .workbench-sheet :global(.hkui-bottom-sheet-body) {
+    .library-sheet > .hkui-bottom-sheet-body,
+    .workbench-sheet > .hkui-bottom-sheet-body {
       display: contents;
     }
 
@@ -1360,16 +1399,16 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
       max-height: var(--panel-max);
     }
 
-    .library-sheet :global(.hkui-bottom-sheet) {
+    .library-sheet {
       min-height: 0;
       overflow: hidden;
     }
 
-    .library-sheet :global(.hkui-bottom-sheet) .library {
+    .library-sheet .library {
       max-height: 100%;
     }
 
-    .workbench-sheet :global(.hkui-bottom-sheet) {
+    .workbench-sheet {
       min-height: 0;
       overflow: hidden;
     }
@@ -1386,17 +1425,17 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
       grid-template-areas: "library workbench preview";
     }
 
-    .library-sheet :global(.hkui-bottom-sheet),
-    .workbench-sheet :global(.hkui-bottom-sheet) {
+    .library-sheet,
+    .workbench-sheet {
       position: sticky;
       top: var(--panel-top);
     }
 
-    .library-sheet :global(.hkui-bottom-sheet) {
+    .library-sheet {
       grid-area: library;
     }
 
-    .workbench-sheet :global(.hkui-bottom-sheet) {
+    .workbench-sheet {
       grid-area: workbench;
     }
 
@@ -2091,11 +2130,11 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
   /* 바텀 시트 안에서는 시트가 면과 여백을 정하므로 편집기의 테두리와 안쪽 여백을 걷어 낸다. 시트 전체가 스크롤된다. */
   @media (width < 64rem) {
     /* 편집기 시트는 미리보기가 보이도록 반높이로 열고, 크게 버튼(data-expanded)을 누르면 거의 전체 높이로 키운다. */
-    .workbench-sheet:not([data-expanded]) :global(.hkui-bottom-sheet) {
+    .workbench-sheet:not([data-expanded]) {
       max-height: 48dvh;
     }
 
-    .workbench-sheet[data-expanded] :global(.hkui-bottom-sheet) {
+    .workbench-sheet[data-expanded] {
       height: 90dvh;
       max-height: 90dvh;
     }

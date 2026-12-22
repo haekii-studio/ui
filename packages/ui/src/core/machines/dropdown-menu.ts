@@ -1,4 +1,4 @@
-// 드롭다운 메뉴 · 버튼을 누르면 펼쳐지는 동작 목록. 상태 기계는 @zag-js/menu이고, 여기서는 세 구현이 함께 쓸 기본값만 더한다.
+// 드롭다운 메뉴 · 버튼을 누르면 펼쳐지는 동작 목록. 상태 기계는 @zag-js/menu이고, 여기서는 React·Angular 구현이 함께 쓸 기본값만 더한다.
 export {
   anatomy,
   connect,
@@ -22,7 +22,7 @@ export const DROPDOWN_MENU_POSITIONING = {
   strategy: "fixed",
 } as const;
 
-/** 세 구현이 함께 쓰는 드롭다운 메뉴 기본값. */
+/** React·Angular 구현이 함께 쓰는 드롭다운 메뉴 기본값. */
 export const DROPDOWN_MENU_DEFAULTS = {
   positioning: DROPDOWN_MENU_POSITIONING,
 } as const;

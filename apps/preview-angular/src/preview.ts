@@ -115,7 +115,7 @@ import type { StageDivided, StageItem } from "../../site/src/entities/catalog/mo
 
 /**
  * 사이트 컴포넌트 문서의 샌드박스가 iframe으로 띄우는 Angular 무대. 주소의 component가 그릴 컴포넌트를 정한다.
- * 무대 배치(stage.css)와 연결(stage-bridge)은 웹 컴포넌트·React 무대와 같은 것을 쓴다.
+ * 무대 배치(stage.css)와 연결(stage-bridge)은 React 무대와 같은 것을 쓴다.
  */
 @Component({
   selector: "hkui-preview",

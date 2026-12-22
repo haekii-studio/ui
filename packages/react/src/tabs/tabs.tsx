@@ -102,7 +102,7 @@ function useRegistry<T>() {
 }
 
 /**
- * 탭. 같은 화면 안에서 여러 보기나 패널을 오간다. 웹 컴포넌트와 같은 탭 목록 마크업(.hkui-tabs)을 그리고,
+ * 탭. 같은 화면 안에서 여러 보기나 패널을 오간다. 디자인 시스템 탭 목록 마크업(.hkui-tabs)을 그리고,
  * 고른 값·키보드 이동·id 연결·패널 표시는 `@haekii-studio/ui`의 Zag.js 탭 기계가 맡는다.
  * 방향키·Home·End로 옮기면 바로 고르고 비활성 탭은 건너뛴다.
  */
@@ -129,7 +129,7 @@ export function Tabs({
     [registerPanelEntry],
   );
   const firstEnabled = [...tabs].find(([, disabled]) => !disabled)?.[0];
-  // 고른 값이 없으면 처음 쓸 수 있는 탭을 고른다. 이렇게 저절로 고른 값은 알리지 않는다(웹 컴포넌트의 change와 같다).
+  // 고른 값이 없으면 처음 쓸 수 있는 탭을 고른다. 이렇게 저절로 고른 값은 알리지 않는다(Angular의 valueChange와 같다).
   const current = (value !== undefined ? value : inner) ?? firstEnabled ?? null;
   const vertical = orientation === "vertical";
 

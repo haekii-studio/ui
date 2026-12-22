@@ -32,7 +32,7 @@ const render = async () => {
 };
 
 describe("HkuiBreadcrumb", () => {
-  it("원래 nav를 웹 컴포넌트와 같은 마크업으로 만든다", async () => {
+  it("원래 nav를 디자인 시스템 마크업으로 만든다", async () => {
     const [nav, named] = (await render()).querySelectorAll<HTMLElement>("nav[hkuiBreadcrumb]");
     expect(nav.className).toBe("hkui-breadcrumb");
     expect(nav.getAttribute("aria-label")).toBe("경로");

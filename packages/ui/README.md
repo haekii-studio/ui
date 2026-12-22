@@ -1,34 +1,37 @@
 # `@haekii-studio/ui`
 
-Haekii UI 디자인 시스템의 공통 기반(CSS·토큰·테마·Zag.js 코어·일러스트·아바타 자산)과 웹 컴포넌트(`<hkui-*>`, Shadow DOM 없음) 패키지입니다.
+Haekii UI 디자인 시스템의 공통 기반 패키지입니다. Tailwind 없이 동작하는 표준 CSS·토큰·테마, 프레임워크 중립 Zag.js 코어·유틸리티, 일러스트·아바타 자산, 컴포넌트 계약 메타데이터를 제공합니다.
 
-## CDN으로 바로 쓰기
+React·Angular 컴포넌트 어댑터는 각각 `@haekii-studio/ui-react`, `@haekii-studio/ui-angular` 패키지에서 제공합니다.
 
-```html
-<!-- 웹 컴포넌트 + 디자인 시스템 CSS 한 줄 -->
-<script type="module" src="https://cdn.jsdelivr.net/npm/@haekii-studio/ui/dist/hkui.js"></script>
-
-<!-- CSS만 단독으로 쓰거나 첫 화면 깜빡임을 막고 싶을 때 -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@haekii-studio/ui/dist/hkui.css" />
-```
-
-## npm으로 설치해 쓰기
+## 설치
 
 ```bash
 pnpm add @haekii-studio/ui
 ```
 
-```ts
-// 웹 컴포넌트 등록 + CSS 자동 적용
-import "@haekii-studio/ui/hkui.js";
+## 사용 예
 
-// 스타일·테마 단독 불러오기
-// @import "@haekii-studio/ui/styles.css";
-// @import "@haekii-studio/ui/themes/retro.css";
+```css
+/* 기본 스타일(토큰 + 컴포넌트 + 기본 테마) */
+@import "@haekii-studio/ui/styles.css";
+
+/* 선택 테마 추가 */
+@import "@haekii-studio/ui/themes/soft.css";
+@import "@haekii-studio/ui/themes/retro.css";
+```
+
+```ts
+// 컴포넌트 자체 기본 아이콘 전역 교체
+import { configureIcons } from "@haekii-studio/ui/core/icons";
+
+// SPA 전환·부트 스플래시 유틸리티
+import { dismissBootCover, whenDrawn } from "@haekii-studio/ui/core/page-transition";
+import { createBootCoverMarkup, createBootInitScript } from "@haekii-studio/ui/core/boot-cover";
 
 // 아바타·빈 상태 일러스트 자산 (쓰는 것만 트리셰이킹)
 import { avatarPresetDataUri } from "@haekii-studio/ui/assets/avatars";
-import art from "@haekii-studio/ui/assets/empty-state/drawing/search-01.webp";
+import { renderEmptyStateLineSvg } from "@haekii-studio/ui/assets/empty-state";
 ```
 
 문서와 예시는 [ui.haekii.org](https://ui.haekii.org)에서 확인할 수 있습니다.

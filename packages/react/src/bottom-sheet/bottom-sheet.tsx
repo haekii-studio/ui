@@ -30,7 +30,7 @@ function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
 }
 
 /**
- * 바텀 시트. 웹 컴포넌트와 같이 진짜 `<dialog class="hkui-bottom-sheet">`를 그린다.
+ * 바텀 시트. 진짜 `<dialog class="hkui-bottom-sheet">`를 그린다.
  * 모달은 command="show-modal" commandfor={id}나 showModal()로 열고, 비모달은 ref로 show()를 부른다.
  * 높이는 내용만큼이고, 화면 상한을 넘으면 본문만 안에서 스크롤된다.
  * 시트를 아래로 끌어 닫을 수 있고, 비모달 시트는 Esc로도 닫힌다.

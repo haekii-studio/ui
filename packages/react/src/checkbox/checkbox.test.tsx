@@ -8,7 +8,7 @@ import { RadioGroup } from "../radio-group/radio-group";
 import { Switch } from "../switch/switch";
 
 describe("Checkbox", () => {
-  it("웹 컴포넌트와 같이 진짜 체크박스에 클래스와 data 속성을 달고, 일부만 켬을 반영한다", async () => {
+  it("진짜 체크박스에 클래스와 data 속성을 달고, 일부만 켬을 반영한다", async () => {
     const { container } = await render(
       <label>
         <Checkbox size="s" indeterminate invalid /> 알림 받기
@@ -71,7 +71,7 @@ describe("RadioGroup", () => {
     { value: "all", label: "전체", disabled: true },
   ];
 
-  it("웹 컴포넌트와 같이 라디오 묶음을 그리고, 고르면 값을 알린다", async () => {
+  it("라디오 묶음을 그리고, 고르면 값을 알린다", async () => {
     const onValueChange = vi.fn();
     const { container } = await render(
       <RadioGroup

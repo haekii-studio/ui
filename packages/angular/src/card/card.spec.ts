@@ -14,7 +14,7 @@ import { HkuiCard } from "./card";
 class Host {}
 
 describe("HkuiCard", () => {
-  it("원래 요소를 웹 컴포넌트와 같은 마크업으로 만든다", async () => {
+  it("원래 요소를 디자인 시스템 마크업으로 만든다", async () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     const card = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>("article")!;

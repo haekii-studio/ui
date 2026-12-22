@@ -17,7 +17,7 @@ export interface SpinnerProps extends Omit<HTMLAttributes<HTMLSpanElement>, "chi
   label?: string;
 }
 
-/** 스피너. 웹 컴포넌트와 같이 role="status"와 이름을 붙인 `<span class="hkui-spinner">`를 그린다. */
+/** 스피너. role="status"와 이름을 붙인 `<span class="hkui-spinner">`를 그린다. */
 export function Spinner({ size, label = "불러오는 중", className, ...rest }: SpinnerProps) {
   return (
     <span

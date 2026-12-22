@@ -4,7 +4,7 @@ import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { SIZE_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
-/** 예시 선택지 묶음. 세 구현의 미리보기와 코드가 같은 묶음을 쓴다. */
+/** 예시 선택지 묶음. React·Angular 구현의 미리보기와 코드가 같은 묶음을 쓴다. */
 export const SEGMENT_SETS = {
   view: {
     label: "보기",

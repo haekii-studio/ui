@@ -110,39 +110,6 @@ export const WORKSPACE_INBOX_SPLIT_TEMPLATE: TemplateEntry = {
   ],
   components: ["button", "badge", "avatar", "text-field", "textarea", "divider", "empty-state"],
   code: {
-    wc: `<div class="inbox-shell" data-mode="split">
-  <section class="inbox-list-pane" aria-label="요청 목록">
-    <header class="inbox-list-head">
-      <div class="hkui-text-field-control" data-size="s">
-        <input class="hkui-text-field" type="search" placeholder="제목·보낸 사람 검색" />
-      </div>
-    </header>
-    <div class="inbox-items">
-      <button type="button" class="inbox-item" aria-current="true">
-        <hkui-avatar initials="서연" color="brand" size="s"></hkui-avatar>
-        <div>
-          <strong>릴리스 노트 검수 요청</strong>
-          <hkui-badge color="brand" size="xs">검수</hkui-badge>
-        </div>
-      </button>
-      <hkui-divider decorative></hkui-divider>
-    </div>
-  </section>
-
-  <article class="inbox-detail-pane" aria-label="상세 내용">
-    <header class="inbox-detail-head">
-      <h2>릴리스 노트 검수 요청</h2>
-      <hkui-button variant="outlined" size="s">완료 표시</hkui-button>
-    </header>
-    <div class="inbox-detail-body">
-      <p>이번 배포에 포함될 변경 사항 문구를 확인해 주세요.</p>
-    </div>
-    <form class="inbox-reply">
-      <hkui-textarea size="s" placeholder="답글을 입력하세요"></hkui-textarea>
-      <hkui-button type="submit" color="brand" variant="accent" size="s">답글 남기기</hkui-button>
-    </form>
-  </article>
-</div>`,
     react: `import {
   Avatar,
   Badge,
