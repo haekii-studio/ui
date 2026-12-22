@@ -18,6 +18,7 @@
     ".": "./src/index.ts",
     "./api.json": "./dist/api.json",
     "./styles.css": "./src/styles.css",
+    "./tailwind.css": "./src/tailwind.css",
     "./themes/*.css": "./src/themes/*.css",
     "./package.json": "./package.json"
   },

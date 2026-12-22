@@ -1,0 +1,9 @@
+/*
+ * Tailwind CSS v4 테마 브리지(@theme inline · @custom-variant dark).
+ * @haekii-studio/ui를 따로 설치하지 않고 이 패키지에서 불러온다.
+ *
+ *   @import "tailwindcss";
+ *   @import "@haekii-studio/ui-angular/styles.css";
+ *   @import "@haekii-studio/ui-angular/tailwind.css";
+ */
+@import "@haekii-studio/ui/tailwind.css";

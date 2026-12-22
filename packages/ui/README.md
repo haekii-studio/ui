@@ -16,6 +16,9 @@ pnpm add @haekii-studio/ui
 /* 기본 스타일(토큰 + 컴포넌트 + 기본 테마) */
 @import "@haekii-studio/ui/styles.css";
 
+/* Tailwind v4 브리지(선택) */
+/* @import "@haekii-studio/ui/tailwind.css"; */
+
 /* 선택 테마 추가 */
 @import "@haekii-studio/ui/themes/soft.css";
 @import "@haekii-studio/ui/themes/retro.css";

@@ -17,6 +17,8 @@ pnpm add @haekii-studio/ui-react
 
 ```css
 @import "@haekii-studio/ui-react/styles.css";
+/* Tailwind v4 브리지(선택) */
+/* @import "@haekii-studio/ui-react/tailwind.css"; */
 /* 추가 테마가 필요할 때 */
 @import "@haekii-studio/ui-react/themes/retro.css";
 ```

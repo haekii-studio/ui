@@ -58,3 +58,23 @@
 - **간격(4px 격자 × 여백 배수)**: `--hkui-sys-space-3xs`(2px) ~ `2xs`(4px) · `xs`(8px) · `s`(12px) · `m`(16px) · `l`(24px) · `xl`(32px) ~ `5xl`(80px)
 - **글자 크기**: `--hkui-sys-font-size-2xs`(11px) · `xs`(12px) · `s`(14px) · `m`(16px) · `l`(18px) · `xl`(20px) · `2xl`(24px) · `3xl`(30px) · `4xl`(36px)
 - **모서리·그림자·움직임**: `--hkui-sys-radius-s | m | l | box | field | selector | pill`, `--hkui-sys-shadow-s | m | l`, `--hkui-sys-transition-fast`(100ms) · `normal`(150ms) · `slow`(200ms)
+
+## 5. Tailwind CSS v4 브리지 (`@haekii-studio/ui/tailwind.css`)
+
+Tailwind v4 앱에서는 기본 스타일 뒤에 브리지를 한 줄 추가하면 `--hkui-sys-*` 토큰이 `@theme inline`으로 연결됩니다(`@haekii-studio/ui-react/tailwind.css`, `@haekii-studio/ui-angular/tailwind.css`에서도 동일 제공).
+
+```css
+@import "tailwindcss";
+@import "@haekii-studio/ui/styles.css";
+@import "@haekii-studio/ui/tailwind.css";
+```
+
+| 분류             | 대표 클래스 예시                                                                                                  |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 바탕·면          | `bg-surface`, `bg-surface-raised`, `bg-surface-lowered`, `bg-disabled`, `bg-brand-quiet/normal/loud` _(5색 동일)_ |
+| 테두리·선        | `border-surface`, `border-disabled`, `border-brand-quiet/normal/loud` _(5색 동일)_                                |
+| 글자·아이콘      | `text-normal`, `text-quiet`, `text-link`, `text-disabled`, `text-brand-on-quiet/normal/loud` _(5색 동일)_         |
+| 대표 축약        | `bg-brand`, `bg-success`, `bg-warning`, `bg-danger`, `ring-focus`, `bg-overlay-modal`                             |
+| 모양·글꼴·그림자 | `rounded-box`, `rounded-field`, `rounded-selector`, `font-sans`, `font-heading`, `font-mono`, `shadow-s/m/l`      |
+
+- `dark:` 변형(`@custom-variant dark`)은 `data-hkui-color-scheme="dark"`와 OS 다크 설정(명시적 `light` 제외)을 모두 따릅니다.

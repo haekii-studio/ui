@@ -87,6 +87,7 @@ const lines = [
   '- React 앱: `pnpm add @haekii-studio/ui-react` → `@import "@haekii-studio/ui-react/styles.css";`',
   '- Angular 앱: `pnpm add @haekii-studio/ui-angular` → `@import "@haekii-studio/ui-angular/styles.css";`',
   `- CSS·코어·자산만 직접 쓸 때: \`pnpm add ${name}\` → \`@import "${name}/styles.css";\``,
+  `- Tailwind v4 브리지(선택): \`@import "${name}/tailwind.css";\``,
   `- 추가 테마(옵트인): \`@import "${name}/themes/<테마>.css";\``,
   "- 프레임워크별 상세 Props/Input API: `@haekii-studio/ui-react/api.json`, `@haekii-studio/ui-angular/api.json`",
   "",

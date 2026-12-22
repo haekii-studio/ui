@@ -1,0 +1,122 @@
+/*
+ * Tailwind CSS v4 브리지.
+ * @haekii-studio/ui의 시스템 토큰(--hkui-sys-*)을 Tailwind @theme inline에 연결하고,
+ * data-hkui-color-scheme과 운영체제 설정을 dark: 변형에 맞춘다.
+ *
+ * 쓰는 방법:
+ *   @import "tailwindcss";
+ *   @import "@haekii-studio/ui/styles.css";
+ *   @import "@haekii-studio/ui/tailwind.css";
+ */
+@custom-variant dark {
+  &:where([data-hkui-color-scheme="dark"], [data-hkui-color-scheme="dark"] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-hkui-color-scheme="light"], [data-hkui-color-scheme="light"] *)) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  /* 대표 색 축약 (bg-*, text-*, border-*, ring-*, outline-*, accent-* 공용) */
+  --color-brand: var(--hkui-sys-color-brand-fill-loud);
+  --color-success: var(--hkui-sys-color-success-fill-loud);
+  --color-warning: var(--hkui-sys-color-warning-fill-loud);
+  --color-danger: var(--hkui-sys-color-danger-fill-loud);
+  --color-focus: var(--hkui-sys-color-focus);
+  --color-overlay-modal: var(--hkui-sys-color-overlay-modal);
+
+  /* 바탕·면 (bg-*) */
+  --background-color-surface: var(--hkui-sys-color-surface-default);
+  --background-color-surface-raised: var(--hkui-sys-color-surface-raised);
+  --background-color-surface-lowered: var(--hkui-sys-color-surface-lowered);
+  --background-color-disabled: var(--hkui-sys-color-disabled-fill);
+
+  --background-color-brand-quiet: var(--hkui-sys-color-brand-fill-quiet);
+  --background-color-brand-normal: var(--hkui-sys-color-brand-fill-normal);
+  --background-color-brand-loud: var(--hkui-sys-color-brand-fill-loud);
+
+  --background-color-neutral-quiet: var(--hkui-sys-color-neutral-fill-quiet);
+  --background-color-neutral-normal: var(--hkui-sys-color-neutral-fill-normal);
+  --background-color-neutral-loud: var(--hkui-sys-color-neutral-fill-loud);
+
+  --background-color-success-quiet: var(--hkui-sys-color-success-fill-quiet);
+  --background-color-success-normal: var(--hkui-sys-color-success-fill-normal);
+  --background-color-success-loud: var(--hkui-sys-color-success-fill-loud);
+
+  --background-color-warning-quiet: var(--hkui-sys-color-warning-fill-quiet);
+  --background-color-warning-normal: var(--hkui-sys-color-warning-fill-normal);
+  --background-color-warning-loud: var(--hkui-sys-color-warning-fill-loud);
+
+  --background-color-danger-quiet: var(--hkui-sys-color-danger-fill-quiet);
+  --background-color-danger-normal: var(--hkui-sys-color-danger-fill-normal);
+  --background-color-danger-loud: var(--hkui-sys-color-danger-fill-loud);
+
+  /* 테두리·구분선 (border-*, divide-*) */
+  --border-color-surface: var(--hkui-sys-color-surface-border);
+  --border-color-disabled: var(--hkui-sys-color-disabled-border);
+
+  --border-color-brand-quiet: var(--hkui-sys-color-brand-border-quiet);
+  --border-color-brand-normal: var(--hkui-sys-color-brand-border-normal);
+  --border-color-brand-loud: var(--hkui-sys-color-brand-border-loud);
+
+  --border-color-neutral-quiet: var(--hkui-sys-color-neutral-border-quiet);
+  --border-color-neutral-normal: var(--hkui-sys-color-neutral-border-normal);
+  --border-color-neutral-loud: var(--hkui-sys-color-neutral-border-loud);
+
+  --border-color-success-quiet: var(--hkui-sys-color-success-border-quiet);
+  --border-color-success-normal: var(--hkui-sys-color-success-border-normal);
+  --border-color-success-loud: var(--hkui-sys-color-success-border-loud);
+
+  --border-color-warning-quiet: var(--hkui-sys-color-warning-border-quiet);
+  --border-color-warning-normal: var(--hkui-sys-color-warning-border-normal);
+  --border-color-warning-loud: var(--hkui-sys-color-warning-border-loud);
+
+  --border-color-danger-quiet: var(--hkui-sys-color-danger-border-quiet);
+  --border-color-danger-normal: var(--hkui-sys-color-danger-border-normal);
+  --border-color-danger-loud: var(--hkui-sys-color-danger-border-loud);
+
+  /* 글자·아이콘 (text-*) */
+  --text-color-normal: var(--hkui-sys-color-text-normal);
+  --text-color-quiet: var(--hkui-sys-color-text-quiet);
+  --text-color-link: var(--hkui-sys-color-text-link);
+  --text-color-disabled: var(--hkui-sys-color-disabled-text);
+
+  --text-color-brand-on-quiet: var(--hkui-sys-color-brand-on-quiet);
+  --text-color-brand-on-normal: var(--hkui-sys-color-brand-on-normal);
+  --text-color-brand-on-loud: var(--hkui-sys-color-brand-on-loud);
+
+  --text-color-neutral-on-quiet: var(--hkui-sys-color-neutral-on-quiet);
+  --text-color-neutral-on-normal: var(--hkui-sys-color-neutral-on-normal);
+  --text-color-neutral-on-loud: var(--hkui-sys-color-neutral-on-loud);
+
+  --text-color-success-on-quiet: var(--hkui-sys-color-success-on-quiet);
+  --text-color-success-on-normal: var(--hkui-sys-color-success-on-normal);
+  --text-color-success-on-loud: var(--hkui-sys-color-success-on-loud);
+
+  --text-color-warning-on-quiet: var(--hkui-sys-color-warning-on-quiet);
+  --text-color-warning-on-normal: var(--hkui-sys-color-warning-on-normal);
+  --text-color-warning-on-loud: var(--hkui-sys-color-warning-on-loud);
+
+  --text-color-danger-on-quiet: var(--hkui-sys-color-danger-on-quiet);
+  --text-color-danger-on-normal: var(--hkui-sys-color-danger-on-normal);
+  --text-color-danger-on-loud: var(--hkui-sys-color-danger-on-loud);
+
+  /* 둥글기 (rounded-*) */
+  --radius-box: var(--hkui-sys-radius-box);
+  --radius-field: var(--hkui-sys-radius-field);
+  --radius-selector: var(--hkui-sys-radius-selector);
+
+  /* 글꼴 (font-*) */
+  --font-sans: var(--hkui-sys-font-family-body);
+  --font-heading: var(--hkui-sys-font-family-heading);
+  --font-mono: var(--hkui-sys-font-family-code);
+
+  /* 그림자 (shadow-*) */
+  --shadow-s: var(--hkui-sys-shadow-s);
+  --shadow-m: var(--hkui-sys-shadow-m);
+  --shadow-l: var(--hkui-sys-shadow-l);
+}

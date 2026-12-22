@@ -13,7 +13,8 @@ const OPTIONAL_THEME = THEMES.find((theme) => theme.value !== "modern")?.value ?
 const NPM_INSTALL = `pnpm add ${UI}`;
 const CSS_IMPORT = `@import "${UI}/styles.css";`;
 const TAILWIND_SNIPPET = `@import "tailwindcss";
-@import "${UI}/styles.css";`;
+@import "${UI}/styles.css";
+@import "${UI}/tailwind.css";`;
 const SCHEME_SNIPPET = `<!-- 페이지 전체는 다크 컬러 스킴 -->
 <html data-hkui-color-scheme="dark">
   <body>
@@ -125,7 +126,9 @@ import { HkuiButton } from "${angularPackage.name}";`,
     <h2 id="tailwind">Tailwind CSS와 함께 쓰기</h2>
     <p>
       Tailwind v4와 같은 순서로 스타일 레이어가 선언되어 있어, 어느 쪽을 먼저 불러와도
-      토큰·컴포넌트·유틸리티 우선순위가 자연스럽게 맞습니다.
+      토큰·컴포넌트·유틸리티 우선순위가 자연스럽게 맞습니다. <code>{UI}/tailwind.css</code>를 함께
+      불러오면 시스템 토큰 유틸리티(<code>bg-surface</code>, <code>text-quiet</code>,{" "}
+      <code>rounded-field</code> 등)와 <code>dark:</code> 수동 전환을 바로 쓸 수 있습니다.
     </p>
     <CodeBlock code={TAILWIND_SNIPPET} lang="css" />
   </section>

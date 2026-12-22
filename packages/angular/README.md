@@ -17,6 +17,8 @@ pnpm add @haekii-studio/ui-angular
 
 ```css
 @import "@haekii-studio/ui-angular/styles.css";
+/* Tailwind v4 브리지(선택) */
+/* @import "@haekii-studio/ui-angular/tailwind.css"; */
 /* 추가 테마가 필요할 때 */
 @import "@haekii-studio/ui-angular/themes/retro.css";
 ```

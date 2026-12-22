@@ -28,6 +28,7 @@
             "allowedNonPeerDependencies": ["@haekii-studio/ui", "@zag-js/vanilla"],
             "assets": [
               { "input": "src", "glob": "styles.css", "output": "src" },
+              { "input": "src", "glob": "tailwind.css", "output": "src" },
               { "input": "src/themes", "glob": "*.css", "output": "src/themes" },
               { "input": "dist", "glob": "api.json", "output": "dist" }
             ]
