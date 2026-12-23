@@ -13,10 +13,10 @@
  *    떠 있는 면에도 data-material을 주면 테마 재질보다 우선해 그 요소만 덮어쓴다.
  *    background-color·backdrop-filter·box-shadow는 상속되지 않으므로 안쪽 자식 면으로 번지지 않는다.
  *
- * 3) 재질별 물성 차이
- *    solid  불투명 기본 면
- *    frost  은은하게 번지는 간유리(중간 흐림 + 옅은 윗면 하이라이트)
- *    glass  맑게 비치며 빛이 맺히는 유리(높은 투명도 + 강한 채도·흐림 + 대각선 광택 + 안쪽 림 라이트)
+ * 3) 재질 3단계 사다리
+ *    solid  면 (기본). 불투명 100%, 흐림·광택 없음
+ *    frost  반투명·간유리. 라이트 84% / 다크 78%, blur(14px) saturate(140%) + 윗면 하이라이트
+ *    glass  글래스. 라이트 74% / 다크 62%, blur(22px) saturate(190%) + 대각선 광택 + 안쪽 림 라이트
  *
  * 4) 접근성·미지원 환경 폴백
  *    투명도 줄이기·대비 높이기·강제 색 모드에서는 모두 불투명(solid)과 필터 없음으로 되돌린다.
@@ -34,8 +34,8 @@
     ):not([data-material]),
     .hkui-toast:not([data-material]):not([data-color]:not([data-color="neutral"])) {
       background-color: light-dark(
-        color-mix(in oklch, var(--_bg) var(--hkui-thm-glass-opacity, 84%), transparent),
-        color-mix(in oklch, var(--_bg) calc(var(--hkui-thm-glass-opacity, 84%) - 4%), transparent)
+        color-mix(in oklch, var(--_bg) 84%, transparent),
+        color-mix(in oklch, var(--_bg) 78%, transparent)
       );
       border-color: light-dark(
         color-mix(in oklch, var(--_border, var(--hkui-sys-color-surface-border)) 72%, oklch(1 0 0)),
@@ -86,16 +86,8 @@
     @container style(--hkui-sys-material: frost) {
       .hkui-select[data-presentation="popover"]::picker(select) {
         background-color: light-dark(
-          color-mix(
-            in oklch,
-            var(--hkui-sys-color-surface-raised) var(--hkui-thm-glass-opacity, 84%),
-            transparent
-          ),
-          color-mix(
-            in oklch,
-            var(--hkui-sys-color-surface-raised) calc(var(--hkui-thm-glass-opacity, 84%) - 4%),
-            transparent
-          )
+          color-mix(in oklch, var(--hkui-sys-color-surface-raised) 84%, transparent),
+          color-mix(in oklch, var(--hkui-sys-color-surface-raised) 78%, transparent)
         );
         border-color: light-dark(
           color-mix(in oklch, var(--hkui-sys-color-surface-border) 72%, oklch(1 0 0)),
@@ -111,16 +103,8 @@
       @media (min-width: 768px) {
         .hkui-select:not([data-presentation="sheet"])::picker(select) {
           background-color: light-dark(
-            color-mix(
-              in oklch,
-              var(--hkui-sys-color-surface-raised) var(--hkui-thm-glass-opacity, 84%),
-              transparent
-            ),
-            color-mix(
-              in oklch,
-              var(--hkui-sys-color-surface-raised) calc(var(--hkui-thm-glass-opacity, 84%) - 4%),
-              transparent
-            )
+            color-mix(in oklch, var(--hkui-sys-color-surface-raised) 84%, transparent),
+            color-mix(in oklch, var(--hkui-sys-color-surface-raised) 78%, transparent)
           );
           border-color: light-dark(
             color-mix(in oklch, var(--hkui-sys-color-surface-border) 72%, oklch(1 0 0)),
@@ -265,8 +249,8 @@
       ):not(:disabled, [aria-disabled="true"])
   )[data-material="frost"] {
     background-color: light-dark(
-      color-mix(in oklch, var(--_bg) 66%, transparent),
-      color-mix(in oklch, var(--_bg) 60%, transparent)
+      color-mix(in oklch, var(--_bg) 84%, transparent),
+      color-mix(in oklch, var(--_bg) 78%, transparent)
     );
     border-color: light-dark(
       color-mix(in oklch, var(--_border, var(--hkui-sys-color-surface-border)) 72%, oklch(1 0 0)),

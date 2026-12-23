@@ -48,7 +48,8 @@ _(다크 모드 바탕면 계단은 `neutral-14` / `neutral-18` / `neutral-23` /
 ### 밀도 · 재질 · 3단계 입력 칸 명암
 
 - 밀도 배수: `scale-field: 1`, `scale-selector: 1`, `scale-space: 1`, `border-width: 1px`, `border-strength: 0%`, `shadow-strength: 32%`
-- 재질: `depth: raised`, `material: glass`, `glass-opacity: 74%`, `noise: off` (`blur(22px) saturate(190%)`, 다크 모드 불투명도 자동 `-12%`)
+- 재질: `depth: raised`, `material: solid`(기본 면), `glass-opacity: 74%`, `noise: off`
+  - 3단계 재질 사다리: **`solid`**(100% 단색 면, 기본) → **`frost`**(라이트 84% / 다크 78%, `blur(14px) saturate(140%)`) → **`glass`**(라이트 74% / 다크 62%, `blur(22px) saturate(190%)` + 155° 광택 + 안쪽 림 라이트)
 - 3단계 입력 칸 명암: 편집 가능 `outlined` `#FAFAFA` 톤(`surface-lowered 35% + surface-default`), 초점 `#FFFFFF`(`surface-raised`), 읽기 전용 `#F4F4F5`(`surface-lowered`), 비활성 `#F0F0F2`(`disabled-fill`)
 
 ## 3. 중앙 집중 3열 레이아웃 (Option A)

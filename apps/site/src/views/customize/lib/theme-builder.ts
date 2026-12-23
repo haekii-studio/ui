@@ -39,7 +39,7 @@ const PLAIN_SETTINGS = {
   cornerSelector: { setting: "corner-selector", query: "cs2", default: "round" },
   depth: { setting: "depth", query: "d", default: "raised", toggle: { on: "raised", off: "flat" } },
   noise: { setting: "noise", query: "nz", default: "off", toggle: { on: "on", off: "off" } },
-  material: { setting: "material", query: "mt", default: "glass" },
+  material: { setting: "material", query: "mt", default: "solid" },
   lineStrength: { setting: "border-strength", query: "ls", default: "0", unit: "%" },
   shadowStrength: { setting: "shadow-strength", query: "sh", default: "32", unit: "%" },
   sizeField: { setting: "scale-field", query: "sf", default: "1" },

@@ -38,7 +38,7 @@ activation:
 
 ## 3. 빠른 도입 체크리스트
 
-1. 앱 엔트리에 `@haekii-studio/ui/styles.css`를 1회 임포트합니다(단일 기본 테마 `neutral` 포함: 무채색 잉크 블랙 프라이머리 · 4대 독립 상태색 · Liquid Glass `74%`). 유채색 브랜드 강조가 필요하면 `--hkui-thm-brand-hue`와 `--hkui-thm-brand-chroma`(0.02 이상)를 덮어씁니다.
+1. 앱 엔트리에 `@haekii-studio/ui/styles.css`를 1회 임포트합니다(단일 기본 테마 `neutral` 포함: 무채색 잉크 블랙 프라이머리 · 4대 독립 상태색 · `solid` 기본 면 재질). 유채색 브랜드 강조가 필요하면 `--hkui-thm-brand-hue`와 `--hkui-thm-brand-chroma`(0.02 이상)를 덮어쓰고, 반투명·유리는 필요한 자리에만 `data-material="frost" | "glass"`로 적용합니다.
 2. 프레임워크에 맞는 어댑터 패키지(`@haekii-studio/ui-react` | `@haekii-studio/ui-angular`)를 설치합니다. 순수 CSS·코어·자산만 쓸 때는 `@haekii-studio/ui`만 설치합니다.
 3. 앱에서 쓸 외부 아이콘 라이브러리(기본 추천: **Lucide**, 부드러운 톤: **Solar(Iconify)**, 다양한 웨이트: **Phosphor**, 대시보드 다량 아이콘: **Tabler**)를 정해 일관되게 사용하고, 컴포넌트 자체 기본 아이콘 10종을 바꾸려면 진입점에서 `configureIcons()`를 1회 호출합니다.
 4. 아이콘 권장 기준, `EmptyState` 일러스트, `Avatar` 프리셋 사용법은 [references/assets.md](references/assets.md)를 확인합니다.

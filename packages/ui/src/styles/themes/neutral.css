@@ -4,7 +4,8 @@
  *
  * 무채색 잉크 블랙 프라이머리(#14161B)와 순수 중립 7단계 바탕면(#FFFFFF · #FAFAFA · #F4F4F5 · #F0F0F2 · #EBEBED · #E4E4E7 · #63636B),
  * 프라이머리와 독립된 4대 시맨틱 상태색(info · success · warning · danger),
- * 정돈된 round 곡률(12px / 8px / 6px · 오버레이 16px)과 맑은 유리(glass 74%) 재질을 기본 기준선으로 둔다.
+ * 정돈된 round 곡률(12px / 8px / 6px · 오버레이 16px)과 단색 면(solid) 기본 재질을 기준선으로 둔다.
+ * 반투명·유리가 필요한 자리에만 data-material="frost"(84%/78%) 또는 "glass"(74%/62%)를 단계적으로 얹는다.
  * 유채색 브랜드 강조가 필요하면 --hkui-thm-brand-hue와 --hkui-thm-brand-chroma(0.02 이상)만 덮어쓴다.
  */
 @layer theme {
@@ -46,9 +47,9 @@
     /* 그림자 진하기. 정적 면은 그림자가 없고, 떠 있는 크롬·오버레이에만 절제된 그림자를 드리운다. */
     --hkui-thm-shadow-strength: 32%;
 
-    /* 효과. depth는 raised, 떠 있는 크롬·오버레이 기본 재질은 glass(74%), 노이즈는 off다. */
+    /* 효과. depth는 raised, 기본 재질은 단색 면(solid)이고 glass는 74%/62% 단계로 opt-in 적용한다. 노이즈는 off다. */
     --hkui-thm-depth: raised;
-    --hkui-thm-material: glass;
+    --hkui-thm-material: solid;
     --hkui-thm-glass-opacity: 74%;
     --hkui-thm-noise: off;
 
