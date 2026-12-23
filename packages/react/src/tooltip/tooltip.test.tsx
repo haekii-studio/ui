@@ -28,7 +28,7 @@ describe("Tooltip", () => {
 
   it("부분 영역 테마 안에 있으면 면을 그 영역 안에 그린다", async () => {
     const screen = await render(
-      <div data-hkui-theme="modern" data-testid="area">
+      <div data-hkui-theme="neutral" data-testid="area">
         <Tooltip content="이름 바꾸기">
           <Button aria-label="이름 바꾸기">✎</Button>
         </Tooltip>

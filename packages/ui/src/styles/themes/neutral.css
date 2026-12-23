@@ -1,19 +1,19 @@
 /*
- * 모던 테마(기본 테마). 테마 설정값(--hkui-thm-*)만 적는다. 모든 테마는 아래 설정값을 빠짐없이 적는다.
+ * 뉴트럴 테마(기본 테마). 테마 설정값(--hkui-thm-*)만 적는다. 모든 테마는 아래 설정값을 빠짐없이 적는다.
  * 빠뜨리면 영역에 테마를 겹쳐 걸었을 때 바깥 테마의 값이 새어 들어온다.
  *
  * 설정값은 팔레트(tokens/palette.css)가 색 계단으로 계산하고, 시스템(tokens/system.css)이 쓰임을 고른다.
- * 절제된 무채색 라이트·다크 대비, 업무 화면에 맞춘 촘촘한 크기·여백 배수, 스쿼클 박스, 박스 경계와 맞춘 테두리(0%),
- * frost 오버레이를 기본 기준선으로 둔다.
+ * 절제된 무채색 3단 면 계단(#F3F3F6 · #FAFAFB · #FFFFFF), 배경 대비 미세 경계선(0%), 둥근 직곡선 모서리(8/6/4px),
+ * 불투명(solid) 오버레이와 얇은 접촉 그림자를 기본 기준선으로 둔다.
  */
 @layer theme {
   :root,
-  [data-hkui-theme="modern"] {
-    /* 색. 브랜드와 중립 모두 거의 무채색이다. 강조는 색이 아니라 명도 차이로 드러난다. */
-    --hkui-thm-brand-hue: 255;
-    --hkui-thm-brand-chroma: 0.015;
-    --hkui-thm-neutral-hue: 265;
-    --hkui-thm-neutral-chroma: 0.003;
+  [data-hkui-theme="neutral"] {
+    /* 색. 브랜드와 중립 모두 절제된 쿨 무채색이다. 강조는 색이 아니라 명도 차이로 드러난다. */
+    --hkui-thm-brand-hue: 286;
+    --hkui-thm-brand-chroma: 0.006;
+    --hkui-thm-neutral-hue: 286;
+    --hkui-thm-neutral-chroma: 0.006;
     --hkui-thm-success-hue: 152;
     --hkui-thm-warning-hue: 72;
     --hkui-thm-danger-hue: 25;
@@ -27,28 +27,28 @@
      *   selector  켜고 끄는 작은 요소. 체크박스·스위치
      * corner는 round(둥근 모서리) 또는 squircle(스쿼클). 스쿼클을 모르는 브라우저는 둥근 모서리로 보인다.
      */
-    --hkui-thm-radius-box: 0.875rem;
-    --hkui-thm-radius-field: 0.5rem;
+    --hkui-thm-radius-box: 0.5rem;
+    --hkui-thm-radius-field: 0.375rem;
     --hkui-thm-radius-selector: 0.25rem;
-    --hkui-thm-corner-box: squircle;
+    --hkui-thm-corner-box: round;
     --hkui-thm-corner-field: round;
     --hkui-thm-corner-selector: round;
 
-    /* 크기·여백 배수. 한 화면에 정보를 깔끔하게 담도록 조작 요소와 여백을 정돈한다. 글자 크기는 그대로다. */
-    --hkui-thm-scale-field: 0.82;
-    --hkui-thm-scale-selector: 0.88;
-    --hkui-thm-scale-space: 0.85;
+    /* 크기·여백 배수. 균형 잡힌 정보 밀도를 유지한다. 글자 크기는 그대로다. */
+    --hkui-thm-scale-field: 0.88;
+    --hkui-thm-scale-selector: 0.9;
+    --hkui-thm-scale-space: 0.9;
     /* 테두리 두께. 얇은 선(s)의 두께이고, 보통(m)은 2배, 굵은(l)은 3배가 된다. */
     --hkui-thm-border-width: 1px;
     /* 조작 요소 테두리 진하기. 기본은 0%로 박스·표면 경계선(surface-border)과 같은 연한 색을 쓴다. */
     --hkui-thm-border-strength: 0%;
-    /* 그림자 진하기. 떠 있는 면 그림자의 불투명도를 0%~100%로 정한다. */
-    --hkui-thm-shadow-strength: 24%;
+    /* 그림자 진하기. 정적 면은 그림자가 없고, 떠 있는 오버레이에만 얇은 접촉 그림자를 드리운다. */
+    --hkui-thm-shadow-strength: 40%;
 
     /* 효과. depth는 raised(떠 있는 면에 그림자) 또는 flat(선으로 나눔), material은 떠 있는 면의 기본 재질(solid · frost · glass), glass-opacity는 frost 불투명도, noise는 on이면 조작 요소 면에 노이즈를 얹는다. */
     --hkui-thm-depth: raised;
-    --hkui-thm-material: frost;
-    --hkui-thm-glass-opacity: 84%;
+    --hkui-thm-material: solid;
+    --hkui-thm-glass-opacity: 100%;
     --hkui-thm-noise: off;
 
     /* 글꼴. 이름 목록만 적고 글꼴 파일은 쓰는 쪽이 불러온다. heading·latin은 initial이면 sans를 따른다. */
@@ -56,5 +56,12 @@
     --hkui-thm-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --hkui-thm-font-heading: initial;
     --hkui-thm-font-latin: initial;
+
+    /* 라이트 면 계단(#F3F3F6 · #FAFAFB · #FFFFFF · #EBEBEF)과 주 잉크(#141417) 보정. 다크 계단(14/18/23/27)은 공통 규칙을 그대로 쓴다. */
+    --hkui-pal-neutral-99: oklch(0.9854 0.0013 286);
+    --hkui-pal-neutral-96: oklch(0.965 0.004 286);
+    --hkui-pal-neutral-93: oklch(0.9412 0.0053 286);
+    --hkui-pal-neutral-20: oklch(0.1926 0.006 286);
+    --hkui-pal-neutral-15: oklch(0.1926 0.006 286);
   }
 }

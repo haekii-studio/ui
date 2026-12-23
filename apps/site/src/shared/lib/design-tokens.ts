@@ -51,7 +51,7 @@ const COMMENT_OR_SYSTEM = /\/\*([\s\S]*?)\*\/|--hkui-sys-([\w-]+):\s*([^;]+);/g;
 
 const oneLine = (text: string) => text.replace(/\s*\n\s*\*?\s*/g, " ").trim();
 
-/** 테마 파일마다 적은 설정값. 기본 테마(modern)를 맨 앞에 두고, 나머지는 파일 이름 순서대로. */
+/** 테마 파일마다 적은 설정값. 기본 테마(neutral)를 맨 앞에 두고, 나머지는 파일 이름 순서대로. */
 export const THEMES: ThemeSource[] = Object.entries(themeFiles)
   .map(([path, css]) => ({
     value: path
@@ -62,7 +62,8 @@ export const THEMES: ThemeSource[] = Object.entries(themeFiles)
   }))
   .sort(
     (a, b) =>
-      Number(b.value === "modern") - Number(a.value === "modern") || a.value.localeCompare(b.value),
+      Number(b.value === "neutral") - Number(a.value === "neutral") ||
+      a.value.localeCompare(b.value),
   );
 
 /** 테마 설정값 이름. 처음 나온 순서를 지킨다. */

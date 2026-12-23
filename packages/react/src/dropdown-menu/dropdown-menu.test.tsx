@@ -15,7 +15,7 @@ const ITEMS: (DropdownMenuItem | "separator")[] = [
 describe("DropdownMenu", () => {
   it("재질을 메뉴 면에 단고, 부분 테마 영역 안에 있으면 면도 그 안에 그린다", async () => {
     const screen = await render(
-      <div data-hkui-theme="modern">
+      <div data-hkui-theme="neutral">
         <DropdownMenu label="작업" items={ITEMS} material="frost" />
       </div>,
     );

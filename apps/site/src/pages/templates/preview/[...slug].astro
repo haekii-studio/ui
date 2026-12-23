@@ -55,14 +55,14 @@ const entry = TEMPLATE_ENTRIES[slug];
           else root.dataset[attr] = value;
         };
         try {
-          apply("hkuiTheme", theme ?? localStorage.getItem("hkui-site-theme"), "modern");
+          apply("hkuiTheme", theme ?? localStorage.getItem("hkui-site-theme"), "neutral");
           apply(
             "hkuiColorScheme",
             scheme ?? localStorage.getItem("hkui-site-color-scheme"),
             "system",
           );
         } catch {
-          apply("hkuiTheme", theme, "modern");
+          apply("hkuiTheme", theme, "neutral");
           apply("hkuiColorScheme", scheme, "system");
         }
       })();
@@ -95,7 +95,7 @@ const entry = TEMPLATE_ENTRIES[slug];
             }
           | undefined;
         if (!data || data.type !== "hkui-template-preview") return;
-        if (data.theme !== undefined) apply("hkuiTheme", data.theme, "modern");
+        if (data.theme !== undefined) apply("hkuiTheme", data.theme, "neutral");
         if (data.scheme !== undefined) apply("hkuiColorScheme", data.scheme, "system");
         if (data.scene !== undefined) {
           window.dispatchEvent(

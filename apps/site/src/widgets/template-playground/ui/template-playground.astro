@@ -488,7 +488,7 @@ const usedComponents = entry.components.flatMap((slug) => {
   let controller: AbortController | null = null;
   let rootObserver: MutationObserver | null = null;
 
-  const currentTheme = () => document.documentElement.dataset.hkuiTheme ?? "modern";
+  const currentTheme = () => document.documentElement.dataset.hkuiTheme ?? "neutral";
 
   const currentScheme = () => {
     const scheme = document.documentElement.dataset.hkuiColorScheme;
@@ -565,7 +565,7 @@ const usedComponents = entry.components.flatMap((slug) => {
       } else if (state.scene) {
         params.set("scene", state.scene);
       }
-      if (state.theme && state.theme !== "modern") params.set("theme", state.theme);
+      if (state.theme && state.theme !== "neutral") params.set("theme", state.theme);
       params.set("scheme", state.scheme);
       return `${previewBase}?${params.toString()}`;
     };

@@ -14,19 +14,19 @@
 
 `index.css`의 import 순서와 각 파일 역할은 다음과 같습니다.
 
-| 순서 | 파일                       | 레이어       | 역할                                                                             |
-| ---- | -------------------------- | ------------ | -------------------------------------------------------------------------------- |
-| 1    | `tokens/color-scheme.css`  | `theme`      | 컬러 스킴(`data-hkui-color-scheme`)에 따라 `color-scheme` 지정                   |
-| 2    | `themes/modern.css`        | `theme`      | 기본 테마(모던)의 설정값 `--hkui-thm-*` (`:root`와 `[data-hkui-theme="modern"]`) |
-| 3    | `tokens/palette.css`       | `theme`      | 색 설정값으로 색 계단 `--hkui-pal-*` 계산                                        |
-| 4    | `tokens/system.css`        | `theme`      | 컴포넌트에 공개하는 색 역할·모서리·테두리·재질·움직임·초점 `--hkui-sys-*`        |
-| 5    | `tokens/scale.css`         | `theme`      | 배율(`data-hkui-scale`)과 배수(`--hkui-sys-scale-*`)·여백·글자·그림자 눈금       |
-| 6    | `base/icons.css`           | `base`       | 방향이 있는 아이콘(`svg[data-flip-rtl]`)의 RTL 좌우 뒤집기                       |
-| 7    | `base/selection.css`       | `base`       | 글 선택 영역(`::selection`), 입력 커서(`caret-color`), 모바일 탭 하이라이트 해제 |
-| 8    | `base/overlay.css`         | `base`       | 모달 `<dialog>` 배경 스크롤 잠금(`:has(dialog:modal)`)과 백드롭 터치 잠금        |
-| 9    | `base/view-transition.css` | `base`       | 옵트인 본문 범위 View Transitions(`hkui-content`)                                |
-| 10   | `components/<slug>.css`    | `components` | 개별 컴포넌트 스타일 (예: `components/button.css`)                               |
-| 11   | `tokens/material.css`      | `components` | 재질(테마 자동 추종과 컴포넌트 개별 `data-material` 덮어쓰기)                    |
+| 순서 | 파일                       | 레이어       | 역할                                                                                |
+| ---- | -------------------------- | ------------ | ----------------------------------------------------------------------------------- |
+| 1    | `tokens/color-scheme.css`  | `theme`      | 컬러 스킴(`data-hkui-color-scheme`)에 따라 `color-scheme` 지정                      |
+| 2    | `themes/neutral.css`       | `theme`      | 기본 테마(뉴트럴)의 설정값 `--hkui-thm-*` (`:root`와 `[data-hkui-theme="neutral"]`) |
+| 3    | `tokens/palette.css`       | `theme`      | 색 설정값으로 색 계단 `--hkui-pal-*` 계산                                           |
+| 4    | `tokens/system.css`        | `theme`      | 컴포넌트에 공개하는 색 역할·모서리·테두리·재질·움직임·초점 `--hkui-sys-*`           |
+| 5    | `tokens/scale.css`         | `theme`      | 배율(`data-hkui-scale`)과 배수(`--hkui-sys-scale-*`)·여백·글자·그림자 눈금          |
+| 6    | `base/icons.css`           | `base`       | 방향이 있는 아이콘(`svg[data-flip-rtl]`)의 RTL 좌우 뒤집기                          |
+| 7    | `base/selection.css`       | `base`       | 글 선택 영역(`::selection`), 입력 커서(`caret-color`), 모바일 탭 하이라이트 해제    |
+| 8    | `base/overlay.css`         | `base`       | 모달 `<dialog>` 배경 스크롤 잠금(`:has(dialog:modal)`)과 백드롭 터치 잠금           |
+| 9    | `base/view-transition.css` | `base`       | 옵트인 본문 범위 View Transitions(`hkui-content`)                                   |
+| 10   | `components/<slug>.css`    | `components` | 개별 컴포넌트 스타일 (예: `components/button.css`)                                  |
+| 11   | `tokens/material.css`      | `components` | 재질(테마 자동 추종과 컴포넌트 개별 `data-material` 덮어쓰기)                       |
 
 ## 2. 토큰 층과 참조 순서
 
@@ -83,8 +83,8 @@
 
 테마는 설정값만 적으며, `tokens/`와 컴포넌트는 고치지 않습니다. 사이트의 커스터마이징 화면에서 값을 골라 CSS로 받아도 됩니다.
 
-1. `themes/<테마명>.css`를 만들고 `@layer theme` 안에 `:root[data-hkui-theme="<테마명>"], [data-hkui-theme="<테마명>"]` 블록을 둡니다. 속성 없는 `:root`는 기본 테마인 `modern.css`에만 둡니다. `:root`에 속성 선택자를 함께 붙여야 기본 번들과 불러오는 순서가 바뀌어도 페이지 전체에 건 테마가 이깁니다.
-2. `themes/modern.css`에 정의된 설정값(`--hkui-thm-*`)을 **빠짐없이** 적습니다. 빠뜨리면 영역에 테마를 겹쳐 걸었을 때 바깥 테마의 값이 새어 들어옵니다.
+1. `themes/<테마명>.css`를 만들고 `@layer theme` 안에 `:root[data-hkui-theme="<테마명>"], [data-hkui-theme="<테마명>"]` 블록을 둡니다. 속성 없는 `:root`는 기본 테마인 `neutral.css`에만 둡니다. `:root`에 속성 선택자를 함께 붙여야 기본 번들과 불러오는 순서가 바뀌어도 페이지 전체에 건 테마가 이깁니다.
+2. `themes/neutral.css`에 정의된 설정값(`--hkui-thm-*`)을 **빠짐없이** 적습니다. 빠뜨리면 영역에 테마를 겹쳐 걸었을 때 바깥 테마의 값이 새어 들어옵니다.
    - 색: `brand-hue` · `brand-chroma`, `neutral-hue` · `neutral-chroma`, `success-hue` · `warning-hue` · `danger-hue` · `status-chroma`, `focus-hue`
    - 둥글기·곡선: `radius-box` · `radius-field` · `radius-selector`, `corner-box` · `corner-field` · `corner-selector`(`round` 또는 `squircle`)
    - 크기·여백 배수: `scale-field` · `scale-selector` · `scale-space` (`1`이 보통인 배수)

@@ -49,7 +49,7 @@ const show = async (options: ToastOptions) => {
 describe("ToastProvider · useToast", () => {
   it("재질을 토스트에 단고, 부분 테마 영역 안에 있으면 알림판도 그 안에 그린다", async () => {
     const screen = await render(
-      <div data-hkui-theme="modern">
+      <div data-hkui-theme="neutral">
         <ToastProvider>
           <Trigger options={{ title: "문서를 저장했습니다", material: "glass" }} />
         </ToastProvider>

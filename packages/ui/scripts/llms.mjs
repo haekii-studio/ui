@@ -66,7 +66,7 @@ function readComponentDoc(file) {
 const themes = readdirSync(join(cssRoot, "themes"))
   .filter((file) => file.endsWith(".css"))
   .map((file) => file.replace(/\.css$/, ""))
-  .sort((a, b) => Number(b === "modern") - Number(a === "modern") || a.localeCompare(b));
+  .sort((a, b) => Number(b === "neutral") - Number(a === "neutral") || a.localeCompare(b));
 
 const components = readdirSync(join(cssRoot, "components"))
   .filter((file) => file.endsWith(".css"))

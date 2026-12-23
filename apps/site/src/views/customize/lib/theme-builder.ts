@@ -9,10 +9,14 @@ export type ThemeSettings = Record<string, string>;
 export type Presets = Record<string, ThemeSettings>;
 
 /** 기본 테마 이름. 주소에 시작 테마가 없거나 모르는 이름이면 이 테마에서 시작한다. */
-export const DEFAULT_THEME = "modern";
+export const DEFAULT_THEME = "neutral";
 
 // 기본 제공 테마의 화면 이름. 없으면 테마 이름을 그대로 보인다.
-const PRESET_LABELS: Record<string, string> = { modern: "모던", retro: "레트로", soft: "소프트" };
+const PRESET_LABELS: Record<string, string> = {
+  neutral: "뉴트럴",
+  retro: "레트로",
+  soft: "소프트",
+};
 export const presetLabel = (theme: string) => PRESET_LABELS[theme] ?? theme;
 
 /**
@@ -29,20 +33,20 @@ interface PlainSetting {
 }
 
 const PLAIN_SETTINGS = {
-  radiusBox: { setting: "radius-box", query: "rb", default: "0.875rem" },
-  radiusField: { setting: "radius-field", query: "rf", default: "0.5rem" },
+  radiusBox: { setting: "radius-box", query: "rb", default: "0.5rem" },
+  radiusField: { setting: "radius-field", query: "rf", default: "0.375rem" },
   radiusSelector: { setting: "radius-selector", query: "rs", default: "0.25rem" },
-  cornerBox: { setting: "corner-box", query: "cb", default: "squircle" },
+  cornerBox: { setting: "corner-box", query: "cb", default: "round" },
   cornerField: { setting: "corner-field", query: "cf", default: "round" },
   cornerSelector: { setting: "corner-selector", query: "cs2", default: "round" },
   depth: { setting: "depth", query: "d", default: "raised", toggle: { on: "raised", off: "flat" } },
   noise: { setting: "noise", query: "nz", default: "off", toggle: { on: "on", off: "off" } },
-  material: { setting: "material", query: "mt", default: "frost" },
+  material: { setting: "material", query: "mt", default: "solid" },
   lineStrength: { setting: "border-strength", query: "ls", default: "0", unit: "%" },
-  shadowStrength: { setting: "shadow-strength", query: "sh", default: "24", unit: "%" },
-  sizeField: { setting: "scale-field", query: "sf", default: "0.82" },
-  sizeSelector: { setting: "scale-selector", query: "ss", default: "0.88" },
-  density: { setting: "scale-space", query: "dn", default: "0.85" },
+  shadowStrength: { setting: "shadow-strength", query: "sh", default: "40", unit: "%" },
+  sizeField: { setting: "scale-field", query: "sf", default: "0.88" },
+  sizeSelector: { setting: "scale-selector", query: "ss", default: "0.9" },
+  density: { setting: "scale-space", query: "dn", default: "0.9" },
   borderWidth: { setting: "border-width", query: "bw", default: "1", unit: "px" },
 } satisfies Record<string, PlainSetting>;
 

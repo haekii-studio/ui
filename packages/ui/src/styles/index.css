@@ -16,13 +16,13 @@
  *   sys  컴포넌트에 공개하는 값(쓰임이 정해진 색과 크기 눈금). 컴포넌트는 이것만 읽는다
  * 컬러 스킴(라이트·다크)은 시스템의 light-dark() 중 한쪽을 고르는 스위치다.
  *
- *   data-hkui-theme="<이름>"                 테마(기본은 :root의 modern. 직접 만든 테마도 같은 속성으로 건다)
+ *   data-hkui-theme="<이름>"                 테마(기본은 :root의 neutral. 직접 만든 테마도 같은 속성으로 건다)
  *   data-hkui-color-scheme="light" | "dark"  컬러 스킴(기본 운영체제 설정)
  *   data-hkui-scale="90" … "110"             배율(기본 100)
  *   data-hkui-pointer="fine" | "coarse"     입력 방식(기본 기기를 따름. 터치는 조작 요소가 조금 커짐)
  */
 @import "./tokens/color-scheme.css";
-@import "./themes/modern.css";
+@import "./themes/neutral.css";
 @import "./tokens/palette.css";
 @import "./tokens/system.css";
 @import "./tokens/scale.css";

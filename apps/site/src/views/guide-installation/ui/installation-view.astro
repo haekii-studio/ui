@@ -8,7 +8,7 @@ import { CodeBlock, DocArticle } from "@/shared/ui";
 // 패키지 이름은 패키지 설정에서 읽는다.
 const UI = uiPackage.name;
 // 기본 번들 밖의 테마 하나를 예로 든다. 테마 목록은 테마 파일(themes/*.css)이 원천이다.
-const OPTIONAL_THEME = THEMES.find((theme) => theme.value !== "modern")?.value ?? "modern";
+const OPTIONAL_THEME = THEMES.find((theme) => theme.value !== "neutral")?.value ?? "neutral";
 
 const NPM_INSTALL = `pnpm add ${UI}`;
 const CSS_IMPORT = `@import "${UI}/styles.css";`;

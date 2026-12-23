@@ -8,7 +8,7 @@ import { CodeBlock, DocArticle } from "@/shared/ui";
 const UI = uiPackage.name;
 const labelOf = (value: string) =>
   THEME.options.find((option) => option.value === value)?.label ?? value;
-const BUILT_IN = "modern";
+const BUILT_IN = "neutral";
 const OPTIONAL = THEMES.filter((theme) => theme.value !== BUILT_IN);
 const EXAMPLE = OPTIONAL[0]?.value ?? BUILT_IN;
 const DEFAULT_SETTINGS = THEMES.find((theme) => theme.value === BUILT_IN)?.settings ?? new Map();

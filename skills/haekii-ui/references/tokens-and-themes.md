@@ -12,29 +12,29 @@
 
 `<html>` 또는 특정 컨테이너 요소에 붙이면 그 안쪽 영역만 독립적으로 전환됩니다.
 
-| 속성                     | 값                                           | 설명                                                        |
-| ------------------------ | -------------------------------------------- | ----------------------------------------------------------- |
-| `data-hkui-theme`        | `modern` \| `retro` \| `soft` \| 커스텀 이름 | 테마 선택. 생략 시 기본 테마 `modern`                       |
-| `data-hkui-color-scheme` | `light` \| `dark`                            | 색 모드 강제. 생략 시 OS 설정(`light-dark()`) 추종          |
-| `data-hkui-scale`        | `90` \| `95` \| `100` \| `105` \| `110`      | 컴포넌트 크기·간격·글자 전체 배율(루트 `rem` 불변)          |
-| `data-hkui-pointer`      | `fine` \| `coarse`                           | 포인터 밀도 고정(`coarse`는 터치용 1.15배 + 입력 최소 16px) |
+| 속성                     | 값                                            | 설명                                                        |
+| ------------------------ | --------------------------------------------- | ----------------------------------------------------------- |
+| `data-hkui-theme`        | `neutral` \| `retro` \| `soft` \| 커스텀 이름 | 테마 선택. 생략 시 기본 테마 `neutral`                      |
+| `data-hkui-color-scheme` | `light` \| `dark`                             | 색 모드 강제. 생략 시 OS 설정(`light-dark()`) 추종          |
+| `data-hkui-scale`        | `90` \| `95` \| `100` \| `105` \| `110`       | 컴포넌트 크기·간격·글자 전체 배율(루트 `rem` 불변)          |
+| `data-hkui-pointer`      | `fine` \| `coarse`                            | 포인터 밀도 고정(`coarse`는 터치용 1.15배 + 입력 최소 16px) |
 
-## 2. 내장 테마 비교 (`modern` · `retro` · `soft`)
+## 2. 내장 테마 비교 (`neutral` · `retro` · `soft`)
 
-| 설정 변수 (`--hkui-thm-*`)                                | `modern` (기본 번들)              | `retro` (`themes/retro.css`) | `soft` (`themes/soft.css`)           | 역할                                                 |
+| 설정 변수 (`--hkui-thm-*`)                                | `neutral` (기본 번들)             | `retro` (`themes/retro.css`) | `soft` (`themes/soft.css`)           | 역할                                                 |
 | --------------------------------------------------------- | --------------------------------- | ---------------------------- | ------------------------------------ | ---------------------------------------------------- |
-| `brand-hue` / `brand-chroma`                              | `255` / `0.015`                   | `256` / `0.16`               | `285` / `0.135`                      | 브랜드 색상 각도·채도                                |
-| `neutral-hue` / `neutral-chroma`                          | `265` / `0.003`                   | `78` / `0.02`                | `285` / `0.01`                       | 중립 회색 톤·채도                                    |
+| `brand-hue` / `brand-chroma`                              | `286` / `0.006`                   | `256` / `0.16`               | `285` / `0.135`                      | 브랜드 색상 각도·채도                                |
+| `neutral-hue` / `neutral-chroma`                          | `286` / `0.006`                   | `78` / `0.02`                | `285` / `0.01`                       | 중립 회색 톤·채도                                    |
 | `success-hue` / `warning-hue` / `danger-hue`              | `152` / `72` / `25`               | `150` / `70` / `24`          | `156` / `74` / `22`                  | 상태 색 각도 (`status-chroma: 0.135~0.15`)           |
 | `focus-hue`                                               | `264`                             | `256`                        | `285`                                | 키보드 포커스 링 색상 각도                           |
-| `radius-box` / `field` / `selector`                       | `0.875rem` / `0.5rem` / `0.25rem` | `0px` / `0px` / `0px`        | `1.25rem` / `0.75rem` / `0.375rem`   | 박스·입력·선택자 둥글기                              |
-| `corner-box` / `field` / `selector`                       | `squircle` / `round` / `round`    | `round` / `round` / `round`  | `squircle` / `squircle` / `squircle` | 모서리 곡률(`squircle` 미지원 브라우저 자동 폴백)    |
-| `scale-field` / `selector` / `space`                      | `0.82` / `0.88` / `0.85`          | `0.92` / `0.94` / `0.95`     | `1` / `1` / `1.05`                   | 밀도 배수(글자 크기 유지)                            |
+| `radius-box` / `field` / `selector`                       | `0.5rem` / `0.375rem` / `0.25rem` | `0px` / `0px` / `0px`        | `1.25rem` / `0.75rem` / `0.375rem`   | 박스·입력·선택자 둥글기                              |
+| `corner-box` / `field` / `selector`                       | `round` / `round` / `round`       | `round` / `round` / `round`  | `squircle` / `squircle` / `squircle` | 모서리 곡률(`squircle` 미지원 브라우저 자동 폴백)    |
+| `scale-field` / `selector` / `space`                      | `0.88` / `0.9` / `0.9`            | `0.92` / `0.94` / `0.95`     | `1` / `1` / `1.05`                   | 밀도 배수(글자 크기 유지)                            |
 | `border-width` / `border-strength`                        | `1px` / `0%`                      | `1px` / `0%`                 | `1px` / `0%`                         | 테두리 두께·진하기(`0%`로 박스 경계 통일)            |
-| `shadow-strength`                                         | `24%`                             | `0%`                         | `45%`                                | 떠 있는 면 그림자 강도                               |
+| `shadow-strength`                                         | `40%`                             | `0%`                         | `45%`                                | 떠 있는 면 그림자 강도                               |
 | `depth`                                                   | `raised`                          | `flat`                       | `raised`                             | `raised`(그림자) \| `flat`(선 구분)                  |
-| `material`                                                | `frost`                           | `solid`                      | `glass`                              | 떠 있는 면 기본 재질(`solid` \| `frost` \| `glass`)  |
-| `glass-opacity`                                           | `84%`                             | `100%`                       | `76%`                                | `frost`/`glass` 불투명도(다크는 자동 `-4%` 보정)     |
+| `material`                                                | `solid`                           | `solid`                      | `glass`                              | 떠 있는 면 기본 재질(`solid` \| `frost` \| `glass`)  |
+| `glass-opacity`                                           | `100%`                            | `100%`                       | `76%`                                | `frost`/`glass` 불투명도(다크는 자동 `-4%` 보정)     |
 | `noise`                                                   | `off`                             | `on`                         | `off`                                | `on` 설정 시 채움 요소에 `soft-light` 미세 입자 질감 |
 | `font-sans` / `font-mono` / `font-heading` / `font-latin` | Pretendard Variable + system-ui   | 동일                         | 동일                                 | 글꼴 스택 (`latin` 지정 시 영문·숫자 우선 적용)      |
 
@@ -52,7 +52,7 @@
 
 앱 레이아웃(사이드바·분할 패널·채팅 영역 등)을 짤 때도 하드코딩 색 대신 시스템 토큰을 사용합니다.
 
-- **바탕·경계**: `--hkui-sys-color-surface-default`(라이트 `99` · 다크 `#000` 순흑 캔버스), `-surface-raised`(라이트 `#fff` · 다크 `15` 카드·모달), `-surface-lowered`(라이트 `98.5` · 다크 `10` 사이드바·트랙), `-surface-border`(라이트 `90` · 다크 `30` 1px 경계선)
+- **바탕·경계**: `--hkui-sys-color-surface-default`(라이트 `#FAFAFB` · 다크 `neutral-18`), `-surface-raised`(라이트 `#FFFFFF` · 다크 `neutral-23`), `-surface-lowered`(라이트 `#F3F3F6` · 다크 `neutral-14`), `-surface-border`(라이트 `#EBEBEF` · 다크 `neutral-27` 1px 경계선)
 - **글자**: `--hkui-sys-color-text-normal`, `-text-quiet`, `-text-link`
 - **색 역할 9칸**: `--hkui-sys-color-<brand|neutral|success|warning|danger>-<fill|border|on>-<quiet|normal|loud>`
 - **간격(4px 격자 × 여백 배수)**: `--hkui-sys-space-3xs`(2px) ~ `2xs`(4px) · `xs`(8px) · `s`(12px) · `m`(16px) · `l`(24px) · `xl`(32px) ~ `5xl`(80px)

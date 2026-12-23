@@ -31,7 +31,7 @@
     --hkui-thm-corner-field: round;
     --hkui-thm-corner-selector: round;
 
-    /* 크기·여백 배수. 모던보다 여유 있는 클래식 비율을 쓰고, 조작 요소 테두리 색은 박스 경계(surface-border)와 통일한다. */
+    /* 크기·여백 배수. 기본보다 여유 있는 클래식 비율을 쓰고, 조작 요소 테두리 색은 박스 경계(surface-border)와 통일한다. */
     --hkui-thm-scale-field: 0.92;
     --hkui-thm-scale-selector: 0.94;
     --hkui-thm-scale-space: 0.95;

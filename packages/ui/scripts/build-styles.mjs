@@ -14,8 +14,8 @@ const THEMES_DIR = "src/styles/themes";
 rmSync("dist/themes", { recursive: true, force: true });
 mkdirSync("dist/themes", { recursive: true });
 for (const file of readdirSync(THEMES_DIR)) {
-  // 기본 테마(modern)는 이미 dist/hkui.css에 들어 있다.
-  if (!file.endsWith(".css") || file === "modern.css") continue;
+  // 기본 테마(neutral)는 이미 dist/hkui.css에 들어 있다.
+  if (!file.endsWith(".css") || file === "neutral.css") continue;
   const theme = bundle({ filename: `${THEMES_DIR}/${file}`, minify: true });
   writeFileSync(`dist/themes/${file}`, theme.code);
 }
