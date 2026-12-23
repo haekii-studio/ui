@@ -10,7 +10,7 @@
  *   </button>
  *
  * 속성
- *   data-color        neutral(기본) · brand · success · warning · danger   색. 동작의 성격
+ *   data-color        neutral(기본) · brand · info · success · warning · danger   색. 동작의 성격
  *   data-variant      accent(기본) · filled · outlined · filled-outlined · plain   스타일. 눈에 띄는 정도
  *   data-size         xs · s · m(기본) · l · xl
  *   data-material     solid(기본) · frost · glass   면의 재질(filled · outlined · filled-outlined에서 적용)

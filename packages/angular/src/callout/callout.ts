@@ -21,7 +21,7 @@ const DEFAULT_ICON = "data-hkui-default-icon";
 /**
  * 콜아웃. 원래 div 요소에 붙여 디자인 시스템 CSS(.hkui-callout)의 참고·주의 상자로 만든다.
  * slot="icon"을 준 요소는 첫 줄 앞에 놓이고, 제목·문단·목록은 그 옆 한 열에 쌓인다.
- * 아이콘을 넣지 않으면 색에 맞는 기본 아이콘(brand 정보 · success · warning · danger)을 맨 앞에 넣는다. neutral에는 없다.
+ * 아이콘을 넣지 않으면 색에 맞는 기본 아이콘(brand·info 정보 · success · warning · danger)을 맨 앞에 넣는다. neutral에는 없다.
  *
  * @example
  * ```html

@@ -1,7 +1,0 @@
-/*
- * 옵트인 테마 retro. 기본 CSS(styles.css) 다음에 불러온다.
- *
- *   @import "@haekii-studio/ui-angular/styles.css";
- *   @import "@haekii-studio/ui-angular/themes/retro.css";
- */
-@import "@haekii-studio/ui/themes/retro.css";

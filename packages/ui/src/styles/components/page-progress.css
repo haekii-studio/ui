@@ -12,7 +12,7 @@
  *   </div>
  *
  * 속성
- *   data-color   brand(기본) · neutral · success · warning · danger   막대 색
+ *   data-color   brand(기본) · neutral · info · success · warning · danger   막대 색
  *   data-phase   idle(기본) · running · finishing                     진행 단계
  *
  * 접근성

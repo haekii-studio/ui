@@ -13,9 +13,7 @@ export const DEFAULT_THEME = "neutral";
 
 // 기본 제공 테마의 화면 이름. 없으면 테마 이름을 그대로 보인다.
 const PRESET_LABELS: Record<string, string> = {
-  neutral: "뉴트럴",
-  retro: "레트로",
-  soft: "소프트",
+  neutral: "기본",
 };
 export const presetLabel = (theme: string) => PRESET_LABELS[theme] ?? theme;
 
@@ -33,20 +31,20 @@ interface PlainSetting {
 }
 
 const PLAIN_SETTINGS = {
-  radiusBox: { setting: "radius-box", query: "rb", default: "0.5rem" },
-  radiusField: { setting: "radius-field", query: "rf", default: "0.375rem" },
-  radiusSelector: { setting: "radius-selector", query: "rs", default: "0.25rem" },
+  radiusBox: { setting: "radius-box", query: "rb", default: "0.75rem" },
+  radiusField: { setting: "radius-field", query: "rf", default: "0.5rem" },
+  radiusSelector: { setting: "radius-selector", query: "rs", default: "0.375rem" },
   cornerBox: { setting: "corner-box", query: "cb", default: "round" },
   cornerField: { setting: "corner-field", query: "cf", default: "round" },
   cornerSelector: { setting: "corner-selector", query: "cs2", default: "round" },
   depth: { setting: "depth", query: "d", default: "raised", toggle: { on: "raised", off: "flat" } },
   noise: { setting: "noise", query: "nz", default: "off", toggle: { on: "on", off: "off" } },
-  material: { setting: "material", query: "mt", default: "solid" },
+  material: { setting: "material", query: "mt", default: "glass" },
   lineStrength: { setting: "border-strength", query: "ls", default: "0", unit: "%" },
-  shadowStrength: { setting: "shadow-strength", query: "sh", default: "40", unit: "%" },
-  sizeField: { setting: "scale-field", query: "sf", default: "0.88" },
-  sizeSelector: { setting: "scale-selector", query: "ss", default: "0.9" },
-  density: { setting: "scale-space", query: "dn", default: "0.9" },
+  shadowStrength: { setting: "shadow-strength", query: "sh", default: "32", unit: "%" },
+  sizeField: { setting: "scale-field", query: "sf", default: "1" },
+  sizeSelector: { setting: "scale-selector", query: "ss", default: "1" },
+  density: { setting: "scale-space", query: "dn", default: "1" },
   borderWidth: { setting: "border-width", query: "bw", default: "1", unit: "px" },
 } satisfies Record<string, PlainSetting>;
 
@@ -165,13 +163,16 @@ export function overrides(
   return result;
 }
 
-/** 목록 칸의 색 점 두 개. 브랜드 진한 면(명도 0.4)과 중립 진한 면(명도 0.2) 색이다. */
+/** 목록 칸의 색 점 두 개. 브랜드 진한 면(무채색 기본은 잉크 블랙 0.20, 유채색은 명도 0.4)과 중립 진한 면 색이다. */
 export function dotColors(settings: ThemeSettings): [string, string] {
   // 팔레트와 같은 채도 곡선 1 - (2L - 1)²을 곱한다.
   const color = (lightness: number, chroma = "0", hue = "0") =>
     `oklch(${lightness} ${(Number(chroma) * (1 - (2 * lightness - 1) ** 2)).toFixed(4)} ${hue})`;
+  const isAchromatic = Number(settings["brand-chroma"] ?? 0) <= 0.015;
   return [
-    color(0.4, settings["brand-chroma"], settings["brand-hue"]),
+    isAchromatic
+      ? color(0.2, settings["neutral-chroma"], settings["neutral-hue"])
+      : color(0.4, settings["brand-chroma"], settings["brand-hue"]),
     color(0.2, settings["neutral-chroma"], settings["neutral-hue"]),
   ];
 }

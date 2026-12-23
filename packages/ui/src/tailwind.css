@@ -23,6 +23,7 @@
 @theme inline {
   /* 대표 색 축약 (bg-*, text-*, border-*, ring-*, outline-*, accent-* 공용) */
   --color-brand: var(--hkui-sys-color-brand-fill-loud);
+  --color-info: var(--hkui-sys-color-info-fill-loud);
   --color-success: var(--hkui-sys-color-success-fill-loud);
   --color-warning: var(--hkui-sys-color-warning-fill-loud);
   --color-danger: var(--hkui-sys-color-danger-fill-loud);
@@ -42,6 +43,10 @@
   --background-color-neutral-quiet: var(--hkui-sys-color-neutral-fill-quiet);
   --background-color-neutral-normal: var(--hkui-sys-color-neutral-fill-normal);
   --background-color-neutral-loud: var(--hkui-sys-color-neutral-fill-loud);
+
+  --background-color-info-quiet: var(--hkui-sys-color-info-fill-quiet);
+  --background-color-info-normal: var(--hkui-sys-color-info-fill-normal);
+  --background-color-info-loud: var(--hkui-sys-color-info-fill-loud);
 
   --background-color-success-quiet: var(--hkui-sys-color-success-fill-quiet);
   --background-color-success-normal: var(--hkui-sys-color-success-fill-normal);
@@ -66,6 +71,10 @@
   --border-color-neutral-quiet: var(--hkui-sys-color-neutral-border-quiet);
   --border-color-neutral-normal: var(--hkui-sys-color-neutral-border-normal);
   --border-color-neutral-loud: var(--hkui-sys-color-neutral-border-loud);
+
+  --border-color-info-quiet: var(--hkui-sys-color-info-border-quiet);
+  --border-color-info-normal: var(--hkui-sys-color-info-border-normal);
+  --border-color-info-loud: var(--hkui-sys-color-info-border-loud);
 
   --border-color-success-quiet: var(--hkui-sys-color-success-border-quiet);
   --border-color-success-normal: var(--hkui-sys-color-success-border-normal);
@@ -93,6 +102,10 @@
   --text-color-neutral-on-normal: var(--hkui-sys-color-neutral-on-normal);
   --text-color-neutral-on-loud: var(--hkui-sys-color-neutral-on-loud);
 
+  --text-color-info-on-quiet: var(--hkui-sys-color-info-on-quiet);
+  --text-color-info-on-normal: var(--hkui-sys-color-info-on-normal);
+  --text-color-info-on-loud: var(--hkui-sys-color-info-on-loud);
+
   --text-color-success-on-quiet: var(--hkui-sys-color-success-on-quiet);
   --text-color-success-on-normal: var(--hkui-sys-color-success-on-normal);
   --text-color-success-on-loud: var(--hkui-sys-color-success-on-loud);
@@ -107,6 +120,7 @@
 
   /* 둥글기 (rounded-*) */
   --radius-box: var(--hkui-sys-radius-box);
+  --radius-overlay: var(--hkui-sys-radius-overlay);
   --radius-field: var(--hkui-sys-radius-field);
   --radius-selector: var(--hkui-sys-radius-selector);
 

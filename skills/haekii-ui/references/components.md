@@ -4,7 +4,7 @@
 
 ## 공통 속성 규칙
 
-- **color**: `neutral`(기본) \| `brand` \| `success` \| `warning` \| `danger`
+- **color**: `neutral`(기본) \| `brand` \| `info` \| `success` \| `warning` \| `danger`
 - **variant** (버튼·카드·콜아웃·배지): `accent` \| `filled` \| `outlined` \| `filled-outlined` \| `plain` (배지는 `plain` 제외)
 - **size**: 조작 요소 `xs` \| `s` \| `m`(기본) \| `l` \| `xl`, 구조/표시 요소는 주로 `s` \| `m` \| `l`
 - **material**: `solid` \| `frost` \| `glass` (지원 면에 한해 개별 덮어쓰기)

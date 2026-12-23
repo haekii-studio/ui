@@ -51,7 +51,7 @@
     margin: auto;
     padding: calc(1.5rem * var(--hkui-sys-scale));
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
-    border-radius: var(--hkui-sys-radius-box);
+    border-radius: var(--hkui-sys-radius-overlay);
     corner-shape: var(--hkui-sys-corner-box);
     background-color: var(--_bg);
     color: var(--hkui-sys-color-text-normal);

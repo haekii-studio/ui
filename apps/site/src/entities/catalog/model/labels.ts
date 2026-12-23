@@ -3,7 +3,14 @@
 
 export const COLOR_LABEL = {
   label: "색",
-  values: { neutral: "중립", brand: "브랜드", success: "성공", warning: "경고", danger: "위험" },
+  values: {
+    neutral: "중립",
+    brand: "브랜드",
+    info: "정보",
+    success: "성공",
+    warning: "경고",
+    danger: "위험",
+  },
 };
 
 export const VARIANT_LABEL = {

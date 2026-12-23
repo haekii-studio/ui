@@ -17,15 +17,13 @@
   "files": [
     "dist",
     "src/styles.css",
-    "src/tailwind.css",
-    "src/themes"
+    "src/tailwind.css"
   ],
   "exports": {
     ".": "./src/index.ts",
     "./api.json": "./dist/api.json",
     "./styles.css": "./src/styles.css",
     "./tailwind.css": "./src/tailwind.css",
-    "./themes/*.css": "./src/themes/*.css",
     "./package.json": "./package.json"
   },
   "sideEffects": [
@@ -41,7 +39,6 @@
       "./api.json": "./dist/api.json",
       "./styles.css": "./src/styles.css",
       "./tailwind.css": "./src/tailwind.css",
-      "./themes/*.css": "./src/themes/*.css",
       "./package.json": "./package.json"
     }
   },

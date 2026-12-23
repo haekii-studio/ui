@@ -1,6 +1,6 @@
 ---
 // 공식 사이트 첫 화면. 절제된 에디토리얼 위계와 최소 텍스트, 3단 아이소메트릭 LayersArt(React·Angular·확장 슬롯),
-// 실시간 Neutral/Soft/Retro 테마 무대, Tailwind v4 브리지, 적응형 바텀 시트, React/Angular 동일 계약,
+// 실시간 기본/다크/커스텀 브랜드 무대, Tailwind v4 브리지, 적응형 바텀 시트, React/Angular 동일 계약,
 // 조용한 운영 신뢰 문구와 단일 행 푸터를 담는다.
 import { COMPONENTS } from "@/shared/config/components";
 import { brandSvg } from "@/shared/lib/icon-svg";
@@ -9,10 +9,10 @@ import { CodeBlock, Icon, LayersArt } from "@/shared/ui";
 const REACT_LOGO = brandSvg("react");
 const ANGULAR_LOGO = brandSvg("angular");
 
-const THEME_TABS = [
-  { value: "neutral", label: "Neutral" },
-  { value: "soft", label: "Soft" },
-  { value: "retro", label: "Retro" },
+const STAGE_MODES = [
+  { value: "light", label: "기본" },
+  { value: "dark", label: "다크" },
+  { value: "brand", label: "커스텀 브랜드" },
 ] as const;
 
 const TW_SNIPPET = `@import "tailwindcss";
@@ -20,7 +20,12 @@ const TW_SNIPPET = `@import "tailwindcss";
 @import "@haekii-studio/ui/tailwind.css";`;
 
 const PURE_SNIPPET = `@import "@haekii-studio/ui/styles.css";
-@import "@haekii-studio/ui/themes/soft.css";`;
+
+/* 유채색 브랜드 강조가 필요할 때만 */
+:root {
+  --hkui-thm-brand-hue: 263;
+  --hkui-thm-brand-chroma: 0.16;
+}`;
 
 const REACT_SNIPPET = `import { Button } from "@haekii-studio/ui-react";
 
@@ -56,19 +61,19 @@ const ANGULAR_SNIPPET = `import { HkuiButton } from "@haekii-studio/ui-angular";
     </div>
   </section>
 
-  <!-- 섹션 2: Neutral 기본 -> Soft / Retro 실시간 테마 비교 무대 -->
+  <!-- 섹션 2: 기본(잉크 블랙) / 다크 / 커스텀 브랜드 실시간 비교 무대 -->
   <section class="home-section home-section-tight" aria-labelledby="home-themes">
     <h2 id="home-themes" class="center-heading">
-      구조는 중립으로, 표정은 테마로
+      기본은 무채색으로, 강조는 자유롭게
     </h2>
 
     <div class="tonal-well theme-well" data-home-theme-well>
-      <div class="theme-switcher" role="group" aria-label="테마 미리보기 전환">
-        {THEME_TABS.map((tab, idx) => (
+      <div class="theme-switcher" role="group" aria-label="미리보기 모드 전환">
+        {STAGE_MODES.map((tab, idx) => (
           <button
             type="button"
             class="theme-tab"
-            data-home-theme={tab.value}
+            data-home-mode={tab.value}
             aria-pressed={idx === 0 ? "true" : "false"}
           >
             {tab.label}
@@ -80,11 +85,14 @@ const ANGULAR_SNIPPET = `import { HkuiButton } from "@haekii-studio/ui-angular";
         <div class="stage-head">
           <div class="stage-title-row">
             <span class="stage-title">주간 일정 정리</span>
-            <span class="hkui-badge" data-size="s">
-              진행 중 3
+            <span class="hkui-badge" data-color="info" data-size="s">
+              안내 1
+            </span>
+            <span class="hkui-badge" data-color="success" data-size="s">
+              완료 2
             </span>
           </div>
-          <button type="button" class="hkui-button" data-size="s">
+          <button type="button" class="hkui-button" data-color="brand" data-size="s">
             새 일정
           </button>
         </div>
@@ -252,11 +260,22 @@ const ANGULAR_SNIPPET = `import { HkuiButton } from "@haekii-studio/ui-angular";
     if (themeWell) {
       themeWell.dataset.bound = "1";
       const stage = themeWell.querySelector<HTMLElement>("[data-home-stage]");
-      const tabs = [...themeWell.querySelectorAll<HTMLButtonElement>("[data-home-theme]")];
+      const tabs = [...themeWell.querySelectorAll<HTMLButtonElement>("[data-home-mode]")];
       for (const tab of tabs) {
         tab.addEventListener("click", () => {
-          const theme = tab.dataset.homeTheme ?? "neutral";
-          if (stage) stage.dataset.hkuiTheme = theme;
+          const mode = tab.dataset.homeMode ?? "light";
+          if (stage) {
+            if (mode === "dark") {
+              stage.dataset.hkuiColorScheme = "dark";
+              delete stage.dataset.homeBrand;
+            } else if (mode === "brand") {
+              stage.dataset.hkuiColorScheme = "light";
+              stage.dataset.homeBrand = "on";
+            } else {
+              stage.dataset.hkuiColorScheme = "light";
+              delete stage.dataset.homeBrand;
+            }
+          }
           for (const other of tabs) {
             other.setAttribute("aria-pressed", String(other === tab));
           }
@@ -467,9 +486,13 @@ const ANGULAR_SNIPPET = `import { HkuiButton } from "@haekii-studio/ui-angular";
     font-family: var(--hkui-sys-font-family-body);
   }
 
-  .theme-stage[data-hkui-theme="neutral"],
-  .theme-stage[data-hkui-theme="retro"] {
+  .theme-stage[data-hkui-theme="neutral"] {
     box-shadow: none;
+  }
+
+  .theme-stage[data-home-brand="on"] {
+    --hkui-thm-brand-hue: 263;
+    --hkui-thm-brand-chroma: 0.16;
   }
 
   .stage-head {

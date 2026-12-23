@@ -69,7 +69,7 @@ resetIcons();
   - `all-done`: 할 일·알림·검토 모두 완료
   - `no-access`: 403 · 접근 권한 없음
   - `offline`: 오프라인 · 네트워크 연결 대기
-- **테마·컬러 자동 연동**: 포인트 색상은 기본적으로 `--hkui-sys-color-brand-fill-loud`를 따르며, 컴포넌트에 `color="success" | "warning" | "danger" | "neutral"`를 지정하면 `--hkui-sys-color-fill-loud`로 자동 전환됩니다. 라이트·다크 및 `neutral`/`retro`/`soft`/커스텀 테마 모두 하드코딩 색 없이 즉시 대응합니다.
+- **테마·컬러 자동 연동**: 포인트 색상은 기본적으로 `--hkui-sys-color-brand-fill-loud`를 따르며, 컴포넌트에 `color="info" | "success" | "warning" | "danger" | "neutral"`를 지정하면 `--hkui-sys-color-fill-loud`로 자동 전환됩니다. 라이트·다크 및 기본 테마·커스텀 테마 모두 하드코딩 색 없이 즉시 대응합니다.
 
 ```tsx
 import { EmptyState } from "@haekii-studio/ui-react";

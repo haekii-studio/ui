@@ -1,7 +1,7 @@
 ---
 // 컴포넌트 문서 (Option A: 1320px 중앙 집중 3열 에디토리얼).
 // 좌측 열린 목록 228px · 중앙 본문/비교 무대 740px · 우측 얇은 TOC 196px.
-// 무테두리 #F3F3F6 톤 무대 안에서 Neutral 기본 vs Soft/Retro 비교 + React | Angular + Desktop | Mobile,
+// 무테두리 #F4F4F5 톤 무대 안에서 라이트/다크 전환 및 나란히 비교 + React | Angular + Desktop | Mobile,
 // 그 아래로 옵션 · 쓰임 · 접근성 · API(· 추가 갤러리)를 수직 배치한다.
 import {
   ApiTable,
@@ -48,10 +48,9 @@ const IMPLS = [
   { value: "angular", label: IMPL_LABELS.angular, short: "Angular", lang: "html" as const },
 ] as const;
 
-const STAGE_THEMES = [
-  { value: "neutral", label: "Neutral" },
-  { value: "soft", label: "Soft" },
-  { value: "retro", label: "Retro" },
+const STAGE_SCHEMES = [
+  { value: "light", label: "라이트" },
+  { value: "dark", label: "다크" },
 ] as const;
 
 const liveControls = spec.controls.filter(
@@ -120,8 +119,8 @@ const TOC_ITEMS = [
   data-scene={first.id}
   data-mode="scene"
   data-viewport="desktop"
-  data-compare="on"
-  data-stage-theme="soft"
+  data-compare="off"
+  data-stage-scheme="light"
   data-stage-impl="react"
   data-menu="closed"
   data-scenes={JSON.stringify(scenes)}
@@ -178,19 +177,19 @@ const TOC_ITEMS = [
       </div>
     </header>
 
-    <!-- 무테두리 #F3F3F6 톤 비교 무대 -->
+    <!-- 무테두리 톤 미리보기 / 라이트·다크 비교 무대 -->
     <section id="sec-preview" class="cp-stage-well" aria-label={`${shortName} 미리보기`}>
       <div class="cp-stage-top">
         <div class="cp-stage-controls">
-          <div class="cp-theme-tabs" role="group" aria-label="테마 선택">
-            {STAGE_THEMES.map((theme) => (
+          <div class="cp-theme-tabs" role="group" aria-label="컬러 스킴 선택">
+            {STAGE_SCHEMES.map((scheme) => (
               <button
                 type="button"
                 class="cp-theme-tab"
-                data-cp-theme-btn={theme.value}
-                aria-pressed={theme.value === "soft" ? "true" : "false"}
+                data-cp-scheme-btn={scheme.value}
+                aria-pressed={scheme.value === "light" ? "true" : "false"}
               >
-                {theme.label}
+                {scheme.label}
               </button>
             ))}
           </div>
@@ -199,7 +198,7 @@ const TOC_ITEMS = [
             type="button"
             class="cp-compare-toggle"
             data-cp-compare-toggle
-            aria-pressed="true"
+            aria-pressed="false"
           >
             <span>비교</span>
             <span class="cp-switch-track" aria-hidden="true">
@@ -228,27 +227,6 @@ const TOC_ITEMS = [
             title="모바일 보기 (390px)"
           >
             <Icon name="smartphone" size={15} />
-          </button>
-          <button
-            type="button"
-            class="cp-vp-btn"
-            data-sandbox-invert
-            aria-label="예시 컬러 스킴 반전"
-            aria-pressed="false"
-            title="예시 컬러 스킴 반전"
-          >
-            <svg
-              aria-hidden="true"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path>
-            </svg>
           </button>
           <button type="button" class="cp-vp-btn" data-cp-reset aria-label="초기화" title="초기화">
             <Icon name="refresh" size={14} />
@@ -287,7 +265,7 @@ const TOC_ITEMS = [
       )}
       {!first.description && <p class="cp-scene-note" data-sandbox-note hidden></p>}
 
-      <!-- 나란히 비교 무대 (Neutral 기본 | Soft/Retro) -->
+      <!-- 단일 또는 라이트/다크 나란히 비교 무대 -->
       <div
         class="cp-stage-grid"
         data-example-stage
@@ -298,9 +276,9 @@ const TOC_ITEMS = [
       >
         <div class="cp-stage-col" data-cp-primary-col>
           <span class="cp-col-label" data-cp-primary-label>
-            Neutral 기본
+            라이트
           </span>
-          <div class="cp-col-surface" data-hkui-theme="neutral" data-cp-primary-theme>
+          <div class="cp-col-surface" data-hkui-color-scheme="light" data-cp-primary-scheme>
             <div class="stage-panel" data-stage-panel="react">
               <ReactSandbox
                 client:load
@@ -322,9 +300,9 @@ const TOC_ITEMS = [
 
         <div class="cp-stage-col cp-stage-col-compare" data-cp-compare-col>
           <span class="cp-col-label cp-col-label-accent" data-cp-compare-label>
-            Soft
+            다크
           </span>
-          <div class="cp-col-surface" data-hkui-theme="soft" data-cp-compare-theme>
+          <div class="cp-col-surface" data-hkui-color-scheme="dark" data-cp-compare-scheme>
             <div class="stage-panel" data-stage-panel="react">
               <ReactSandbox
                 client:load
@@ -596,10 +574,9 @@ const TOC_ITEMS = [
   const IMPL_KEY = "hkui-site-impl";
   const LOADING_DELAY_MS = 150;
   const FALLBACK_MS = 6000;
-  const THEME_LABELS: Record<string, string> = {
-    neutral: "Neutral",
-    soft: "Soft",
-    retro: "Retro",
+  const SCHEME_LABELS: Record<"light" | "dark", string> = {
+    light: "라이트",
+    dark: "다크",
   };
 
   const docRoot = document.documentElement;
@@ -662,21 +639,20 @@ const TOC_ITEMS = [
     const menuToggle = pg.querySelector<HTMLButtonElement>("[data-cp-menu-toggle]");
     const backdrop = pg.querySelector<HTMLElement>("[data-cp-backdrop]");
     const implButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-impl-btn]")];
-    const themeButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-theme-btn]")];
+    const schemeButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-scheme-btn]")];
     const compareToggle = pg.querySelector<HTMLButtonElement>("[data-cp-compare-toggle]");
     const vpButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-vp]")];
     const sceneButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-scene-btn]")];
     const customChip = pg.querySelector<HTMLButtonElement>("[data-cp-custom-chip]");
-    const invertButton = pg.querySelector<HTMLButtonElement>("[data-sandbox-invert]");
     const resetButton = pg.querySelector<HTMLButtonElement>("[data-cp-reset]");
     const optResetInline = pg.querySelector<HTMLButtonElement>("[data-cp-options-reset-inline]");
     const note = pg.querySelector<HTMLElement>("[data-sandbox-note]");
     const stage = pg.querySelector<HTMLElement>("[data-example-stage]");
     const loading = pg.querySelector<HTMLElement>("[data-stage-loading]");
     const primaryLabel = pg.querySelector<HTMLElement>("[data-cp-primary-label]");
-    const primaryThemeEl = pg.querySelector<HTMLElement>("[data-cp-primary-theme]");
+    const primarySchemeEl = pg.querySelector<HTMLElement>("[data-cp-primary-scheme]");
     const compareLabel = pg.querySelector<HTMLElement>("[data-cp-compare-label]");
-    const compareThemeEl = pg.querySelector<HTMLElement>("[data-cp-compare-theme]");
+    const compareSchemeEl = pg.querySelector<HTMLElement>("[data-cp-compare-scheme]");
     const primaryFrame = pg.querySelector<HTMLIFrameElement>('[data-sandbox-frame="primary"]');
     const compareFrame = pg.querySelector<HTMLIFrameElement>('[data-sandbox-frame="compare"]');
     const stagePanels = [...pg.querySelectorAll<HTMLElement>("[data-stage-panel]")];
@@ -696,9 +672,8 @@ const TOC_ITEMS = [
     let mode: "scene" | "custom" = "scene";
     let scene = scenes[0];
     let customValues: Values = { ...initialValues };
-    let selectedTheme = "soft";
-    let compareOn = true;
-    let inverted = false;
+    let selectedScheme: "light" | "dark" = isRootDark() ? "dark" : "light";
+    let compareOn = false;
     let stageImpl: Impl = "react";
     let pendingImpl: Impl | null = null;
     let loadingTimer: number | undefined;
@@ -720,19 +695,16 @@ const TOC_ITEMS = [
           customValues.material !== "" &&
           customValues.material !== "solid"
         : Boolean(scene.materialBackdrop);
-    const invertedScheme = () => (inverted ? (isRootDark() ? "light" : "dark") : undefined);
-    const effectiveCompare = () => compareOn && selectedTheme !== "neutral";
+    const effectiveCompare = () => compareOn;
+    const slotScheme = (slot: "primary" | "compare"): "light" | "dark" =>
+      effectiveCompare() ? (slot === "primary" ? "light" : "dark") : selectedScheme;
 
     const syncFrameAttrs = (slot: "primary" | "compare") => {
       const frame = slot === "primary" ? primaryFrame : compareFrame;
       const doc = frame?.contentDocument;
       if (!frameReady[slot] || !doc?.documentElement) return;
-      const targetTheme =
-        slot === "compare" ? selectedTheme : effectiveCompare() ? "neutral" : selectedTheme;
-      doc.documentElement.dataset.hkuiTheme = targetTheme;
-      const scheme = invertedScheme() ?? docRoot.dataset.hkuiColorScheme;
-      if (scheme) doc.documentElement.dataset.hkuiColorScheme = scheme;
-      else delete doc.documentElement.dataset.hkuiColorScheme;
+      delete doc.documentElement.dataset.hkuiTheme;
+      doc.documentElement.dataset.hkuiColorScheme = slotScheme(slot);
       const scale = docRoot.dataset.hkuiScale;
       if (scale) doc.documentElement.dataset.hkuiScale = scale;
       else delete doc.documentElement.dataset.hkuiScale;
@@ -824,43 +796,26 @@ const TOC_ITEMS = [
       else waitFor("angular");
     };
 
-    const syncThemes = () => {
+    const syncSchemes = () => {
       const comparing = effectiveCompare();
       pg.dataset.compare = comparing ? "on" : "off";
-      pg.dataset.stageTheme = selectedTheme;
+      pg.dataset.stageScheme = selectedScheme;
       compareToggle?.setAttribute("aria-pressed", String(comparing));
 
-      for (const btn of themeButtons) {
-        btn.setAttribute("aria-pressed", String(btn.dataset.cpThemeBtn === selectedTheme));
+      for (const btn of schemeButtons) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.cpSchemeBtn === selectedScheme));
       }
 
-      if (comparing) {
-        if (primaryLabel) primaryLabel.textContent = "Neutral 기본";
-        if (primaryThemeEl) primaryThemeEl.dataset.hkuiTheme = "neutral";
-        if (compareLabel) compareLabel.textContent = THEME_LABELS[selectedTheme] ?? selectedTheme;
-        if (compareThemeEl) compareThemeEl.dataset.hkuiTheme = selectedTheme;
-      } else {
-        const label =
-          selectedTheme === "neutral"
-            ? "Neutral 기본"
-            : (THEME_LABELS[selectedTheme] ?? selectedTheme);
-        if (primaryLabel) primaryLabel.textContent = label;
-        if (primaryThemeEl) primaryThemeEl.dataset.hkuiTheme = selectedTheme;
-      }
+      const pScheme = slotScheme("primary");
+      const cScheme = slotScheme("compare");
+      if (primaryLabel) primaryLabel.textContent = SCHEME_LABELS[pScheme];
+      if (primarySchemeEl) primarySchemeEl.dataset.hkuiColorScheme = pScheme;
+      if (compareLabel) compareLabel.textContent = SCHEME_LABELS[cScheme];
+      if (compareSchemeEl) compareSchemeEl.dataset.hkuiColorScheme = cScheme;
+
       syncFrameAttrs("primary");
       syncFrameAttrs("compare");
       if (currentImpl() === "angular" && comparing) ensureFrame("compare");
-    };
-
-    const syncScheme = () => {
-      const scheme = invertedScheme();
-      for (const el of [primaryThemeEl, compareThemeEl]) {
-        if (!el) continue;
-        if (scheme) el.dataset.hkuiColorScheme = scheme;
-        else delete el.dataset.hkuiColorScheme;
-      }
-      syncFrameAttrs("primary");
-      syncFrameAttrs("compare");
     };
 
     const syncCustomCode = () => {
@@ -954,7 +909,7 @@ const TOC_ITEMS = [
     };
 
     // 초기 동기화
-    syncThemes();
+    syncSchemes();
     syncImplButtons(currentImpl());
     syncSceneUi();
     requestImpl(currentImpl());
@@ -973,12 +928,13 @@ const TOC_ITEMS = [
       }
     }
 
-    for (const btn of themeButtons) {
+    for (const btn of schemeButtons) {
       btn.addEventListener(
         "click",
         () => {
-          selectedTheme = btn.dataset.cpThemeBtn ?? "neutral";
-          syncThemes();
+          selectedScheme = btn.dataset.cpSchemeBtn === "dark" ? "dark" : "light";
+          compareOn = false;
+          syncSchemes();
         },
         { signal },
       );
@@ -987,13 +943,8 @@ const TOC_ITEMS = [
     compareToggle?.addEventListener(
       "click",
       () => {
-        if (effectiveCompare()) {
-          compareOn = false;
-        } else {
-          compareOn = true;
-          if (selectedTheme === "neutral") selectedTheme = "soft";
-        }
-        syncThemes();
+        compareOn = !compareOn;
+        syncSchemes();
       },
       { signal },
     );
@@ -1031,28 +982,18 @@ const TOC_ITEMS = [
     }
 
     const resetAll = () => {
-      inverted = false;
-      invertButton?.setAttribute("aria-pressed", "false");
+      selectedScheme = isRootDark() ? "dark" : "light";
+      compareOn = false;
       customValues = { ...initialValues };
       syncOptionControls();
       mode = "scene";
       scene = scenes[0];
-      syncScheme();
+      syncSchemes();
       broadcastStage();
     };
 
     optResetInline?.addEventListener("click", resetAll, { signal });
     resetButton?.addEventListener("click", resetAll, { signal });
-
-    invertButton?.addEventListener(
-      "click",
-      () => {
-        inverted = !inverted;
-        invertButton.setAttribute("aria-pressed", String(inverted));
-        syncScheme();
-      },
-      { signal },
-    );
 
     for (const btn of enumButtons) {
       btn.addEventListener(
@@ -1168,7 +1109,10 @@ const TOC_ITEMS = [
     );
 
     // 전역 루트 속성 변경 동기화
-    const observer = new MutationObserver(syncScheme);
+    const observer = new MutationObserver(() => {
+      selectedScheme = isRootDark() ? "dark" : "light";
+      syncSchemes();
+    });
     observer.observe(docRoot, {
       attributes: true,
       attributeFilter: ["data-hkui-color-scheme", "data-hkui-scale"],

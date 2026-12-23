@@ -42,7 +42,7 @@
 - **팔레트는 색 계단만** 담습니다. 색은 설정값 두 개(색상 각도·진하기)를 단계별로 펼쳐야 명도 번호로 대비 규칙을 세울 수 있기 때문입니다.
 - **모양·배수·효과·글꼴은 팔레트를 건너뜁니다.** 둥글기·곡선·크기 배수·여백 배수·테두리 두께와 세기·입체감·그림자 진하기·노이즈·재질·글꼴은 펼칠 계단이 없어 시스템이 설정값을 바로 읽습니다.
 - **용어를 층 전체에서 하나로 맞춥니다.**
-  - 색 종류: `color` (`brand` · `neutral` · `success` · `warning` · `danger`)
+  - 색 종류: `color` (`brand` · `neutral` · `info` · `success` · `warning` · `danger`)
   - 곱하는 배수: `scale` (`--hkui-thm-scale-*` → `--hkui-sys-scale-*`), 고르는 단계: `size` (`data-size="xs~xl"`)
   - 모서리: `radius-*` · `corner-*` (테마와 시스템 모두 짧은 이름 사용)
   - 테두리: `border-*` (`border-width`, `border-strength`), 여백: `space` (`scale-space`, `space-*`)
@@ -58,9 +58,10 @@
 
 - **라이트·다크 묶기**: 모든 색은 `light-dark(var(--hkui-pal-...), var(--hkui-pal-...))` 한 줄로 라이트·다크 값을 함께 적고, 어느 쪽을 쓸지는 `tokens/color-scheme.css`의 `color-scheme`에 맡깁니다.
 - **영역 테마 재계산**: 팔레트와 시스템의 선택자는 `:where(:root, [data-hkui-theme])`를 씁니다. CSS 변수 안의 `var()`는 선언된 요소에서 값이 풀리므로, 페이지 안쪽 요소에 다른 테마를 걸었을 때 그 요소에서 다시 계산해야 안쪽이 새 설정값을 씁니다.
-- **색 9칸**: 다섯 색(`brand` · `neutral` · `success` · `warning` · `danger`)마다 면(`fill`) · 선(`border`) · 위 글자(`on`) × 조용(`quiet`) · 보통(`normal`) · 강함(`loud`) 9칸을 둡니다(`--hkui-sys-color-brand-fill-loud`). 컴포넌트는 색 이름이 없는 칸(`--hkui-sys-color-fill-loud`)만 쓰고, `data-color` 값이 그 칸을 해당 색 묶음으로 바꿔 끼웁니다.
+- **색 9칸**: 여섯 색(`brand` · `neutral` · `info` · `success` · `warning` · `danger`)마다 면(`fill`) · 선(`border`) · 위 글자(`on`) × 조용(`quiet`) · 보통(`normal`) · 강함(`loud`) 9칸을 둡니다(`--hkui-sys-color-brand-fill-loud`). 컴포넌트는 색 이름이 없는 칸(`--hkui-sys-color-fill-loud`)만 쓰고, `data-color` 값이 그 칸을 해당 색 묶음으로 바꿔 끼웁니다.
+- **무채색 기본과 유채색 자동 전환**: `brand` 채도(`--hkui-thm-brand-chroma`)가 `0.015` 이하인 무채색 기본 테마에서는 `tokens/system.css`가 `--_brand-chromatic`을 `0%`로 풀어 라이트 잉크 블랙·다크 화이트 강조와 `info` 링크를 내고, `0.02` 이상이면 `100%`로 풀어 OKLCH 브랜드 계단을 그대로 씁니다.
 - **`on` 규칙**: `on-<세기>`는 같은 세기의 `fill` 위에 올라가는 글자·아이콘 색입니다.
-- **강한 선**: `border-loud`는 진한 선 색(라이트 30·다크 80)을 테마의 테두리 진하기(`--hkui-thm-border-strength`)만큼 섞습니다. 중립(`neutral`)은 연한 선(`border-quiet` = `surface-border`)을 바닥으로 두어 기본 제공 세 테마(`0%`)에서 모든 박스·폼·테두리 버튼 선이 같은 연한 색으로 통일되고, 의미 색(`brand`·`success`·`warning`·`danger`)은 보통 선(`border-normal`)을 바닥으로 두어 오류·상태 테두리가 `0%`에서도 또렷이 유지됩니다.
+- **강한 선**: `border-loud`는 진한 선 색(라이트 30·다크 80)을 테마의 테두리 진하기(`--hkui-thm-border-strength`)만큼 섞습니다. 중립(`neutral`)은 연한 선(`border-quiet` = `surface-border`)을 바닥으로 두어 기본(`0%`)에서 모든 박스·폼·테두리 버튼 선이 같은 연한 색으로 통일되고, 의미 색(`brand`·`info`·`success`·`warning`·`danger`)은 보통 선(`border-normal`)을 바닥으로 두어 오류·상태 테두리가 `0%`에서도 또렷이 유지됩니다.
 - **묶음별 둥글기·곡선·배수**: 컴포넌트를 박스(`box`: 카드·모달·드로어·바텀 시트·팝오버·메뉴·목록·토스트·콜아웃), 필드(`field`: 버튼·텍스트 필드·텍스트 영역·셀렉트·콤보박스·세그먼트 컨트롤), 선택 요소(`selector`: 체크박스·스위치·라디오) 세 묶음으로 나눕니다. 컴포넌트는 자기 묶음의 `--hkui-sys-radius-<묶음>`과 `--hkui-sys-corner-<묶음>`을 함께 쓰고, 크기는 `--hkui-sys-scale-field`·`--hkui-sys-scale-selector`를 곱합니다. 묶음이 없는 안쪽 요소(메뉴 항목·목록 칸)는 `radius-s/m/l`(박스 둥글기를 3등분)을 씁니다.
 - **그림자**: `color-shadow`는 그림자 색(라이트 neutral-15 · 다크 neutral-05)을 테마의 그림자 진하기(`--hkui-thm-shadow-strength`)에 비례한 양(라이트 × 0.16 · 다크 × 0.55)만큼 투명에 섞습니다. `scale.css`의 `shadow-m`·`shadow-l`은 얇은 접촉 그림자와 음수 퍼짐(spread)의 확산 그림자 두 겹입니다.
 - **테두리 두께**: `border-width-s/m/l`은 테마의 테두리 두께(`--hkui-thm-border-width`)에 1·2·3을 곱합니다.
@@ -85,21 +86,14 @@
 
 1. `themes/<테마명>.css`를 만들고 `@layer theme` 안에 `:root[data-hkui-theme="<테마명>"], [data-hkui-theme="<테마명>"]` 블록을 둡니다. 속성 없는 `:root`는 기본 테마인 `neutral.css`에만 둡니다. `:root`에 속성 선택자를 함께 붙여야 기본 번들과 불러오는 순서가 바뀌어도 페이지 전체에 건 테마가 이깁니다.
 2. `themes/neutral.css`에 정의된 설정값(`--hkui-thm-*`)을 **빠짐없이** 적습니다. 빠뜨리면 영역에 테마를 겹쳐 걸었을 때 바깥 테마의 값이 새어 들어옵니다.
-   - 색: `brand-hue` · `brand-chroma`, `neutral-hue` · `neutral-chroma`, `success-hue` · `warning-hue` · `danger-hue` · `status-chroma`, `focus-hue`
+   - 색: `brand-hue` · `brand-chroma`, `neutral-hue` · `neutral-chroma`, `info-hue` · `success-hue` · `warning-hue` · `danger-hue` · `status-chroma`, `focus-hue`
    - 둥글기·곡선: `radius-box` · `radius-field` · `radius-selector`, `corner-box` · `corner-field` · `corner-selector`(`round` 또는 `squircle`)
    - 크기·여백 배수: `scale-field` · `scale-selector` · `scale-space` (`1`이 보통인 배수)
-   - 테두리: `border-width`(얇은 선 기준 두께), `border-strength`(`0%`~`100%`, 기본 제공 세 테마는 `0%`로 박스 경계선과 통일)
-   - 효과: `depth`(`raised` 또는 `flat`), `shadow-strength`(`0%`~`100%`, 떠 있는 면 그림자의 진하기. `depth`가 `flat`이면 쓰이지 않음), `noise`(`on` 또는 `off`), `material`(`solid` · `frost` · `glass`)
+   - 테두리: `border-width`(얇은 선 기준 두께), `border-strength`(`0%`~`100%`, 기본은 `0%`로 박스 경계선과 통일)
+   - 효과: `depth`(`raised` 또는 `flat`), `shadow-strength`(`0%`~`100%`, 떠 있는 면 그림자의 진하기. `depth`가 `flat`이면 쓰이지 않음), `noise`(`on` 또는 `off`), `material`(`solid` · `frost` · `glass`), `glass-opacity`
    - 글꼴: `font-sans`, `font-mono`, `font-heading`(`initial` 가능), `font-latin`(`initial` 가능)
 3. 필요하면 계산된 팔레트 칸 몇 개를 직접 적어 다듬습니다(2절 "손질").
-4. `index.css`에는 추가하지 않습니다. 기본 번들(`dist/hkui.css`)은 기본 테마 하나만 담고, 다른 테마는 빌드가 `dist/themes/<테마명>.css`로 따로 내는 옵트인 파일입니다. 쓰는 쪽은 기본 번들 뒤에 필요한 테마만 불러와 `data-hkui-theme`으로 겁니다.
-
-   ```css
-   @import "@haekii-studio/ui/styles.css";
-   @import "@haekii-studio/ui/themes/<테마명>.css";
-   ```
-
-5. 사이트 커스터마이징 화면의 "기본 제공" 목록은 `themes/*.css`에서 읽어 그리므로, 파일을 추가하면 목록에 저절로 나타납니다.
+4. `index.css`는 기본 번들(`dist/hkui.css`)에 단일 기본 테마(`neutral`)만 담습니다. 커스텀 테마 CSS는 앱 전역 스타일에서 기본 번들 뒤에 불러와 `data-hkui-theme`으로 겁니다.
 
 ## 5. 새 컴포넌트 CSS 쓰는 법 (`components/button.css` 기준)
 
@@ -130,7 +124,7 @@
 
 | 속성            | 값                                                                     | 쓰는 쪽이 고르지 않을 때         |
 | --------------- | ---------------------------------------------------------------------- | -------------------------------- |
-| `data-color`    | 색. `neutral` · `brand` · `success` · `warning` · `danger`             | 컴포넌트마다 정한 기본값         |
+| `data-color`    | 색. `neutral` · `brand` · `info` · `success` · `warning` · `danger`    | 컴포넌트마다 정한 기본값         |
 | `data-variant`  | 스타일. `accent` · `filled` · `outlined` · `filled-outlined` · `plain` | 컴포넌트마다 정한 기본값         |
 | `data-size`     | 크기 단계. `xs` · `s` · `m` · `l` · `xl`                               | `m`                              |
 | `data-material` | 재질 덮어쓰기. `solid` · `frost` · `glass`                             | 떠 있는 면은 테마, 바닥은 솔리드 |

@@ -76,6 +76,11 @@ describe("HkuiCallout", () => {
     expect(icon()!.querySelector("svg")).not.toBeNull();
     const info = icon()!.innerHTML;
 
+    fixture.componentInstance.color.set("info");
+    await settle(fixture);
+    expect(auto.dataset["color"]).toBe("info");
+    expect(icon()!.innerHTML).toBe(info);
+
     fixture.componentInstance.color.set("success");
     await settle(fixture);
     expect(auto.querySelectorAll("[data-hkui-default-icon]")).toHaveLength(1);

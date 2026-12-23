@@ -20,6 +20,10 @@ export const CALLOUT_TEXT: Record<CalloutValues["color"], { title: string; body:
     title: "새 보기 방식이 생겼습니다",
     body: "보기 설정에서 표와 카드 중에 고를 수 있습니다.",
   },
+  info: {
+    title: "외부 연동 안내",
+    body: "워크스페이스 설정에서 연결 상태를 확인할 수 있습니다.",
+  },
   success: { title: "변경 내용을 저장했습니다", body: "이제 이 창을 닫아도 됩니다." },
   warning: { title: "곧 로그인이 끝납니다", body: "고치던 내용을 먼저 저장해 주세요." },
   danger: {

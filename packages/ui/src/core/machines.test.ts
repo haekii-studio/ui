@@ -131,6 +131,7 @@ describe("toast", () => {
       toast.toZagToastOptions({ title: "a", color }).type;
     expect(type("success")).toBe("success");
     expect(type("warning")).toBe("warning");
+    expect(type("info")).toBe("info");
     expect(type("brand")).toBe("info");
     expect(toast.toZagToastOptions({ title: "a" })).not.toHaveProperty("description");
     expect(toast.toZagToastOptions({ title: "a" })).not.toHaveProperty("action");

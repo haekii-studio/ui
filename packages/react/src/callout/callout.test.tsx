@@ -30,6 +30,9 @@ describe("Callout", () => {
     const { container } = await render(
       <main>
         <Callout id="brand">기본</Callout>
+        <Callout id="info" color="info">
+          정보
+        </Callout>
         <Callout id="warning" color="warning">
           주의
         </Callout>
@@ -49,6 +52,7 @@ describe("Callout", () => {
     expect(brand.hasAttribute("data-hkui-default-icon")).toBe(true);
     expect(brand.getAttribute("aria-hidden")).toBe("true");
     expect(brand.querySelector("svg")).not.toBeNull();
+    expect(icon("info")!.innerHTML).toBe(brand.innerHTML);
     expect(icon("warning")!.innerHTML).not.toBe(brand.innerHTML);
     expect(icon("neutral")).toBeNull();
     expect(icon("hidden")).toBeNull();

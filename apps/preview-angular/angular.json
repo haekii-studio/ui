@@ -22,12 +22,7 @@
               "base": "../site/public/preview/angular",
               "browser": ""
             },
-            "styles": [
-              "../../packages/ui/src/styles/index.css",
-              "../../packages/ui/src/styles/themes/retro.css",
-              "../../packages/ui/src/styles/themes/soft.css",
-              "../site/src/shared/ui/stage.css"
-            ],
+            "styles": ["../../packages/ui/src/styles/index.css", "../site/src/shared/ui/stage.css"],
             "assets": [
               {
                 "glob": "*/*.webp",

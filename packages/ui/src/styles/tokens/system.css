@@ -12,7 +12,7 @@
  *
  * 색 역할 토큰
  *   --hkui-sys-color-<색>-<역할>-<세기>
- *     색     brand · neutral · success · warning · danger   (컴포넌트의 color 값)
+ *     색     brand · neutral · info · success · warning · danger   (컴포넌트의 color 값)
  *     역할   fill(면) · border(테두리) · on(fill 위의 글자·아이콘)
  *     세기   quiet · normal · loud   (덜 눈에 띄는 것부터)
  *   컴포넌트는 색 이름이 없는 `--hkui-sys-color-<역할>-<세기>`만 쓰고, color 값이 그 칸을
@@ -49,6 +49,12 @@
   :where(:root, [data-hkui-theme]) {
     /* ---------- 바탕면과 글자 ---------- */
 
+    /*
+     * 브랜드 채도가 0.015 이하(무채색 기본)면 0%로 풀려 잉크 블랙/화이트 강조와 info 링크를 쓰고,
+     * 0.02 이상(유채색 커스텀 브랜드)이면 100%로 풀려 OKLCH 브랜드 계단을 그대로 쓴다.
+     */
+    --_brand-chromatic: calc(clamp(0, (var(--hkui-thm-brand-chroma) - 0.015) * 200, 1) * 100%);
+
     /* 페이지 바탕, 그보다 떠 있는 면(창·메뉴), 그보다 들어간 면(사이드바·트랙), 면을 나누는 선. */
     --hkui-sys-color-surface-default: light-dark(
       var(--hkui-pal-neutral-99),
@@ -73,7 +79,14 @@
       var(--hkui-pal-neutral-95)
     );
     --hkui-sys-color-text-quiet: light-dark(var(--hkui-pal-neutral-40), var(--hkui-pal-neutral-75));
-    --hkui-sys-color-text-link: light-dark(var(--hkui-pal-brand-40), var(--hkui-pal-brand-80));
+    --hkui-sys-color-text-link: light-dark(
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-40) var(--_brand-chromatic),
+        var(--hkui-pal-info-40)
+      ),
+      color-mix(in oklch, var(--hkui-pal-brand-80) var(--_brand-chromatic), var(--hkui-pal-info-80))
+    );
 
     /* 비활성. 투명도(opacity) 대신 불투명한 중립 칸으로 칠해 뒤 배경이 비치지 않게 한다. */
     --hkui-sys-color-disabled-fill: light-dark(
@@ -132,36 +145,126 @@
      * 오류·상태 테두리가 0%에서도 또렷이 읽히고 quiet ≤ normal ≤ loud 단계가 뒤집히지 않게 한다.
      */
     --hkui-sys-color-brand-fill-quiet: light-dark(
-      var(--hkui-pal-brand-95),
-      var(--hkui-pal-brand-20)
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-95) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-95)
+      ),
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-20) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-23)
+      )
     );
     --hkui-sys-color-brand-fill-normal: light-dark(
-      var(--hkui-pal-brand-90),
-      var(--hkui-pal-brand-30)
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-90) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-90)
+      ),
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-30) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-30)
+      )
     );
     --hkui-sys-color-brand-fill-loud: light-dark(
-      var(--hkui-pal-brand-40),
-      var(--hkui-pal-brand-80)
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-40) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-20)
+      ),
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-80) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-98)
+      )
     );
     --hkui-sys-color-brand-border-quiet: light-dark(
-      var(--hkui-pal-brand-90),
-      var(--hkui-pal-brand-30)
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-90) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-93)
+      ),
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-30) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-27)
+      )
     );
     --hkui-sys-color-brand-border-normal: light-dark(
-      var(--hkui-pal-brand-80),
-      var(--hkui-pal-brand-40)
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-80) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-80)
+      ),
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-40) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-40)
+      )
     );
     --hkui-sys-color-brand-border-loud: color-mix(
       in oklab,
       light-dark(var(--hkui-pal-brand-30), var(--hkui-pal-brand-80)) var(--hkui-thm-border-strength),
       var(--hkui-sys-color-brand-border-normal)
     );
-    --hkui-sys-color-brand-on-quiet: light-dark(var(--hkui-pal-brand-40), var(--hkui-pal-brand-80));
-    --hkui-sys-color-brand-on-normal: light-dark(
-      var(--hkui-pal-brand-30),
-      var(--hkui-pal-brand-90)
+    --hkui-sys-color-brand-on-quiet: light-dark(
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-40) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-20)
+      ),
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-80) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-98)
+      )
     );
-    --hkui-sys-color-brand-on-loud: light-dark(var(--hkui-pal-brand-95), var(--hkui-pal-brand-20));
+    --hkui-sys-color-brand-on-normal: light-dark(
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-30) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-20)
+      ),
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-90) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-100)
+      )
+    );
+    --hkui-sys-color-brand-on-loud: light-dark(
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-95) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-100)
+      ),
+      color-mix(
+        in oklch,
+        var(--hkui-pal-brand-20) var(--_brand-chromatic),
+        var(--hkui-pal-neutral-20)
+      )
+    );
+
+    --hkui-sys-color-info-fill-quiet: light-dark(var(--hkui-pal-info-95), var(--hkui-pal-info-20));
+    --hkui-sys-color-info-fill-normal: light-dark(var(--hkui-pal-info-90), var(--hkui-pal-info-30));
+    --hkui-sys-color-info-fill-loud: light-dark(var(--hkui-pal-info-40), var(--hkui-pal-info-80));
+    --hkui-sys-color-info-border-quiet: light-dark(
+      var(--hkui-pal-info-90),
+      var(--hkui-pal-info-30)
+    );
+    --hkui-sys-color-info-border-normal: light-dark(
+      var(--hkui-pal-info-80),
+      var(--hkui-pal-info-40)
+    );
+    --hkui-sys-color-info-border-loud: color-mix(
+      in oklab,
+      light-dark(var(--hkui-pal-info-30), var(--hkui-pal-info-80)) var(--hkui-thm-border-strength),
+      var(--hkui-sys-color-info-border-normal)
+    );
+    --hkui-sys-color-info-on-quiet: light-dark(var(--hkui-pal-info-40), var(--hkui-pal-info-80));
+    --hkui-sys-color-info-on-normal: light-dark(var(--hkui-pal-info-30), var(--hkui-pal-info-90));
+    --hkui-sys-color-info-on-loud: light-dark(var(--hkui-pal-info-95), var(--hkui-pal-info-20));
 
     --hkui-sys-color-neutral-fill-quiet: light-dark(
       var(--hkui-pal-neutral-95),
@@ -326,6 +429,7 @@
      * corner-shape를 모르는 브라우저는 둥근 모서리로 보인다.
      */
     --hkui-sys-radius-box: var(--hkui-thm-radius-box);
+    --hkui-sys-radius-overlay: calc(var(--hkui-thm-radius-box) * 4 / 3);
     --hkui-sys-radius-field: var(--hkui-thm-radius-field);
     --hkui-sys-radius-selector: var(--hkui-thm-radius-selector);
     --hkui-sys-corner-box: var(--hkui-thm-corner-box);
@@ -406,6 +510,18 @@
     --hkui-sys-color-on-quiet: var(--hkui-sys-color-brand-on-quiet);
     --hkui-sys-color-on-normal: var(--hkui-sys-color-brand-on-normal);
     --hkui-sys-color-on-loud: var(--hkui-sys-color-brand-on-loud);
+  }
+
+  :where([data-color="info"]) {
+    --hkui-sys-color-fill-quiet: var(--hkui-sys-color-info-fill-quiet);
+    --hkui-sys-color-fill-normal: var(--hkui-sys-color-info-fill-normal);
+    --hkui-sys-color-fill-loud: var(--hkui-sys-color-info-fill-loud);
+    --hkui-sys-color-border-quiet: var(--hkui-sys-color-info-border-quiet);
+    --hkui-sys-color-border-normal: var(--hkui-sys-color-info-border-normal);
+    --hkui-sys-color-border-loud: var(--hkui-sys-color-info-border-loud);
+    --hkui-sys-color-on-quiet: var(--hkui-sys-color-info-on-quiet);
+    --hkui-sys-color-on-normal: var(--hkui-sys-color-info-on-normal);
+    --hkui-sys-color-on-loud: var(--hkui-sys-color-info-on-loud);
   }
 
   :where([data-color="success"]) {

@@ -13,13 +13,13 @@
  *   </div>
  *
  * 속성
- *   data-color      neutral · brand(기본) · success · warning · danger   내용의 성격
+ *   data-color      neutral · brand(기본) · info · success · warning · danger   내용의 성격
  *   data-variant    accent · filled · outlined · filled-outlined(기본) · plain   스타일
  *   data-size       xs · s · m(기본) · l · xl
  *
  * 앞 아이콘: 안쪽 요소에 slot="icon"을 주면 첫 줄 앞에 놓이고, 나머지 내용은 그 옆 한 열에 차례로 쌓인다.
  * 제목·문단·목록을 그대로 넣으면 된다. 바깥 여백은 지우고 내용 사이 간격은 상자가 정한다.
- * React·Angular 구현은 색에 맞는 기본 아이콘(brand 정보 · success · warning · danger)을 이 자리에 넣는다.
+ * React·Angular 구현은 색에 맞는 기본 아이콘(brand·info 정보 · success · warning · danger)을 이 자리에 넣는다.
  * neutral에는 기본 아이콘이 없다. 직접 넣은 slot="icon"이 있으면 그것을 쓰고, 아이콘 숨기기를 켜면 넣지 않는다.
  *
  * 접근성

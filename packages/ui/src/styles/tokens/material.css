@@ -59,8 +59,8 @@
     ):not([data-material]),
     .hkui-toast:not([data-material]):not([data-color]:not([data-color="neutral"])) {
       background-color: light-dark(
-        color-mix(in oklch, var(--_bg) 46%, transparent),
-        color-mix(in oklch, var(--_bg) 38%, transparent)
+        color-mix(in oklch, var(--_bg) var(--hkui-thm-glass-opacity, 74%), transparent),
+        color-mix(in oklch, var(--_bg) calc(var(--hkui-thm-glass-opacity, 74%) - 12%), transparent)
       );
       background-image: linear-gradient(
         155deg,
@@ -69,16 +69,16 @@
         light-dark(oklch(1 0 0 / 12%), oklch(1 0 0 / 4%)) 100%
       );
       border-color: light-dark(
-        color-mix(in oklch, var(--hkui-sys-color-text-normal) 14%, transparent),
-        oklch(1 0 0 / 24%)
+        color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent),
+        oklch(1 0 0 / 22%)
       );
       box-shadow:
         inset 0 1px 0 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 34%)),
         inset 0 -1px 0 0 light-dark(oklch(1 0 0 / 35%), oklch(1 0 0 / 10%)),
         inset 0 0 0 1px light-dark(oklch(1 0 0 / 45%), oklch(1 0 0 / 10%)),
         var(--_shadow, 0 0 0 0 transparent);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
-      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      backdrop-filter: blur(22px) saturate(190%);
     }
   }
 
@@ -138,8 +138,16 @@
     @container style(--hkui-sys-material: glass) {
       .hkui-select[data-presentation="popover"]::picker(select) {
         background-color: light-dark(
-          color-mix(in oklch, var(--hkui-sys-color-surface-raised) 46%, transparent),
-          color-mix(in oklch, var(--hkui-sys-color-surface-raised) 38%, transparent)
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-surface-raised) var(--hkui-thm-glass-opacity, 74%),
+            transparent
+          ),
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-surface-raised) calc(var(--hkui-thm-glass-opacity, 74%) - 12%),
+            transparent
+          )
         );
         background-image: linear-gradient(
           155deg,
@@ -148,23 +156,31 @@
           light-dark(oklch(1 0 0 / 12%), oklch(1 0 0 / 4%)) 100%
         );
         border-color: light-dark(
-          color-mix(in oklch, var(--hkui-sys-color-text-normal) 14%, transparent),
-          oklch(1 0 0 / 24%)
+          color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent),
+          oklch(1 0 0 / 22%)
         );
         box-shadow:
           inset 0 1px 0 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 34%)),
           inset 0 -1px 0 0 light-dark(oklch(1 0 0 / 35%), oklch(1 0 0 / 10%)),
           inset 0 0 0 1px light-dark(oklch(1 0 0 / 45%), oklch(1 0 0 / 10%)),
           var(--hkui-sys-shadow-m);
-        -webkit-backdrop-filter: blur(24px) saturate(190%);
-        backdrop-filter: blur(24px) saturate(190%);
+        -webkit-backdrop-filter: blur(22px) saturate(190%);
+        backdrop-filter: blur(22px) saturate(190%);
       }
 
       @media (min-width: 768px) {
         .hkui-select:not([data-presentation="sheet"])::picker(select) {
           background-color: light-dark(
-            color-mix(in oklch, var(--hkui-sys-color-surface-raised) 46%, transparent),
-            color-mix(in oklch, var(--hkui-sys-color-surface-raised) 38%, transparent)
+            color-mix(
+              in oklch,
+              var(--hkui-sys-color-surface-raised) var(--hkui-thm-glass-opacity, 74%),
+              transparent
+            ),
+            color-mix(
+              in oklch,
+              var(--hkui-sys-color-surface-raised) calc(var(--hkui-thm-glass-opacity, 74%) - 12%),
+              transparent
+            )
           );
           background-image: linear-gradient(
             155deg,
@@ -173,16 +189,16 @@
             light-dark(oklch(1 0 0 / 12%), oklch(1 0 0 / 4%)) 100%
           );
           border-color: light-dark(
-            color-mix(in oklch, var(--hkui-sys-color-text-normal) 14%, transparent),
-            oklch(1 0 0 / 24%)
+            color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent),
+            oklch(1 0 0 / 22%)
           );
           box-shadow:
             inset 0 1px 0 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 34%)),
             inset 0 -1px 0 0 light-dark(oklch(1 0 0 / 35%), oklch(1 0 0 / 10%)),
             inset 0 0 0 1px light-dark(oklch(1 0 0 / 45%), oklch(1 0 0 / 10%)),
             var(--hkui-sys-shadow-m);
-          -webkit-backdrop-filter: blur(24px) saturate(190%);
-          backdrop-filter: blur(24px) saturate(190%);
+          -webkit-backdrop-filter: blur(22px) saturate(190%);
+          backdrop-filter: blur(22px) saturate(190%);
         }
       }
     }
@@ -282,20 +298,20 @@
       ):not(:disabled, [aria-disabled="true"])
   )[data-material="glass"] {
     background-color: light-dark(
-      color-mix(in oklch, var(--_bg) 46%, transparent),
-      color-mix(in oklch, var(--_bg) 38%, transparent)
+      color-mix(in oklch, var(--_bg) var(--hkui-thm-glass-opacity, 74%), transparent),
+      color-mix(in oklch, var(--_bg) calc(var(--hkui-thm-glass-opacity, 74%) - 12%), transparent)
     );
     border-color: light-dark(
-      color-mix(in oklch, var(--hkui-sys-color-text-normal) 14%, transparent),
-      oklch(1 0 0 / 24%)
+      color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent),
+      oklch(1 0 0 / 22%)
     );
     box-shadow:
       inset 0 1px 0 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 34%)),
       inset 0 -1px 0 0 light-dark(oklch(1 0 0 / 35%), oklch(1 0 0 / 10%)),
       inset 0 0 0 1px light-dark(oklch(1 0 0 / 45%), oklch(1 0 0 / 10%)),
       var(--_shadow, 0 0 0 0 transparent);
-    -webkit-backdrop-filter: blur(24px) saturate(190%);
-    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(22px) saturate(190%);
+    backdrop-filter: blur(22px) saturate(190%);
   }
 
   /* glass 대각선 표면 광택. 버튼은 호버·눌림 덧칠과 노이즈 층을 함께 유지한다. */

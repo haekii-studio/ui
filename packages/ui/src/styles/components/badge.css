@@ -7,7 +7,7 @@
  *   <span class="hkui-badge" data-color="success">진행 중</span>
  *
  * 속성
- *   data-color      neutral(기본) · brand · success · warning · danger   내용의 성격
+ *   data-color      neutral(기본) · brand · info · success · warning · danger   내용의 성격
  *   data-variant    accent · filled(기본) · outlined · filled-outlined   스타일
  *   data-size       xs · s · m(기본) · l
  *   data-shape      pill(기본) · rounded   알약 · 둥근 사각형

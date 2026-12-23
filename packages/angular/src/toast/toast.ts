@@ -41,7 +41,7 @@ export interface ToastOptions {
   material?: Contract["toast"]["material"];
   /**
    * 제목 앞 아이콘. 믿을 수 있는 SVG 문자열을 주면 그 아이콘을, false면 아이콘 없이 띄운다.
-   * 생략하면 색에 맞는 기본 아이콘(brand 정보 · success · warning · danger)을 쓰고, neutral은 아이콘이 없다
+   * 생략하면 색에 맞는 기본 아이콘(brand·info 정보 · success · warning · danger)을 쓰고, neutral은 아이콘이 없다
    */
   icon?: string | false;
   /** 되돌리기 같은 동작 하나. 누르면 토스트도 닫힌다 */

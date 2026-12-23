@@ -73,6 +73,7 @@ describe("icons", () => {
 
   it("상태 색을 기본 아이콘 자리로 옮기고 중립에는 아이콘을 두지 않는다", () => {
     expect(getStatusIconSlot("brand")).toBe("info");
+    expect(getStatusIconSlot("info")).toBe("info");
     expect(getStatusIconSlot("success")).toBe("success");
     expect(getStatusIconSlot("warning")).toBe("warning");
     expect(getStatusIconSlot("danger")).toBe("danger");

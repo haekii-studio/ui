@@ -40,6 +40,7 @@ const EFFECT_TOKENS = ["overlay-modal", "shadow", "focus"];
 const COLORS = [
   { value: "brand", label: "브랜드" },
   { value: "neutral", label: "중립" },
+  { value: "info", label: "정보" },
   { value: "success", label: "성공" },
   { value: "warning", label: "경고" },
   { value: "danger", label: "위험" },
@@ -77,9 +78,9 @@ const SLOT_GROUPS = [
 
 // 색을 바꾸는 예. 브랜드 색상 각도와 진하기 두 줄로 브랜드 계단 11칸이 다시 계산된다.
 const CUSTOMIZE_SNIPPET = [
-  "/* 브랜드 색 바꾸기 (테마 설정값 덮어쓰기) */",
+  "/* 브랜드 색 켜기 (채도 0.02 이상이면 유채색 OKLCH 브랜드 계단이 적용됩니다) */",
   ":root {",
-  "  --hkui-thm-brand-hue: 255;",
+  "  --hkui-thm-brand-hue: 263;",
   "  --hkui-thm-brand-chroma: 0.16;",
   "}",
 ].join("\n");

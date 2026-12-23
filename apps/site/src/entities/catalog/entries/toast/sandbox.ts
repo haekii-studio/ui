@@ -24,6 +24,11 @@ const TEXT: Record<ToastValues["color"], { title: string; description: string; a
     description: "주간 회의 일정에 초대받았습니다.",
     action: "열기",
   },
+  info: {
+    title: "새 업데이트가 있습니다",
+    description: "변경 내용을 확인한 뒤 적용해 주세요.",
+    action: "보기",
+  },
   success: {
     title: "보고서를 보냈습니다",
     description: "받는 사람 세 명에게 전달되었습니다.",

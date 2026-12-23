@@ -22,6 +22,7 @@ export const PAGE_PROGRESS_SANDBOX: SandboxSpec = {
       options: [
         { value: "brand", label: "브랜드" },
         { value: "neutral", label: "중립" },
+        { value: "info", label: "정보" },
         { value: "success", label: "성공" },
         { value: "warning", label: "경고" },
         { value: "danger", label: "위험" },

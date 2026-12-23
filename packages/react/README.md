@@ -19,8 +19,8 @@ pnpm add @haekii-studio/ui-react
 @import "@haekii-studio/ui-react/styles.css";
 /* Tailwind v4 브리지(선택) */
 /* @import "@haekii-studio/ui-react/tailwind.css"; */
-/* 추가 테마가 필요할 때 */
-@import "@haekii-studio/ui-react/themes/retro.css";
+/* 유채색 브랜드 강조가 필요할 때만 설정값을 덮어쓴다 */
+/* :root { --hkui-thm-brand-hue: 263; --hkui-thm-brand-chroma: 0.16; } */
 ```
 
 컴포넌트를 가져와 사용합니다.

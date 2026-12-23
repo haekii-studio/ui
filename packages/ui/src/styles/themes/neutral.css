@@ -1,54 +1,55 @@
 /*
- * 뉴트럴 테마(기본 테마). 테마 설정값(--hkui-thm-*)만 적는다. 모든 테마는 아래 설정값을 빠짐없이 적는다.
- * 빠뜨리면 영역에 테마를 겹쳐 걸었을 때 바깥 테마의 값이 새어 들어온다.
+ * 뉴트럴 테마(기본 단일 테마). 테마 설정값(--hkui-thm-*)과 라이트 기준 손질 칸(--hkui-pal-*)만 적는다.
+ * 모든 설정값을 빠짐없이 적어 영역에 다른 테마를 겹쳐 걸어도 바깥 값이 새어 들어오지 않게 한다.
  *
- * 설정값은 팔레트(tokens/palette.css)가 색 계단으로 계산하고, 시스템(tokens/system.css)이 쓰임을 고른다.
- * 절제된 무채색 3단 면 계단(#F3F3F6 · #FAFAFB · #FFFFFF), 배경 대비 미세 경계선(0%), 둥근 직곡선 모서리(8/6/4px),
- * 불투명(solid) 오버레이와 얇은 접촉 그림자를 기본 기준선으로 둔다.
+ * 무채색 잉크 블랙 프라이머리(#14161B)와 순수 중립 7단계 바탕면(#FFFFFF · #FAFAFA · #F4F4F5 · #F0F0F2 · #EBEBED · #E4E4E7 · #63636B),
+ * 프라이머리와 독립된 4대 시맨틱 상태색(info · success · warning · danger),
+ * 정돈된 round 곡률(12px / 8px / 6px · 오버레이 16px)과 맑은 유리(glass 74%) 재질을 기본 기준선으로 둔다.
+ * 유채색 브랜드 강조가 필요하면 --hkui-thm-brand-hue와 --hkui-thm-brand-chroma(0.02 이상)만 덮어쓴다.
  */
 @layer theme {
   :root,
   [data-hkui-theme="neutral"] {
-    /* 색. 브랜드와 중립 모두 절제된 쿨 무채색이다. 강조는 색이 아니라 명도 차이로 드러난다. */
-    --hkui-thm-brand-hue: 286;
-    --hkui-thm-brand-chroma: 0.006;
+    /* 색. 브랜드 채도(0.01)가 낮으므로 기본 강조는 잉크 블랙/화이트 무채색으로 풀리고, 4대 상태색은 독립 채도를 유지한다. */
+    --hkui-thm-brand-hue: 268;
+    --hkui-thm-brand-chroma: 0.01;
     --hkui-thm-neutral-hue: 286;
-    --hkui-thm-neutral-chroma: 0.006;
-    --hkui-thm-success-hue: 152;
-    --hkui-thm-warning-hue: 72;
-    --hkui-thm-danger-hue: 25;
-    --hkui-thm-status-chroma: 0.14;
-    --hkui-thm-focus-hue: 264;
+    --hkui-thm-neutral-chroma: 0.004;
+    --hkui-thm-info-hue: 263;
+    --hkui-thm-success-hue: 157;
+    --hkui-thm-warning-hue: 62;
+    --hkui-thm-danger-hue: 27;
+    --hkui-thm-status-chroma: 0.16;
+    --hkui-thm-focus-hue: 263;
 
     /*
      * 둥글기와 곡선. 컴포넌트를 세 묶음으로 나눠 따로 정한다.
-     *   box       박스. 떠 있거나 담는 면. 카드·모달·드로어·바텀 시트·팝오버·메뉴·목록·토스트·콜아웃
+     *   box       박스. 떠 있거나 담는 면. 카드·모달(1.33배)·드로어·바텀 시트·팝오버·메뉴·목록·토스트·콜아웃
      *   field     한 줄 조작 요소. 버튼·텍스트 필드·셀렉트·콤보박스·세그먼트 컨트롤
-     *   selector  켜고 끄는 작은 요소. 체크박스·스위치
-     * corner는 round(둥근 모서리) 또는 squircle(스쿼클). 스쿼클을 모르는 브라우저는 둥근 모서리로 보인다.
+     *   selector  켜고 끄는 작은 요소. 체크박스·스위치·배지
+     * corner는 round(둥근 모서리) 또는 squircle(스쿼클).
      */
-    --hkui-thm-radius-box: 0.5rem;
-    --hkui-thm-radius-field: 0.375rem;
-    --hkui-thm-radius-selector: 0.25rem;
+    --hkui-thm-radius-box: 0.75rem;
+    --hkui-thm-radius-field: 0.5rem;
+    --hkui-thm-radius-selector: 0.375rem;
     --hkui-thm-corner-box: round;
     --hkui-thm-corner-field: round;
     --hkui-thm-corner-selector: round;
 
-    /* 크기·여백 배수. 균형 잡힌 정보 밀도를 유지한다. 글자 크기는 그대로다. */
-    --hkui-thm-scale-field: 0.88;
-    --hkui-thm-scale-selector: 0.9;
-    --hkui-thm-scale-space: 0.9;
-    /* 테두리 두께. 얇은 선(s)의 두께이고, 보통(m)은 2배, 굵은(l)은 3배가 된다. */
+    /* 크기·여백 배수. 균형 잡힌 일상 업무 밀도(1.0)를 기본으로 둔다. */
+    --hkui-thm-scale-field: 1;
+    --hkui-thm-scale-selector: 1;
+    --hkui-thm-scale-space: 1;
+    /* 테두리 두께와 진하기. 기본은 0%로 박스·표면 경계선(surface-border)과 같은 연한 1px 선을 쓴다. */
     --hkui-thm-border-width: 1px;
-    /* 조작 요소 테두리 진하기. 기본은 0%로 박스·표면 경계선(surface-border)과 같은 연한 색을 쓴다. */
     --hkui-thm-border-strength: 0%;
-    /* 그림자 진하기. 정적 면은 그림자가 없고, 떠 있는 오버레이에만 얇은 접촉 그림자를 드리운다. */
-    --hkui-thm-shadow-strength: 40%;
+    /* 그림자 진하기. 정적 면은 그림자가 없고, 떠 있는 크롬·오버레이에만 절제된 그림자를 드리운다. */
+    --hkui-thm-shadow-strength: 32%;
 
-    /* 효과. depth는 raised(떠 있는 면에 그림자) 또는 flat(선으로 나눔), material은 떠 있는 면의 기본 재질(solid · frost · glass), glass-opacity는 frost 불투명도, noise는 on이면 조작 요소 면에 노이즈를 얹는다. */
+    /* 효과. depth는 raised, 떠 있는 크롬·오버레이 기본 재질은 glass(74%), 노이즈는 off다. */
     --hkui-thm-depth: raised;
-    --hkui-thm-material: solid;
-    --hkui-thm-glass-opacity: 100%;
+    --hkui-thm-material: glass;
+    --hkui-thm-glass-opacity: 74%;
     --hkui-thm-noise: off;
 
     /* 글꼴. 이름 목록만 적고 글꼴 파일은 쓰는 쪽이 불러온다. heading·latin은 initial이면 sans를 따른다. */
@@ -57,11 +58,41 @@
     --hkui-thm-font-heading: initial;
     --hkui-thm-font-latin: initial;
 
-    /* 라이트 면 계단(#F3F3F6 · #FAFAFB · #FFFFFF · #EBEBEF)과 주 잉크(#141417) 보정. 다크 계단(14/18/23/27)은 공통 규칙을 그대로 쓴다. */
-    --hkui-pal-neutral-99: oklch(0.9854 0.0013 286);
-    --hkui-pal-neutral-96: oklch(0.965 0.004 286);
-    --hkui-pal-neutral-93: oklch(0.9412 0.0053 286);
-    --hkui-pal-neutral-20: oklch(0.1926 0.006 286);
-    --hkui-pal-neutral-15: oklch(0.1926 0.006 286);
+    /* 순수 중립 7단계 라이트 계단(#FFFFFF · #FAFAFA · #F4F4F5 · #F0F0F2 · #EBEBED · #E4E4E7 · #D4D4DC · #63636B · #14161B). 다크 계단(14/18/23/27/75)은 공통 계산을 따른다. */
+    --hkui-pal-neutral-99: oklch(1 0 0);
+    --hkui-pal-neutral-98: oklch(0.9851 0 0);
+    --hkui-pal-neutral-96: oklch(0.9674 0.0013 286.4);
+    --hkui-pal-neutral-95: oklch(0.9557 0.0027 286.3);
+    --hkui-pal-neutral-93: oklch(0.9197 0.004 286.3);
+    --hkui-pal-neutral-90: oklch(0.9406 0.0027 286.3);
+    --hkui-pal-neutral-80: oklch(0.8723 0.0109 286.2);
+    --hkui-pal-neutral-40: oklch(0.5025 0.0126 285.9);
+    --hkui-pal-neutral-20: oklch(0.2003 0.0105 268.2);
+    --hkui-pal-neutral-15: oklch(0.2003 0.0105 268.2);
+
+    /* 4대 독립 시맨틱 상태색 라이트 보정(전 조합 WCAG AA 4.83:1 이상). 다크 단계(20/30/80/90)는 공통 계산을 유지한다. */
+    --hkui-pal-info-95: oklch(0.9705 0.0142 254.6);
+    --hkui-pal-info-90: oklch(0.932 0.032 255);
+    --hkui-pal-info-80: oklch(0.8823 0.0571 254.1);
+    --hkui-pal-info-40: oklch(0.515 0.215 263.6);
+    --hkui-pal-info-30: oklch(0.42 0.185 264);
+
+    --hkui-pal-success-95: oklch(0.9788 0.0221 160.2);
+    --hkui-pal-success-90: oklch(0.945 0.045 157);
+    --hkui-pal-success-80: oklch(0.905 0.085 156);
+    --hkui-pal-success-40: oklch(0.4922 0.1095 157);
+    --hkui-pal-success-30: oklch(0.38 0.095 156);
+
+    --hkui-pal-warning-95: oklch(0.9753 0.0215 83.3);
+    --hkui-pal-warning-90: oklch(0.94 0.055 84);
+    --hkui-pal-warning-80: oklch(0.9 0.105 88);
+    --hkui-pal-warning-40: oklch(0.5427 0.1228 61.8);
+    --hkui-pal-warning-30: oklch(0.43 0.105 62);
+
+    --hkui-pal-danger-95: oklch(0.9705 0.0129 17.4);
+    --hkui-pal-danger-90: oklch(0.935 0.032 18);
+    --hkui-pal-danger-80: oklch(0.8845 0.0593 18.3);
+    --hkui-pal-danger-40: oklch(0.545 0.208 27.4);
+    --hkui-pal-danger-30: oklch(0.44 0.175 27.5);
   }
 }

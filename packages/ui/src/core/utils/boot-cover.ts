@@ -14,7 +14,7 @@ export interface BootCoverMarkupOptions {
   lightBackground?: string;
   /** 다크 모드 기본 배경색(테마 surface-lowered 기준). 기본 "#131318". */
   darkBackground?: string;
-  /** 강조 색조 각도(OKLCH hue, 0~360). 기본 285(soft 테마 라벤더). */
+  /** 강조 색조 각도(OKLCH hue, 0~360). 기본 263(info 블루). */
   accentHue?: number;
 }
 

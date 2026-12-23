@@ -20,6 +20,7 @@ export interface BadgeValues {
 const BADGE_STATUS: Record<BadgeValues["color"], string> = {
   neutral: "초안",
   brand: "새 기능",
+  info: "안내",
   success: "완료",
   warning: "검토 중",
   danger: "지연",

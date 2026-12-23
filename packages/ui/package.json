@@ -23,7 +23,6 @@
     "./llms.txt": "./dist/llms.txt",
     "./styles.css": "./src/styles/index.css",
     "./tailwind.css": "./src/tailwind.css",
-    "./themes/*.css": "./src/styles/themes/*.css",
     "./contract": {
       "types": "./dist/contract.d.ts",
       "default": "./dist/contract.js"
@@ -59,7 +58,6 @@
       "./llms.txt": "./dist/llms.txt",
       "./styles.css": "./dist/hkui.css",
       "./tailwind.css": "./dist/tailwind.css",
-      "./themes/*.css": "./dist/themes/*.css",
       "./contract": {
         "types": "./dist/contract.d.ts",
         "default": "./dist/contract.js"

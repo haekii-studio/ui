@@ -45,7 +45,7 @@
     corner-shape: var(--hkui-sys-corner-selector);
     background-color: color-mix(
       in oklch,
-      var(--hkui-sys-color-text-normal) 28%,
+      var(--hkui-sys-color-text-normal) 22%,
       var(--hkui-sys-color-surface-default)
     );
     background-image: var(--hkui-sys-noise-image, none);

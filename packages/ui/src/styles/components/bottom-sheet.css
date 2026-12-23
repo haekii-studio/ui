@@ -67,7 +67,8 @@
     padding: 0;
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
     border-bottom: 0;
-    border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+    border-radius: calc(var(--hkui-sys-radius-overlay) * 1.25)
+      calc(var(--hkui-sys-radius-overlay) * 1.25) 0 0;
     corner-shape: var(--hkui-sys-corner-box);
     background-color: var(--_bg);
     color: var(--hkui-sys-color-text-normal);

@@ -19,7 +19,7 @@
  * 비어 있을 때는 높이가 없고, 토스트 밖은 누르기가 뒤 화면으로 지나간다. 띄우고 지우기·자동으로 닫히기는 동작을 붙이는 쪽이 맡는다.
  *
  * 속성
- *   data-color      neutral(기본) · brand · success · warning · danger   결과의 성격. 실패처럼 바로잡아야 할 결과는 danger
+ *   data-color      neutral(기본) · brand · info · success · warning · danger   결과의 성격. 실패처럼 바로잡아야 할 결과는 danger
  *   data-material   solid · frost · glass   면의 재질. 생략하면 테마 재질을 따른다
  *
  * 아이콘: 제목 앞 아이콘(.hkui-toast-icon)을 두면 첫 열에 놓이고 글은 그 옆 열에 쌓인다.

@@ -34,8 +34,12 @@
  */
 @layer components {
   .hkui-combobox {
-    /* 스타일이 채우는 자리. outlined가 기본이다. */
-    --_bg: var(--hkui-sys-color-surface-default);
+    /* 스타일이 채우는 자리. outlined가 기본이며 편집 가능 칸은 읽기 전용보다 한 단계 밝게 띄운다. */
+    --_bg: color-mix(
+      in oklch,
+      var(--hkui-sys-color-surface-lowered) 35%,
+      var(--hkui-sys-color-surface-default)
+    );
     --_border: var(--hkui-sys-color-neutral-border-loud);
 
     /* 크기. m을 기본으로 두고 data-size가 바꾼다. */
@@ -125,6 +129,7 @@
   }
 
   .hkui-combobox-control:focus-within:not([data-disabled]) {
+    --_bg: var(--hkui-sys-color-surface-raised);
     border-color: color-mix(in oklab, var(--_border), var(--hkui-sys-color-text-normal) 34%);
   }
 

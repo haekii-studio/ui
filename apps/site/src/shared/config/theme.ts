@@ -4,9 +4,7 @@ import { THEMES } from "@/shared/lib/design-tokens";
 // 기본값("neutral")은 저장하지 않고 루트 속성을 지워 디자인 시스템 기본 테마를 따르게 한다.
 // 기본 번들에 없는 테마 파일은 app/styles/global.css와 Angular 견본 앱이 따로 불러온다.
 const LABELS: Record<string, string> = {
-  neutral: "뉴트럴",
-  retro: "레트로",
-  soft: "소프트",
+  neutral: "기본",
 };
 
 export const THEME = {

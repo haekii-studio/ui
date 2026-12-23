@@ -2,13 +2,10 @@
 import angularPackage from "@haekii-studio/ui-angular/package.json";
 import reactPackage from "@haekii-studio/ui-react/package.json";
 import uiPackage from "@haekii-studio/ui/package.json";
-import { THEMES } from "@/shared/lib/design-tokens";
 import { CodeBlock, DocArticle } from "@/shared/ui";
 
 // 패키지 이름은 패키지 설정에서 읽는다.
 const UI = uiPackage.name;
-// 기본 번들 밖의 테마 하나를 예로 든다. 테마 목록은 테마 파일(themes/*.css)이 원천이다.
-const OPTIONAL_THEME = THEMES.find((theme) => theme.value !== "neutral")?.value ?? "neutral";
 
 const NPM_INSTALL = `pnpm add ${UI}`;
 const CSS_IMPORT = `@import "${UI}/styles.css";`;
@@ -22,18 +19,16 @@ const SCHEME_SNIPPET = `<!-- 페이지 전체는 다크 컬러 스킴 -->
     <section data-hkui-color-scheme="light">...</section>
   </body>
 </html>`;
-const THEME_IMPORT = `/* 리액트·앵귤러 패키지에서도 같은 경로로 불러올 수 있습니다 */
-@import "${reactPackage.name}/styles.css";
-@import "${reactPackage.name}/themes/${OPTIONAL_THEME}.css";
+const THEME_IMPORT = `/* 기본 번들(@haekii-studio/ui/styles.css) 뒤에 설정값을 덮어씁니다 */
+:root {
+  --hkui-thm-brand-hue: 263;
+  --hkui-thm-brand-chroma: 0.16;
+}`;
+const THEME_ATTRIBUTE = `<!-- 직접 만든 테마를 페이지 전체에 적용 -->
+<html data-hkui-theme="brand">
 
-/* 기본 패키지(@haekii-studio/ui)에서 직접 불러올 때 */
-@import "${UI}/styles.css";
-@import "${UI}/themes/${OPTIONAL_THEME}.css";`;
-const THEME_ATTRIBUTE = `<!-- 페이지 전체 -->
-<html data-hkui-theme="${OPTIONAL_THEME}">
-
-<!-- 한 영역만 -->
-<section data-hkui-theme="${OPTIONAL_THEME}">...</section>`;
+<!-- 한 영역에만 적용 -->
+<section data-hkui-theme="brand">...</section>`;
 const ASSETS_SNIPPET = `import { configureIcons } from "${UI}/core/icons";
 import { avatarPresetDataUri } from "${UI}/assets/avatars";
 import art from "${UI}/assets/empty-state/drawing/search-01.webp";
@@ -149,10 +144,10 @@ import { HkuiButton } from "${angularPackage.name}";`,
     <p class="section-index" aria-hidden="true">
       05
     </p>
-    <h2 id="themes">추가 테마 불러오기</h2>
+    <h2 id="themes">커스텀 테마와 브랜드 색 적용</h2>
     <p>
-      기본 테마는 별도 설정 없이 적용됩니다. 다른 테마를 쓰고 싶다면 해당 테마 CSS를 한 줄 더 불러온
-      뒤 페이지나 영역에 테마 이름을 지정합니다.
+      기본 번들은 무채색 잉크 블랙 단일 테마로 동작합니다. 유채색 브랜드 강조나 자체 테마가 필요하면
+      설정값(<code>--hkui-thm-*</code>)을 덮어쓰거나 직접 만든 테마 속성을 지정합니다.
     </p>
     <CodeBlock code={THEME_IMPORT} lang="css" />
     <CodeBlock code={THEME_ATTRIBUTE} lang="html" />

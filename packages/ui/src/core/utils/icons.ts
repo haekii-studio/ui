@@ -130,13 +130,14 @@ export interface GetIconSvgOptions {
 /** 상태 색에 맞춰 컴포넌트가 고르는 기본 아이콘. 중립(`neutral`)에는 기본 아이콘이 없다. */
 const STATUS_ICON_SLOTS: Readonly<Record<string, IconSlot>> = {
   brand: "info",
+  info: "info",
   success: "success",
   warning: "warning",
   danger: "danger",
 };
 
 /**
- * 콜아웃·토스트가 상태 색(`brand` · `success` · `warning` · `danger`)에 맞춰 쓸 기본 아이콘 자리를 돌려준다.
+ * 콜아웃·토스트가 상태 색(`brand` · `info` · `success` · `warning` · `danger`)에 맞춰 쓸 기본 아이콘 자리를 돌려준다.
  * `neutral`이나 알 수 없는 값이면 `undefined`다.
  */
 export function getStatusIconSlot(color: string | undefined): IconSlot | undefined {

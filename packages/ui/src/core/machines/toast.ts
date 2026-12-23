@@ -45,7 +45,7 @@ export const TOAST_GROUP_DEFAULTS = {
 } as const satisfies StoreProps;
 
 /** 결과의 성격(색). `@haekii-studio/ui` 계약의 toast.color와 같은 값이다. */
-export type HkuiToastColor = "neutral" | "brand" | "success" | "warning" | "danger";
+export type HkuiToastColor = "neutral" | "brand" | "info" | "success" | "warning" | "danger";
 
 /** 면의 재질. `@haekii-studio/ui` 계약의 toast.material과 같은 값이다. */
 export type HkuiToastMaterial = "solid" | "frost" | "glass";
@@ -68,7 +68,7 @@ export interface HkuiToastOptions {
   material?: HkuiToastMaterial;
   /**
    * 제목 앞 아이콘. 완성된 `<svg>` 문자열을 넘기면 그 아이콘을, `false`면 아이콘 없이 띄운다.
-   * 생략하면 색에 맞는 기본 아이콘(`brand` 정보 · `success` · `warning` · `danger`)을 쓰고, `neutral`은 아이콘이 없다
+   * 생략하면 색에 맞는 기본 아이콘(`brand`·`info` 정보 · `success` · `warning` · `danger`)을 쓰고, `neutral`은 아이콘이 없다
    */
   icon?: string | false;
   /** 되돌리기 같은 동작 하나 */
@@ -96,6 +96,7 @@ export function createHkuiToastStore(overrides: StoreProps = {}): Store<string> 
 const TYPE_BY_COLOR: Record<HkuiToastColor, Type> = {
   neutral: "info",
   brand: "info",
+  info: "info",
   success: "success",
   warning: "warning",
   danger: "error",

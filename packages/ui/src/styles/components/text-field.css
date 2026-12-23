@@ -39,8 +39,12 @@
   /* 입력 칸 하나와, 앞뒤 아이콘을 담는 감싼 칸이 같은 크기·결·상태 칠을 쓴다. */
   .hkui-text-field,
   .hkui-text-field-control {
-    /* 스타일이 채우는 자리. outlined가 기본이다. */
-    --_bg: var(--hkui-sys-color-surface-default);
+    /* 스타일이 채우는 자리. outlined가 기본이며 편집 가능 칸은 읽기 전용보다 한 단계 밝게 띄운다. */
+    --_bg: color-mix(
+      in oklch,
+      var(--hkui-sys-color-surface-lowered) 35%,
+      var(--hkui-sys-color-surface-default)
+    );
     --_border: var(--hkui-sys-color-neutral-border-loud);
 
     /* 크기. m을 기본으로 두고 data-size가 바꾼다. */
@@ -88,6 +92,7 @@
 
   .hkui-text-field:focus:not(:disabled, :read-only),
   .hkui-text-field-control:focus-within:not(:has(.hkui-text-field:is(:disabled, :read-only))) {
+    --_bg: var(--hkui-sys-color-surface-raised);
     border-color: color-mix(in oklab, var(--_border), var(--hkui-sys-color-text-normal) 34%);
   }
 

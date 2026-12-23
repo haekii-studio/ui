@@ -24,7 +24,7 @@ export interface CalloutProps extends Omit<HTMLAttributes<HTMLDivElement>, "colo
   size?: CalloutContract["size"];
   /**
    * 첫 줄 앞에 놓을 아이콘. 꾸밈이라 aria-hidden으로 둔다.
-   * 생략하면 색에 맞는 기본 아이콘(brand 정보 · success · warning · danger)을 쓰고, null이나 false면 아이콘을 두지 않는다
+   * 생략하면 색에 맞는 기본 아이콘(brand·info 정보 · success · warning · danger)을 쓰고, null이나 false면 아이콘을 두지 않는다
    */
   icon?: ReactNode;
   /** 색에 맞는 기본 아이콘을 그리지 않는다 */

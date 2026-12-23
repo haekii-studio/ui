@@ -19,8 +19,8 @@ pnpm add @haekii-studio/ui-angular
 @import "@haekii-studio/ui-angular/styles.css";
 /* Tailwind v4 브리지(선택) */
 /* @import "@haekii-studio/ui-angular/tailwind.css"; */
-/* 추가 테마가 필요할 때 */
-@import "@haekii-studio/ui-angular/themes/retro.css";
+/* 유채색 브랜드 강조가 필요할 때만 설정값을 덮어쓴다 */
+/* :root { --hkui-thm-brand-hue: 263; --hkui-thm-brand-chroma: 0.16; } */
 ```
 
 컴포넌트에서 필요한 디렉티브를 가져와 표준 HTML 요소에 붙입니다.

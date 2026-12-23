@@ -1,7 +1,0 @@
-/*
- * 옵트인 테마 soft. 기본 CSS(styles.css) 다음에 불러온다.
- *
- *   @import "@haekii-studio/ui-react/styles.css";
- *   @import "@haekii-studio/ui-react/themes/soft.css";
- */
-@import "@haekii-studio/ui/themes/soft.css";
