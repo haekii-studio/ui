@@ -323,7 +323,11 @@ const GROUPS = CATEGORIES.map((category) => ({
   .cp-menu-scroll {
     min-height: 0;
     overflow-y: auto;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+  }
+
+  .cp-menu-scroll::-webkit-scrollbar {
+    display: none;
   }
 
   .cp-menu-nav {

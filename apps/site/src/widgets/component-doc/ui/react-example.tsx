@@ -1,7 +1,9 @@
 import { ToastProvider } from "@haekii-studio/ui-react";
-import { Fragment, useLayoutEffect, useRef } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef } from "react";
 import type { StageDivided, StageItem } from "@/entities/catalog/client";
 import { RENDERERS, type ExampleIcons } from "@/entities/catalog/react";
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 interface Props {
   slug: string;
@@ -12,6 +14,8 @@ interface Props {
   divided?: StageDivided;
   icons: ExampleIcons;
   link: string;
+  /** 비교 무대가 나란히 놓일 때 id 충돌을 피하는 접두사. */
+  idPrefix?: string;
   /** 그릴지. 샌드박스는 다른 구현으로 바꾸는 동안에도 React 무대를 남겨 두려고 바깥에서 정한다. */
   active: boolean;
   /** 그린 결과가 DOM에 붙고 다음 그림 차례가 오면 부른다. 장면이 바뀌어 다시 그려도 다시 부른다. */
@@ -30,18 +34,19 @@ export function ReactExample({
   divided,
   icons,
   link,
+  idPrefix = "react",
   active,
   onReady,
 }: Props) {
   const onReadyRef = useRef(onReady);
   const render = RENDERERS[slug];
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     onReadyRef.current = onReady;
   });
 
   // DOM에 붙은 직후(레이아웃 효과)에서 다음 그림 차례를 기다려, 브라우저가 실제로 그린 뒤 준비됐다고 알린다.
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!active || !render) return;
     const frame = requestAnimationFrame(() => onReadyRef.current?.());
     return () => cancelAnimationFrame(frame);
@@ -69,7 +74,7 @@ export function ReactExample({
           )}
           <div className="example-item" data-full={item.values.fullWidth ? "" : undefined}>
             {render(item.values, {
-              prefix: `react-${sectionId}-${index}`,
+              prefix: `${idPrefix}-${sectionId}-${index}`,
               icons,
               link,
             })}

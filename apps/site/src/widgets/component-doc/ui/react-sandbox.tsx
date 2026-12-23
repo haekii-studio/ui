@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import type { Impl, StageDivided, StageItem } from "@/entities/catalog/client";
 import type { ExampleIcons } from "@/entities/catalog/react";
 import { ReactExample } from "./react-example";
@@ -29,28 +29,64 @@ interface Props {
 const FADE_OUT_MS = 200;
 
 const readSiteImpl = (): Impl =>
-  document.documentElement.dataset.siteImpl === "angular" ? "angular" : "react";
-const findCard = (slug: string) => document.querySelector<HTMLElement>(`[data-sandbox="${slug}"]`);
+  typeof document !== "undefined" && document.documentElement.dataset.siteImpl === "angular"
+    ? "angular"
+    : "react";
+const findCard = (slug: string) =>
+  typeof document !== "undefined"
+    ? document.querySelector<HTMLElement>(`[data-sandbox="${slug}"]`)
+    : null;
 const readStageImpl = (slug: string): Impl =>
   findCard(slug)?.querySelector<HTMLElement>("[data-example-stage]")?.dataset.stageImpl ===
   "angular"
     ? "angular"
     : "react";
 
+const subscribeSiteImpl = (onChange: () => void) => {
+  document.addEventListener("hkui:impl-change", onChange);
+  return () => document.removeEventListener("hkui:impl-change", onChange);
+};
+
 /**
  * 컴포넌트 플레이그라운드의 React 무대.
+ * SSR과 첫 hydration 결과를 동일하게 유지한 뒤 마운트 직후 실제 브라우저 상태를 맞춘다.
  * 장면 전환뿐 아니라 옵션 패널에서 값을 직접 바꾼 custom 장면도 hkui:sandbox-scene으로 받아 바로 그린다.
  */
 export function ReactSandbox({ slug, scenes, icons, link, isCompare = false }: Props) {
-  const [sceneId, setSceneId] = useState(() => findCard(slug)?.dataset.scene ?? scenes[0]?.id);
+  const firstSceneId = scenes[0]?.id;
+  const [sceneId, setSceneId] = useState(firstSceneId);
   const [customScene, setCustomScene] = useState<Scene | null>(null);
-  const [siteImpl, setSiteImpl] = useState(readSiteImpl);
-  const [stageImpl, setStageImpl] = useState(() => readStageImpl(slug));
   const [fadingOut, setFadingOut] = useState(false);
+
+  const siteImpl = useSyncExternalStore(subscribeSiteImpl, readSiteImpl, () => "react" as Impl);
+  const subscribeStageImpl = useCallback(
+    (onChange: () => void) => {
+      const handler = (event: Event) => {
+        const detail = (event as CustomEvent<{ slug: string }>).detail;
+        if (detail?.slug === slug) onChange();
+      };
+      document.addEventListener("hkui:sandbox-stage", handler);
+      return () => document.removeEventListener("hkui:sandbox-stage", handler);
+    },
+    [slug],
+  );
+  const stageImpl = useSyncExternalStore(
+    subscribeStageImpl,
+    () => readStageImpl(slug),
+    () => "react" as Impl,
+  );
 
   useEffect(() => {
     let previousStage = readStageImpl(slug);
     let fadeTimer: number | undefined;
+    let mounted = true;
+
+    const initialCardScene = findCard(slug)?.dataset.scene;
+    if (initialCardScene && initialCardScene !== firstSceneId) {
+      queueMicrotask(() => {
+        if (mounted) setSceneId(initialCardScene);
+      });
+    }
 
     const syncScene = (event: Event) => {
       const detail = (
@@ -70,28 +106,25 @@ export function ReactSandbox({ slug, scenes, icons, link, isCompare = false }: P
         setSceneId(detail.scene);
       }
     };
-    const syncImpl = () => setSiteImpl(readSiteImpl());
     const syncStage = (event: Event) => {
       const detail = (event as CustomEvent<{ slug: string; impl: Impl }>).detail;
       if (detail?.slug !== slug) return;
       clearTimeout(fadeTimer);
       const leaving = previousStage === "react" && detail.impl !== "react";
       previousStage = detail.impl;
-      setStageImpl(detail.impl);
       setFadingOut(leaving);
       if (leaving) fadeTimer = window.setTimeout(() => setFadingOut(false), FADE_OUT_MS);
     };
 
     document.addEventListener("hkui:sandbox-scene", syncScene);
-    document.addEventListener("hkui:impl-change", syncImpl);
     document.addEventListener("hkui:sandbox-stage", syncStage);
     return () => {
+      mounted = false;
       clearTimeout(fadeTimer);
       document.removeEventListener("hkui:sandbox-scene", syncScene);
-      document.removeEventListener("hkui:impl-change", syncImpl);
       document.removeEventListener("hkui:sandbox-stage", syncStage);
     };
-  }, [slug]);
+  }, [slug, firstSceneId]);
 
   const active = siteImpl === "react" || stageImpl === "react" || fadingOut;
   const scene =
@@ -128,6 +161,7 @@ export function ReactSandbox({ slug, scenes, icons, link, isCompare = false }: P
       divided={scene.divided}
       icons={icons}
       link={link}
+      idPrefix={isCompare ? "compare-react" : "primary-react"}
       active={active}
       onReady={handleReady}
     />

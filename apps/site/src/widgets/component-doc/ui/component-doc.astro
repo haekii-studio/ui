@@ -16,7 +16,7 @@ import {
 } from "@/entities/catalog";
 import { CATEGORIES } from "@/shared/config/categories";
 import { COMPONENTS } from "@/shared/config/components";
-import { Icon } from "@/shared/ui";
+import { CodeBlock, Icon } from "@/shared/ui";
 import { IMPL_LABELS } from "../lib/impl-labels";
 import ComponentMenu from "./component-menu.astro";
 import { ReactSandbox } from "./react-sandbox";
@@ -100,7 +100,6 @@ const codes = sections.map((section) => ({
   })),
 }));
 
-const initialCode = codes[0]?.impls[0]?.source ?? "";
 const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ? `&align=${first.align}` : ""}${first.fill ? "&width=fill" : ""}${first.minHeight ? `&min=${encodeURIComponent(first.minHeight)}` : ""}&embedded=1`;
 
 const TOC_ITEMS = [
@@ -126,7 +125,6 @@ const TOC_ITEMS = [
   data-stage-impl="react"
   data-menu="closed"
   data-scenes={JSON.stringify(scenes)}
-  data-codes={JSON.stringify(codes)}
   data-initial-values={JSON.stringify(initialValues)}
   data-stage-fill={first.fill ? "true" : "false"}
 >
@@ -294,7 +292,9 @@ const TOC_ITEMS = [
         class="cp-stage-grid"
         data-example-stage
         data-stage-impl="react"
+        data-align={first.align}
         data-material-stage={first.materialBackdrop ? "" : undefined}
+        style={first.minHeight ? `--stage-min: ${first.minHeight}` : undefined}
       >
         <div class="cp-stage-col" data-cp-primary-col>
           <span class="cp-col-label" data-cp-primary-label>
@@ -303,14 +303,14 @@ const TOC_ITEMS = [
           <div class="cp-col-surface" data-hkui-theme="neutral" data-cp-primary-theme>
             <div class="stage-panel" data-stage-panel="react">
               <ReactSandbox
-                client:only="react"
+                client:load
                 slug={slug}
                 scenes={scenes}
                 icons={EXAMPLE_ICONS}
                 link={BUTTON_LINK}
               />
             </div>
-            <div class="stage-panel" data-stage-panel="angular" inert>
+            <div class="stage-panel stage-panel-angular" data-stage-panel="angular" inert>
               <iframe
                 data-sandbox-frame="primary"
                 data-src={angularSrc}
@@ -327,7 +327,7 @@ const TOC_ITEMS = [
           <div class="cp-col-surface" data-hkui-theme="soft" data-cp-compare-theme>
             <div class="stage-panel" data-stage-panel="react">
               <ReactSandbox
-                client:only="react"
+                client:load
                 slug={slug}
                 scenes={scenes}
                 icons={EXAMPLE_ICONS}
@@ -335,7 +335,7 @@ const TOC_ITEMS = [
                 isCompare
               />
             </div>
-            <div class="stage-panel" data-stage-panel="angular" inert>
+            <div class="stage-panel stage-panel-angular" data-stage-panel="angular" inert>
               <iframe
                 data-sandbox-frame="compare"
                 data-src={angularSrc}
@@ -343,6 +343,15 @@ const TOC_ITEMS = [
               />
             </div>
           </div>
+        </div>
+
+        <div class="stage-loading" data-stage-loading hidden>
+          <span
+            class="hkui-spinner"
+            data-size="s"
+            role="status"
+            aria-label="미리보기 불러오는 중"
+          ></span>
         </div>
       </div>
     </section>
@@ -409,23 +418,41 @@ const TOC_ITEMS = [
         </div>
       )}
 
-      <div class="cp-code-well">
-        <div class="cp-code-head">
+      <div class="cp-code-block-wrap">
+        <div class="cp-code-meta">
           <span class="cp-code-label" data-cp-code-context>
             코드 보기 · {first.title}
           </span>
-          <button
-            type="button"
-            class="hkui-button"
-            data-variant="plain"
-            data-size="xs"
-            data-code-copy={initialCode}
-            data-cp-code-copy
-          >
-            복사
-          </button>
         </div>
-        <pre><code data-cp-code-text>{initialCode}</code></pre>
+
+        <div class="code-presets" data-cp-code-presets>
+          {codes.map((scene) => (
+            <div data-scene-code={scene.id} hidden={scene.id !== first.id}>
+              {scene.impls.map(({ impl, lang, source }) => (
+                <div data-impl-panel={impl}>
+                  <CodeBlock code={source} lang={lang} />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <div class="code-custom" data-cp-custom-code hidden>
+          <div class="live-code-block">
+            <pre class="live-code-pre"><code data-cp-custom-code-text></code></pre>
+            <button
+              type="button"
+              class="hkui-button live-copy-btn"
+              data-variant="plain"
+              data-size="xs"
+              data-code-copy=""
+              data-cp-custom-copy
+              aria-label="코드 복사"
+            >
+              복사
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -498,7 +525,7 @@ const TOC_ITEMS = [
     <section id="sec-api" class="cp-section" aria-labelledby="heading-api">
       <h2 id="heading-api">API</h2>
       {IMPLS.map((impl) => (
-        <div class="cp-api-panel" data-cp-api-panel={impl.value} hidden={impl.value !== "react"}>
+        <div class="cp-api-panel" data-impl-panel={impl.value}>
           <ApiTable impl={impl.value} name={impls[impl.value].name} />
         </div>
       ))}
@@ -541,9 +568,6 @@ const TOC_ITEMS = [
         for (const btn of pg.querySelectorAll("[data-cp-impl-btn]")) {
           btn.setAttribute("aria-pressed", String(btn.getAttribute("data-cp-impl-btn") === impl));
         }
-        for (const panel of pg.querySelectorAll("[data-cp-api-panel]")) {
-          panel.hidden = panel.getAttribute("data-cp-api-panel") !== impl;
-        }
       }
     }
   </script>
@@ -569,12 +593,9 @@ const TOC_ITEMS = [
     materialBackdrop?: boolean;
   }
 
-  interface CodeEntry {
-    id: string;
-    impls: { impl: Impl; lang: string; source: string }[];
-  }
-
   const IMPL_KEY = "hkui-site-impl";
+  const LOADING_DELAY_MS = 150;
+  const FALLBACK_MS = 6000;
   const THEME_LABELS: Record<string, string> = {
     neutral: "Neutral",
     soft: "Soft",
@@ -587,12 +608,53 @@ const TOC_ITEMS = [
     docRoot.dataset.hkuiColorScheme === "dark" ||
     (!docRoot.dataset.hkuiColorScheme && matchMedia("(prefers-color-scheme: dark)").matches);
 
+  const escapeHtml = (value: string) =>
+    value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  // 직접 조작 모드에서도 Shiki github-light/dark와 같은 색으로 JSX·HTML 구문을 강조한다.
+  const highlightMarkup = (source: string) => {
+    const tokenPattern =
+      /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|\b(?:import|export|from|const|let|return|function|true|false|null|undefined)\b|<\/?[A-Za-z][\w.-]*|\/>|(?<=[\s{])[\w[\]()-]+(?==)|\{|\})/g;
+    let out = "";
+    let lastIndex = 0;
+    for (const match of source.matchAll(tokenPattern)) {
+      const idx = match.index ?? 0;
+      const tok = match[0];
+      out += escapeHtml(source.slice(lastIndex, idx));
+      if (tok.startsWith("<!--") || tok.startsWith("/*")) {
+        out += `<span class="tok-comment">${escapeHtml(tok)}</span>`;
+      } else if (tok.startsWith('"') || tok.startsWith("'")) {
+        out += `<span class="tok-string">${escapeHtml(tok)}</span>`;
+      } else if (tok.startsWith("<") || tok === "/>") {
+        const prefix = tok.startsWith("</") ? "&lt;/" : tok.startsWith("<") ? "&lt;" : "";
+        const rest = prefix ? tok.slice(tok.startsWith("</") ? 2 : 1) : tok;
+        out += prefix
+          ? `<span class="tok-punct">${prefix}</span><span class="tok-tag">${escapeHtml(rest)}</span>`
+          : `<span class="tok-punct">${escapeHtml(rest)}</span>`;
+      } else if (
+        /^(?:import|export|from|const|let|return|function|true|false|null|undefined)$/.test(tok)
+      ) {
+        out += `<span class="tok-keyword">${escapeHtml(tok)}</span>`;
+      } else if (tok === "{" || tok === "}") {
+        out += `<span class="tok-punct">${escapeHtml(tok)}</span>`;
+      } else {
+        out += `<span class="tok-attr">${escapeHtml(tok)}</span>`;
+      }
+      lastIndex = idx + tok.length;
+    }
+    out += escapeHtml(source.slice(lastIndex));
+    return out;
+  };
+
   let controller: AbortController | null = null;
 
   const setup = (pg: HTMLElement, signal: AbortSignal) => {
     const slug = pg.dataset.sandbox ?? "";
     const scenes = JSON.parse(pg.dataset.scenes ?? "[]") as Scene[];
-    const codes = JSON.parse(pg.dataset.codes ?? "[]") as CodeEntry[];
     const initialValues = JSON.parse(pg.dataset.initialValues ?? "{}") as Values;
     const stageFill = pg.dataset.stageFill === "true";
     const sandboxEntry = SANDBOXES[slug as keyof typeof SANDBOXES];
@@ -600,7 +662,6 @@ const TOC_ITEMS = [
     const menuToggle = pg.querySelector<HTMLButtonElement>("[data-cp-menu-toggle]");
     const backdrop = pg.querySelector<HTMLElement>("[data-cp-backdrop]");
     const implButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-impl-btn]")];
-    const apiPanels = [...pg.querySelectorAll<HTMLElement>("[data-cp-api-panel]")];
     const themeButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-theme-btn]")];
     const compareToggle = pg.querySelector<HTMLButtonElement>("[data-cp-compare-toggle]");
     const vpButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-vp]")];
@@ -611,6 +672,7 @@ const TOC_ITEMS = [
     const optResetInline = pg.querySelector<HTMLButtonElement>("[data-cp-options-reset-inline]");
     const note = pg.querySelector<HTMLElement>("[data-sandbox-note]");
     const stage = pg.querySelector<HTMLElement>("[data-example-stage]");
+    const loading = pg.querySelector<HTMLElement>("[data-stage-loading]");
     const primaryLabel = pg.querySelector<HTMLElement>("[data-cp-primary-label]");
     const primaryThemeEl = pg.querySelector<HTMLElement>("[data-cp-primary-theme]");
     const compareLabel = pg.querySelector<HTMLElement>("[data-cp-compare-label]");
@@ -618,9 +680,12 @@ const TOC_ITEMS = [
     const primaryFrame = pg.querySelector<HTMLIFrameElement>('[data-sandbox-frame="primary"]');
     const compareFrame = pg.querySelector<HTMLIFrameElement>('[data-sandbox-frame="compare"]');
     const stagePanels = [...pg.querySelectorAll<HTMLElement>("[data-stage-panel]")];
+    const codePresets = pg.querySelector<HTMLElement>("[data-cp-code-presets]");
+    const codePanels = [...pg.querySelectorAll<HTMLElement>("[data-scene-code]")];
+    const customCodeWrap = pg.querySelector<HTMLElement>("[data-cp-custom-code]");
+    const customCodeText = pg.querySelector<HTMLElement>("[data-cp-custom-code-text]");
+    const customCopyBtn = pg.querySelector<HTMLButtonElement>("[data-cp-custom-copy]");
     const codeContext = pg.querySelector<HTMLElement>("[data-cp-code-context]");
-    const codeText = pg.querySelector<HTMLElement>("[data-cp-code-text]");
-    const codeCopyBtn = pg.querySelector<HTMLButtonElement>("[data-cp-code-copy]");
     const enumButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-enum]")];
     const flagInputs = [...pg.querySelectorAll<HTMLInputElement>("[data-cp-flag]")];
     const textInputs = [...pg.querySelectorAll<HTMLInputElement>("[data-cp-text]")];
@@ -634,7 +699,15 @@ const TOC_ITEMS = [
     let selectedTheme = "soft";
     let compareOn = true;
     let inverted = false;
+    let stageImpl: Impl = "react";
+    let pendingImpl: Impl | null = null;
+    let loadingTimer: number | undefined;
+    let fallbackTimer: number | undefined;
     const frameReady: Record<"primary" | "compare", boolean> = { primary: false, compare: false };
+    const frameRenderedScene: Record<"primary" | "compare", string | null> = {
+      primary: null,
+      compare: null,
+    };
 
     const activeSceneId = () => (mode === "custom" ? "custom" : scene.id);
     const activeItems = (): StageItem[] =>
@@ -648,36 +721,7 @@ const TOC_ITEMS = [
           customValues.material !== "solid"
         : Boolean(scene.materialBackdrop);
     const invertedScheme = () => (inverted ? (isRootDark() ? "light" : "dark") : undefined);
-
     const effectiveCompare = () => compareOn && selectedTheme !== "neutral";
-
-    const syncThemes = () => {
-      const comparing = effectiveCompare();
-      pg.dataset.compare = comparing ? "on" : "off";
-      pg.dataset.stageTheme = selectedTheme;
-      compareToggle?.setAttribute("aria-pressed", String(comparing));
-
-      for (const btn of themeButtons) {
-        btn.setAttribute("aria-pressed", String(btn.dataset.cpThemeBtn === selectedTheme));
-      }
-
-      if (comparing) {
-        if (primaryLabel) primaryLabel.textContent = "Neutral 기본";
-        if (primaryThemeEl) primaryThemeEl.dataset.hkuiTheme = "neutral";
-        if (compareLabel) compareLabel.textContent = THEME_LABELS[selectedTheme] ?? selectedTheme;
-        if (compareThemeEl) compareThemeEl.dataset.hkuiTheme = selectedTheme;
-      } else {
-        const label =
-          selectedTheme === "neutral"
-            ? "Neutral 기본"
-            : (THEME_LABELS[selectedTheme] ?? selectedTheme);
-        if (primaryLabel) primaryLabel.textContent = label;
-        if (primaryThemeEl) primaryThemeEl.dataset.hkuiTheme = selectedTheme;
-      }
-      syncFrameAttrs("primary");
-      syncFrameAttrs("compare");
-      if (currentImpl() === "angular" && comparing) ensureFrame("compare");
-    };
 
     const syncFrameAttrs = (slot: "primary" | "compare") => {
       const frame = slot === "primary" ? primaryFrame : compareFrame;
@@ -692,6 +736,16 @@ const TOC_ITEMS = [
       const scale = docRoot.dataset.hkuiScale;
       if (scale) doc.documentElement.dataset.hkuiScale = scale;
       else delete doc.documentElement.dataset.hkuiScale;
+      for (const node of document.head.querySelectorAll<HTMLElement>(
+        'link[rel="stylesheet"][href^="https:"], style[data-site-fonts]',
+      )) {
+        const key = node instanceof HTMLLinkElement ? node.href : "site-fonts";
+        if (!doc.head.querySelector(`[data-synced="${key}"]`)) {
+          const copy = node.cloneNode(true) as HTMLElement;
+          copy.dataset.synced = key;
+          doc.head.append(copy);
+        }
+      }
       const frameStage = doc.querySelector<HTMLElement>(".stage");
       if (frameStage) {
         frameStage.toggleAttribute("data-material-stage", activeMaterialBackdrop());
@@ -721,6 +775,83 @@ const TOC_ITEMS = [
       if (frame && !frame.getAttribute("src")) frame.src = frame.dataset.src ?? "";
     };
 
+    const clearPending = () => {
+      pendingImpl = null;
+      clearTimeout(loadingTimer);
+      clearTimeout(fallbackTimer);
+      if (loading) loading.hidden = true;
+    };
+
+    const showStage = (impl: Impl) => {
+      clearPending();
+      if (impl === "angular") {
+        syncFrameAttrs("primary");
+        if (effectiveCompare()) syncFrameAttrs("compare");
+      }
+      if (impl === stageImpl) return;
+      stageImpl = impl;
+      pg.dataset.stageImpl = impl;
+      stage.dataset.stageImpl = impl;
+      for (const panel of stagePanels) panel.inert = panel.dataset.stagePanel !== impl;
+      document.dispatchEvent(new CustomEvent("hkui:sandbox-stage", { detail: { slug, impl } }));
+    };
+
+    const waitFor = (impl: Impl) => {
+      clearPending();
+      pendingImpl = impl;
+      loadingTimer = window.setTimeout(() => {
+        if (loading) loading.hidden = false;
+      }, LOADING_DELAY_MS);
+      fallbackTimer = window.setTimeout(() => {
+        if (pendingImpl === impl) showStage(impl);
+      }, FALLBACK_MS);
+    };
+
+    const requestImpl = (impl: Impl) => {
+      if (impl === stageImpl) {
+        clearPending();
+        return;
+      }
+      const targetScene = activeSceneId();
+      if (impl === "react") {
+        if (pg.dataset.reactScene === targetScene) showStage("react");
+        else waitFor("react");
+        return;
+      }
+      ensureFrame("primary");
+      if (effectiveCompare()) ensureFrame("compare");
+      if (frameReady.primary && frameRenderedScene.primary === targetScene) showStage("angular");
+      else waitFor("angular");
+    };
+
+    const syncThemes = () => {
+      const comparing = effectiveCompare();
+      pg.dataset.compare = comparing ? "on" : "off";
+      pg.dataset.stageTheme = selectedTheme;
+      compareToggle?.setAttribute("aria-pressed", String(comparing));
+
+      for (const btn of themeButtons) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.cpThemeBtn === selectedTheme));
+      }
+
+      if (comparing) {
+        if (primaryLabel) primaryLabel.textContent = "Neutral 기본";
+        if (primaryThemeEl) primaryThemeEl.dataset.hkuiTheme = "neutral";
+        if (compareLabel) compareLabel.textContent = THEME_LABELS[selectedTheme] ?? selectedTheme;
+        if (compareThemeEl) compareThemeEl.dataset.hkuiTheme = selectedTheme;
+      } else {
+        const label =
+          selectedTheme === "neutral"
+            ? "Neutral 기본"
+            : (THEME_LABELS[selectedTheme] ?? selectedTheme);
+        if (primaryLabel) primaryLabel.textContent = label;
+        if (primaryThemeEl) primaryThemeEl.dataset.hkuiTheme = selectedTheme;
+      }
+      syncFrameAttrs("primary");
+      syncFrameAttrs("compare");
+      if (currentImpl() === "angular" && comparing) ensureFrame("compare");
+    };
+
     const syncScheme = () => {
       const scheme = invertedScheme();
       for (const el of [primaryThemeEl, compareThemeEl]) {
@@ -732,19 +863,25 @@ const TOC_ITEMS = [
       syncFrameAttrs("compare");
     };
 
-    const syncCode = () => {
-      const impl = currentImpl();
-      let source: string;
-      if (mode === "custom" && sandboxEntry) {
-        source = sandboxEntry.code([customValues], impl, null).trim();
-        if (codeContext) codeContext.textContent = "코드 보기 · 직접 조작";
-      } else {
-        const entry = codes.find((item) => item.id === scene.id) ?? codes[0];
-        source = entry?.impls.find((item) => item.impl === impl)?.source ?? "";
-        if (codeContext) codeContext.textContent = `코드 보기 · ${scene.title}`;
+    const syncCustomCode = () => {
+      if (mode !== "custom" || !sandboxEntry) return;
+      const source = sandboxEntry.code([customValues], currentImpl(), null).trim();
+      if (customCodeText) customCodeText.innerHTML = highlightMarkup(source);
+      if (customCopyBtn) customCopyBtn.dataset.codeCopy = source;
+    };
+
+    const syncCodePanels = () => {
+      const isCustom = mode === "custom";
+      if (codePresets) codePresets.hidden = isCustom;
+      if (customCodeWrap) customCodeWrap.hidden = !isCustom;
+      if (codeContext) {
+        codeContext.textContent = isCustom ? "코드 보기 · 직접 조작" : `코드 보기 · ${scene.title}`;
       }
-      if (codeText) codeText.textContent = source;
-      if (codeCopyBtn) codeCopyBtn.dataset.codeCopy = source;
+      if (isCustom) {
+        syncCustomCode();
+      } else {
+        for (const panel of codePanels) panel.hidden = panel.dataset.sceneCode !== scene.id;
+      }
     };
 
     const syncSceneUi = () => {
@@ -762,7 +899,7 @@ const TOC_ITEMS = [
         note.hidden = !desc;
       }
       stage.toggleAttribute("data-material-stage", activeMaterialBackdrop());
-      syncCode();
+      syncCodePanels();
     };
 
     const syncOptionControls = () => {
@@ -795,24 +932,10 @@ const TOC_ITEMS = [
       );
     };
 
-    const syncImplUi = (impl: Impl) => {
-      pg.dataset.stageImpl = impl;
-      stage.dataset.stageImpl = impl;
+    const syncImplButtons = (impl: Impl) => {
       for (const btn of implButtons) {
         btn.setAttribute("aria-pressed", String(btn.dataset.cpImplBtn === impl));
       }
-      for (const panel of apiPanels) {
-        panel.hidden = panel.dataset.cpApiPanel !== impl;
-      }
-      for (const panel of stagePanels) {
-        panel.inert = panel.dataset.stagePanel !== impl;
-      }
-      if (impl === "angular") {
-        ensureFrame("primary");
-        if (effectiveCompare()) ensureFrame("compare");
-      }
-      syncCode();
-      document.dispatchEvent(new CustomEvent("hkui:sandbox-stage", { detail: { slug, impl } }));
     };
 
     const chooseImpl = (impl: Impl) => {
@@ -824,26 +947,37 @@ const TOC_ITEMS = [
       } catch {
         // ignore
       }
-      syncImplUi(impl);
+      syncImplButtons(impl);
+      syncCustomCode();
       document.dispatchEvent(new Event("hkui:impl-change"));
+      requestImpl(impl);
     };
 
     // 초기 동기화
     syncThemes();
-    syncImplUi(currentImpl());
+    syncImplButtons(currentImpl());
     syncSceneUi();
+    requestImpl(currentImpl());
 
     for (const btn of implButtons) {
       const impl = btn.dataset.cpImplBtn as Impl | undefined;
-      if (impl) btn.addEventListener("click", () => chooseImpl(impl), { signal });
+      if (!impl) continue;
+      btn.addEventListener("click", () => chooseImpl(impl), { signal });
+      if (impl === "angular") {
+        const preload = () => {
+          ensureFrame("primary");
+          if (effectiveCompare()) ensureFrame("compare");
+        };
+        btn.addEventListener("pointerenter", preload, { signal });
+        btn.addEventListener("focusin", preload, { signal });
+      }
     }
 
     for (const btn of themeButtons) {
       btn.addEventListener(
         "click",
         () => {
-          const next = btn.dataset.cpThemeBtn ?? "neutral";
-          selectedTheme = next;
+          selectedTheme = btn.dataset.cpThemeBtn ?? "neutral";
           syncThemes();
         },
         { signal },
@@ -990,7 +1124,7 @@ const TOC_ITEMS = [
       { capture: true, signal },
     );
 
-    // Angular iframe 통신
+    // Angular iframe 통신 및 준비 대기 완료
     addEventListener(
       "message",
       (event: MessageEvent<StageMessage>) => {
@@ -1005,9 +1139,29 @@ const TOC_ITEMS = [
         if (event.data?.type === "hkui:ready") {
           frameReady[slot] = true;
           postFrame(slot);
+        } else if (event.data?.type === "hkui:rendered") {
+          frameRenderedScene[slot] = event.data.scene ?? null;
+          if (
+            slot === "primary" &&
+            pendingImpl === "angular" &&
+            event.data.scene === activeSceneId()
+          ) {
+            showStage("angular");
+          }
         } else if (event.data?.type === "hkui:height") {
           const frame = slot === "primary" ? primaryFrame : compareFrame;
           frame?.parentElement?.style.setProperty("--angular-height", `${event.data.height}px`);
+        }
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      "hkui:react-ready",
+      (event) => {
+        const detail = (event as CustomEvent<{ slug: string; scene: string }>).detail;
+        if (detail?.slug === slug && pendingImpl === "react" && detail.scene === activeSceneId()) {
+          showStage("react");
         }
       },
       { signal },
@@ -1019,7 +1173,10 @@ const TOC_ITEMS = [
       attributes: true,
       attributeFilter: ["data-hkui-color-scheme", "data-hkui-scale"],
     });
-    signal.addEventListener("abort", () => observer.disconnect());
+    signal.addEventListener("abort", () => {
+      observer.disconnect();
+      clearPending();
+    });
 
     // 우측 TOC 스크롤 스파이
     const targets = tocLinks
@@ -1054,9 +1211,20 @@ const TOC_ITEMS = [
 
   init();
   document.addEventListener("astro:page-load", init);
-  document.addEventListener("astro:before-swap", () => {
+  document.addEventListener("astro:before-swap", (event) => {
     controller?.abort();
     controller = null;
+    const impl = currentImpl();
+    const next = event.newDocument;
+    for (const pg of next.querySelectorAll<HTMLElement>("[data-cp-playground]")) {
+      pg.dataset.stageImpl = impl;
+    }
+    for (const stage of next.querySelectorAll<HTMLElement>("[data-example-stage]")) {
+      stage.dataset.stageImpl = impl;
+    }
+    for (const btn of next.querySelectorAll("[data-cp-impl-btn]")) {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-cp-impl-btn") === impl));
+    }
   });
 </script>
 
@@ -1348,6 +1516,7 @@ const TOC_ITEMS = [
   }
 
   .cp-stage-grid {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
@@ -1377,12 +1546,163 @@ const TOC_ITEMS = [
   }
 
   .cp-col-surface {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: safe center;
     min-width: 0;
-    min-height: 10rem;
+    min-height: max(10rem, var(--stage-min, 0px));
+    padding: 0.75rem 0.25rem;
     border-radius: var(--hkui-sys-radius-field);
     background: var(--hkui-sys-color-surface-lowered);
     color: var(--hkui-sys-color-text-normal);
     font-family: var(--hkui-sys-font-family-body);
+    container-type: inline-size;
+  }
+
+  .cp-stage-grid[data-align="start"] .cp-col-surface {
+    align-items: start;
+  }
+
+  /* 재질 장면: 뒤 흐림 재질(frost·glass)의 차이가 드러나도록 시스템 색 그라데이션을 깐다. */
+  .cp-stage-grid[data-material-stage] .cp-col-surface {
+    padding: 1.5rem 1rem;
+    background-color: var(--hkui-sys-color-surface-default);
+    background-image:
+      radial-gradient(
+        circle closest-side,
+        light-dark(
+          color-mix(in oklch, var(--hkui-sys-color-focus) 50%, transparent),
+          color-mix(in oklch, var(--hkui-sys-color-focus) 46%, transparent)
+        ),
+        transparent
+      ),
+      radial-gradient(
+        circle closest-side,
+        light-dark(
+          color-mix(in oklch, var(--hkui-sys-color-danger-fill-loud) 42%, transparent),
+          color-mix(in oklch, var(--hkui-sys-color-danger-fill-loud) 40%, transparent)
+        ),
+        transparent
+      ),
+      radial-gradient(
+        circle closest-side,
+        light-dark(
+          color-mix(in oklch, var(--hkui-sys-color-success-fill-loud) 42%, transparent),
+          color-mix(in oklch, var(--hkui-sys-color-success-fill-loud) 38%, transparent)
+        ),
+        transparent
+      ),
+      linear-gradient(
+        125deg,
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-focus) 30%,
+            var(--hkui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-focus) 42%,
+            var(--hkui-sys-color-surface-default)
+          )
+        ),
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-warning-fill-loud) 30%,
+            var(--hkui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-warning-fill-loud) 34%,
+            var(--hkui-sys-color-surface-default)
+          )
+        ),
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-danger-fill-loud) 28%,
+            var(--hkui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-danger-fill-loud) 38%,
+            var(--hkui-sys-color-surface-default)
+          )
+        ),
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-success-fill-loud) 28%,
+            var(--hkui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-success-fill-loud) 36%,
+            var(--hkui-sys-color-surface-default)
+          )
+        ),
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-focus) 30%,
+            var(--hkui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-focus) 42%,
+            var(--hkui-sys-color-surface-default)
+          )
+        )
+      );
+    background-size:
+      80vmax 80vmax,
+      72vmax 72vmax,
+      76vmax 76vmax,
+      280% 280%;
+    background-repeat: no-repeat;
+    background-position:
+      15% 20%,
+      85% 80%,
+      50% 100%,
+      0% 50%;
+    animation: sandbox-material-drift 18s ease-in-out infinite;
+  }
+
+  @keyframes sandbox-material-drift {
+    0%,
+    100% {
+      background-position:
+        15% 20%,
+        85% 80%,
+        50% 100%,
+        0% 50%;
+    }
+
+    25% {
+      background-position:
+        70% 10%,
+        20% 90%,
+        90% 40%,
+        50% 0%;
+    }
+
+    50% {
+      background-position:
+        90% 75%,
+        10% 30%,
+        30% 0%,
+        100% 50%;
+    }
+
+    75% {
+      background-position:
+        30% 90%,
+        80% 15%,
+        0% 60%,
+        50% 100%;
+    }
   }
 
   .cp-doc-shell[data-viewport="mobile"] .cp-col-surface {
@@ -1393,23 +1713,134 @@ const TOC_ITEMS = [
     overflow: hidden;
   }
 
-  .cp-stage-grid[data-stage-impl="react"] [data-stage-panel="angular"],
-  .cp-stage-grid[data-stage-impl="angular"] [data-stage-panel="react"] {
-    display: none;
+  /* React ↔ Angular 크로스페이드 전환 */
+  .stage-panel {
+    grid-area: 1 / 1 / 2 / 2;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    overflow: clip;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 170ms ease-out,
+      visibility 170ms ease-out;
   }
 
-  .stage-panel :global(.stage) {
-    min-height: 10rem;
-    padding: 0.75rem 0.25rem;
-    background: transparent;
+  .cp-stage-grid[data-align="start"] .stage-panel {
+    align-content: start;
+  }
+
+  .cp-stage-grid[data-stage-impl="react"] [data-stage-panel="react"],
+  .cp-stage-grid[data-stage-impl="angular"] [data-stage-panel="angular"] {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    justify-self: stretch;
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .stage-panel iframe {
     display: block;
     width: 100%;
     height: var(--angular-height, 14rem);
+    min-height: 10rem;
     border: 0;
     background: transparent;
+  }
+
+  .stage-loading {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .stage-loading[hidden] {
+    display: none;
+  }
+
+  /* 견본 배치 (shared/ui/stage.css와 동일 값 유지) */
+  .cp-col-surface :global(.example-items) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: end;
+    gap: 1.5rem 1.75rem;
+  }
+
+  .cp-col-surface :global(.example-items[data-fill]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    align-items: start;
+    gap: 1.25rem 1.5rem;
+  }
+
+  .cp-col-surface :global(.example-items[data-fill][data-single]) {
+    grid-template-columns: minmax(0, 28rem);
+    justify-content: center;
+  }
+
+  .cp-col-surface :global(.example-items[data-divided="horizontal"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 36rem);
+    justify-content: center;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .cp-col-surface :global(.example-items[data-divided="vertical"]) {
+    flex-wrap: nowrap;
+  }
+
+  @container (max-width: 34rem) {
+    .cp-col-surface :global(.example-items[data-divided="vertical"]) {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cp-col-surface :global(.example-items[data-divided="vertical"] > .hkui-divider) {
+      display: none;
+    }
+  }
+
+  .cp-col-surface :global(.example-item) {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+  }
+
+  .cp-col-surface :global(.example-items[data-fill] .example-item) {
+    justify-items: stretch;
+  }
+
+  .cp-col-surface :global(.example-item[data-full]) {
+    flex: 1 0 100%;
+    justify-items: stretch;
+  }
+
+  .cp-col-surface :global(.example-caption) {
+    font-size: 0.75rem;
+    color: var(--hkui-sys-color-text-quiet);
+    text-align: center;
+  }
+
+  .cp-stage-grid[data-material-stage] .cp-col-surface :global(.example-caption) {
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--hkui-sys-radius-pill);
+    background: color-mix(in oklch, var(--hkui-sys-color-surface-default) 82%, transparent);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .cp-col-surface :global(.example-caption code) {
+    font-family: var(--hkui-sys-font-family-code);
   }
 
   /* 수직 본문 섹션 */
@@ -1517,20 +1948,16 @@ const TOC_ITEMS = [
     width: 10rem;
   }
 
-  .cp-code-well {
-    padding: 1.125rem 1.5rem 1.25rem;
-    border: 1px solid var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-box);
-    background: var(--hkui-sys-color-surface-lowered);
+  .cp-code-block-wrap {
+    display: grid;
+    gap: 0.5rem;
     min-width: 0;
   }
 
-  .cp-code-head {
+  .cp-code-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 0.625rem;
   }
 
   .cp-code-label {
@@ -1538,13 +1965,61 @@ const TOC_ITEMS = [
     color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 78%, transparent);
   }
 
-  .cp-code-well pre {
+  .code-presets[hidden],
+  .code-custom[hidden] {
+    display: none;
+  }
+
+  .live-code-block {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    margin-top: 0.25rem;
+  }
+
+  .live-code-pre {
+    max-width: 100%;
     margin: 0;
-    overflow-x: auto;
+    padding: 1.25rem 4.25rem 1.25rem 1.5rem;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-box);
+    background-color: var(--hkui-sys-color-surface-lowered);
     font-family: var(--hkui-sys-font-family-code);
     font-size: 0.8125rem;
     line-height: 1.65;
-    color: var(--hkui-sys-color-text-normal);
+    overflow-x: auto;
+    color: light-dark(#24292e, #e1e4e8);
+  }
+
+  .live-code-pre :global(.tok-comment) {
+    color: light-dark(#6a737d, #6a737d);
+  }
+
+  .live-code-pre :global(.tok-keyword) {
+    color: light-dark(#d73a49, #f97583);
+  }
+
+  .live-code-pre :global(.tok-tag) {
+    color: light-dark(#22863a, #85e89d);
+  }
+
+  .live-code-pre :global(.tok-attr) {
+    color: light-dark(#6f42c1, #b392f0);
+  }
+
+  .live-code-pre :global(.tok-string) {
+    color: light-dark(#032f62, #9ecbff);
+  }
+
+  .live-code-pre :global(.tok-punct) {
+    color: light-dark(#24292e, #e1e4e8);
+  }
+
+  .live-copy-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
   }
 
   /* 쓰임 (2열 열린 본문, 박스 없음) */
@@ -1639,7 +2114,10 @@ const TOC_ITEMS = [
     color: var(--hkui-sys-color-text-normal);
   }
 
-  .cp-api-panel[hidden] {
+  /* 고른 구현의 코드·API만 첫 페인트 전부터 보인다. */
+  :global(:root:not([data-site-impl])) [data-impl-panel]:not([data-impl-panel="react"]),
+  :global(:root[data-site-impl="react"]) [data-impl-panel]:not([data-impl-panel="react"]),
+  :global(:root[data-site-impl="angular"]) [data-impl-panel]:not([data-impl-panel="angular"]) {
     display: none;
   }
 
@@ -1734,8 +2212,13 @@ const TOC_ITEMS = [
 
   @media (prefers-reduced-motion: reduce) {
     .cp-switch-track,
-    .cp-switch-thumb {
+    .cp-switch-thumb,
+    .stage-panel {
       transition: none;
+    }
+
+    .cp-stage-grid[data-material-stage] .cp-col-surface {
+      animation: none;
     }
   }
 </style>

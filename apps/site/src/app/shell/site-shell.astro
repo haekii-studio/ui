@@ -76,72 +76,72 @@ const sectionNav = section?.nav ?? [];
       </div>
     </header>
 
-    {nav ? (
-      <>
-        <div class="shell-body">
-          <aside
-            class="sidebar"
-            transition:persist={`site-sidebar-${section?.label ?? "none"}`}
-            transition:name="site-sidebar"
-          >
-            <div class="sidebar-scroll" data-sidebar-scroll>
-              <SiteNavList sections={sectionNav} current={current} idPrefix="sidebar" />
-            </div>
-          </aside>
-
-          <main id="main-content" class="doc-main" tabindex="-1" transition:name="site-main">
-            <div class="doc">
-              <slot />
-            </div>
-          </main>
-
-          <aside class="toc" data-toc-aside aria-labelledby="toc-title">
-            <p id="toc-title" class="toc-title">
-              이 페이지
-            </p>
-            <nav
-              id="toc-container"
-              aria-labelledby="toc-title"
-              data-server-toc
-              data-max-depth="2"
-            ></nav>
-          </aside>
-        </div>
-
-        <dialog
-          id="site-drawer"
-          class="hkui-drawer"
-          data-placement="start"
-          closedby="any"
-          aria-labelledby="site-drawer-title"
+    <!--
+      nav 여부와 상관없이 단일 main 요소를 유지해 Astro ClientRouter가 같은
+      data-astro-transition-scope 해시로 site-main 전환을 부드럽게 이어 가게 한다.
+    -->
+    <div class="shell-body">
+      {nav && (
+        <aside
+          class="sidebar"
+          transition:persist={`site-sidebar-${section?.label ?? "none"}`}
+          transition:name="site-sidebar"
         >
-          <div class="drawer-head">
-            <p id="site-drawer-title" class="drawer-title">
-              메뉴
-            </p>
-            <button
-              type="button"
-              class="hkui-button"
-              data-variant="plain"
-              data-icon-only
-              command="close"
-              commandfor="site-drawer"
-              aria-label="메뉴 닫기"
-            >
-              <Icon name="close" />
-            </button>
+          <div class="sidebar-scroll" data-sidebar-scroll>
+            <SiteNavList sections={sectionNav} current={current} idPrefix="sidebar" />
           </div>
-          <SiteNavList sections={sectionNav} current={current} idPrefix="drawer" />
-        </dialog>
-      </>
-    ) : (
-      <main id="main-content" tabindex="-1" transition:name="site-main">
+        </aside>
+      )}
+
+      <main id="main-content" class="doc-main" tabindex="-1" transition:name="site-main">
         <div class="content">
           <div class="doc">
             <slot />
           </div>
         </div>
       </main>
+
+      {nav && (
+        <aside class="toc" data-toc-aside aria-labelledby="toc-title">
+          <p id="toc-title" class="toc-title">
+            이 페이지
+          </p>
+          <nav
+            id="toc-container"
+            aria-labelledby="toc-title"
+            data-server-toc
+            data-max-depth="2"
+          ></nav>
+        </aside>
+      )}
+    </div>
+
+    {nav && (
+      <dialog
+        id="site-drawer"
+        class="hkui-drawer"
+        data-placement="start"
+        closedby="any"
+        aria-labelledby="site-drawer-title"
+      >
+        <div class="drawer-head">
+          <p id="site-drawer-title" class="drawer-title">
+            메뉴
+          </p>
+          <button
+            type="button"
+            class="hkui-button"
+            data-variant="plain"
+            data-icon-only
+            command="close"
+            commandfor="site-drawer"
+            aria-label="메뉴 닫기"
+          >
+            <Icon name="close" />
+          </button>
+        </div>
+        <SiteNavList sections={sectionNav} current={current} idPrefix="drawer" />
+      </dialog>
     )}
 
     <div class="scroll-top" data-scroll-top>
@@ -340,15 +340,14 @@ const sectionNav = section?.nav ?? [];
     min-height: 100dvh;
   }
 
-  /* 상단 고정 헤더: 56px, 단일 1px 하단 미세 경계선, 내부 요소는 1320px 중앙 정렬. */
+  /* 상단 고정 헤더: 불투명 바탕을 써 View Transition 스냅샷 합성 깜빡임을 막는다. */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 20;
     border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
-    background: color-mix(in oklch, var(--hkui-sys-color-surface-default) 94%, transparent);
-    backdrop-filter: blur(8px);
+    background: var(--hkui-sys-color-surface-default);
   }
 
   .header-inner {
@@ -430,16 +429,31 @@ const sectionNav = section?.nav ?? [];
     display: none;
   }
 
-  /* 1320px 중앙 집중 3열 본문(Docs): 228px 열린 목록 · 720px 중앙 본문 · 196px 우측 TOC. */
   .shell-body {
     flex: 1 1 auto;
     width: 100%;
+    min-width: 0;
+  }
+
+  /* 1320px 중앙 집중 3열 본문(Docs): 228px 열린 목록 · 720px 중앙 본문 · 196px 우측 TOC. */
+  .shell:not([data-nav="off"]) .shell-body {
     max-width: var(--shell-max-w);
     margin-inline: auto;
     padding: 2rem 1rem 4rem;
   }
 
   .sidebar {
+    display: none;
+  }
+
+  /* 사이드바 메뉴 스크롤바는 시각적으로 숨기고 스크롤 기능만 유지한다. */
+  .sidebar-scroll,
+  #site-drawer {
+    scrollbar-width: none;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar,
+  #site-drawer::-webkit-scrollbar {
     display: none;
   }
 
@@ -451,8 +465,7 @@ const sectionNav = section?.nav ?? [];
     min-width: 0;
   }
 
-  .doc-main:focus,
-  main:focus {
+  .doc-main:focus {
     outline: none;
   }
 
@@ -574,21 +587,21 @@ const sectionNav = section?.nav ?? [];
     font-weight: 600;
   }
 
-  /* nav={false} (홈, 컴포넌트, 커스터마이징, 템플릿). */
-  main {
-    flex: 1 1 auto;
+  .doc {
     min-width: 0;
   }
 
-  .content {
+  .shell:not([data-nav="off"]) .content {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* nav={false} (홈, 컴포넌트, 커스터마이징, 템플릿). */
+  .shell[data-nav="off"] .content {
     width: 100%;
     max-width: var(--shell-max-w);
     margin-inline: auto;
     padding-inline: 1rem;
-  }
-
-  .doc {
-    min-width: 0;
   }
 
   .shell[data-wide] .content {
@@ -601,7 +614,15 @@ const sectionNav = section?.nav ?? [];
     overflow: hidden;
   }
 
-  .shell[data-flush] main {
+  .shell[data-flush] .shell-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .shell[data-flush] .doc-main {
+    flex: 1 1 auto;
     min-height: 0;
     overflow: hidden;
   }
@@ -657,7 +678,7 @@ const sectionNav = section?.nav ?? [];
       display: flex;
     }
 
-    .content {
+    .shell[data-nav="off"] .content {
       padding-inline: 2rem;
     }
   }
@@ -667,7 +688,7 @@ const sectionNav = section?.nav ?? [];
       display: none;
     }
 
-    .shell-body {
+    .shell:not([data-nav="off"]) .shell-body {
       display: grid;
       grid-template-columns: 14.25rem minmax(0, 1fr);
       gap: 2.5rem;
@@ -679,14 +700,17 @@ const sectionNav = section?.nav ?? [];
       display: block;
       position: sticky;
       top: calc(var(--header-height) + 2.5rem);
+      overflow: visible;
+    }
+
+    .sidebar-scroll {
       max-height: calc(100dvh - var(--header-height) - 4rem);
       overflow-y: auto;
-      scrollbar-width: thin;
     }
   }
 
   @media (width >= 76rem) {
-    .shell-body {
+    .shell:not([data-nav="off"]) .shell-body {
       grid-template-columns: 14.25rem minmax(0, 45rem) 12.25rem;
       justify-content: space-between;
       gap: 2.5rem;
@@ -698,7 +722,6 @@ const sectionNav = section?.nav ?? [];
       top: calc(var(--header-height) + 2.5rem);
       max-height: calc(100dvh - var(--header-height) - 4rem);
       overflow-y: auto;
-      scrollbar-width: thin;
     }
   }
 
