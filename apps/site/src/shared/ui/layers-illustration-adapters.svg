@@ -1,50 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384">
-  <!-- 공통 기반을 사용하는 HTML · React · Angular와 추가 환경을 위한 열린 슬롯. -->
+  <!-- 공통 기반 위의 React · Angular · 커스텀 어댑터 확장 슬롯 3열. -->
   <path fill="currentColor" fill-opacity="0.18" fill-rule="evenodd" d="M 32 8 H 480 Q 504 8 504 32 V 352 Q 504 376 480 376 H 32 Q 8 376 8 352 V 32 Q 8 8 32 8 Z M 32 10 Q 10 10 10 32 V 352 Q 10 374 32 374 H 480 Q 502 374 502 352 V 32 Q 502 10 480 10 Z" />
   <rect fill="currentColor" fill-opacity="0.55" x="30" y="30" width="150" height="10" rx="5" />
   <rect fill="currentColor" fill-opacity="0.2" x="30" y="50" width="244" height="6" rx="3" />
-  <rect fill="currentColor" fill-opacity="0.045" x="30" y="82" width="104" height="264" rx="16" />
-  <rect fill="currentColor" fill-opacity="0.05" x="40" y="98" width="84" height="112" rx="12" />
-  <path fill="#5279e8" fill-opacity="1" fill-rule="evenodd" d="M 52 136 H 112 Q 122 136 122 146 V 162 Q 122 172 112 172 H 52 Q 42 172 42 162 V 146 Q 42 136 52 136 Z M 59 151 A 3 3 0 0 0 59 157 H 98 A 3 3 0 0 0 98 151 Z" />
-  <circle fill="#5279e8" fill-opacity="1" cx="47" cy="226" r="4" />
-  <circle fill="#8b67d5" fill-opacity="1" cx="61" cy="226" r="4" />
-  <circle fill="#24a4b4" fill-opacity="1" cx="75" cy="226" r="4" />
-  <circle fill="#54a67a" fill-opacity="1" cx="89" cy="226" r="4" />
-  <circle fill="#e4a53d" fill-opacity="1" cx="103" cy="226" r="4" />
-  <circle fill="#df7864" fill-opacity="1" cx="117" cy="226" r="4" />
-  <rect fill="currentColor" fill-opacity="0.045" x="146" y="82" width="104" height="264" rx="16" />
-  <rect fill="currentColor" fill-opacity="0.05" x="156" y="98" width="84" height="112" rx="12" />
-  <path fill="#5279e8" fill-opacity="1" fill-rule="evenodd" d="M 168 136 H 228 Q 238 136 238 146 V 162 Q 238 172 228 172 H 168 Q 158 172 158 162 V 146 Q 158 136 168 136 Z M 175 151 A 3 3 0 0 0 175 157 H 214 A 3 3 0 0 0 214 151 Z" />
-  <circle fill="#5279e8" fill-opacity="1" cx="163" cy="226" r="4" />
-  <circle fill="#8b67d5" fill-opacity="1" cx="177" cy="226" r="4" />
-  <circle fill="#24a4b4" fill-opacity="1" cx="191" cy="226" r="4" />
-  <circle fill="#54a67a" fill-opacity="1" cx="205" cy="226" r="4" />
-  <circle fill="#e4a53d" fill-opacity="1" cx="219" cy="226" r="4" />
-  <circle fill="#df7864" fill-opacity="1" cx="233" cy="226" r="4" />
-  <rect fill="currentColor" fill-opacity="0.045" x="262" y="82" width="104" height="264" rx="16" />
-  <rect fill="currentColor" fill-opacity="0.05" x="272" y="98" width="84" height="112" rx="12" />
-  <path fill="#5279e8" fill-opacity="1" fill-rule="evenodd" d="M 284 136 H 344 Q 354 136 354 146 V 162 Q 354 172 344 172 H 284 Q 274 172 274 162 V 146 Q 274 136 284 136 Z M 291 151 A 3 3 0 0 0 291 157 H 330 A 3 3 0 0 0 330 151 Z" />
-  <circle fill="#5279e8" fill-opacity="1" cx="279" cy="226" r="4" />
-  <circle fill="#8b67d5" fill-opacity="1" cx="293" cy="226" r="4" />
-  <circle fill="#24a4b4" fill-opacity="1" cx="307" cy="226" r="4" />
-  <circle fill="#54a67a" fill-opacity="1" cx="321" cy="226" r="4" />
-  <circle fill="#e4a53d" fill-opacity="1" cx="335" cy="226" r="4" />
-  <circle fill="#df7864" fill-opacity="1" cx="349" cy="226" r="4" />
-  <path fill="currentColor" fill-opacity="0.2" fill-rule="evenodd" d="M 398 82 H 416 V 85 H 398 Q 381 85 381 102 V 122 H 378 V 102 Q 378 82 398 82 Z M 444 82 H 462 Q 482 82 482 102 V 122 H 479 V 102 Q 479 85 462 85 H 444 Z M 378 306 H 381 V 326 Q 381 343 398 343 H 416 V 346 H 398 Q 378 346 378 326 Z M 479 306 H 482 V 326 Q 482 346 462 346 H 444 V 343 H 462 Q 479 343 479 326 Z" />
-  <path fill="#5279e8" fill-opacity="0.2" fill-rule="evenodd" d="M 400 136 H 460 Q 470 136 470 146 V 162 Q 470 172 460 172 H 400 Q 390 172 390 162 V 146 Q 390 136 400 136 Z M 407 151 A 3 3 0 0 0 407 157 H 446 A 3 3 0 0 0 446 151 Z" />
-  <circle fill="#5279e8" fill-opacity="0.3" cx="395" cy="226" r="4" />
-  <circle fill="#8b67d5" fill-opacity="0.3" cx="409" cy="226" r="4" />
-  <circle fill="#24a4b4" fill-opacity="0.3" cx="423" cy="226" r="4" />
-  <circle fill="#54a67a" fill-opacity="0.3" cx="437" cy="226" r="4" />
-  <circle fill="#e4a53d" fill-opacity="0.3" cx="451" cy="226" r="4" />
-  <circle fill="#df7864" fill-opacity="0.3" cx="465" cy="226" r="4" />
-  <path fill="#249fbd" fill-opacity="1" fill-rule="evenodd" transform="translate(121.28 213.76) scale(.56) rotate(0 137 154)" d="M 137 140 C 205 140 205 168 137 168 C 69 168 69 140 137 140 Z M 137 146 C 77 146 77 162 137 162 C 197 162 197 146 137 146 Z" />
-  <path fill="#249fbd" fill-opacity="1" fill-rule="evenodd" transform="translate(121.28 213.76) scale(.56) rotate(60 137 154)" d="M 137 140 C 205 140 205 168 137 168 C 69 168 69 140 137 140 Z M 137 146 C 77 146 77 162 137 162 C 197 162 197 146 137 146 Z" />
-  <path fill="#249fbd" fill-opacity="1" fill-rule="evenodd" transform="translate(121.28 213.76) scale(.56) rotate(120 137 154)" d="M 137 140 C 205 140 205 168 137 168 C 69 168 69 140 137 140 Z M 137 146 C 77 146 77 162 137 162 C 197 162 197 146 137 146 Z" />
-  <circle fill="#249fbd" fill-opacity="1" cx="198" cy="300" r="4.5" />
-  <path fill="#dc5c75" fill-opacity="1" fill-rule="evenodd" transform="translate(81.5 205.76) scale(.62)" d="M 375 105 L 417 120 L 410 176 L 375 199 L 340 176 L 333 120 Z M 375 119 L 348 179 H 359 L 365 164 H 385 L 391 179 H 402 Z M 375 139 L 381 155 H 369 Z" />
-  <path fill="#df7864" fill-opacity="1" fill-rule="evenodd" transform="translate(-232 0)" d="M 298 282 Q 301 279 304 283 Q 306 286 303 289 L 289 300 L 303 311 Q 306 314 304 317 Q 301 321 298 318 L 280 304 Q 275 300 280 296 Z M 330 282 Q 327 279 324 283 Q 322 286 325 289 L 339 300 L 325 311 Q 322 314 324 317 Q 327 321 330 318 L 348 304 Q 353 300 348 296 Z M 315 280 Q 316 276 320 277 Q 324 278 323 282 L 313 320 Q 312 324 308 323 Q 304 322 305 318 Z" />
-  <circle fill="currentColor" fill-opacity="0.55" cx="411" cy="300" r="5" />
-  <circle fill="currentColor" fill-opacity="0.55" cx="430" cy="300" r="5" />
-  <circle fill="currentColor" fill-opacity="0.55" cx="449" cy="300" r="5" />
+
+  <!-- 1열: React -->
+  <rect fill="currentColor" fill-opacity="0.045" x="30" y="82" width="140" height="264" rx="16" />
+  <rect fill="currentColor" fill-opacity="0.05" x="42" y="98" width="116" height="112" rx="12" />
+  <path fill="#5279e8" fill-opacity="1" fill-rule="evenodd" d="M 70 136 H 130 Q 140 136 140 146 V 162 Q 140 172 130 172 H 70 Q 60 172 60 162 V 146 Q 60 136 70 136 Z M 77 151 A 3 3 0 0 0 77 157 H 123 A 3 3 0 0 0 123 151 Z" />
+  <circle fill="#5279e8" fill-opacity="1" cx="60" cy="226" r="4.2" />
+  <circle fill="#8b67d5" fill-opacity="1" cx="76" cy="226" r="4.2" />
+  <circle fill="#24a4b4" fill-opacity="1" cx="92" cy="226" r="4.2" />
+  <circle fill="#54a67a" fill-opacity="1" cx="108" cy="226" r="4.2" />
+  <circle fill="#e4a53d" fill-opacity="1" cx="124" cy="226" r="4.2" />
+  <circle fill="#df7864" fill-opacity="1" cx="140" cy="226" r="4.2" />
+  <path fill="#249fbd" fill-opacity="1" fill-rule="evenodd" transform="translate(23.28 211.76) scale(0.56) rotate(0 137 154)" d="M 137 140 C 205 140 205 168 137 168 C 69 168 69 140 137 140 Z M 137 146 C 77 146 77 162 137 162 C 197 162 197 146 137 146 Z" />
+  <path fill="#249fbd" fill-opacity="1" fill-rule="evenodd" transform="translate(23.28 211.76) scale(0.56) rotate(60 137 154)" d="M 137 140 C 205 140 205 168 137 168 C 69 168 69 140 137 140 Z M 137 146 C 77 146 77 162 137 162 C 197 162 197 146 137 146 Z" />
+  <path fill="#249fbd" fill-opacity="1" fill-rule="evenodd" transform="translate(23.28 211.76) scale(0.56) rotate(120 137 154)" d="M 137 140 C 205 140 205 168 137 168 C 69 168 69 140 137 140 Z M 137 146 C 77 146 77 162 137 162 C 197 162 197 146 137 146 Z" />
+  <circle fill="#249fbd" fill-opacity="1" cx="100" cy="298" r="4.5" />
+
+  <!-- 2열: Angular -->
+  <rect fill="currentColor" fill-opacity="0.045" x="186" y="82" width="140" height="264" rx="16" />
+  <rect fill="currentColor" fill-opacity="0.05" x="198" y="98" width="116" height="112" rx="12" />
+  <path fill="#5279e8" fill-opacity="1" fill-rule="evenodd" d="M 226 136 H 286 Q 296 136 296 146 V 162 Q 296 172 286 172 H 226 Q 216 172 216 162 V 146 Q 216 136 226 136 Z M 233 151 A 3 3 0 0 0 233 157 H 279 A 3 3 0 0 0 279 151 Z" />
+  <circle fill="#5279e8" fill-opacity="1" cx="216" cy="226" r="4.2" />
+  <circle fill="#8b67d5" fill-opacity="1" cx="232" cy="226" r="4.2" />
+  <circle fill="#24a4b4" fill-opacity="1" cx="248" cy="226" r="4.2" />
+  <circle fill="#54a67a" fill-opacity="1" cx="264" cy="226" r="4.2" />
+  <circle fill="#e4a53d" fill-opacity="1" cx="280" cy="226" r="4.2" />
+  <circle fill="#df7864" fill-opacity="1" cx="296" cy="226" r="4.2" />
+  <path fill="#dc5c75" fill-opacity="1" fill-rule="evenodd" transform="translate(23.5 203.76) scale(0.62)" d="M 375 105 L 417 120 L 410 176 L 375 199 L 340 176 L 333 120 Z M 375 119 L 348 179 H 359 L 365 164 H 385 L 391 179 H 402 Z M 375 139 L 381 155 H 369 Z" />
+
+  <!-- 3열: 확장 슬롯 (...) -->
+  <path fill="currentColor" fill-opacity="0.22" fill-rule="evenodd" d="M 362 82 H 388 V 85 H 362 Q 345 85 345 102 V 126 H 342 V 102 Q 342 82 362 82 Z M 436 82 H 462 Q 482 82 482 102 V 126 H 479 V 102 Q 479 85 462 85 H 436 Z M 342 302 H 345 V 326 Q 345 343 362 343 H 388 V 346 H 362 Q 342 346 342 326 Z M 479 302 H 482 V 326 Q 482 346 462 346 H 436 V 343 H 462 Q 479 343 479 326 Z" />
+  <path fill="#5279e8" fill-opacity="0.22" fill-rule="evenodd" d="M 382 136 H 442 Q 452 136 452 146 V 162 Q 452 172 442 172 H 382 Q 372 172 372 162 V 146 Q 372 136 382 136 Z M 389 151 A 3 3 0 0 0 389 157 H 435 A 3 3 0 0 0 435 151 Z" />
+  <circle fill="#5279e8" fill-opacity="0.3" cx="372" cy="226" r="4.2" />
+  <circle fill="#8b67d5" fill-opacity="0.3" cx="388" cy="226" r="4.2" />
+  <circle fill="#24a4b4" fill-opacity="0.3" cx="404" cy="226" r="4.2" />
+  <circle fill="#54a67a" fill-opacity="0.3" cx="420" cy="226" r="4.2" />
+  <circle fill="#e4a53d" fill-opacity="0.3" cx="436" cy="226" r="4.2" />
+  <circle fill="#df7864" fill-opacity="0.3" cx="452" cy="226" r="4.2" />
+  <circle fill="currentColor" fill-opacity="0.55" cx="393" cy="298" r="5" />
+  <circle fill="currentColor" fill-opacity="0.55" cx="412" cy="298" r="5" />
+  <circle fill="currentColor" fill-opacity="0.55" cx="431" cy="298" r="5" />
 </svg>

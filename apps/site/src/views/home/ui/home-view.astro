@@ -1,407 +1,857 @@
 ---
+// 공식 사이트 첫 화면. 절제된 에디토리얼 위계와 최소 텍스트, 3단 아이소메트릭 LayersArt(React·Angular·확장 슬롯),
+// 실시간 Neutral/Soft/Retro 테마 무대, Tailwind v4 브리지, 적응형 바텀 시트, React/Angular 동일 계약,
+// 조용한 운영 신뢰 문구와 단일 행 푸터를 담는다.
 import { COMPONENTS } from "@/shared/config/components";
-import { THEME } from "@/shared/config/theme";
-import { THEMES } from "@/shared/lib/design-tokens";
 import { brandSvg } from "@/shared/lib/icon-svg";
-import { BrandFox, CodeBlock, Icon, LayersArt } from "@/shared/ui";
+import { Icon, LayersArt } from "@/shared/ui";
 
-const labelOf = (value: string) =>
-  THEME.options.find((option) => option.value === value)?.label ?? value;
+const REACT_LOGO = brandSvg("react");
+const ANGULAR_LOGO = brandSvg("angular");
 
-const ADAPTERS = [
-  {
-    name: "리액트",
-    pkg: "@haekii-studio/ui-react",
-    href: "/guide/react/",
-    summary: "표준 HTML과 Zag.js 코어로 직접 그리는 네이티브 React 컴포넌트",
-    logo: brandSvg("react"),
-    isBrand: true,
-  },
-  {
-    name: "앵귤러",
-    pkg: "@haekii-studio/ui-angular",
-    href: "/guide/angular/",
-    summary: "원래 HTML 요소에 바로 붙는 독립형 디렉티브 어댑터",
-    logo: brandSvg("angular"),
-    isBrand: true,
-  },
+const THEME_TABS = [
+  { value: "neutral", label: "Neutral" },
+  { value: "soft", label: "Soft" },
+  { value: "retro", label: "Retro" },
 ] as const;
 
-const INSTALL_SNIPPET = `pnpm add @haekii-studio/ui-react`;
-const IMPORT_SNIPPET = `import "@haekii-studio/ui-react/styles.css";
-import { Button } from "@haekii-studio/ui-react";
+const TW_SNIPPET = `@import "tailwindcss";
+@import "@haekii-studio/ui/styles.css";
+@import "@haekii-studio/ui/tailwind.css";`;
 
-export function SaveAction() {
-  return <Button color="brand">저장</Button>;
-}`;
+const PURE_SNIPPET = `@import "@haekii-studio/ui/styles.css";
+@import "@haekii-studio/ui/themes/soft.css";`;
+
+const REACT_SNIPPET = `import { Button } from "@haekii-studio/ui-react";
+
+<Button color="brand">저장</Button>`;
+
+const ANGULAR_SNIPPET = `import { HkuiButton } from "@haekii-studio/ui-angular";
+
+<button hkuiButton color="brand">저장</button>`;
 ---
 
 <div class="home-page">
+  <!-- 히어로: 2열 비대칭(1.05fr / 0.95fr), 제목 위 라벨·배지 없음 -->
   <section class="home-hero">
-    <div class="intro">
+    <div class="hero-copy">
       <h1>
-        <span class="wordmark" data-fox-trigger>
-          <BrandFox size="hero" idPrefix="hero-fox" interactive />
-          <span>Haekii UI</span>
-        </span>
-        <span class="title">하나의 CSS, 어느 환경이나 같은 디자인</span>
+        웹 앱을 위한
+        <br />
+        순수 CSS 디자인 시스템
       </h1>
-      <p class="hero-lead">
-        표준 CSS 토큰과 Zag.js 코어를 공통 기반으로 삼고, 리액트와 앵귤러에 맞춘 네이티브 어댑터를
-        함께 제공합니다. 어떤 프레임워크에서든 같은 디자인과 접근성 동작을 공유합니다.
-      </p>
+      <p class="hero-lead">React · Angular · Tailwind v4를 하나의 표준으로.</p>
       <div class="hero-actions">
-        <a class="hkui-button" data-color="brand" data-size="l" href="/guide/introduction/">
-          문서 둘러보기
+        <a class="hero-cta" href="/guide/installation/">
+          시작하기
         </a>
-        <a class="hkui-button" data-variant="outlined" data-size="l" href="/components/overview/">
-          <span slot="start" aria-hidden="true">
-            <Icon name="grid" />
-          </span>
-          컴포넌트 {COMPONENTS.length}종 보기
+        <a class="hero-link" href="/components/overview/">
+          컴포넌트 {COMPONENTS.length}종 →
         </a>
       </div>
     </div>
 
-    <LayersArt variant="hero" />
+    <div class="hero-art">
+      <LayersArt variant="hero" />
+    </div>
   </section>
 
-  <section class="home-section" aria-labelledby="home-install">
-    <div class="section-head">
-      <h2 id="home-install">빠른 시작</h2>
-      <p>사용 중인 환경의 패키지 하나만 설치하고 스타일을 한 줄 불러오면 바로 쓸 수 있습니다.</p>
-    </div>
+  <!-- 섹션 2: Neutral 기본 -> Soft / Retro 실시간 테마 비교 무대 -->
+  <section class="home-section home-section-tight" aria-labelledby="home-themes">
+    <h2 id="home-themes" class="center-heading">
+      구조는 중립으로, 표정은 테마로
+    </h2>
 
-    <div class="start-grid">
-      <div class="start-code">
-        <CodeBlock code={INSTALL_SNIPPET} lang="bash" />
-        <CodeBlock code={IMPORT_SNIPPET} lang="tsx" />
-      </div>
-
-      <ul class="adapter-list">
-        {ADAPTERS.map((adapter) => (
-          <li>
-            <a class="adapter-link" href={adapter.href}>
-              <span class="adapter-mark" data-brand={adapter.isBrand ? "" : undefined}>
-                <svg
-                  viewBox={adapter.logo.viewBox}
-                  aria-hidden="true"
-                  set:html={adapter.logo.body}
-                />
-              </span>
-              <span class="adapter-meta">
-                <strong>{adapter.name}</strong>
-                <code>{adapter.pkg}</code>
-                <span>{adapter.summary}</span>
-              </span>
-              <span class="adapter-arrow" aria-hidden="true">
-                <Icon name="chevron-right" size={16} />
-              </span>
-            </a>
-          </li>
+    <div class="tonal-well theme-well" data-home-theme-well>
+      <div class="theme-switcher" role="group" aria-label="테마 미리보기 전환">
+        {THEME_TABS.map((tab, idx) => (
+          <button
+            type="button"
+            class="theme-tab"
+            data-home-theme={tab.value}
+            aria-pressed={idx === 0 ? "true" : "false"}
+          >
+            {tab.label}
+          </button>
         ))}
-      </ul>
+      </div>
+
+      <div class="theme-stage" data-hkui-theme="neutral" data-home-stage>
+        <div class="stage-head">
+          <div class="stage-title-row">
+            <span class="stage-title">주간 일정 정리</span>
+            <span class="hkui-badge" data-size="s">
+              진행 중 3
+            </span>
+          </div>
+          <button type="button" class="hkui-button" data-size="s">
+            새 일정
+          </button>
+        </div>
+
+        <ul class="stage-list">
+          <li>
+            <span class="stage-item-lead">
+              <span class="stage-check done" aria-hidden="true">
+                <Icon name="check" size={14} />
+              </span>
+              <span>토큰 계약 문서 검수</span>
+            </span>
+            <span class="stage-date">오늘</span>
+          </li>
+          <li>
+            <span class="stage-item-lead">
+              <span class="stage-check" aria-hidden="true"></span>
+              <span>바텀 시트 터치 영역 확인</span>
+            </span>
+            <span class="stage-date">내일</span>
+          </li>
+          <li>
+            <span class="stage-item-lead">
+              <span class="stage-check" aria-hidden="true"></span>
+              <span>다크 모드 대비율 점검</span>
+            </span>
+            <span class="stage-date">금요일</span>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="home-section" aria-labelledby="home-themes">
-    <div class="section-head-row">
-      <div class="section-head">
-        <h2 id="home-themes">같은 마크업, 다른 테마</h2>
-        <p>
-          테마 속성 하나로 색·모서리·그림자·재질이 영역 단위로 바뀝니다. 상단 컬러 스킴 전환기에서
-          다크 모드도 함께 비교해 보세요.
-        </p>
+  <!-- 섹션 3: 순수 CSS + Tailwind v4 브리지 -->
+  <section class="home-section split-section" aria-labelledby="home-bridge">
+    <div class="split-copy">
+      <h2 id="home-bridge">Tailwind 없이도, 함께도</h2>
+      <p class="section-lead">순수 CSS 토큰 위에 한 줄 브리지만 얹습니다.</p>
+    </div>
+
+    <div class="bridge-code" data-home-bridge>
+      <div class="underline-tabs" role="group" aria-label="스타일 불러오기 방식">
+        <button type="button" class="util-tab" data-home-bridge-tab="pure" aria-pressed="false">
+          순수 CSS
+        </button>
+        <button type="button" class="util-tab" data-home-bridge-tab="tw" aria-pressed="true">
+          Tailwind v4
+        </button>
       </div>
-      <a class="hkui-button" data-variant="outlined" data-size="s" href="/tokens/themes/">
-        테마 자세히 보기
+      <div class="code-well">
+        <pre data-home-bridge-panel="tw"><code>{TW_SNIPPET}</code></pre>
+        <pre data-home-bridge-panel="pure" hidden><code>{PURE_SNIPPET}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 섹션 4: 웹 앱 적응형 바텀 시트 -->
+  <section class="home-section" aria-labelledby="home-adaptive">
+    <div class="stack-copy">
+      <h2 id="home-adaptive">모바일에서는 앱처럼</h2>
+      <p class="section-lead">좁은 화면에서 팝오버가 바텀 시트로 바뀝니다.</p>
+    </div>
+
+    <div class="tonal-well adaptive-well">
+      <div class="adaptive-col">
+        <span class="mono-caption">&gt;= 768px · Popover</span>
+        <div class="adaptive-demo">
+          <div class="mock-trigger">
+            <span>정렬: 최신순</span>
+            <Icon name="chevron-down" size={14} />
+          </div>
+          <div class="mock-popover">
+            <div class="mock-option active">
+              <span>최신순</span>
+              <Icon name="check" size={14} />
+            </div>
+            <div class="mock-option">마감일 임박순</div>
+            <div class="mock-option">담당자 이름순</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="adaptive-col adaptive-col-mobile">
+        <span class="mono-caption">data-presentation="auto"</span>
+        <div class="mock-phone">
+          <div class="mock-sheet">
+            <span class="mock-handle" aria-hidden="true"></span>
+            <div class="mock-sheet-row active">
+              <span>최신순</span>
+              <Icon name="check" size={16} />
+            </div>
+            <div class="mock-sheet-row">마감일 임박순</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 섹션 5: React · Angular 동일 계약 + 커스텀 어댑터 -->
+  <section class="home-section" aria-labelledby="home-parity">
+    <div class="parity-head">
+      <h2 id="home-parity">React와 Angular, 같은 계약</h2>
+      <a class="quiet-link" href="/guide/installation/#other">
+        커스텀 어댑터 규약 →
       </a>
     </div>
 
-    <div class="theme-grid">
-      {THEMES.map((theme) => (
-        <div class="theme-card" data-hkui-theme={theme.value}>
-          <div class="theme-card-head">
-            <strong>{labelOf(theme.value)}</strong>
-            <code>{theme.value}</code>
-          </div>
-          <article class="hkui-card" data-size="s">
-            <h3 slot="header">주간 일정 정리</h3>
-            <p>마감이 가까운 문서와 담당자를 한곳에 모았습니다.</p>
-            <div class="theme-badges">
-              <span class="hkui-badge" data-color="success">
-                진행 중
-              </span>
-              <span class="hkui-badge">문서 12</span>
-            </div>
-            <div slot="footer" class="theme-actions">
-              <button type="button" class="hkui-button" data-variant="outlined" data-size="s">
-                취소
-              </button>
-              <button type="button" class="hkui-button" data-color="brand" data-size="s">
-                저장
-              </button>
-            </div>
-          </article>
-        </div>
-      ))}
+    <div class="parity-grid">
+      <div class="code-well">
+        <span class="mono-caption parity-label">
+          <svg
+            class="parity-logo"
+            viewBox={REACT_LOGO.viewBox}
+            aria-hidden="true"
+            set:html={REACT_LOGO.body}
+          />
+          React
+        </span>
+        <pre><code>{REACT_SNIPPET}</code></pre>
+      </div>
+      <div class="code-well">
+        <span class="mono-caption parity-label">
+          <svg
+            class="parity-logo"
+            viewBox={ANGULAR_LOGO.viewBox}
+            aria-hidden="true"
+            set:html={ANGULAR_LOGO.body}
+          />
+          Angular
+        </span>
+        <pre><code>{ANGULAR_SNIPPET}</code></pre>
+      </div>
     </div>
   </section>
+
+  <!-- 섹션 6: 조용한 운영 신뢰 문구 -->
+  <section class="home-closing">
+    <span class="closing-note">주간 보안 감사 · 월간 웹 표준 추적 · llms.txt</span>
+    <a class="hero-link" href="/guide/installation/">
+      문서 시작하기 →
+    </a>
+  </section>
+
+  <!-- 최소 1행 푸터 -->
+  <footer class="home-footer">
+    <span class="footer-brand">Haekii UI</span>
+    <nav class="footer-links" aria-label="푸터">
+      <a href="/guide/introduction/">Docs</a>
+      <a href="/components/overview/">Components</a>
+      <a class="mono" href="/guide/llms/">
+        llms.txt
+      </a>
+      <a href="https://github.com/haekii-studio/ui">GitHub</a>
+    </nav>
+  </footer>
 </div>
+
+<script>
+  const bindHome = () => {
+    const themeWell = document.querySelector<HTMLElement>(
+      "[data-home-theme-well]:not([data-bound])",
+    );
+    if (themeWell) {
+      themeWell.dataset.bound = "1";
+      const stage = themeWell.querySelector<HTMLElement>("[data-home-stage]");
+      const tabs = [...themeWell.querySelectorAll<HTMLButtonElement>("[data-home-theme]")];
+      for (const tab of tabs) {
+        tab.addEventListener("click", () => {
+          const theme = tab.dataset.homeTheme ?? "neutral";
+          if (stage) stage.dataset.hkuiTheme = theme;
+          for (const other of tabs) {
+            other.setAttribute("aria-pressed", String(other === tab));
+          }
+        });
+      }
+    }
+
+    const bridge = document.querySelector<HTMLElement>("[data-home-bridge]:not([data-bound])");
+    if (bridge) {
+      bridge.dataset.bound = "1";
+      const tabs = [...bridge.querySelectorAll<HTMLButtonElement>("[data-home-bridge-tab]")];
+      const panels = [...bridge.querySelectorAll<HTMLElement>("[data-home-bridge-panel]")];
+      for (const tab of tabs) {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.homeBridgeTab ?? "tw";
+          for (const other of tabs) {
+            other.setAttribute("aria-pressed", String(other === tab));
+          }
+          for (const panel of panels) {
+            panel.hidden = panel.dataset.homeBridgePanel !== target;
+          }
+        });
+      }
+    }
+  };
+
+  bindHome();
+  document.addEventListener("astro:page-load", bindHome);
+</script>
 
 <style>
   .home-page {
-    display: grid;
-    gap: clamp(3.5rem, 6vw, 5.5rem);
-    padding-block: 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
   }
 
+  /* 히어로 */
   .home-hero {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     align-items: center;
+    padding: 2.5rem 0 3rem;
   }
 
-  .intro {
-    display: grid;
-    justify-items: start;
-    gap: 1.375rem;
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
   }
 
-  h1 {
-    width: 100%;
-    display: grid;
-    gap: 1rem;
+  .hero-copy h1 {
     margin: 0;
-  }
-
-  .wordmark {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-family: var(--site-font-brand);
-    font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.05;
-    cursor: pointer;
-    user-select: none;
-  }
-
-  .title {
-    font-size: clamp(1.375rem, 1.15rem + 1vw, 1.95rem);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.3;
-    text-wrap: balance;
+    font-size: clamp(2rem, 1.45rem + 2.4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    color: var(--hkui-sys-color-text-normal);
   }
 
   .hero-lead {
-    max-width: 36rem;
     margin: 0;
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: 1.0625rem;
+    line-height: 1.55;
     color: var(--hkui-sys-color-text-quiet);
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    align-items: center;
+    gap: 1.5rem;
     padding-top: 0.25rem;
   }
 
-  /* ---------- 하위 섹션 ---------- */
-  .home-section {
-    display: grid;
-    gap: 1.5rem;
-    padding-top: 2.5rem;
-    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-  }
-
-  .section-head-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .section-head {
-    display: grid;
-    gap: 0.375rem;
-    max-width: 40rem;
-  }
-
-  .section-head h2 {
-    margin: 0;
-    font-size: 1.375rem;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.3;
-  }
-
-  .section-head p {
-    margin: 0;
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--hkui-sys-radius-field);
+    background: var(--hkui-sys-color-neutral-fill-loud);
+    color: var(--hkui-sys-color-neutral-on-loud);
     font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+  }
+
+  .hero-cta:hover {
+    opacity: 0.9;
+  }
+
+  .hero-link {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--hkui-sys-color-text-normal);
+    text-decoration: none;
+  }
+
+  .hero-link:hover {
+    text-decoration: underline;
+  }
+
+  .hero-art {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* 공통 섹션 */
+  .home-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    padding-block: 4.5rem;
+    border-top: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .home-section-tight {
+    border-top: 0;
+    padding-top: 3rem;
+  }
+
+  .home-section h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.3rem + 0.65vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  .center-heading {
+    text-align: center;
+  }
+
+  .section-lead {
+    margin: 0;
+    font-size: 1rem;
     line-height: 1.6;
     color: var(--hkui-sys-color-text-quiet);
   }
 
-  .start-grid {
-    display: grid;
-    gap: 1.25rem;
-    align-items: start;
-  }
-
-  .start-code {
-    display: grid;
+  .stack-copy,
+  .split-copy {
+    display: flex;
+    flex-direction: column;
     gap: 0.625rem;
-    min-width: 0;
   }
 
-  .adapter-list {
-    display: grid;
-    gap: 0.625rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .adapter-link {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.875rem;
-    padding: 0.9375rem 1rem;
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-l);
-    corner-shape: var(--hkui-sys-corner-box);
-    background: var(--hkui-sys-color-surface-raised);
-    color: inherit;
-    text-decoration: none;
-    transition:
-      border-color 140ms ease,
-      background-color 140ms ease;
-  }
-
-  .adapter-link:hover {
-    border-color: var(--hkui-sys-color-brand-border-normal);
-    background: var(--hkui-sys-color-surface-default);
-  }
-
-  .adapter-mark {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: var(--hkui-sys-radius-m);
+  /* 단일 톤 무대 */
+  .tonal-well {
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-box);
     background: var(--hkui-sys-color-surface-lowered);
+  }
+
+  .theme-well {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .theme-tab {
+    padding: 0 0 0.25rem;
+    border: 0;
+    border-bottom: 1.5px solid transparent;
+    background: transparent;
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 75%, transparent);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .theme-tab:hover {
     color: var(--hkui-sys-color-text-normal);
   }
 
-  .adapter-mark svg {
-    width: 1.125rem;
-    height: 1.125rem;
+  .theme-tab[aria-pressed="true"] {
+    border-bottom-color: var(--hkui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
   }
 
-  .adapter-mark[data-brand] svg {
-    fill: currentColor;
+  .theme-stage {
+    width: 100%;
+    max-width: 48.75rem;
+    padding: 1.75rem;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-box);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-raised);
+    color: var(--hkui-sys-color-text-normal);
+    box-shadow: var(--hkui-sys-shadow-s);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    font-family: var(--hkui-sys-font-family-body);
   }
 
-  .adapter-meta {
-    display: grid;
-    gap: 0.125rem;
+  .theme-stage[data-hkui-theme="neutral"],
+  .theme-stage[data-hkui-theme="retro"] {
+    box-shadow: none;
+  }
+
+  .stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .stage-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .stage-title {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .stage-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-field);
+    corner-shape: var(--hkui-sys-corner-field);
+    background: var(--hkui-sys-color-surface-default);
+    overflow: hidden;
+  }
+
+  .stage-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8125rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .stage-list li + li {
+    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+  }
+
+  .stage-item-lead {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
     min-width: 0;
   }
 
-  .adapter-meta strong {
-    font-size: 0.9375rem;
-    font-weight: 600;
+  .stage-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    border: 1px solid var(--hkui-sys-color-neutral-border-normal);
+    flex: none;
   }
 
-  .adapter-meta code {
+  .stage-check.done {
+    border-color: var(--hkui-sys-color-brand-fill-loud);
+    background: var(--hkui-sys-color-brand-fill-loud);
+    color: var(--hkui-sys-color-brand-on-loud);
+  }
+
+  .stage-date {
+    font-family: var(--hkui-sys-font-family-code);
     font-size: 0.75rem;
-    color: var(--hkui-sys-color-text-link);
+    color: var(--hkui-sys-color-text-quiet);
+    white-space: nowrap;
   }
 
-  .adapter-meta span {
+  /* 브리지 코드 영역 */
+  .bridge-code {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .underline-tabs {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .util-tab {
+    padding: 0 0 0.625rem;
+    margin-bottom: -1px;
+    border: 0;
+    border-bottom: 1.5px solid transparent;
+    background: transparent;
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 75%, transparent);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .util-tab:hover {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .util-tab[aria-pressed="true"] {
+    border-bottom-color: var(--hkui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .code-well {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-box);
+    background: var(--hkui-sys-color-surface-lowered);
+    min-width: 0;
+  }
+
+  .code-well pre {
+    margin: 0;
+    overflow-x: auto;
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .mono-caption {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.75rem;
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 80%, transparent);
+  }
+
+  .parity-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .parity-logo {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: currentColor;
+    flex: none;
+  }
+
+  /* 적응형 바텀 시트 비교 */
+  .adaptive-well {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .adaptive-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .adaptive-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    min-height: 13.75rem;
+  }
+
+  .mock-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-field);
+    background: var(--hkui-sys-color-surface-raised);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .mock-popover {
+    width: 14rem;
+    padding: 0.375rem;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-box);
+    background: var(--hkui-sys-color-surface-raised);
+    box-shadow: var(--hkui-sys-shadow-m);
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .mock-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--hkui-sys-radius-selector);
     font-size: 0.8125rem;
     color: var(--hkui-sys-color-text-quiet);
   }
 
-  .adapter-arrow {
+  .mock-option.active {
+    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
+    color: var(--hkui-sys-color-text-normal);
+    font-weight: 500;
+  }
+
+  .mock-phone {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: 24.375rem;
+    min-height: 13.75rem;
+    border-radius: var(--hkui-sys-radius-box);
+    background: var(--hkui-sys-color-overlay-modal);
+    overflow: hidden;
+  }
+
+  .mock-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem 1.25rem;
+    border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+    background: var(--hkui-sys-color-surface-raised);
+    box-shadow: var(--hkui-sys-shadow-m);
+  }
+
+  .mock-handle {
+    width: 2.25rem;
+    height: 0.25rem;
+    margin: 0 auto 0.5rem;
+    border-radius: var(--hkui-sys-radius-pill);
+    background: var(--hkui-sys-color-surface-border);
+  }
+
+  .mock-sheet-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--hkui-sys-radius-selector);
+    font-size: 0.875rem;
     color: var(--hkui-sys-color-text-quiet);
   }
 
-  .theme-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  .mock-sheet-row.active {
+    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
+    color: var(--hkui-sys-color-text-normal);
+    font-weight: 500;
+  }
+
+  /* React/Angular 동일 계약 */
+  .parity-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: 1rem;
   }
 
-  .theme-card {
-    display: grid;
-    gap: 0.75rem;
-    align-content: start;
-    padding: 1rem;
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-l);
-    corner-shape: var(--hkui-sys-corner-box);
-    background: var(--hkui-sys-color-surface-default);
-    color: var(--hkui-sys-color-text-normal);
-    font-family: var(--hkui-sys-font-family-body);
-  }
-
-  .theme-card-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-
-  .theme-card-head strong {
+  .quiet-link {
     font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--hkui-sys-color-text-normal);
+    text-decoration: none;
+  }
+
+  .quiet-link:hover {
+    text-decoration: underline;
+  }
+
+  .parity-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* 마감 신뢰 문구 + 푸터 */
+  .home-closing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 3rem;
+    border-top: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .closing-note {
+    font-size: 0.84375rem;
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 80%, transparent);
+  }
+
+  .home-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 2rem 2.5rem;
+    border-top: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .footer-brand {
+    font-family: var(--site-font-brand);
+    font-size: 0.9375rem;
     font-weight: 600;
   }
 
-  .theme-card-head code {
-    font-size: 0.75rem;
-    color: var(--hkui-sys-color-text-quiet);
-  }
-
-  .theme-card h3,
-  .theme-card p {
-    margin: 0;
-  }
-
-  .theme-badges,
-  .theme-actions {
+  .footer-links {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.78125rem;
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 80%, transparent);
   }
 
-  .theme-actions {
-    justify-content: flex-end;
+  .footer-links a {
+    color: inherit;
+    text-decoration: none;
   }
 
-  @media (min-width: 64rem) {
-    .home-hero {
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      min-height: calc(100dvh - 15rem);
+  .footer-links a:hover {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .footer-links .mono {
+    font-family: var(--hkui-sys-font-family-code);
+  }
+
+  @media (width >= 48rem) {
+    .tonal-well {
+      padding: 2.5rem 3rem;
     }
 
-    .start-grid {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    .parity-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 64rem) {
+    .home-hero {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      min-height: 41rem;
+      gap: 3rem;
+      padding-block: 3.5rem 4rem;
+    }
+
+    .split-section {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .adaptive-well {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .adaptive-col:first-child {
+      padding-inline-end: 2.5rem;
+    }
+
+    .adaptive-col-mobile {
+      padding-inline-start: 2.5rem;
+      border-inline-start: 1px solid var(--hkui-sys-color-surface-border);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .adapter-link {
+    .hero-cta {
       transition: none;
     }
   }

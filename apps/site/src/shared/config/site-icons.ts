@@ -13,6 +13,7 @@ export const SITE_ICONS = {
   chart: "chart-2",
   check: "check",
   "check-circle": "check-circle",
+  "chevron-down": "alt-arrow-down",
   "chevron-left": "alt-arrow-left",
   "chevron-right": "alt-arrow-right",
   close: "close",
