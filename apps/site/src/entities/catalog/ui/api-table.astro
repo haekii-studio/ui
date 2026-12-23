@@ -1,28 +1,23 @@
 ---
 // 구현 하나의 속성 표. 각 패키지 빌드가 소스에서 뽑은 api.json을 읽는다.
-// 좁은 컨테이너(2단 보조 사이드바 기본 폭)에서는 가로 스크롤 없이 읽히는 카드형 행으로 접히고,
-// 패널을 넓히면 4열 표로 자연스럽게 펼쳐진다.
+// 중첩 테두리 카드·배지 모음 없이 1px 가로 미세 경계선만으로 깔끔하게 정리한다.
 import angularApi from "@haekii-studio/ui-angular/api.json";
 import reactApi from "@haekii-studio/ui-react/api.json";
 import type { Impl } from "../model/types";
 
 interface Props {
   impl: Impl;
-  /** React는 컴포넌트 이름, Angular는 디렉티브·컴포넌트 클래스 이름. api.json에서 찾는 열쇠다. */
   name: string;
 }
 
 interface Row {
   name: string;
-  /** 고를 수 있는 값 목록. 값 목록이 아니면 null이고 type을 보인다. */
-  enums: string[] | null;
   type: string | null;
   defaultValue: string | null;
   description: string | null;
 }
 
 interface Table {
-  /** 표 머리에 보이는 구현 식별자(컴포넌트·선택자). */
   ident: string;
   props: Row[];
 }
@@ -30,15 +25,6 @@ interface Table {
 const { impl, name } = Astro.props;
 
 const QUOTED = /^(["'])(.*)\1$/;
-
-/** 형식이 따옴표 문자열 리터럴의 유니온이면 따옴표를 벗긴 값 목록, 아니면 null. */
-function literalUnion(type: string | null): string[] | null {
-  if (!type) return null;
-  const parts = type.split(" | ").map((part) => part.trim());
-  return parts.every((part) => QUOTED.test(part))
-    ? parts.map((part) => part.replace(QUOTED, "$2"))
-    : null;
-}
 
 function tableOf(): Table {
   const react = impl === "react" ? reactApi.find((item) => item.name === name) : undefined;
@@ -49,7 +35,6 @@ function tableOf(): Table {
     ident: react ? `<${react.name} />` : (angular?.selector ?? entry.name),
     props: entry.props.map((prop) => ({
       name: prop.name,
-      enums: literalUnion(prop.type),
       type: prop.type,
       defaultValue: prop.default?.replace(QUOTED, "$2") ?? null,
       description: prop.description,
@@ -58,307 +43,197 @@ function tableOf(): Table {
 }
 
 const { ident, props } = tableOf();
-
-const outputs = impl === "angular" ? props.filter((row) => row.name.startsWith("(")).length : 0;
-const counts =
-  impl === "react"
-    ? [`prop ${props.length}`]
-    : [`input ${props.length - outputs}`, ...(outputs > 0 ? [`output ${outputs}`] : [])];
-const nameHeader = impl === "react" ? "prop" : "input";
+const nameHeader = impl === "react" ? "속성" : "입력 · 출력";
 ---
 
 <div class="api">
-  <section class="api-card">
-    <header class="api-head">
-      <code class="api-ident">{ident}</code>
-      <span class="api-counts">
-        {counts.map((count) => (
-          <span class="hkui-badge" data-variant="filled" data-size="s">
-            {count}
-          </span>
-        ))}
-      </span>
-    </header>
-    <div class="hkui-table-scroll" role="region" tabindex="0" aria-label={`${ident} ${nameHeader}`}>
-      <table class="hkui-table api-props-table">
-        <thead>
+  <div class="api-head">
+    <code class="api-ident">{ident}</code>
+    <span class="api-meta">{props.length}개</span>
+  </div>
+  <div class="api-scroll" role="region" tabindex="0" aria-label={`${ident} ${nameHeader}`}>
+    <table class="api-table">
+      <thead>
+        <tr>
+          <th scope="col">{nameHeader}</th>
+          <th scope="col">타입</th>
+          <th scope="col">기본값</th>
+          <th scope="col">설명</th>
+        </tr>
+      </thead>
+      <tbody>
+        {props.map((row) => (
           <tr>
-            <th scope="col">{nameHeader}</th>
-            <th scope="col">값</th>
-            <th scope="col">기본값</th>
-            <th scope="col">설명</th>
+            <th scope="row" data-col="name">
+              <code class="api-name">{row.name}</code>
+            </th>
+            <td data-col="type">
+              {row.type ? (
+                <code class="api-type">{row.type}</code>
+              ) : (
+                <span class="api-empty">-</span>
+              )}
+            </td>
+            <td data-col="default">
+              {row.defaultValue ? (
+                <code class="api-default">"{row.defaultValue}"</code>
+              ) : (
+                <span class="api-empty">-</span>
+              )}
+            </td>
+            <td data-col="desc" class="api-desc">
+              {row.description ?? ""}
+            </td>
           </tr>
-        </thead>
-        <tbody>
-          {props.map((row) => (
-            <tr>
-              <th scope="row" data-col="name">
-                <code class="api-name">{row.name}</code>
-              </th>
-              <td data-col="values" data-empty={!row.enums && !row.type ? "" : undefined}>
-                {row.enums ? (
-                  <div class="api-values">
-                    {row.enums.map((value) => (
-                      <code
-                        class="hkui-badge api-token"
-                        data-variant="filled"
-                        data-shape="rounded"
-                        data-size="s"
-                      >
-                        {value}
-                      </code>
-                    ))}
-                  </div>
-                ) : row.type ? (
-                  <div class="api-values">
-                    <code
-                      class="hkui-badge api-type"
-                      data-variant="outlined"
-                      data-shape="rounded"
-                      data-size="s"
-                    >
-                      {row.type}
-                    </code>
-                  </div>
-                ) : (
-                  <span class="api-empty">—</span>
-                )}
-              </td>
-              <td data-col="default" data-empty={!row.defaultValue ? "" : undefined}>
-                {row.defaultValue ? (
-                  <span class="api-default-wrap">
-                    <span class="api-default-label">기본</span>
-                    <code
-                      class="hkui-badge api-default"
-                      data-color="brand"
-                      data-variant="filled-outlined"
-                      data-shape="rounded"
-                      data-size="s"
-                    >
-                      {row.defaultValue}
-                    </code>
-                  </span>
-                ) : (
-                  <span class="api-empty">—</span>
-                )}
-              </td>
-              <td class="api-desc" data-col="desc" data-empty={!row.description ? "" : undefined}>
-                {row.description ?? ""}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
+        ))}
+      </tbody>
+    </table>
+  </div>
 </div>
 
 <style>
   .api {
     display: grid;
-    gap: var(--hkui-sys-space-m);
+    gap: 0.75rem;
     min-width: 0;
-    max-width: 100%;
     container-type: inline-size;
     container-name: api-table;
   }
 
-  .api-card {
-    min-width: 0;
-    overflow: hidden;
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-l);
-    corner-shape: var(--hkui-sys-corner-box);
-    background: var(--hkui-sys-color-surface-raised);
-  }
-
   .api-head {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    gap: var(--hkui-sys-space-xs) var(--hkui-sys-space-s);
-    padding: 0.625rem 0.875rem;
-    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
+    gap: 0.75rem;
   }
 
   .api-ident {
-    min-width: 0;
     color: var(--hkui-sys-color-text-normal);
     font-family: var(--hkui-sys-font-family-code);
-    font-size: var(--hkui-sys-font-size-s);
+    font-size: 0.875rem;
     font-weight: 600;
-    overflow-wrap: anywhere;
   }
 
-  .api-counts {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: var(--hkui-sys-space-2xs);
+  .api-meta {
+    font-size: 0.75rem;
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 75%, transparent);
+    font-variant-numeric: tabular-nums;
   }
 
-  .hkui-table-scroll {
-    border-radius: 0;
+  .api-scroll {
+    min-width: 0;
+    overflow-x: auto;
   }
 
-  .hkui-table :is(th, td) {
-    vertical-align: top;
+  .api-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.8125rem;
   }
 
-  .hkui-table thead th {
-    background: var(--hkui-sys-color-neutral-fill-quiet);
+  .api-table thead tr {
+    border-bottom: 1px solid var(--hkui-sys-color-surface-border);
   }
 
-  .hkui-table tbody tr:last-child > * {
-    border-bottom: 0;
-  }
-
-  .hkui-table tbody th {
+  .api-table thead th {
+    padding: 0.625rem 0.75rem 0.625rem 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 78%, transparent);
     white-space: nowrap;
+  }
+
+  .api-table tbody tr {
+    border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .api-table tbody :is(th, td) {
+    padding: 0.875rem 0.875rem 0.875rem 0;
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  .api-table tbody th {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .api-table tbody td:last-child {
+    padding-inline-end: 0;
   }
 
   .api-name {
     color: var(--hkui-sys-color-text-normal);
     font-family: var(--hkui-sys-font-family-code);
-    font-weight: 600;
-  }
-
-  .api-values {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.3125rem;
-    min-width: 8rem;
-  }
-
-  .hkui-badge {
-    font-family: var(--hkui-sys-font-family-code);
-  }
-
-  .api-token,
-  .api-default {
-    white-space: nowrap;
-  }
-
-  .api-default-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-  }
-
-  .api-default-label {
-    display: none;
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     font-weight: 500;
-    color: var(--hkui-sys-color-text-quiet);
   }
 
   .api-type {
-    height: auto;
-    min-height: var(--_height);
-    max-width: 20rem;
-    padding-block: 0.25em;
-    line-height: 1.4;
-    white-space: normal;
-    text-align: start;
-    justify-content: flex-start;
+    color: var(--hkui-sys-color-text-quiet);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.78125rem;
+    overflow-wrap: anywhere;
+  }
+
+  .api-default {
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 82%, transparent);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.78125rem;
+    white-space: nowrap;
   }
 
   .api-desc {
-    min-width: 14rem;
+    min-width: 11rem;
     color: var(--hkui-sys-color-text-quiet);
+    font-size: 0.8125rem;
   }
 
   .api-empty {
-    color: var(--hkui-sys-color-text-quiet);
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 55%, transparent);
   }
 
-  /*
-   * 좁은 보조 패널(< 34rem)에서는 가로 스크롤 대신 읽기 쉬운 스택 명세 행으로 전환한다.
-   * 시맨틱 표 구조와 스크린 리더 접근성은 유지한다.
-   */
-  @container api-table (max-width: 33.99rem) {
-    .hkui-table-scroll {
-      overflow-x: visible;
-    }
-
-    .hkui-table,
-    .hkui-table tbody {
-      display: block;
-      width: 100%;
-    }
-
-    .hkui-table thead {
+  @container api-table (max-width: 32rem) {
+    .api-table thead {
       position: absolute;
       width: 1px;
       height: 1px;
-      margin: -1px;
       overflow: hidden;
       clip-path: inset(50%);
       white-space: nowrap;
     }
 
-    .hkui-table tbody tr {
+    .api-table,
+    .api-table tbody {
+      display: block;
+    }
+
+    .api-table tbody tr {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 0.375rem 0.5rem;
-      align-items: baseline;
-      padding: 0.75rem 0.875rem;
-      border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-        var(--hkui-sys-color-surface-border);
+      gap: 0.25rem 0.75rem;
+      padding-block: 0.875rem;
     }
 
-    .hkui-table tbody tr:last-child {
-      border-bottom: 0;
-    }
-
-    .hkui-table tbody :is(th, td) {
+    .api-table tbody :is(th, td) {
       display: block;
       min-width: 0;
       padding: 0;
-      border: 0;
-      background: transparent;
     }
 
-    .hkui-table tbody [data-col="name"] {
-      grid-column: 1;
-      grid-row: 1;
-      white-space: normal;
-      overflow-wrap: anywhere;
-    }
-
-    .hkui-table tbody [data-col="default"] {
-      grid-column: 2;
-      grid-row: 1;
-      justify-self: end;
-    }
-
-    .hkui-table tbody [data-col="values"] {
+    .api-table tbody [data-col="type"] {
       grid-column: 1 / -1;
     }
 
-    .hkui-table tbody [data-col="desc"] {
+    .api-table tbody [data-col="desc"] {
       grid-column: 1 / -1;
-      font-size: 0.8125rem;
-      line-height: 1.55;
-    }
-
-    .hkui-table tbody [data-empty] {
-      display: none;
-    }
-
-    .api-values {
       min-width: 0;
     }
 
-    .api-default-label {
-      display: inline;
-    }
-
-    .api-type {
-      max-width: 100%;
+    .api-table tbody [data-col="default"] {
+      grid-column: 2;
+      grid-row: 1;
     }
   }
 </style>

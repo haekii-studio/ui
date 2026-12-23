@@ -28,7 +28,7 @@ const { eyebrow, title } = Astro.props;
   .doc {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
+    gap: 2.75rem;
   }
 
   .doc-header {
@@ -39,50 +39,47 @@ const { eyebrow, title } = Astro.props;
 
   .eyebrow {
     margin: 0;
-    font-size: 0.8125rem;
+    font-size: 0.71875rem;
     font-weight: 600;
-    color: var(--hkui-sys-color-text-quiet);
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 72%, transparent);
   }
 
   h1 {
     margin: 0;
-    font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+    font-size: clamp(1.875rem, 1.7rem + 0.5vw, 2.125rem);
     font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
   }
 
   .lead {
-    margin: 0.25rem 0 0.5rem;
-    font-size: 1.0625rem;
+    margin: 0.125rem 0 0;
+    font-size: 1rem;
     line-height: 1.65;
     color: var(--hkui-sys-color-text-quiet);
+    max-width: 62ch;
   }
 
   .doc > :global(section) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.875rem;
-    padding-top: 2rem;
+    gap: 1.125rem;
+    padding-top: 2.5rem;
     border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
   }
 
+  /* 섹션 번호(01/02/03)는 디자인 시스템 에디토리얼 규약에 따라 숨긴다. */
   .doc :global(.section-index) {
-    margin: 0;
-    font-size: 0.75rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em;
-    color: var(--hkui-sys-color-text-quiet);
+    display: none;
   }
 
   .doc :global(h2) {
     margin: 0;
-    font-size: 1.25rem;
+    font-size: 1.3125rem;
     font-weight: 600;
     line-height: 1.35;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
   .doc :global(h3) {
@@ -94,17 +91,19 @@ const { eyebrow, title } = Astro.props;
 
   .doc > :global(section > p) {
     margin: 0;
+    font-size: 0.9375rem;
     line-height: 1.75;
+    max-width: 68ch;
     color: var(--hkui-sys-color-text-quiet);
   }
 
   .doc :global(:is(p, li, td) > code) {
     padding: 0.125rem 0.375rem;
-    border-radius: 0.25rem;
-    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
+    border-radius: var(--hkui-sys-radius-selector);
+    background: var(--hkui-sys-color-surface-lowered);
     color: var(--hkui-sys-color-text-normal);
     font-family: var(--hkui-sys-font-family-code);
-    font-size: 0.875em;
+    font-size: 0.85em;
   }
 
   /* 카드 격자. 좁으면 한 줄에 하나, 넓으면 둘씩 놓는다. */
@@ -123,11 +122,11 @@ const { eyebrow, title } = Astro.props;
     align-content: start;
     min-width: 0;
     margin: 0;
-    padding: 1.125rem 1.25rem;
+    padding: 1.25rem;
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-l);
-    corner-shape: var(--hkui-sys-corner-box);
+    border-radius: var(--hkui-sys-radius-box);
+    background: var(--hkui-sys-color-surface-raised);
   }
 
   .doc :global(.doc-card p) {

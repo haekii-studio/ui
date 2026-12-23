@@ -21,6 +21,8 @@ interface Props {
   scenes: Scene[];
   icons: ExampleIcons;
   link: string;
+  /** 비교 열에 나란히 렌더링할 때 true. 대표 열의 준비 상태 속성을 덮어쓰지 않는다. */
+  isCompare?: boolean;
 }
 
 /** 무대가 다른 구현으로 넘어간 뒤 React 무대를 남겨 두는 시간. 겹침 전환(170ms)이 끝날 만큼 둔다. */
@@ -39,7 +41,7 @@ const readStageImpl = (slug: string): Impl =>
  * 컴포넌트 플레이그라운드의 React 무대.
  * 장면 전환뿐 아니라 옵션 패널에서 값을 직접 바꾼 custom 장면도 hkui:sandbox-scene으로 받아 바로 그린다.
  */
-export function ReactSandbox({ slug, scenes, icons, link }: Props) {
+export function ReactSandbox({ slug, scenes, icons, link, isCompare = false }: Props) {
   const [sceneId, setSceneId] = useState(() => findCard(slug)?.dataset.scene ?? scenes[0]?.id);
   const [customScene, setCustomScene] = useState<Scene | null>(null);
   const [siteImpl, setSiteImpl] = useState(readSiteImpl);
@@ -98,21 +100,21 @@ export function ReactSandbox({ slug, scenes, icons, link }: Props) {
       : (scenes.find((item) => item.id === sceneId) ?? scenes[0]);
 
   useEffect(() => {
-    if (active) return;
+    if (isCompare || active) return;
     const card = findCard(slug);
     if (card) delete card.dataset.reactScene;
-  }, [active, slug]);
+  }, [active, isCompare, slug]);
 
   const sceneIdForReady = scene?.id;
   const handleReady = useCallback(() => {
-    if (!sceneIdForReady) return;
+    if (isCompare || !sceneIdForReady) return;
     const card = findCard(slug);
     if (card) card.dataset.reactScene = sceneIdForReady;
     if (readSiteImpl() !== "react") return;
     document.dispatchEvent(
       new CustomEvent("hkui:react-ready", { detail: { slug, scene: sceneIdForReady } }),
     );
-  }, [slug, sceneIdForReady]);
+  }, [isCompare, slug, sceneIdForReady]);
 
   if (!scene) return null;
 

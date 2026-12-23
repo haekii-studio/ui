@@ -1,13 +1,11 @@
 ---
-// 컴포넌트 1단 목록 사이드바. 컴포넌트 플레이그라운드와 개요 화면이 같은 요소를 공유한다.
-// transition:persist로 페이지 이동 중에도 스크롤 위치와 검색어를 유지하고,
-// 오른쪽 경계선 드래그로 너비를 조절한다.
+// 컴포넌트 좌측 열린 탐색 목록. 개요와 컴포넌트 문서 페이지가 같은 요소를 공유한다(transition:persist).
+// 회색 사이드바 벽·우측 세로 경계선·개수 배지 없이 중앙 1320px 3열 캔버스 위에 조용히 놓인다.
 import { CATEGORIES } from "@/shared/config/categories";
 import { COMPONENTS } from "@/shared/config/components";
 import { Icon } from "@/shared/ui";
 
 interface Props {
-  /** 현재 페이지 slug. 개요 페이지는 "overview". */
   currentSlug: string;
 }
 
@@ -34,13 +32,8 @@ const GROUPS = CATEGORIES.map((category) => ({
   transition:animate="none"
   aria-label="컴포넌트 목록"
 >
-  <div class="cp-menu-head">
-    <div class="cp-menu-title">
-      <span class="cp-menu-heading">컴포넌트</span>
-      <span class="cp-menu-count" aria-label={`총 ${COMPONENTS.length}개`}>
-        {COMPONENTS.length}
-      </span>
-    </div>
+  <div class="cp-menu-mobile-head">
+    <span class="cp-menu-heading">컴포넌트</span>
     <button
       type="button"
       class="hkui-button cp-menu-close"
@@ -61,7 +54,7 @@ const GROUPS = CATEGORIES.map((category) => ({
     <input
       type="search"
       class="cp-search-input"
-      placeholder="컴포넌트 검색…"
+      placeholder="컴포넌트 검색"
       aria-label="컴포넌트 검색"
       autocomplete="off"
       spellcheck="false"
@@ -79,55 +72,46 @@ const GROUPS = CATEGORIES.map((category) => ({
   </div>
 
   <div class="cp-menu-scroll" data-cp-menu-scroll>
-    <nav class="hkui-sidebar-navigation cp-menu-nav" aria-label="컴포넌트 분류">
-      <div class="hkui-sidebar-navigation-body">
-        <section class="hkui-sidebar-navigation-group" data-cp-menu-group>
-          <ul class="hkui-sidebar-navigation-list">
-            <li data-cp-search="전체 개요 overview 목록 갤러리">
-              <a
-                class="hkui-sidebar-navigation-item"
-                href="/components/overview/"
-                data-cp-overview-link
-                aria-current={currentSlug === "overview" ? "page" : undefined}
-              >
-                <span class="hkui-sidebar-navigation-icon" aria-hidden="true">
-                  <Icon name="grid" />
-                </span>
-                <span class="hkui-sidebar-navigation-label">전체 개요</span>
-              </a>
-            </li>
-          </ul>
-        </section>
-
-        {GROUPS.map(({ category, items }, index) => {
-          const headingId = `cp-menu-group-${index}`;
-          return (
-            <section
-              class="hkui-sidebar-navigation-group"
-              data-cp-menu-group
-              aria-labelledby={headingId}
+    <nav class="cp-menu-nav" aria-label="컴포넌트 분류">
+      <div class="cp-menu-group" data-cp-menu-group>
+        <ul class="cp-menu-list">
+          <li data-cp-search="전체 개요 overview 목록 갤러리">
+            <a
+              class="cp-menu-link"
+              href="/components/overview/"
+              data-cp-overview-link
+              aria-current={currentSlug === "overview" ? "page" : undefined}
             >
-              <p id={headingId} class="hkui-sidebar-navigation-heading">
-                {category.labelKo}
-              </p>
-              <ul class="hkui-sidebar-navigation-list">
-                {items.map((item) => (
-                  <li data-cp-search={item.search}>
-                    <a
-                      class="hkui-sidebar-navigation-item"
-                      href={item.href}
-                      data-cp-menu-slug={item.slug}
-                      aria-current={item.slug === currentSlug ? "page" : undefined}
-                    >
-                      <span class="hkui-sidebar-navigation-label">{item.label}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
+              전체 개요
+            </a>
+          </li>
+        </ul>
       </div>
+
+      {GROUPS.map(({ category, items }, index) => {
+        const headingId = `cp-menu-group-${index}`;
+        return (
+          <section class="cp-menu-group" data-cp-menu-group aria-labelledby={headingId}>
+            <p id={headingId} class="cp-menu-cat">
+              {category.labelKo}
+            </p>
+            <ul class="cp-menu-list">
+              {items.map((item) => (
+                <li data-cp-search={item.search}>
+                  <a
+                    class="cp-menu-link"
+                    href={item.href}
+                    data-cp-menu-slug={item.slug}
+                    aria-current={item.slug === currentSlug ? "page" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </nav>
 
     <div class="cp-menu-empty" data-cp-menu-empty hidden>
@@ -139,44 +123,13 @@ const GROUPS = CATEGORIES.map((category) => ({
         data-size="xs"
         data-cp-search-reset
       >
-        검색어 지우기
+        초기화
       </button>
     </div>
   </div>
-
-  <div
-    class="cp-menu-resizer"
-    data-cp-resizer="menu"
-    role="separator"
-    aria-orientation="vertical"
-    aria-label="컴포넌트 목록 너비 조절"
-    aria-valuemin="200"
-    aria-valuemax="340"
-    aria-valuenow="248"
-    tabindex="0"
-    title="드래그해 너비 조절 (더블클릭 시 기본값)"
-  ></div>
 </aside>
 
 <script>
-  const MENU_W_KEY = "hkui-cp-menu-w";
-  const MENU_LIMITS = { defaultPx: 248, min: 200, max: 340 } as const;
-
-  const setMenuWidth = (px: number, persist = true) => {
-    const clamped = Math.round(Math.min(MENU_LIMITS.max, Math.max(MENU_LIMITS.min, px)));
-    document.documentElement.style.setProperty("--cp-menu-w", `${clamped}px`);
-    const handle = document.querySelector<HTMLElement>('[data-cp-resizer="menu"]');
-    handle?.setAttribute("aria-valuenow", String(clamped));
-    if (persist) {
-      try {
-        localStorage.setItem(MENU_W_KEY, String(clamped));
-      } catch {
-        // ignore
-      }
-    }
-    return clamped;
-  };
-
   const syncCurrent = () => {
     const menu = document.querySelector<HTMLElement>("[data-cp-menu]");
     if (!menu) return;
@@ -225,23 +178,11 @@ const GROUPS = CATEGORIES.map((category) => ({
   const bindMenu = () => {
     const menu = document.querySelector<HTMLElement>("[data-cp-menu]");
     if (!menu) return;
-
-    try {
-      const saved = Number(localStorage.getItem(MENU_W_KEY));
-      if (Number.isFinite(saved) && saved >= MENU_LIMITS.min && saved <= MENU_LIMITS.max) {
-        setMenuWidth(saved, false);
-      }
-    } catch {
-      // ignore
-    }
-
     syncCurrent();
     revealCurrent();
-
     if (menu.dataset.bound) return;
     menu.dataset.bound = "1";
 
-    const mobileMq = matchMedia("(max-width: 47.99rem)");
     const searchInput = menu.querySelector<HTMLInputElement>("[data-cp-search-input]");
     const clearBtn = menu.querySelector<HTMLButtonElement>("[data-cp-search-clear]");
     const resetBtn = menu.querySelector<HTMLButtonElement>("[data-cp-search-reset]");
@@ -249,7 +190,6 @@ const GROUPS = CATEGORIES.map((category) => ({
     const navEl = menu.querySelector<HTMLElement>(".cp-menu-nav");
     const groups = [...menu.querySelectorAll<HTMLElement>("[data-cp-menu-group]")];
     const closeBtn = menu.querySelector<HTMLButtonElement>("[data-cp-menu-close]");
-    const resizer = menu.querySelector<HTMLElement>('[data-cp-resizer="menu"]');
 
     const applyFilter = () => {
       const query = (searchInput?.value ?? "").trim().toLowerCase();
@@ -287,70 +227,9 @@ const GROUPS = CATEGORIES.map((category) => ({
     });
     clearBtn?.addEventListener("click", clearFilter);
     resetBtn?.addEventListener("click", clearFilter);
-
     closeBtn?.addEventListener("click", () => {
       document.dispatchEvent(new CustomEvent("hkui:cp-menu-close"));
     });
-
-    // 현재 선택된 항목을 다시 누르면 리로드 대신 보조 패널을 토글한다.
-    menu.addEventListener("click", (event) => {
-      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>(
-        "a[data-cp-menu-slug]",
-      );
-      if (!link) return;
-      if (link.getAttribute("href") === location.pathname) {
-        event.preventDefault();
-        document.dispatchEvent(new CustomEvent("hkui:cp-current-click"));
-      }
-    });
-
-    // 드래그·키보드·더블클릭 너비 조절
-    if (resizer) {
-      let dragging = false;
-      let startX = 0;
-      let startW: number = MENU_LIMITS.defaultPx;
-
-      resizer.addEventListener("pointerdown", (event) => {
-        if (mobileMq.matches) return;
-        event.preventDefault();
-        dragging = true;
-        startX = event.clientX;
-        startW = menu.getBoundingClientRect().width;
-        resizer.setPointerCapture(event.pointerId);
-        resizer.dataset.active = "true";
-        document.documentElement.dataset.cpResizing = "true";
-      });
-
-      resizer.addEventListener("pointermove", (event) => {
-        if (!dragging) return;
-        setMenuWidth(startW + (event.clientX - startX), false);
-      });
-
-      const finish = (event: PointerEvent) => {
-        if (!dragging) return;
-        dragging = false;
-        delete resizer.dataset.active;
-        delete document.documentElement.dataset.cpResizing;
-        setMenuWidth(startW + (event.clientX - startX), true);
-      };
-
-      resizer.addEventListener("pointerup", finish);
-      resizer.addEventListener("pointercancel", finish);
-      resizer.addEventListener("dblclick", () => setMenuWidth(MENU_LIMITS.defaultPx, true));
-      resizer.addEventListener("keydown", (event) => {
-        const currentW = menu.getBoundingClientRect().width;
-        if (event.key === "ArrowRight") {
-          event.preventDefault();
-          setMenuWidth(currentW + 16, true);
-        } else if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          setMenuWidth(currentW - 16, true);
-        } else if (event.key === "Home") {
-          event.preventDefault();
-          setMenuWidth(MENU_LIMITS.defaultPx, true);
-        }
-      });
-    }
   };
 
   bindMenu();
@@ -359,97 +238,62 @@ const GROUPS = CATEGORIES.map((category) => ({
 
 <style>
   .cp-menu {
-    position: relative;
-    flex: 0 0 var(--cp-menu-w, 15.5rem);
-    width: var(--cp-menu-w, 15.5rem);
-    display: grid;
-    grid-template-rows: var(--cp-bar-h, 2.75rem) var(--cp-subbar-h, 2.5rem) minmax(0, 1fr);
-    min-height: 0;
-    border-inline-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    background: var(--hkui-sys-color-surface-default);
-    z-index: 17;
+    display: none;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
   }
 
-  .cp-menu-head {
-    display: flex;
+  .cp-menu-mobile-head {
+    display: none;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0 0.5rem 0 0.875rem;
-    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-  }
-
-  .cp-menu-title {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.375rem;
-    min-width: 0;
+    padding-inline-start: 0.75rem;
   }
 
   .cp-menu-heading {
     font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-weight: 600;
     color: var(--hkui-sys-color-text-normal);
   }
 
-  .cp-menu-count {
-    font-size: 0.75rem;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    color: var(--hkui-sys-color-text-quiet);
-  }
-
-  .cp-menu-close {
-    display: none;
-    flex: none;
-  }
-
-  /* 2번째 줄: 검색 필터. 2단 탭 줄·우측 장면 줄과 높이를 정확히 맞춘다. */
   .cp-menu-search {
     position: relative;
     display: flex;
     align-items: center;
-    padding-inline: 0.625rem;
-    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    background: var(--hkui-sys-color-surface-default);
   }
 
   .cp-search-icon {
     position: absolute;
-    inset-inline-start: 0.875rem;
+    inset-inline-start: 0.75rem;
     display: inline-flex;
-    color: var(--hkui-sys-color-text-quiet);
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 72%, transparent);
     pointer-events: none;
   }
 
   .cp-search-input {
     width: 100%;
-    height: 1.875rem;
-    padding: 0 1.625rem 0 1.75rem;
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) transparent;
+    height: 2rem;
+    padding: 0 1.75rem 0 2rem;
+    border: 1px solid var(--hkui-sys-color-surface-border);
     border-radius: var(--hkui-sys-radius-field);
-    corner-shape: var(--hkui-sys-corner-field);
     background: var(--hkui-sys-color-surface-lowered);
     color: var(--hkui-sys-color-text-normal);
     font: inherit;
-    font-size: 0.8125rem;
+    font-size: 0.84375rem;
     transition:
-      border-color 140ms ease,
-      background-color 140ms ease;
+      border-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   .cp-search-input::placeholder {
-    color: var(--hkui-sys-color-text-quiet);
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 72%, transparent);
   }
 
   .cp-search-input:focus {
     outline: none;
-    border-color: var(--hkui-sys-color-brand-border-normal);
-    background: var(--hkui-sys-color-surface-default);
+    border-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 30%, transparent);
+    background: var(--hkui-sys-color-surface-raised);
   }
 
   .cp-search-input::-webkit-search-cancel-button {
@@ -458,24 +302,18 @@ const GROUPS = CATEGORIES.map((category) => ({
 
   .cp-search-clear {
     position: absolute;
-    inset-inline-end: 0.875rem;
-    appearance: none;
+    inset-inline-end: 0.5rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.375rem;
-    height: 1.375rem;
+    width: 1.25rem;
+    height: 1.25rem;
     padding: 0;
     border: 0;
     border-radius: var(--hkui-sys-radius-pill);
     background: transparent;
     color: var(--hkui-sys-color-text-quiet);
     cursor: pointer;
-  }
-
-  .cp-search-clear:hover {
-    background: var(--hkui-sys-color-neutral-fill-quiet);
-    color: var(--hkui-sys-color-text-normal);
   }
 
   .cp-search-clear[hidden] {
@@ -485,8 +323,13 @@ const GROUPS = CATEGORIES.map((category) => ({
   .cp-menu-scroll {
     min-height: 0;
     overflow-y: auto;
-    overflow-x: hidden;
-    padding: 0.625rem 0.5rem 1.25rem;
+    scrollbar-width: thin;
+  }
+
+  .cp-menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
   }
 
   .cp-menu-nav[hidden],
@@ -495,11 +338,58 @@ const GROUPS = CATEGORIES.map((category) => ({
     display: none;
   }
 
+  .cp-menu-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .cp-menu-cat {
+    margin: 0;
+    padding: 0 0.75rem 0.25rem;
+    font-size: 0.71875rem;
+    font-weight: 600;
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 72%, transparent);
+  }
+
+  .cp-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cp-menu-link {
+    display: block;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--hkui-sys-radius-selector);
+    font-size: 0.84375rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--hkui-sys-color-text-quiet);
+    text-decoration: none;
+    transition:
+      color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+  }
+
+  .cp-menu-link:hover {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .cp-menu-link[aria-current="page"] {
+    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
+    color: var(--hkui-sys-color-text-normal);
+    font-weight: 500;
+  }
+
   .cp-menu-empty {
     display: grid;
     justify-items: center;
     gap: 0.625rem;
-    padding: 2rem 0.75rem;
+    padding: 2rem 0.5rem;
     text-align: center;
   }
 
@@ -509,71 +399,37 @@ const GROUPS = CATEGORIES.map((category) => ({
     color: var(--hkui-sys-color-text-quiet);
   }
 
-  .cp-menu-resizer {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: -5px;
-    width: 10px;
-    z-index: 25;
-    cursor: col-resize;
-    touch-action: none;
-    background: transparent;
-  }
-
-  .cp-menu-resizer::after {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 4px;
-    width: 2px;
-    background: transparent;
-    transition: background-color 140ms ease;
-  }
-
-  .cp-menu-resizer:hover::after,
-  .cp-menu-resizer:focus-visible::after,
-  .cp-menu-resizer[data-active="true"]::after {
-    background: var(--hkui-sys-color-brand-border-normal);
-  }
-
-  .cp-menu-resizer:focus-visible {
-    outline: none;
-  }
-
-  :global(html[data-cp-resizing="true"]) {
-    user-select: none;
-    cursor: col-resize;
-  }
-
-  @media (max-width: 47.99rem) {
+  @media (width >= 64rem) {
     .cp-menu {
-      position: absolute;
+      display: flex;
+      position: sticky;
+      top: calc(var(--header-height, 3.5rem) + 2.5rem);
+      max-height: calc(100dvh - var(--header-height, 3.5rem) - 4rem);
+    }
+  }
+
+  @media (width < 64rem) {
+    :global([data-component-shell][data-menu="open"]) .cp-menu {
+      display: flex;
+      position: fixed;
       inset-block: 0;
       inset-inline-start: 0;
-      width: min(17.5rem, 86vw);
-      max-width: 100%;
-      z-index: 18;
+      z-index: 60;
+      width: min(17.5rem, 84vw);
+      padding: 1rem 0.875rem 1.5rem;
+      background: var(--hkui-sys-color-surface-default);
+      border-inline-end: 1px solid var(--hkui-sys-color-surface-border);
       box-shadow: var(--hkui-sys-shadow-l);
     }
 
-    :global([data-component-shell][data-menu="closed"]) .cp-menu {
-      display: none;
-    }
-
-    .cp-menu-close {
-      display: inline-flex;
-      min-width: 2.25rem;
-      min-height: 2.25rem;
-    }
-
-    .cp-menu-resizer {
-      display: none;
+    :global([data-component-shell][data-menu="open"]) .cp-menu-mobile-head {
+      display: flex;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .cp-search-input,
-    .cp-menu-resizer::after {
+    .cp-menu-link {
       transition: none;
     }
   }

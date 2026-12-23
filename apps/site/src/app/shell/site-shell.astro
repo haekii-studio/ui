@@ -7,17 +7,16 @@ import ViewSettings from "./view-settings.astro";
 
 interface Props {
   title: string;
-  /** 사이드바를 둘지. 랜딩처럼 문서 목록이 필요 없는 화면은 false로 헤더·본문만 쓴다. */
+  /** 사이드바를 둘지. 랜딩·컴포넌트처럼 자체 레이아웃이나 단일 열을 쓰는 화면은 false로 둔다. */
   nav?: boolean;
-  /** 본문 읽기 폭을 풀어 화면 폭을 다 쓴다(커스터마이징처럼 작업대와 미리보기를 나란히 두는 화면). */
+  /** 본문 읽기 폭을 풀어 화면 폭을 다 쓴다(커스터마이징 등). */
   wide?: boolean;
-  /** 헤더 아래 남은 뷰포트(100dvh)를 여백 없이 전체 작업 공간으로 쓴다(레이아웃 플레이그라운드 등). */
+  /** 헤더 아래 남은 뷰포트(100dvh)를 여백 없이 전체 작업 공간으로 쓴다(템플릿 플레이그라운드 등). */
   flush?: boolean;
 }
 
 const { title, nav = true, wide = false, flush = false } = Astro.props;
 const current = Astro.url.pathname;
-// 지금 주소가 속한 갈래의 목록만 사이드바에 둔다.
 const section = sectionOf(current);
 const sectionNav = section?.nav ?? [];
 ---
@@ -33,78 +32,82 @@ const sectionNav = section?.nav ?? [];
     <a class="skip-link" href="#main-content">
       본문으로 건너뛰기
     </a>
-    <!--
-      헤더는 사이트 안 이동에서 같은 요소를 그대로 둔다. 사이드바 없는 화면과 오가도 바꾸지 않도록 메뉴 버튼은
-      늘 두고 CSS로 숨기며, 메뉴 강조(aria-current)는 아래 스크립트가 주소에 맞춰 고친다.
-    -->
+
+    <!-- 헤더는 사이트 안 이동에서 같은 요소를 그대로 둔다(transition:persist). -->
     <header
+      class="site-header"
       transition:persist="site-header"
       transition:name="site-header"
       transition:animate="none"
     >
-      <div class="header-start">
-        <button
-          type="button"
-          class="hkui-button menu-button"
-          data-variant="plain"
-          data-size="s"
-          data-icon-only
-          command="show-modal"
-          commandfor="site-drawer"
-          aria-label="메뉴 열기"
-        >
-          <Icon name="menu" />
-        </button>
-        <a class="brand" href="/" aria-label="Haekii UI 첫 화면" data-fox-trigger>
-          <BrandFox size="header" idPrefix="header-fox" />
-          <span class="brand-name">Haekii UI</span>
-        </a>
-      </div>
-      <nav class="header-nav" aria-label="주요">
-        {VISIBLE_SITE_SECTIONS.map((item) => (
-          <a
-            href={item.href}
-            data-section-match={item.match.join(" ")}
-            aria-current={item === section ? "true" : undefined}
+      <div class="header-inner">
+        <div class="header-start">
+          <button
+            type="button"
+            class="hkui-button menu-button"
+            data-variant="plain"
+            data-size="s"
+            data-icon-only
+            command="show-modal"
+            commandfor="site-drawer"
+            aria-label="메뉴 열기"
           >
-            <Icon name={item.icon} />
-            {item.label}
+            <Icon name="menu" />
+          </button>
+          <a class="brand" href="/" aria-label="Haekii UI 첫 화면" data-fox-trigger>
+            <BrandFox size="header" idPrefix="header-fox" />
+            <span class="brand-name">Haekii UI</span>
           </a>
-        ))}
-      </nav>
-      <div class="header-end">
-        <ViewSettings />
+          <nav class="header-nav" aria-label="주요">
+            {VISIBLE_SITE_SECTIONS.map((item) => (
+              <a
+                href={item.href}
+                data-section-match={item.match.join(" ")}
+                aria-current={item === section ? "true" : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+        <div class="header-end">
+          <ViewSettings />
+        </div>
       </div>
     </header>
 
-    <!--
-      넓은 화면은 sidebar 트랙의 메뉴, 좁은 화면은 메뉴 버튼으로 여는 드로어. 같은 목록을 쓴다.
-      사이드바는 갈래마다 이름을 달리해 남긴다. 같은 갈래 안에서 옮기면 요소와 스크롤 위치가 그대로 남고,
-      다른 갈래로 옮기면 새 목록으로 바뀐다.
-    -->
-    {nav && (
+    {nav ? (
       <>
-        <aside
-          class="sidebar"
-          transition:persist={`site-sidebar-${section?.label ?? "none"}`}
-          transition:name="site-sidebar"
-        >
-          <div class="sidebar-scroll" data-sidebar-scroll>
-            <SiteNavList sections={sectionNav} current={current} idPrefix="sidebar" />
-          </div>
-          <div
-            class="sidebar-resizer"
-            data-sidebar-resizer
-            role="separator"
-            aria-orientation="vertical"
-            aria-label="사이드바 너비 조절"
-            aria-valuemin="180"
-            aria-valuemax="480"
-            aria-valuenow="304"
-            tabindex="0"
-            title="드래그해 너비 조절 (더블클릭 시 기본값)"
-          ></div>
-        </aside>
+        <div class="shell-body">
+          <aside
+            class="sidebar"
+            transition:persist={`site-sidebar-${section?.label ?? "none"}`}
+            transition:name="site-sidebar"
+          >
+            <div class="sidebar-scroll" data-sidebar-scroll>
+              <SiteNavList sections={sectionNav} current={current} idPrefix="sidebar" />
+            </div>
+          </aside>
+
+          <main id="main-content" class="doc-main" tabindex="-1" transition:name="site-main">
+            <div class="doc">
+              <slot />
+            </div>
+          </main>
+
+          <aside class="toc" data-toc-aside aria-labelledby="toc-title">
+            <p id="toc-title" class="toc-title">
+              이 페이지
+            </p>
+            <nav
+              id="toc-container"
+              aria-labelledby="toc-title"
+              data-server-toc
+              data-max-depth="2"
+            ></nav>
+          </aside>
+        </div>
+
         <dialog
           id="site-drawer"
           class="hkui-drawer"
@@ -131,36 +134,16 @@ const sectionNav = section?.nav ?? [];
           <SiteNavList sections={sectionNav} current={current} idPrefix="drawer" />
         </dialog>
       </>
-    )}
-
-    <main id="main-content" tabindex="-1" transition:name="site-main">
-      <div class="content">
-        <div class="doc">
-          <slot />
+    ) : (
+      <main id="main-content" tabindex="-1" transition:name="site-main">
+        <div class="content">
+          <div class="doc">
+            <slot />
+          </div>
         </div>
-      </div>
-    </main>
-
-    <!--
-      빠른 목차. 넓은 화면에서 sidebar와 같은 폭의 오른쪽 트랙에 붙어, 본문을 두 사이드 칸 사이 가운데에 둔다.
-      좁은 화면에서는 숨긴다.
-    -->
-    {nav && (
-      <aside class="toc" data-toc-aside aria-labelledby="toc-title">
-        <p id="toc-title" class="toc-title">
-          <Icon name="list" />이 페이지
-        </p>
-        <!-- 빌드 때 astro-better-toc가 본문 제목(h2)으로 채운다. 현재 절 강조는 아래 스크립트가 맡는다. -->
-        <nav
-          id="toc-container"
-          aria-labelledby="toc-title"
-          data-server-toc
-          data-max-depth="2"
-        ></nav>
-      </aside>
+      </main>
     )}
 
-    <!-- 맨 위로. 어느 페이지든 어느 정도 내려가면 오른쪽 아래에 뜬다. 보이고 숨기는 일은 아래 스크립트가 맡는다. -->
     <div class="scroll-top" data-scroll-top>
       <button
         type="button"
@@ -178,22 +161,17 @@ const sectionNav = section?.nav ?? [];
 </BaseLayout>
 
 <script>
-  // 이 스크립트는 처음 연 페이지에서 한 번만 돈다. 사이트 안 이동(ClientRouter)마다 할 일은 astro:* 이벤트에 건다.
-
   const drawer = () => document.getElementById("site-drawer") as HTMLDialogElement | null;
 
-  // 드로어를 연 채로 넓은 화면이 되면 사이드바가 보이므로 드로어를 닫는다.
-  matchMedia("(min-width: 48rem)").addEventListener("change", (event) => {
+  matchMedia("(min-width: 64rem)").addEventListener("change", (event) => {
     if (event.matches && drawer()?.open) drawer()?.close();
   });
 
-  // 드로어 안 링크로 이동하면 새 페이지를 기다리지 않고 바로 드로어를 닫는다.
   document.addEventListener("astro:before-preparation", () => {
     if (drawer()?.open) drawer()?.close();
   });
 
-  // ---------- 메뉴 강조 ----------
-  // 헤더와 같은 갈래의 사이드바는 이동해도 그대로 남으므로, 강조를 지금 주소에 맞춰 고친다.
+  // 헤더와 같은 갈래의 사이드바는 이동해도 남으므로, 강조를 지금 주소에 맞춰 고친다.
   const syncCurrent = () => {
     const path = location.pathname;
     for (const link of document.querySelectorAll<HTMLAnchorElement>(
@@ -212,14 +190,11 @@ const sectionNav = section?.nav ?? [];
     }
   };
 
-  // 강조된 사이드바 항목이 사이드바 스크롤 밖에 있으면(아래쪽 항목을 주소로 바로 열었을 때 등) 가장 가까운 끝으로
-  // 사이드바만 스크롤해 보이게 한다. 이미 보이는 항목(남은 사이드바에서 누른 항목)은 움직이지 않는다.
-  // 페이지 스크롤은 건드리지 않는다.
   const revealCurrent = () => {
     const scroller = document.querySelector<HTMLElement>("[data-sidebar-scroll]");
     const item = scroller?.querySelector<HTMLElement>('a[aria-current="page"]');
     if (!scroller || !item || scroller.clientHeight === 0) return;
-    const edge = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
+    const edge = 24;
     const box = scroller.getBoundingClientRect();
     const rect = item.getBoundingClientRect();
     if (rect.top < box.top + edge) scroller.scrollTop -= box.top + edge - rect.top;
@@ -227,8 +202,6 @@ const sectionNav = section?.nav ?? [];
       scroller.scrollTop += rect.bottom - (box.bottom - edge);
   };
 
-  // 남는 사이드바는 요소를 옮겨 붙이는데, 요소를 옮길 때 상태를 지키는 기능이 없는 브라우저는 스크롤 위치가 처음으로
-  // 돌아간다. 바꾸기 전 위치를 적어 두었다가 같은 사이드바가 남았으면 되돌린다.
   let sidebarScroll: { id: string; top: number } | null = null;
   document.addEventListener("astro:before-swap", () => {
     const sidebar = document.querySelector<HTMLElement>(".sidebar");
@@ -248,101 +221,10 @@ const sectionNav = section?.nav ?? [];
     )
       scroller.scrollTop = sidebarScroll.top;
     sidebarScroll = null;
-    // 새 그림을 찍기 전에 강조를 맞춰, 앞 페이지 강조가 전환 그림에 남지 않게 한다.
     syncCurrent();
   });
 
-  // ---------- 문서 사이드바 너비 조절 ----------
-  const SIDEBAR_W_KEY = "hkui-site-sidebar-w";
-  const SIDEBAR_LIMITS = { defaultPx: 304, min: 180, max: 480 } as const;
-
-  const setSidebarWidth = (px: number, persist = true) => {
-    const clamped = Math.round(Math.min(SIDEBAR_LIMITS.max, Math.max(SIDEBAR_LIMITS.min, px)));
-    document.documentElement.style.setProperty("--site-sidebar-w", `${clamped}px`);
-    const handle = document.querySelector<HTMLElement>("[data-sidebar-resizer]");
-    handle?.setAttribute("aria-valuenow", String(clamped));
-    if (persist) {
-      try {
-        localStorage.setItem(SIDEBAR_W_KEY, String(clamped));
-      } catch {
-        // ignore
-      }
-    }
-    return clamped;
-  };
-
-  const setupSidebarResizer = () => {
-    const handle = document.querySelector<HTMLElement>("[data-sidebar-resizer]");
-    if (!handle) return;
-    try {
-      const saved = Number(localStorage.getItem(SIDEBAR_W_KEY));
-      if (Number.isFinite(saved) && saved >= SIDEBAR_LIMITS.min && saved <= SIDEBAR_LIMITS.max) {
-        setSidebarWidth(saved, false);
-      }
-    } catch {
-      // ignore
-    }
-    if (handle.dataset.bound) return;
-    handle.dataset.bound = "1";
-
-    const desktopMq = matchMedia("(min-width: 48rem)");
-    let dragging = false;
-    let startX = 0;
-    let startW: number = SIDEBAR_LIMITS.defaultPx;
-
-    handle.addEventListener("pointerdown", (event) => {
-      if (!desktopMq.matches) return;
-      event.preventDefault();
-      const sidebar = handle.closest<HTMLElement>(".sidebar");
-      dragging = true;
-      startX = event.clientX;
-      startW = sidebar ? sidebar.getBoundingClientRect().width : SIDEBAR_LIMITS.defaultPx;
-      handle.setPointerCapture(event.pointerId);
-      handle.dataset.active = "true";
-      document.documentElement.dataset.siteResizing = "true";
-    });
-
-    handle.addEventListener("pointermove", (event) => {
-      if (!dragging) return;
-      setSidebarWidth(startW + (event.clientX - startX), false);
-    });
-
-    const finish = (event: PointerEvent) => {
-      if (!dragging) return;
-      dragging = false;
-      delete handle.dataset.active;
-      delete document.documentElement.dataset.siteResizing;
-      setSidebarWidth(startW + (event.clientX - startX), true);
-    };
-
-    handle.addEventListener("pointerup", finish);
-    handle.addEventListener("pointercancel", finish);
-
-    handle.addEventListener("dblclick", () => {
-      setSidebarWidth(SIDEBAR_LIMITS.defaultPx, true);
-    });
-
-    handle.addEventListener("keydown", (event) => {
-      const sidebar = handle.closest<HTMLElement>(".sidebar");
-      const currentW = sidebar ? sidebar.getBoundingClientRect().width : SIDEBAR_LIMITS.defaultPx;
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        setSidebarWidth(currentW + 16, true);
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        setSidebarWidth(currentW - 16, true);
-      } else if (event.key === "Home") {
-        event.preventDefault();
-        setSidebarWidth(SIDEBAR_LIMITS.defaultPx, true);
-      }
-    });
-  };
-
   // ---------- 빠른 목차의 현재 절 ----------
-  // 목차 마크업은 빌드 때 astro-better-toc가 채운다. 라이브러리의 스크롤 강조 스크립트는 첫 문서에서 한 번만 제목을
-  // 모아 사이트 안 이동 뒤에는 앞 페이지 제목을 보므로 쓰지 않고, 페이지마다 목차 링크가 가리키는 제목을 다시 모은다.
-  // 화면 위쪽(SPY_OFFSET)을 지난 마지막 제목의 절을 강조하고, 페이지 끝에 닿으면 마지막 절을 강조한다.
-  // 끝에서는 마지막 제목이 그 높이까지 올라오지 못해 강조가 앞 절에 머물기 때문이다.
   const spyOffset = () => Math.min(220, Math.max(120, Math.round(innerHeight * 0.25)));
   let spy: { items: HTMLElement[]; targets: HTMLElement[] } | null = null;
   let spyFrame = 0;
@@ -360,22 +242,12 @@ const sectionNav = section?.nav ?? [];
         if (target.getBoundingClientRect().top < offset) index = i;
       });
     items.forEach((item, i) => item.classList.toggle("active", i === index));
-
-    // 목차가 길어 자기 스크롤이 생기면 강조한 항목이 보이도록 목차만 스크롤한다.
-    const toc = items[index]?.closest<HTMLElement>("[data-toc-aside]");
-    if (toc && toc.scrollHeight > toc.clientHeight) {
-      const box = toc.getBoundingClientRect();
-      const rect = items[index].getBoundingClientRect();
-      if (rect.top < box.top) toc.scrollTop += rect.top - box.top;
-      else if (rect.bottom > box.bottom) toc.scrollTop += rect.bottom - box.bottom;
-    }
   };
 
   const setupToc = () => {
     spy = null;
     const container = document.getElementById("toc-container");
     const aside = container?.closest<HTMLElement>("[data-toc-aside]");
-    // 제목이 없어 목차가 비면 목차 칸을 숨긴다. 넓은 화면에서는 칸 자리를 남겨 본문이 한쪽으로 치우치지 않게 한다.
     if (aside) aside.toggleAttribute("data-empty", !container?.firstElementChild);
     const items: HTMLElement[] = [];
     const targets: HTMLElement[] = [];
@@ -400,19 +272,15 @@ const sectionNav = section?.nav ?? [];
     { passive: true },
   );
 
-  // 처음 열 때와 사이트 안 이동이 끝날 때마다 이 페이지에 맞춘다. 처음 열 때의 page-load는 이미지 등이 다 받아진
-  // 뒤(load)에야 오므로 처음 한 번은 바로 맞추고, page-load에서 같은 일을 다시 해도 결과가 같게 둔다.
   const onPage = () => {
     syncCurrent();
     revealCurrent();
-    setupSidebarResizer();
     setupToc();
   };
   onPage();
   document.addEventListener("astro:page-load", onPage);
 
   // ---------- 맨 위로 ----------
-  // 버튼은 페이지마다 새로 그려지므로 버튼마다 걸지 않고 문서에 한 번 건 리스너로 받고, 보일지는 그때그때 지금 버튼에 적는다.
   const SCROLL_TOP_FROM = 320;
   let fabFrame = 0;
 
@@ -448,9 +316,9 @@ const sectionNav = section?.nav ?? [];
     z-index: 400;
     padding: 0.5rem 0.875rem;
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-brand-border-loud);
+      var(--hkui-sys-color-neutral-border-loud);
     border-radius: var(--hkui-sys-radius-field);
-    background: var(--hkui-sys-color-surface-default);
+    background: var(--hkui-sys-color-surface-raised);
     color: var(--hkui-sys-color-text-normal);
     font-size: 0.875rem;
     font-weight: 600;
@@ -463,295 +331,234 @@ const sectionNav = section?.nav ?? [];
     transform: translateY(0);
   }
 
-  /*
-   * 바깥 틀(Level 1). 좁은 화면은 header·main 한 열이고 사이드바는 위에 뜨는 드로어다.
-   * 넓은 화면에서 sidebar 트랙을 연다. 스크롤은 페이지 하나가 맡는다.
-   */
   .shell {
     --header-height: 3.5rem;
+    --shell-max-w: 82.5rem; /* 1320px */
 
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    /* 좁은 화면에서는 헤더 높이를 내용에 맡긴다. */
-    grid-template-rows: auto minmax(0, 1fr);
-    grid-template-areas:
-      "header"
-      "main";
+    display: flex;
+    flex-direction: column;
     min-height: 100dvh;
   }
 
-  /*
-   * 좁은 화면(~48rem)은 첫 줄에 왼쪽(메뉴 버튼·심볼)과 오른쪽(보기 설정)을 두고, 갈래 메뉴 넷은 둘째 줄 전체 폭에 나눠 둔다.
-   * 한 줄에 다 두면 폰 폭에서 메뉴가 잘린다. 중간 폭(48rem~)은 한 줄로 두고 가운데 메뉴가 남은 폭을 쓴다.
-   * 양옆을 1fr로 맞추면 보기 설정이 가운데 메뉴와 겹치므로, 넓은 화면(72rem~)에서만 양옆 칸을 같은 폭으로 둬
-   * 가운데 메뉴를 화면 가운데에 둔다.
-   */
-  /* 페이지를 옮겨도 헤더는 같은 요소로 남고, 전환 그림에서도 겹쳐 바뀌지 않는다(global.css). */
-  header {
-    grid-area: header;
+  /* 상단 고정 헤더: 56px, 단일 1px 하단 미세 경계선, 내부 요소는 1320px 중앙 정렬. */
+  .site-header {
     position: sticky;
     top: 0;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      "start . end"
-      "nav nav nav";
-    align-items: center;
-    gap: 0.25rem 0.375rem;
-    min-height: var(--header-height);
-    padding: 0.5rem 0.75rem 0.25rem;
+    z-index: 20;
     border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
-    background: var(--hkui-sys-color-surface-default);
+    background: color-mix(in oklch, var(--hkui-sys-color-surface-default) 94%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    max-width: var(--shell-max-w);
+    min-height: var(--header-height);
+    margin-inline: auto;
+    padding-inline: 1rem;
   }
 
   .header-start {
-    grid-area: start;
     display: flex;
     align-items: center;
-    gap: 0.375rem;
+    gap: 0.625rem;
     min-width: 0;
   }
 
   .header-end {
-    grid-area: end;
-    justify-self: end;
-    min-width: 0;
-  }
-
-  /* 메뉴가 남은 폭보다 넓어지면 헤더를 넓히지 않고 메뉴 안에서 가로로 민다. */
-  .header-nav {
-    grid-area: nav;
-    display: flex;
-    justify-self: stretch;
-    gap: 0.25rem;
-    min-width: 0;
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  /* 둘째 줄의 메뉴는 줄 폭을 고르게 나눠 탭 막대처럼 놓는다. */
-  @media (width < 48rem) {
-    .header-nav a {
-      flex: 1 1 auto;
-      justify-content: center;
-      min-height: 2.375rem;
-    }
-
-    .menu-button {
-      min-width: 2.25rem;
-      min-height: 2.25rem;
-    }
-  }
-
-  @media (width >= 48rem) {
-    header {
-      grid-template-areas: "start nav end";
-      gap: 0.75rem;
-      padding: 0.5rem 1rem;
-    }
-
-    .header-nav {
-      justify-self: center;
-    }
-
-    .header-start {
-      gap: 0.75rem;
-    }
-  }
-
-  @media (width >= 72rem) {
-    header {
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    }
-  }
-
-  .header-nav a {
     display: flex;
     align-items: center;
-    gap: calc(0.375rem * var(--hkui-sys-scale));
-    padding: calc(0.375rem * var(--hkui-sys-scale)) calc(0.75rem * var(--hkui-sys-scale));
-    border-radius: var(--hkui-sys-radius-m);
-    corner-shape: var(--hkui-sys-corner-box);
-    font-size: calc(0.875rem * var(--hkui-sys-scale));
-    font-weight: 500;
-    color: var(--hkui-sys-color-text-quiet);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .header-nav a :global(svg) {
+    gap: 0.75rem;
+    min-width: 0;
     flex: none;
-    width: calc(1rem * var(--hkui-sys-scale));
-    height: calc(1rem * var(--hkui-sys-scale));
-  }
-
-  /* 중간 폭에서는 보기 설정과 한 줄에 들어가도록 메뉴 여백을 줄인다. */
-  @media (48rem <= width < 60rem) {
-    .header-nav a {
-      padding-inline: calc(0.5rem * var(--hkui-sys-scale));
-    }
-  }
-
-  /* 폰 폭에서는 메뉴가 헤더에 들어가도록 아이콘을 빼고 글자와 여백을 줄인다. */
-  @media (max-width: 30rem) {
-    .header-nav {
-      gap: 0.125rem;
-    }
-
-    .header-nav a {
-      padding: 0.375rem 0.5rem;
-      font-size: 0.8125rem;
-    }
-
-    .header-nav a :global(svg) {
-      display: none;
-    }
-  }
-
-  .header-nav a:hover {
-    background: var(--hkui-sys-color-neutral-fill-quiet);
-    color: var(--hkui-sys-color-text-normal);
-  }
-
-  .header-nav a[aria-current] {
-    background: var(--hkui-sys-color-brand-fill-quiet);
-    color: var(--hkui-sys-color-brand-on-quiet);
-    font-weight: 600;
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.5rem;
     white-space: nowrap;
     color: inherit;
     text-decoration: none;
+    flex: none;
   }
 
   .brand-name {
     font-family: var(--site-font-brand);
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     font-weight: 600;
     letter-spacing: -0.015em;
     line-height: 1;
   }
 
-  main {
-    grid-area: main;
-    min-width: 0;
-    padding: 2rem 1rem 3rem;
+  .header-nav {
+    display: none;
+    align-items: center;
+    gap: 1.5rem;
+    margin-inline-start: 1.25rem;
   }
 
-  main:focus {
-    outline: none;
+  .header-nav a {
+    font-size: 0.84375rem;
+    font-weight: 400;
+    color: var(--hkui-sys-color-text-quiet);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
-  /* 읽기 폭. 본문 트랙이 넓어도 글 줄은 이 폭 안에서 가운데에 둔다. */
-  .content {
-    max-width: 56rem;
+  .header-nav a:hover {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .header-nav a[aria-current] {
+    color: var(--hkui-sys-color-text-normal);
+    font-weight: 500;
+  }
+
+  .menu-button {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+  }
+
+  .shell[data-nav="off"] .menu-button {
+    display: none;
+  }
+
+  /* 1320px 중앙 집중 3열 본문(Docs): 228px 열린 목록 · 720px 중앙 본문 · 196px 우측 TOC. */
+  .shell-body {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: var(--shell-max-w);
     margin-inline: auto;
+    padding: 2rem 1rem 4rem;
   }
 
-  .doc {
-    min-width: 0;
+  .sidebar {
+    display: none;
   }
 
-  /* 빠른 목차. 넓은 화면에서만 본문 오른쪽에 붙어 있고, 좁으면 숨긴다. */
   .toc {
     display: none;
   }
 
-  .toc-title {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    margin: 0 0 0.75rem;
-    font-size: 0.75rem;
+  .doc-main {
+    min-width: 0;
+  }
+
+  .doc-main:focus,
+  main:focus {
+    outline: none;
+  }
+
+  /* 열린 좌측 탐색 목록 스타일(회색 벽·우측 테두리 제거). */
+  .sidebar :global(.hkui-sidebar-navigation) {
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  .sidebar :global(.hkui-sidebar-navigation-body) {
+    display: grid;
+    gap: 1.75rem;
+    padding: 0;
+  }
+
+  .sidebar :global(.hkui-sidebar-navigation-group) {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .sidebar :global(.hkui-sidebar-navigation-heading) {
+    margin: 0;
+    padding: 0 0.75rem 0.25rem;
+    font-size: 0.71875rem;
     font-weight: 600;
-    color: var(--hkui-sys-color-text-quiet);
+    letter-spacing: 0;
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 72%, transparent);
   }
 
-  .toc-title :global(svg) {
-    flex: none;
-    width: 0.875rem;
-    height: 0.875rem;
-  }
-
-  /*
-   * 목차 안쪽 마크업은 빌드 때 라이브러리가 채우므로 :global로 칠한다.
-   * 왼쪽에 얇은 레일을 긋고, 현재 절은 레일 위에 브랜드 색 막대와 옅은 채움으로 표시한다.
-   */
-  .toc :global([data-widget="scroll-spy"]) {
-    position: relative;
+  .sidebar :global(.hkui-sidebar-navigation-list) {
     display: grid;
     gap: 0.125rem;
+  }
+
+  .sidebar :global(.hkui-sidebar-navigation-item) {
+    min-height: 2rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--hkui-sys-radius-selector);
+    font-size: 0.84375rem;
+    font-weight: 400;
+    color: var(--hkui-sys-color-text-quiet);
+    transition:
+      color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+  }
+
+  .sidebar :global(.hkui-sidebar-navigation-item:hover) {
+    background: transparent;
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .sidebar :global(.hkui-sidebar-navigation-item[aria-current="page"]) {
+    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
+    color: var(--hkui-sys-color-text-normal);
+    font-weight: 500;
+  }
+
+  .sidebar :global(.hkui-sidebar-navigation-icon) {
+    display: none;
+  }
+
+  /* 우측 얇은 TOC: 1px 세로 레일 + 2px 잉크 활성 막대. */
+  .toc-title {
+    margin: 0 0 0.75rem;
+    font-size: 0.71875rem;
+    font-weight: 600;
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 72%, transparent);
+  }
+
+  .toc :global([data-widget="scroll-spy"]) {
+    display: flex;
+    flex-direction: column;
     margin: 0;
     padding: 0;
+    border-inline-start: 1px solid var(--hkui-sys-color-surface-border);
     list-style: none;
   }
 
-  .toc :global([data-widget="scroll-spy"])::before {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    width: var(--hkui-sys-border-width-s);
-    background: var(--hkui-sys-color-surface-border);
-  }
-
   .toc :global([data-widget="scroll-spy-item"] a) {
-    position: relative;
     display: block;
-    margin-inline-start: 0.5rem;
-    padding: 0.3125rem 0.5rem;
-    border-radius: var(--hkui-sys-radius-s);
-    font-size: 0.8125rem;
+    margin-inline-start: -1px;
+    padding: 0.375rem 0 0.375rem 0.875rem;
+    border-inline-start: 2px solid transparent;
+    font-size: 0.84375rem;
     line-height: 1.4;
-    color: var(--hkui-sys-color-text-quiet);
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 75%, transparent);
     text-decoration: none;
     transition:
-      color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      border-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   .toc :global([data-widget="scroll-spy-item"] a:hover) {
     color: var(--hkui-sys-color-text-normal);
   }
 
-  .toc :global([data-widget="scroll-spy-item"] a:focus-visible) {
-    outline: var(--hkui-sys-focus-ring);
-    outline-offset: -2px;
-  }
-
   .toc :global([data-widget="scroll-spy-item"].active a) {
-    background: color-mix(in oklch, var(--hkui-sys-color-brand-fill-quiet) 55%, transparent);
+    border-inline-start-color: var(--hkui-sys-color-text-normal);
     color: var(--hkui-sys-color-text-normal);
-    font-weight: 600;
+    font-weight: 500;
   }
 
-  /* 레일(목록 왼쪽 끝) 위에 겹치는 세로 막대. 링크가 레일에서 띄운 만큼 왼쪽으로 내보낸다. */
-  .toc :global([data-widget="scroll-spy-item"].active a)::before {
-    content: "";
-    position: absolute;
-    inset-block: 0.25rem;
-    inset-inline-start: calc(-0.5rem - 1px);
-    width: 3px;
-    border-radius: var(--hkui-sys-radius-pill);
-    background: var(--hkui-sys-color-brand-fill-loud);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .toc :global([data-widget="scroll-spy-item"] a) {
-      transition: none;
-    }
-  }
-
-  /* 좁은 화면에서는 사이드바를 숨기고 드로어를 쓴다. */
-  .sidebar {
-    display: none;
+  .toc[data-empty] {
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .drawer-head {
@@ -767,128 +574,56 @@ const sectionNav = section?.nav ?? [];
     font-weight: 600;
   }
 
-  :global(html[data-site-resizing="true"]) {
-    user-select: none;
-    cursor: col-resize;
+  /* nav={false} (홈, 컴포넌트, 커스터마이징, 템플릿). */
+  main {
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
-  @media (min-width: 48rem) {
-    .shell {
-      grid-template-rows: var(--header-height) minmax(0, 1fr);
-      grid-template-columns: var(--site-sidebar-w, 19rem) minmax(0, 1fr);
-      grid-template-areas:
-        "header header"
-        "sidebar main";
-    }
-
-    .menu-button {
-      display: none;
-    }
-
-    main {
-      padding-inline: 2.5rem;
-    }
-
-    /* sidebar 트랙에 놓는다. 머리 아래에 붙어 페이지와 따로 스크롤되고 오른쪽 경계선으로 너비를 조절한다. */
-    .sidebar {
-      grid-area: sidebar;
-      display: grid;
-      grid-template-rows: minmax(0, 1fr);
-      position: sticky;
-      top: var(--header-height);
-      align-self: start;
-      border-right: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-        var(--hkui-sys-color-surface-border);
-      background: var(--hkui-sys-color-surface-default);
-      /*
-       * 남은 화면보다 1px 짧게 둔다. 화면 배율이 소수(예: 180%)면 뷰포트 높이는 소수 픽셀인데
-       * 끝까지 내린 스크롤 위치는 그보다 조금 덜 내려가, 꼭 맞는 사이드바가 grid 영역 바닥에 걸려
-       * 1px 안쪽으로 밀려 올라간다(마지막 스크롤에서만 흔들림).
-       */
-      height: calc(100dvh - var(--header-height) - 1px);
-    }
-
-    .sidebar-scroll {
-      min-height: 0;
-      padding: 1.25rem 1rem;
-      overflow-y: auto;
-      scrollbar-width: thin;
-    }
-
-    .sidebar-resizer {
-      position: absolute;
-      inset-block: 0;
-      inset-inline-end: -5px;
-      width: 10px;
-      z-index: 10;
-      cursor: col-resize;
-      touch-action: none;
-      background: transparent;
-    }
-
-    .sidebar-resizer::after {
-      content: "";
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: 4px;
-      width: 2px;
-      background: transparent;
-      transition: background-color 140ms ease;
-    }
-
-    .sidebar-resizer:hover::after,
-    .sidebar-resizer:focus-visible::after,
-    .sidebar-resizer[data-active="true"]::after {
-      background: var(--hkui-sys-color-brand-border-normal);
-    }
-
-    .sidebar-resizer:focus-visible {
-      outline: none;
-    }
+  .content {
+    width: 100%;
+    max-width: var(--shell-max-w);
+    margin-inline: auto;
+    padding-inline: 1rem;
   }
 
-  /*
-   * 아주 넓은 화면은 sidebar · main · toc 세 트랙이다. 양옆 트랙을 같은 폭으로 둬 본문이 화면 가운데에 온다.
-   * 본문 안쪽 여백을 줄여, 이 폭이 시작되는 화면(90rem)에서도 스크롤바 자리(global.css의 scrollbar-gutter)를 빼고
-   * 본문이 48rem 넘게 남게 한다(개요 격자 세 열).
-   */
-  @media (min-width: 90rem) {
-    .shell:not([data-nav="off"]) {
-      grid-template-columns: var(--site-sidebar-w, 19rem) minmax(0, 1fr) 19rem;
-      grid-template-areas:
-        "header header header"
-        "sidebar main toc";
-    }
-
-    .shell:not([data-nav="off"]) main {
-      padding-inline: 1.5rem;
-    }
-
-    .toc {
-      grid-area: toc;
-      display: block;
-      position: sticky;
-      top: var(--header-height);
-      align-self: start;
-      max-height: calc(100dvh - var(--header-height) - 1px);
-      padding: 1.5rem 1.5rem 1.5rem 1rem;
-      overflow-y: auto;
-      scrollbar-width: thin;
-    }
-
-    /* 빈 목차도 트랙 자리는 남긴다. 보이지 않고 눌리지도 않는다. */
-    .toc[data-empty] {
-      visibility: hidden;
-      pointer-events: none;
-    }
+  .doc {
+    min-width: 0;
   }
 
-  /* 맨 위로. 오른쪽 아래에 떠 있고, 페이지를 어느 정도 내렸을 때만 보인다. */
+  .shell[data-wide] .content {
+    max-width: none;
+    padding: 1rem 1.5rem 2rem;
+  }
+
+  .shell[data-flush] {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .shell[data-flush] main {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .shell[data-flush] .content,
+  .shell[data-flush] .doc {
+    max-width: none;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .shell[data-flush] .scroll-top {
+    display: none;
+  }
+
+  /* 맨 위로 버튼. */
   .scroll-top {
     position: fixed;
     inset-block-end: 1.5rem;
     inset-inline-end: 1.5rem;
-    z-index: 4;
+    z-index: 10;
     opacity: 0;
     translate: 0 0.5rem;
     visibility: hidden;
@@ -913,16 +648,60 @@ const sectionNav = section?.nav ?? [];
     box-shadow: var(--hkui-sys-shadow-m);
   }
 
-  .scroll-top-fab:hover {
-    background: color-mix(
-      in oklch,
-      var(--hkui-sys-color-surface-raised),
-      var(--hkui-sys-color-brand-fill-quiet) 45%
-    );
-    color: var(--hkui-sys-color-text-normal);
+  @media (width >= 48rem) {
+    .header-inner {
+      padding-inline: 2rem;
+    }
+
+    .header-nav {
+      display: flex;
+    }
+
+    .content {
+      padding-inline: 2rem;
+    }
   }
 
-  /* 커스터마이징 좁은 화면은 아래 도크가 있으므로 그 위로 올린다. */
+  @media (width >= 64rem) {
+    .menu-button {
+      display: none;
+    }
+
+    .shell-body {
+      display: grid;
+      grid-template-columns: 14.25rem minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+      padding: 3rem 2rem 4.5rem;
+    }
+
+    .sidebar {
+      display: block;
+      position: sticky;
+      top: calc(var(--header-height) + 2.5rem);
+      max-height: calc(100dvh - var(--header-height) - 4rem);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+  }
+
+  @media (width >= 76rem) {
+    .shell-body {
+      grid-template-columns: 14.25rem minmax(0, 45rem) 12.25rem;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+
+    .toc {
+      display: block;
+      position: sticky;
+      top: calc(var(--header-height) + 2.5rem);
+      max-height: calc(100dvh - var(--header-height) - 4rem);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+  }
+
   @media (width < 64rem) {
     .shell[data-wide] .scroll-top {
       inset-block-end: calc(4.75rem + env(safe-area-inset-bottom, 0px));
@@ -930,59 +709,11 @@ const sectionNav = section?.nav ?? [];
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .header-nav a,
+    .sidebar :global(.hkui-sidebar-navigation-item),
+    .toc :global([data-widget="scroll-spy-item"] a),
     .scroll-top {
-      translate: none;
       transition: none;
     }
-  }
-
-  /* 커스터마이징 넓은 화면. 위아래 여백을 줄여, 고정되는 작업대 칸이 처음부터 머리 바로 아래 제자리에 놓이게 한다. */
-  @media (width >= 64rem) {
-    .shell[data-wide] main {
-      padding-block: 1rem;
-    }
-  }
-
-  /* 사이드바 없는 화면(랜딩). 넓은 화면에서도 header·main 한 열로 두고 본문 폭을 넓힌다. 메뉴 버튼도 숨긴다. */
-  .shell[data-nav="off"] .menu-button {
-    display: none;
-  }
-
-  .shell[data-nav="off"] {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "header"
-      "main";
-  }
-
-  .shell[data-nav="off"] .content {
-    max-width: 72rem;
-  }
-
-  .shell[data-wide] .content {
-    max-width: none;
-  }
-
-  /* 헤더 아래 남은 뷰포트 전체를 여백 없이 작업 공간으로 쓴다(예: 레이아웃 플레이그라운드). */
-  .shell[data-flush] {
-    height: 100dvh;
-    overflow: hidden;
-  }
-
-  .shell[data-flush] main {
-    padding: 0;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .shell[data-flush] .content,
-  .shell[data-flush] .doc {
-    max-width: none;
-    height: 100%;
-    min-height: 0;
-  }
-
-  .shell[data-flush] .scroll-top {
-    display: none;
   }
 </style>
