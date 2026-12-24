@@ -22,8 +22,8 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "t
   color?: EmptyStateContract["color"];
   /** 내장 순수 SVG 라인 필드 장면 8종. illustration을 직접 주지 않을 때 화면 끝까지 배경으로 깔린다 */
   scene?: EmptyStateLineKind;
-  /** 그림 자리의 일러스트 스타일. line-field는 배경 SVG, drawing은 다크 모드 자동 반전, pixel-8bit는 픽셀 결을 지킨다 */
-  art?: "line-field" | "drawing" | "modern-3d" | "pixel-8bit";
+  /** 그림 자리의 일러스트 스타일. line-field는 배경 SVG, 3d는 투명 WebP 디오라마, 2d는 순수 SVG 장면, pixel은 픽셀 결을 지킨다 */
+  art?: "line-field" | "3d" | "2d" | "pixel";
   /** 그림 자리에 놓을 일러스트(img)나 아이콘(svg). 꾸밈이라 img는 alt=""로 둔다 */
   illustration?: ReactNode;
   /** 제목. 화면 제목 흐름에 맞는 단계가 필요하면 children에 h2·h3를 직접 넣는다 */

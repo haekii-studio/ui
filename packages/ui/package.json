@@ -42,9 +42,10 @@
     "./core/boot-cover": "./src/core/utils/boot-cover.ts",
     "./core/icon-only": "./src/core/utils/icon-only.ts",
     "./core/icons": "./src/core/utils/icons.ts",
+    "./assets/crews": "./src/assets/crews.ts",
+    "./assets/crews/*": "./assets/crews/*",
     "./assets/avatars": "./src/assets/avatars.ts",
     "./assets/empty-state": "./src/assets/empty-state.ts",
-    "./assets/empty-state/*": "./assets/empty-state/*",
     "./package.json": "./package.json"
   },
   "style": "dist/hkui.css",
@@ -122,6 +123,11 @@
         "types": "./dist/core/utils/icons.d.ts",
         "default": "./dist/core/utils/icons.js"
       },
+      "./assets/crews": {
+        "types": "./dist/assets/crews.d.ts",
+        "default": "./dist/assets/crews.js"
+      },
+      "./assets/crews/*": "./assets/crews/*",
       "./assets/avatars": {
         "types": "./dist/assets/avatars.d.ts",
         "default": "./dist/assets/avatars.js"
@@ -130,7 +136,6 @@
         "types": "./dist/assets/empty-state.d.ts",
         "default": "./dist/assets/empty-state.js"
       },
-      "./assets/empty-state/*": "./assets/empty-state/*",
       "./package.json": "./package.json"
     }
   },

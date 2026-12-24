@@ -15,7 +15,7 @@ const ART =
   template: `
     <main>
       <div hkuiEmptyState [size]="size()">
-        <div slot="illustration" data-art="drawing"><img [src]="art" alt="" /></div>
+        <div slot="illustration" data-art="3d"><img [src]="art" alt="" /></div>
         <h2>아직 프로젝트가 없습니다</h2>
         <p>첫 프로젝트를 만들어 팀과 일정을 정리해 보세요.</p>
         <div slot="actions">

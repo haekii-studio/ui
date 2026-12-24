@@ -72,6 +72,7 @@ _(다크 모드 바탕면 계단은 `neutral-14` / `neutral-18` / `neutral-23` /
 
 ## 5. 금지 사항
 
-- `soft` · `retro` · `modern` 테마 이름이나 옵트인 경로를 다시 추가하지 않습니다(`empty-state` 일러스트 스타일명 `modern-3d` 제외).
+- `soft` · `retro` · `modern` 테마 이름이나 옵트인 경로를 다시 추가하지 않습니다.
+- 구 빈 상태 일러스트(`drawing` · `modern-3d` · `pixel-8bit`) 및 구 아바타(`aura` · `pastel` · `tile`)를 다시 추가하지 않습니다(Bite Crew · Glyph Crew 사용, ADR 0072).
 - 순수 `#000000`, 과도한 네온 글로우, 이중 부유(재질 면 안 재질 중첩), 테두리 박스 중첩을 금지합니다.
 - 이모지·가짜 수치·특정 회사 제품명/URL 하드코딩을 금지합니다.

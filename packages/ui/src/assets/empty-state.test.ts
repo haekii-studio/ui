@@ -1,56 +1,64 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  drawingRecolorMatrix,
-  EMPTY_STATE_ASSETS,
-  EMPTY_STATE_KIND_META,
-  EMPTY_STATE_KINDS,
   EMPTY_STATE_LINE_KINDS,
   EMPTY_STATE_LINE_META,
   EMPTY_STATE_LINE_SCENES,
   EMPTY_STATE_LINE_VIEWBOX,
-  EMPTY_STATE_STYLE_META,
-  EMPTY_STATE_STYLES,
-  emptyStateAssetRelativePath,
-  emptyStateAssetSpecifier,
   isEmptyStateLineKind,
-  pickEmptyStateVariant,
-  renderDrawingRecolorFilterSvg,
   renderEmptyStateLineSvg,
+  renderScene2dSvg,
+  SCENE_2D_VIEWBOX,
+  SCENE_ASSETS,
+  SCENE_CREWS,
+  SCENE_KIND_META,
+  SCENE_KINDS,
+  SCENE_STYLE_META,
+  SCENE_STYLES,
+  scene2dDataUri,
+  scene3dRelativePath,
+  scene3dSpecifier,
 } from "./empty-state";
 
-const ROOT = new URL("../../assets/empty-state/", import.meta.url);
+const CREWS_ROOT = new URL("../../assets/crews/", import.meta.url);
 
-describe("빈 상태 일러스트", () => {
-  it("목록은 3 스타일 × 5 상태 × 3 종류 = 45장이다", () => {
-    expect(EMPTY_STATE_ASSETS).toHaveLength(45);
-    expect(new Set(EMPTY_STATE_ASSETS.map((asset) => asset.file)).size).toBe(45);
-    expect(Object.keys(EMPTY_STATE_STYLE_META)).toEqual([...EMPTY_STATE_STYLES]);
-    expect(Object.keys(EMPTY_STATE_KIND_META)).toEqual([...EMPTY_STATE_KINDS]);
-    expect(EMPTY_STATE_STYLE_META["pixel-8bit"].pixelated).toBe(true);
-    expect(emptyStateAssetRelativePath("modern-3d", "not-found", 2)).toBe(
-      "modern-3d/not-found-02.webp",
+describe("크루 상태 일러스트(Scenes) 및 라인 필드", () => {
+  it("Scenes 목록은 2 크루 × 7 상태 = 14장이고 pixel 슬롯이 예약되어 있다", () => {
+    expect(SCENE_CREWS).toEqual(["bite", "glyph"]);
+    expect(SCENE_STYLES).toEqual(["3d", "2d", "pixel"]);
+    expect(SCENE_KINDS).toEqual([
+      "empty",
+      "search",
+      "not-found",
+      "error",
+      "unselected",
+      "welcome",
+      "done",
+    ]);
+    expect(SCENE_ASSETS).toHaveLength(14);
+    expect(new Set(SCENE_ASSETS.map((asset) => asset.file)).size).toBe(14);
+    expect(Object.keys(SCENE_KIND_META)).toEqual([...SCENE_KINDS]);
+    expect(SCENE_STYLE_META["3d"].available).toBe(true);
+    expect(SCENE_STYLE_META["2d"].available).toBe(true);
+    expect(SCENE_STYLE_META.pixel.available).toBe(false);
+    expect(SCENE_STYLE_META.pixel.pixelated).toBe(true);
+    expect(SCENE_KIND_META["not-found"].httpCode).toBe("40x");
+    expect(SCENE_KIND_META.error.httpCode).toBe("50x");
+    expect(scene3dRelativePath("glyph", "not-found")).toBe("glyph/3d/scenes/not-found.webp");
+    expect(scene3dSpecifier("bite", "done")).toBe(
+      "@haekii-studio/ui/assets/crews/bite/3d/scenes/done.webp",
     );
-    expect(emptyStateAssetSpecifier("drawing", "search", 1)).toBe(
-      "@haekii-studio/ui/assets/empty-state/drawing/search-01.webp",
-    );
-    expect(EMPTY_STATE_ASSETS[0]).toEqual({
-      style: "drawing",
-      kind: "empty",
-      variant: 1,
-      file: "drawing/empty-01.webp",
-      specifier: "@haekii-studio/ui/assets/empty-state/drawing/empty-01.webp",
-      scene: "창고 · 선반",
-    });
   });
 
-  it("목록과 실제 WebP 파일 45장이 맞고 모두 RIFF/WEBP 파일이다", () => {
-    const files = EMPTY_STATE_STYLES.flatMap((style) =>
-      readdirSync(new URL(`${style}/`, ROOT)).map((name) => `${style}/${name}`),
+  it("목록과 실제 3D 씬 WebP 파일 14장이 정확히 일치하고 모두 RIFF/WEBP 파일이다", () => {
+    const files = SCENE_CREWS.flatMap((crew) =>
+      readdirSync(new URL(`${crew}/3d/scenes/`, CREWS_ROOT)).map(
+        (name) => `${crew}/3d/scenes/${name}`,
+      ),
     );
-    expect(files.sort()).toEqual(EMPTY_STATE_ASSETS.map((asset) => asset.file).sort());
-    for (const asset of EMPTY_STATE_ASSETS) {
-      const url = new URL(asset.file, ROOT);
+    expect(files.sort()).toEqual(SCENE_ASSETS.map((asset) => asset.file).sort());
+    for (const asset of SCENE_ASSETS) {
+      const url = new URL(asset.file, CREWS_ROOT);
       expect(statSync(url).size).toBeGreaterThan(1024);
       const head = readFileSync(url).subarray(0, 12);
       expect(head.subarray(0, 4).toString("ascii")).toBe("RIFF");
@@ -58,41 +66,20 @@ describe("빈 상태 일러스트", () => {
     }
   });
 
-  it("시드로 고른 종류는 1·2·3 중 하나이고 늘 같다", () => {
-    const seeds = ["projects", "documents", "schedule", "team", "inbox", "archive"];
-    for (const seed of seeds) {
-      const variant = pickEmptyStateVariant(seed);
-      expect([1, 2, 3]).toContain(variant);
-      expect(pickEmptyStateVariant(seed)).toBe(variant);
+  it("2D 씬 SVG 14종은 그라데이션·필터·순흑(#000000) 없이 투명 바탕으로 그린다", () => {
+    for (const crew of SCENE_CREWS) {
+      for (const kind of SCENE_KINDS) {
+        const svg = renderScene2dSvg(crew, kind);
+        expect(svg).toContain(`viewBox="${SCENE_2D_VIEWBOX}"`);
+        expect(svg).toContain('aria-hidden="true"');
+        expect(svg).not.toMatch(/gradient|filter|drop-shadow/i);
+        expect(svg).not.toMatch(/#000000|#000\b/i);
+        const uri = scene2dDataUri(crew, kind);
+        expect(uri.startsWith("data:image/svg+xml;charset=utf-8,")).toBe(true);
+      }
     }
-    expect(new Set(seeds.map(pickEmptyStateVariant)).size).toBeGreaterThan(1);
-  });
-
-  it("드로잉 재착색 행렬은 20개 수이고 검정은 선 색, 코발트는 포인트 색으로 옮긴다", () => {
-    const values = drawingRecolorMatrix("#336699", "#ff8800").split(" ");
-    expect(values).toHaveLength(20);
-    for (const value of values) expect(value).toMatch(/^-?\d+(\.\d{1,4})?$/);
-    const matrix = values.map(Number);
-    const apply = (r: number, g: number, b: number) =>
-      [0, 1, 2].map((row) => {
-        const [mr, mg, mb, , offset] = matrix.slice(row * 5, row * 5 + 5);
-        return mr * r + mg * g + mb * b + offset;
-      });
-    const close = (actual: number[], expected: number[]) =>
-      actual.forEach((value, index) => expect(value).toBeCloseTo(expected[index], 2));
-    close(apply(0, 0, 0), [0x33 / 255, 0x66 / 255, 0x99 / 255]);
-    close(apply(0.12, 0.25, 0.72), [1, 0x88 / 255, 0]);
-    expect(matrix.slice(15)).toEqual([0, 0, 0, 1, 0]);
-    expect(drawingRecolorMatrix("#000", "#000")).toBe("0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0");
-    expect(() => drawingRecolorMatrix("blue", "#fff")).toThrow();
-  });
-
-  it("재착색 필터 SVG는 sRGB로 계산하는 feColorMatrix 하나를 담는다", () => {
-    const svg = renderDrawingRecolorFilterSvg("doc-ink", "#1f2937", "#2563eb");
-    expect(svg).toContain('<filter id="doc-ink" color-interpolation-filters="sRGB">');
-    expect(svg).toContain(
-      `<feColorMatrix type="matrix" values="${drawingRecolorMatrix("#1f2937", "#2563eb")}" />`,
-    );
+    expect(renderScene2dSvg("glyph", "not-found")).toContain("#FAF9FC");
+    expect(renderScene2dSvg("glyph", "error")).toContain("#FAF9FC");
   });
 
   it("라인 필드 8종 SVG는 하드코딩 색 없이 컴포넌트 색 변수(--_line-*, --_accent)만 참조한다", () => {

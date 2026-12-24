@@ -20,7 +20,7 @@ describe("EmptyState", () => {
       <main>
         <EmptyState
           size="l"
-          art="drawing"
+          art="3d"
           illustration={<img src={ART} alt="" />}
           title="아직 프로젝트가 없습니다"
           description="첫 프로젝트를 만들어 팀과 일정을 정리해 보세요."
@@ -39,7 +39,7 @@ describe("EmptyState", () => {
       ["illustration", "hkui-empty-state-title", "hkui-empty-state-description", "actions"],
     );
     const slot = box.querySelector<HTMLElement>('[slot="illustration"]')!;
-    expect(slot.dataset.art).toBe("drawing");
+    expect(slot.dataset.art).toBe("3d");
     expect(getComputedStyle(box).flexDirection).toBe("column");
     expect(getComputedStyle(box.querySelector(".hkui-empty-state-title")!).fontWeight).toBe("600");
     const image = slot.querySelector("img")!;
@@ -71,7 +71,7 @@ describe("EmptyState", () => {
     const { container } = await render(
       <main>
         <EmptyState
-          art="pixel-8bit"
+          art="pixel"
           illustration={<img src={ART} alt="" />}
           title="페이지를 찾을 수 없습니다"
         />

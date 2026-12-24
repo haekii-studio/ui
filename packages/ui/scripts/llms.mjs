@@ -12,7 +12,8 @@ const cssRoot = join(root, "src/styles");
 const { name, version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
 // 내장 자산 요약도 손으로 적지 않고 직전에 빌드한 dist/assets·dist/core 모듈에서 직접 읽는다.
-const [emptyStateAsset, avatarsAsset, coreIcons] = await Promise.all([
+const [crewsAsset, emptyStateAsset, avatarsAsset, coreIcons] = await Promise.all([
+  import(pathToFileURL(join(root, "dist/assets/crews.js")).href),
   import(pathToFileURL(join(root, "dist/assets/empty-state.js")).href),
   import(pathToFileURL(join(root, "dist/assets/avatars.js")).href),
   import(pathToFileURL(join(root, "dist/core/utils/icons.js")).href),
@@ -113,33 +114,39 @@ for (const component of components) {
   }
 }
 
-const avatarPresets = avatarsAsset.AVATAR_PRESET_STYLES.flatMap((style) =>
-  avatarsAsset.listAvatarPresets(style),
-);
+const avatarPresets = avatarsAsset.listAvatarPresets();
 
 lines.push(
   "## 내장 자산과 컴포넌트 기본 아이콘",
   "",
   "범용 UI 아이콘 묶음은 패키지에 싣지 않으므로 Lucide·Solar(Iconify)·Phosphor·Tabler 등 프로젝트에 맞는 아이콘 라이브러리를 사용한다.",
-  "빈 상태 일러스트와 아바타 프리셋은 번들 경량화를 위해 필요한 서브패스만 불러온다.",
+  "크루 상태 일러스트(Scenes)와 아바타는 번들 경량화를 위해 필요한 서브패스만 불러온다.",
   "",
   `### 컴포넌트 기본 아이콘 전역 교체 (${name}/core/icons)`,
   "",
   `날짜 선택기·콜아웃·토스트·셀렉트·콤보박스가 기본으로 쓰는 자리 ${coreIcons.ICON_SLOTS.length}종(${coreIcons.ICON_SLOTS.join(", ")})을 앱 진입점에서 configureIcons(overrides, { variant })로 일괄 교체하고 resetIcons()로 복원한다.`,
   '- 예: configureIcons({}, { variant: "duotone" }) 또는 configureIcons({ calendar: "<svg ...>...</svg>" })',
   "",
-  `### 빈 상태 라인 필드 SVG ${emptyStateAsset.EMPTY_STATE_LINE_KINDS.length}종 + 일러스트 ${emptyStateAsset.EMPTY_STATE_ASSETS.length}장 (${name}/assets/empty-state)`,
+  `### Bite Crew · Glyph Crew (${name}/assets/crews)`,
   "",
+  `크루 ${crewsAsset.CREW_IDS.length}종(${crewsAsset.CREW_IDS.join(" · ")}, 각 5인 고정 로스터). 스타일: ${crewsAsset.CREW_ART_STYLES.join(" · ")}(pixel은 추후 확장 슬롯).`,
+  `- Bite Crew: ${crewsAsset.BITE_MEMBER_SLUGS.join(", ")}`,
+  `- Glyph Crew: ${crewsAsset.GLYPH_MEMBER_SLUGS.join(", ")}`,
+  "",
+  `### 상태 일러스트 Scenes ${emptyStateAsset.SCENE_ASSETS.length}장 + 라인 필드 SVG ${emptyStateAsset.EMPTY_STATE_LINE_KINDS.length}종 (${name}/assets/empty-state)`,
+  "",
+  `크루 Scenes: 크루 ${emptyStateAsset.SCENE_CREWS.length}종(${emptyStateAsset.SCENE_CREWS.join(" · ")}) x 상태 ${emptyStateAsset.SCENE_KINDS.length}종(${emptyStateAsset.SCENE_KINDS.join(" · ")}). 3D 투명 WebP(640x427, 3:2)와 2D 순수 SVG(480x320)를 함께 제공한다.`,
+  `- 3D 개별 임포트: ${name}/assets/crews/<crew>/3d/scenes/<kind>.webp`,
+  `- 2D 순수 SVG: renderScene2dSvg(crew, kind) · scene2dDataUri(crew, kind)`,
   `라인 필드(line-field): 화면 끝까지 펼쳐지는 순수 SVG ${emptyStateAsset.EMPTY_STATE_LINE_KINDS.length}종(${emptyStateAsset.EMPTY_STATE_LINE_KINDS.join(" · ")}). 테마 브랜드 색(--hkui-sys-color-brand-fill-loud 또는 data-color)과 라이트·다크 컬러 스킴을 자동 추종한다.`,
   '- 간편 사용: React `<EmptyState scene="empty" />`, Angular `<div hkuiEmptyState scene="empty">`, 직접 렌더 `renderEmptyStateLineSvg("empty")`',
-  `투명 배경 WebP(640x427, 3:2) — 스타일 ${emptyStateAsset.EMPTY_STATE_STYLES.length}종(${emptyStateAsset.EMPTY_STATE_STYLES.join(" · ")}) x 상태 ${emptyStateAsset.EMPTY_STATE_KINDS.length}종(${emptyStateAsset.EMPTY_STATE_KINDS.join(" · ")}) x ${emptyStateAsset.EMPTY_STATE_VARIANTS.length}종(01~03).`,
-  `- 개별 임포트: ${name}/assets/empty-state/<style>/<kind>-0<n>.webp`,
-  "- 주요 API: EMPTY_STATE_LINE_KINDS, EMPTY_STATE_LINE_META, renderEmptyStateLineSvg, EMPTY_STATE_ASSETS, emptyStateAssetSpecifier, pickEmptyStateVariant, drawingRecolorMatrix, renderDrawingRecolorFilterSvg",
+  "- 주요 API: SCENE_CREWS, SCENE_STYLES, SCENE_KINDS, SCENE_KIND_META, SCENE_ASSETS, scene3dRelativePath, scene3dSpecifier, renderScene2dSvg, scene2dDataUri, EMPTY_STATE_LINE_KINDS, EMPTY_STATE_LINE_META, renderEmptyStateLineSvg",
   "",
-  `### 기본 아바타 프리셋 ${avatarPresets.length}종 (${name}/assets/avatars)`,
+  `### 크루 아바타 ${avatarPresets.length}종 (${name}/assets/avatars)`,
   "",
-  `외부 요청 없이 시드 기반 결정적 SVG(viewBox="0 0 128 128")를 만든다. 스타일: ${avatarsAsset.AVATAR_PRESET_STYLES.join(" · ")}(각 12종).`,
-  "- 주요 API: avatarPresetDataUri({ style, seed }), pickAvatar(seed, style), renderAvatarPresetSvg, listAvatarPresets",
+  `Bite Crew 5인 · Glyph Crew 5인. 2D는 시드 기반 경량 순수 SVG(viewBox="0 0 128 128"), 3D는 투명 배경 WebP(512x512, 점유 약 59%)로 원형·둥근 사각형 크롭 모두 안전하다.`,
+  `- 3D 개별 임포트: ${name}/assets/crews/<crew>/3d/avatars/<slug>.webp`,
+  "- 주요 API: avatarPresetDataUri({ crew, seed }), pickAvatar(seed, crew), renderAvatarPresetSvg, listAvatarPresets, avatar3dSpecifier",
   "",
 );
 
