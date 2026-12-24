@@ -1,6 +1,6 @@
 {
   "name": "@haekii-studio/ui-angular",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Haekii UI 디자인 시스템의 Angular 어댑터. 원래 HTML 요소에 붙는 디렉티브로 .hkui-* 마크업을 만들고, 복합 상호작용은 @haekii-studio/ui의 Zag.js 코어 기계로 돌린다.",
   "license": "MIT",
   "author": "Haekii Studio",
