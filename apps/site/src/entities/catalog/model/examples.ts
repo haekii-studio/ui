@@ -245,18 +245,18 @@ const PATTERNS: Partial<Record<string, PresetEntry[]>> = {
   tooltip: [{ label: "긴 설명", values: { text: "프로젝트 이름과 문서 내용에서 찾습니다" } }],
   "empty-state": [
     { label: "글과 아이콘만", values: { art: "none", icon: true, withoutAction: true } },
-    { label: "검색 결과 없음 · 드로잉 아트", values: { kind: "search", art: "drawing" } },
+    { label: "검색 결과 없음 · Bite 3D", values: { kind: "search", art: "3d", crew: "bite" } },
     {
-      label: "찾을 수 없는 페이지 · 모던 3D",
-      values: { kind: "not-found", art: "modern-3d" },
+      label: "찾을 수 없음 · Glyph 3D",
+      values: { kind: "not-found", art: "3d", crew: "glyph" },
     },
     {
-      label: "서버 오류 · 8비트 픽셀아트",
-      values: { kind: "error", art: "pixel-8bit", scene: "3" },
+      label: "서버 오류 · Glyph 2D",
+      values: { kind: "error", art: "2d", crew: "glyph" },
     },
     {
-      label: "분할 보기 미선택 · 보조 동작",
-      values: { kind: "unselected", art: "drawing", scene: "2", secondary: true },
+      label: "모두 완료 · 라인 필드",
+      values: { kind: "done", art: "line-field", secondary: true },
     },
   ],
   "date-picker": [

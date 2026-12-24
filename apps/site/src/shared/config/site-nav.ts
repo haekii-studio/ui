@@ -91,6 +91,14 @@ const SITE_SECTIONS: readonly SiteSection[] = [
     nav: [],
   },
   {
+    label: "Crews",
+    href: "/crews/",
+    icon: "sparkles",
+    match: ["/crews/"],
+    // 두 크루 로스터·아바타·Scenes 전용 화면이라 사이트 셸 사이드바 목록을 쓰지 않는다.
+    nav: [],
+  },
+  {
     label: "Customize",
     href: "/customize/",
     icon: "wand",

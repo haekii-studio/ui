@@ -1,12 +1,12 @@
 // 미리보기에 놓인 빈 상태 예시를 구현마다 옮겨 쓸 코드로 바꾼다.
-// 라인 필드(scene)는 외부 이미지 없이 속성 한 줄로 바로 쓰고,
-// WebP 일러스트는 Angular에서 정적 경로를, React에서 패키지 지정자 import를 쓴다.
+// 3D는 패키지 지정자 import(Angular는 정적 경로), 2D는 scene2dDataUri, 라인 필드는 scene 속성을 쓴다.
 import contract from "@haekii-studio/ui/contract";
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import {
   EMPTY_STATE_ART_BASE,
   emptyStateArtPath,
+  emptyStateCrewScene,
   emptyStateLineScene,
   emptyStateText,
   type EmptyStateValues,
@@ -18,13 +18,16 @@ const sizeDefault =
 const colorDefault =
   contract.emptyState.color.kind === "enum" ? contract.emptyState.color.default : null;
 
-/** 그림 경로를 import 이름으로 바꾼다. "modern-3d/not-found-02.webp" → modern3dNotFound02 */
-const artName = (path: string) =>
-  path
-    .replace(/\.webp$/, "")
-    .split(/[/-]/)
-    .map((part, index) => (index === 0 ? part : part[0].toUpperCase() + part.slice(1)))
+/** 그림 경로를 import 이름으로 바꾼다. "bite/3d/scenes/not-found.webp" → biteNotFound */
+const artName = (path: string) => {
+  const parts = path.replace(/\.webp$/, "").split("/");
+  const crew = parts[0] ?? "crew";
+  const kind = (parts[parts.length - 1] ?? "scene")
+    .split("-")
+    .map((part) => part[0].toUpperCase() + part.slice(1))
     .join("");
+  return `${crew}${kind}`;
+};
 
 function sizeAttr(item: EmptyStateValues, spread: string | null) {
   return spread === "size" || item.size !== sizeDefault ? ` size="${item.size}"` : "";
@@ -39,11 +42,15 @@ function angular(item: EmptyStateValues, spread: string | null) {
   const lineScene = emptyStateLineScene(item);
   const path = emptyStateArtPath(item);
   const lines: string[] = [];
-  if (path)
+  if (path) {
     lines.push(
-      `  <div slot="illustration" data-art="${item.art}"><img src="${EMPTY_STATE_ART_BASE}${path}" alt="" /></div>`,
+      `  <div slot="illustration" data-art="3d"><img src="${EMPTY_STATE_ART_BASE}${path}" alt="" /></div>`,
     );
-  else if (item.icon) lines.push(`  ${ICON}`);
+  } else if (item.art === "2d" && !item.icon) {
+    lines.push(`  <div slot="illustration" data-art="2d"><img [src]="sceneSrc" alt="" /></div>`);
+  } else if (item.icon) {
+    lines.push(`  ${ICON}`);
+  }
   lines.push(`  <h3>${text.title}</h3>`, `  <p>${text.description}</p>`);
   const buttons: string[] = [];
   const button = (attrs: string, label: string) => `<button hkuiButton ${attrs}>${label}</button>`;
@@ -68,7 +75,13 @@ function react(item: EmptyStateValues, spread: string | null) {
   if (lineScene) {
     props.push(`scene="${lineScene}"`);
   } else if (path) {
-    props.push(`art="${item.art}"`, `illustration={<img src={${artName(path)}} alt="" />}`);
+    props.push(`art="3d"`, `illustration={<img src={${artName(path)}} alt="" />}`);
+  } else if (item.art === "2d" && !item.icon) {
+    const kind = emptyStateCrewScene(item);
+    props.push(
+      `art="2d"`,
+      `illustration={<img src={scene2dDataUri("${item.crew}", "${kind}")} alt="" />}`,
+    );
   } else if (item.icon) {
     props.push(`illustration={<svg aria-hidden="true">…</svg>}`);
   }
@@ -86,13 +99,23 @@ function react(item: EmptyStateValues, spread: string | null) {
 
 export function emptyStateCode(items: Values[], impl: Impl, spread: string | null) {
   const values = items.map((item) => item as unknown as EmptyStateValues);
-  if (impl !== "react") return values.map((item) => angular(item, spread)).join("\n\n");
+  if (impl !== "react") {
+    const has2d = values.some((item) => item.art === "2d" && !item.icon);
+    const body = values.map((item) => angular(item, spread)).join("\n\n");
+    if (!has2d) return body;
+    const first = values.find((item) => item.art === "2d" && !item.icon)!;
+    const kind = emptyStateCrewScene(first);
+    return `import { scene2dDataUri } from "@haekii-studio/ui/assets/empty-state";\n// sceneSrc = scene2dDataUri("${first.crew}", "${kind}")\n\n${body}`;
+  }
   const paths = [
     ...new Set(values.map(emptyStateArtPath).filter((path): path is string => path !== null)),
   ];
   const imports = paths.map(
-    (path) => `import ${artName(path)} from "@haekii-studio/ui/assets/empty-state/${path}";`,
+    (path) => `import ${artName(path)} from "@haekii-studio/ui/assets/crews/${path}";`,
   );
+  if (values.some((item) => item.art === "2d" && !item.icon)) {
+    imports.push(`import { scene2dDataUri } from "@haekii-studio/ui/assets/empty-state";`);
+  }
   const body = values.map((item) => react(item, spread)).join("\n\n");
   return imports.length > 0 ? `${imports.join("\n")}\n\n${body}` : body;
 }

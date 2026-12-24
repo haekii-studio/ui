@@ -1,13 +1,13 @@
 // 빈 상태 작업대. 크기·색은 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
-// 여기서는 일러스트 스타일(라인 필드 8종 + WebP 3스타일)·상태·종류, 아이콘·동작 켜기, 예시 문구만 적는다.
-// 일러스트 파일은 @haekii-studio/ui의 빈 상태 그림을 쓰고, 주소는 무대마다 따로 푼다(사이트는 번들러, Angular 견본 앱은 정적 경로).
+// 여기서는 일러스트 스타일(3D · 2D SVG · 라인 필드 8종), 크루(Bite · Glyph), 상태, 아이콘·동작 켜기, 예시 문구만 적는다.
+// 3D WebP 주소는 무대마다 따로 푼다(사이트는 번들러, Angular 견본 앱은 정적 경로).
 import {
-  emptyStateAssetRelativePath,
-  EMPTY_STATE_KINDS,
-  type EmptyStateArtStyle,
-  type EmptyStateKind,
+  SCENE_KINDS,
+  scene2dDataUri,
+  scene3dRelativePath,
   type EmptyStateLineKind,
-  type EmptyStateVariant,
+  type SceneCrew,
+  type SceneKind,
 } from "@haekii-studio/ui/assets/empty-state";
 import type { IconName } from "../../../../shared/config/site-icons";
 import contract, { type Contract } from "@haekii-studio/ui/contract";
@@ -18,16 +18,18 @@ import { contractControls, type SandboxSpec } from "../../model/sandbox";
 export const EMPTY_STATE_ICONS = { inbox: "inbox" } as const satisfies Record<string, IconName>;
 export type EmptyStateIcon = keyof typeof EMPTY_STATE_ICONS;
 
+type EmptyStateSandboxKind = SceneKind | "no-access" | "offline";
+
 /** 빈 상태 예시 하나의 값. 조작 이름과 같다. */
 export interface EmptyStateValues {
   size: Contract["emptyState"]["size"];
   color: Contract["emptyState"]["color"];
-  /** 그림 자리의 일러스트 스타일. line-field는 테마 색에 반응하는 순수 SVG, none이면 그림을 두지 않는다 */
-  art: "line-field" | EmptyStateArtStyle | "none";
+  /** 그림 자리의 일러스트 스타일. 3d는 투명 WebP, 2d는 순수 SVG 장면, line-field는 배경 SVG, none이면 그림 없음 */
+  art: "3d" | "2d" | "line-field" | "none";
+  /** 크루(Bite · Glyph). 3d·2d 스타일에서 쓰인다 */
+  crew: SceneCrew;
   /** 무엇이 비었는지(상태). 그림과 문구가 함께 바뀐다 */
-  kind: EmptyStateLineKind;
-  /** WebP 스타일일 때 같은 상태 안의 그림 종류 1·2·3 */
-  scene: "1" | "2" | "3";
+  kind: EmptyStateSandboxKind;
   /** 그림 대신 아이콘을 둔다 */
   icon: boolean;
   /** 주 동작 버튼을 빼고 글만 둔다 */
@@ -38,7 +40,7 @@ export interface EmptyStateValues {
 
 /** 상태마다 넣을 문구. React·Angular 구현의 미리보기와 코드가 같은 글을 쓴다. */
 const EMPTY_STATE_TEXT: Record<
-  EmptyStateLineKind,
+  EmptyStateSandboxKind,
   { title: string; description: string; action: string; secondary: string }
 > = {
   empty: {
@@ -72,7 +74,13 @@ const EMPTY_STATE_TEXT: Record<
     action: "새 문서",
     secondary: "가져오기",
   },
-  "all-done": {
+  welcome: {
+    title: "첫 작업 공간이 준비됐습니다",
+    description: "도구와 팀원을 연결하고 바로 일을 시작해 보세요.",
+    action: "시작하기",
+    secondary: "둘러보기",
+  },
+  done: {
     title: "모든 알림과 검토를 마쳤습니다",
     description: "지금 처리해야 할 대기 항목이 없습니다. 편안하게 다음 작업으로 넘어가세요.",
     action: "홈으로",
@@ -98,33 +106,56 @@ const EMPTY_STATE_ICON_TEXT = {
   description: "새 댓글이나 일정 변경이 생기면 여기에 모입니다.",
 } as const;
 
-/** 코드 보기에 적는 일러스트 주소의 앞부분. 쓰는 쪽이 패키지의 그림 폴더를 이 경로로 내보낸다고 본다. */
-export const EMPTY_STATE_ART_BASE = "/assets/empty-state/";
+/** 코드 보기에 적는 3D 일러스트 주소의 앞부분. 쓰는 쪽이 패키지의 crews 폴더를 이 경로로 내보낸다고 본다. */
+export const EMPTY_STATE_ART_BASE = "/assets/crews/";
 
-/** 라인 필드 장면을 그릴 때 장면 이름을 돌려 준다. 라인 필드가 아니거나 아이콘 모드면 null이다. */
-export function emptyStateLineScene(values: EmptyStateValues): EmptyStateLineKind | null {
-  if (values.art !== "line-field" || values.icon) return null;
-  return values.kind;
-}
-
-const RASTER_FALLBACK: Record<EmptyStateLineKind, EmptyStateKind> = {
+const LINE_FALLBACK: Record<EmptyStateSandboxKind, EmptyStateLineKind> = {
   empty: "empty",
   search: "search",
   "not-found": "not-found",
   error: "error",
   unselected: "unselected",
-  "all-done": "empty",
+  welcome: "empty",
+  done: "all-done",
+  "no-access": "no-access",
+  offline: "offline",
+};
+
+const SCENE_FALLBACK: Record<EmptyStateSandboxKind, SceneKind> = {
+  empty: "empty",
+  search: "search",
+  "not-found": "not-found",
+  error: "error",
+  unselected: "unselected",
+  welcome: "welcome",
+  done: "done",
   "no-access": "error",
   offline: "error",
 };
 
-/** 예시가 WebP 그림을 둘 때 패키지 안 상대 경로("drawing/empty-01.webp"). 그림이 없으면 null이다. */
+/** 라인 필드 장면을 그릴 때 장면 이름을 돌려준다. 라인 필드가 아니거나 아이콘 모드면 null이다. */
+export function emptyStateLineScene(values: EmptyStateValues): EmptyStateLineKind | null {
+  if (values.art !== "line-field" || values.icon) return null;
+  return LINE_FALLBACK[values.kind];
+}
+
+/** 크루 Scenes 키로 정규화한다. */
+export function emptyStateCrewScene(values: EmptyStateValues): SceneKind {
+  return (SCENE_KINDS as readonly string[]).includes(values.kind)
+    ? (values.kind as SceneKind)
+    : SCENE_FALLBACK[values.kind];
+}
+
+/** 예시가 3D WebP 그림을 둘 때 `assets/crews/` 아래 상대 경로. 3D가 아니거나 아이콘 모드면 null이다. */
 export function emptyStateArtPath(values: EmptyStateValues): string | null {
-  if (values.art === "none" || values.art === "line-field" || values.icon) return null;
-  const kind = (EMPTY_STATE_KINDS as readonly string[]).includes(values.kind)
-    ? (values.kind as EmptyStateKind)
-    : RASTER_FALLBACK[values.kind];
-  return emptyStateAssetRelativePath(values.art, kind, Number(values.scene) as EmptyStateVariant);
+  if (values.art !== "3d" || values.icon) return null;
+  return scene3dRelativePath(values.crew, emptyStateCrewScene(values));
+}
+
+/** 예시가 2D 순수 SVG 장면을 둘 때 data URI. 2D가 아니거나 아이콘 모드면 null이다. */
+export function emptyStateScene2dUri(values: EmptyStateValues): string | null {
+  if (values.art !== "2d" || values.icon) return null;
+  return scene2dDataUri(values.crew, emptyStateCrewScene(values));
 }
 
 /** 예시 문구. 아이콘 예시는 아이콘 문구를, 나머지는 상태 문구를 쓴다. */
@@ -142,13 +173,22 @@ export const EMPTY_STATE_SANDBOX: SandboxSpec = {
       kind: "enum",
       name: "art",
       label: "일러스트",
-      default: "line-field",
+      default: "3d",
       options: [
+        { value: "3d", label: "3D 매트" },
+        { value: "2d", label: "2D 플랫 (SVG)" },
         { value: "line-field", label: "라인 필드 (SVG)" },
-        { value: "drawing", label: "드로잉 아트" },
-        { value: "modern-3d", label: "모던 3D" },
-        { value: "pixel-8bit", label: "8비트 픽셀아트" },
         { value: "none", label: "없음" },
+      ],
+    },
+    {
+      kind: "enum",
+      name: "crew",
+      label: "크루",
+      default: "bite",
+      options: [
+        { value: "bite", label: "Bite Crew" },
+        { value: "glyph", label: "Glyph Crew" },
       ],
     },
     {
@@ -159,23 +199,13 @@ export const EMPTY_STATE_SANDBOX: SandboxSpec = {
       options: [
         { value: "empty", label: "빈 화면" },
         { value: "search", label: "검색 결과 없음" },
-        { value: "not-found", label: "찾을 수 없음" },
-        { value: "error", label: "서버 오류" },
+        { value: "not-found", label: "찾을 수 없음 (40x)" },
+        { value: "error", label: "서버 오류 (50x)" },
         { value: "unselected", label: "분할 보기 미선택" },
-        { value: "all-done", label: "모두 완료" },
-        { value: "no-access", label: "권한 없음" },
-        { value: "offline", label: "오프라인" },
-      ],
-    },
-    {
-      kind: "enum",
-      name: "scene",
-      label: "그림 종류",
-      default: "1",
-      options: [
-        { value: "1", label: "1" },
-        { value: "2", label: "2" },
-        { value: "3", label: "3" },
+        { value: "welcome", label: "환영 · 시작" },
+        { value: "done", label: "모두 완료" },
+        { value: "no-access", label: "권한 없음 (라인)" },
+        { value: "offline", label: "오프라인 (라인)" },
       ],
     },
     { kind: "flag", name: "icon", label: "아이콘", group: "내용" },

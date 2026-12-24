@@ -90,6 +90,7 @@ import {
   EMPTY_STATE_ICONS,
   emptyStateArtPath,
   emptyStateLineScene,
+  emptyStateScene2dUri,
   emptyStateText,
 } from "../../site/src/entities/catalog/entries/empty-state/sandbox";
 import { MENU_ITEMS } from "../../site/src/entities/catalog/entries/dropdown-menu/sandbox";
@@ -226,10 +227,11 @@ export class Preview {
     string,
     { summary: string; items: readonly { label: string; status: string; meta: string }[] }
   > = WORK_LOG_DATA;
-  // 빈 상태 일러스트는 angular.json이 @haekii-studio/ui의 그림 폴더를 assets/empty-state로 옮겨 둔 것을 쓴다.
+  // 빈 상태 일러스트는 angular.json이 @haekii-studio/ui의 crews 폴더를 assets/crews로 옮겨 둔 것을 쓰고, 2D는 data URI를 반환한다.
   protected readonly emptyStateArt = (values: Parameters<typeof emptyStateArtPath>[0]) => {
     const path = emptyStateArtPath(values);
-    return path ? `assets/empty-state/${path}` : null;
+    if (path) return `assets/crews/${path}`;
+    return emptyStateScene2dUri(values);
   };
   protected readonly icons = {
     leading: this.icon(BUTTON_ICONS.leading),

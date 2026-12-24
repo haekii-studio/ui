@@ -1,43 +1,40 @@
 ---
 import {
-  AVATAR_PRESET_STYLES,
+  AVATAR_CREWS,
   avatarPresetDataUri,
   listAvatarPresets,
   pickAvatar,
 } from "@haekii-studio/ui/assets/avatars";
+import { CREW_META } from "@haekii-studio/ui/assets/crews";
 import { AVATAR_GUIDE } from "@/entities/catalog";
+import { crewAvatar3dUrl } from "@/shared/lib/crew-assets";
 import { CodeBlock, Icon } from "@/shared/ui";
 import { ComponentDoc } from "@/widgets/component-doc";
 
-// 아바타 문서. 틀과 예시는 공통 위젯이 그리고, 그 아래에 @haekii-studio/ui/assets/avatars의 시드 미리보기와 전체 프리셋을 둔다.
 const IMPLS = {
   react: { name: "Avatar" },
   angular: { name: "HkuiAvatar" },
 };
 
-const STYLE_LABELS: Record<
-  (typeof AVATAR_PRESET_STYLES)[number],
-  { name: string; description: string }
-> = {
-  aura: { name: "오로라 그라데이션", description: "겹친 방사형 그라데이션 위에 선으로 그린 표정" },
-  pastel: { name: "파스텔 말랑", description: "옅은 바탕에 말랑한 실루엣과 표정" },
-  tile: { name: "컬러 표정 타일", description: "진한 단색 타일에 큼직한 표정" },
-};
-
-const GROUPS = AVATAR_PRESET_STYLES.map((style) => ({
-  style,
-  ...STYLE_LABELS[style],
-  presets: listAvatarPresets(style).map((preset) => ({
+const GROUPS = AVATAR_CREWS.map((crew) => ({
+  crew,
+  ...CREW_META[crew],
+  presets: listAvatarPresets(crew).map((preset) => ({
     ...preset,
-    src: avatarPresetDataUri({ style, index: preset.index }),
+    src2d: avatarPresetDataUri({ crew, member: preset.slug }),
+    src3d: crewAvatar3dUrl(crew, preset.slug),
   })),
 }));
 
 const SEED = "member-01";
-const SEEDED = AVATAR_PRESET_STYLES.map((style) => ({
-  ...pickAvatar(SEED, style),
-  label: STYLE_LABELS[style].name,
-}));
+const SEEDED = AVATAR_CREWS.map((crew) => {
+  const picked = pickAvatar(SEED, crew);
+  return {
+    ...picked,
+    crewLabel: CREW_META[crew].name,
+    src3d: crewAvatar3dUrl(crew, picked.slug),
+  };
+});
 
 const SHAPES = [
   { value: "circle", label: "원형" },
@@ -50,36 +47,45 @@ const SIZES = [
 ] as const;
 
 const USAGE = `import { avatarPresetDataUri, pickAvatar } from "@haekii-studio/ui/assets/avatars";
+import mochiAvatar3d from "@haekii-studio/ui/assets/crews/bite/3d/avatars/mochi.webp";
 
-// 같은 시드(사용자 ID·이메일 등)는 늘 같은 그림이 됩니다.
-const src = avatarPresetDataUri({ style: "pastel", seed: member.id });
+// 같은 시드(사용자 ID·이메일 등)는 늘 같은 크루 멤버로 고정됩니다.
+const src = avatarPresetDataUri({ crew: "bite", seed: member.id });
 
-// 순서로 직접 고를 수도 있습니다(0부터 셉니다).
-const teamSrc = avatarPresetDataUri({ style: "tile", index: 3 });
+// 특정 멤버를 직접 고를 수도 있습니다.
+const bangSrc = avatarPresetDataUri({ crew: "glyph", member: "bang" });
 
-// 이름이나 SVG 문자열이 함께 필요하면 pickAvatar를 씁니다.
-const { name, index, svg } = pickAvatar(member.id, "aura");`;
+// 이름·3D 지정자·SVG 문자열이 함께 필요하면 pickAvatar를 씁니다.
+const { name, slug, webpSpecifier, svg } = pickAvatar(member.id, "glyph");`;
 
-const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
-<Avatar src={src} name="김지현" size="l" />
+const MARKUP = `<!-- React -->
+<Avatar src={src} name="김지현" size="l" shape="circle" />
+<Avatar src={mochiAvatar3d} name="김지현" size="l" shape="rounded" />
 
 <!-- Angular -->
 <span hkuiAvatar [src]="src" name="김지현" size="l"></span>`;
 ---
 
-<ComponentDoc guide={{ ...AVATAR_GUIDE, slug: "avatar" }} impls={IMPLS} extraLabel="프리셋">
+<ComponentDoc guide={{ ...AVATAR_GUIDE, slug: "avatar" }} impls={IMPLS} extraLabel="크루 아바타">
   <section class="preset-gallery" slot="extra" aria-labelledby="avatar-presets">
-    <h2 id="avatar-presets">기본 아바타 프리셋</h2>
-    <p class="lead">
-      프로필 사진이 없는 사람이나 팀에 붙이는 기본 아바타 프리셋을{" "}
-      <code>@haekii-studio/ui/assets/avatars</code>에서 제공합니다. 외부 이미지 요청 없이 SVG로 바로
-      만들고, 사용자 ID 같은 시드를 넘기면 늘 같은 그림을 돌려줍니다.
-    </p>
+    <div class="header-row">
+      <div>
+        <h2 id="avatar-presets">Bite Crew · Glyph Crew 아바타</h2>
+        <p class="lead">
+          프로필 사진이 없는 사람이나 팀을 위한 2개 크루(각 5인) 아바타를{" "}
+          <code>@haekii-studio/ui/assets/avatars</code>에서 제공합니다. 중앙 약 59% 안전 여백으로
+          원형과 둥근 사각형 크롭 모두에서 잘리지 않습니다.
+        </p>
+      </div>
+      <a class="hkui-button" data-variant="outlined" data-size="s" href="/crews/">
+        Crews 전용 페이지 →
+      </a>
+    </div>
 
     <div class="subsection">
       <h3 id="avatar-seed-preview">시드 미리보기</h3>
       <p class="group-note">
-        시드를 바꿔 보면 스타일마다 어떤 그림이 고정되는지 바로 볼 수 있습니다.
+        시드와 표현 스타일(2D SVG · 3D WebP), 모양을 바꿔 보며 고정 결과를 확인하세요.
       </p>
 
       <div class="seed-panel" data-avatar-seed>
@@ -97,6 +103,19 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
               data-seed-input
             />
           </div>
+          <fieldset class="option">
+            <legend>스타일</legend>
+            <div class="hkui-segmented-control" data-size="m">
+              <label>
+                <input type="radio" name="avatar-art" value="2d" checked data-seed-option="art" />
+                2D SVG
+              </label>
+              <label>
+                <input type="radio" name="avatar-art" value="3d" data-seed-option="art" />
+                3D WebP
+              </label>
+            </div>
+          </fieldset>
           <fieldset class="option">
             <legend>모양</legend>
             <div class="hkui-segmented-control" data-size="m">
@@ -135,18 +154,18 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
 
         <ul class="seed-results" aria-live="polite">
           {SEEDED.map((item) => (
-            <li class="seed-result" data-seed-style={item.style}>
+            <li class="seed-result" data-seed-crew={item.crew}>
               <div class="seed-avatar-box">
-                <span class="hkui-avatar" data-size="xl" data-seed-avatar>
+                <span class="hkui-avatar avatar-surface" data-size="xl" data-seed-avatar>
                   <img src={item.dataUri} alt={item.name} />
                 </span>
               </div>
               <div class="seed-meta">
-                <strong>{item.label}</strong>
+                <strong>{item.crewLabel}</strong>
                 <span class="seed-name">
                   <span data-seed-name>{item.name}</span> ·{" "}
                   <code>
-                    {item.style} #<span data-seed-index>{item.index}</span>
+                    {item.crew}/<span data-seed-slug>{item.slug}</span>
                   </code>
                 </span>
               </div>
@@ -155,7 +174,7 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
                 class="hkui-button"
                 data-size="s"
                 data-variant="outlined"
-                data-seed-copy={item.style}
+                data-seed-copy={item.crew}
               >
                 <span slot="start" aria-hidden="true">
                   <Icon name="copy" />
@@ -169,14 +188,14 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
     </div>
 
     <div class="subsection" data-avatar-gallery>
-      <h3 id="avatar-all-presets">전체 프리셋</h3>
-      <p class="group-note">원하는 그림을 누르면 해당 프리셋을 바로 불러오는 코드가 복사됩니다.</p>
+      <h3 id="avatar-all-presets">전체 10종 로스터</h3>
+      <p class="group-note">원하는 멤버를 누르면 해당 아바타 코드가 복사됩니다.</p>
 
       <div class="preset-groups">
         {GROUPS.map((group) => (
           <div class="preset-group">
             <h4>
-              {group.name} <code class="style-code">{group.style}</code>
+              {group.name} <code class="style-code">{group.id}</code>
             </h4>
             <p class="group-note">{group.description}</p>
             <ul class="preset-grid">
@@ -185,16 +204,24 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
                   <button
                     type="button"
                     class="preset"
-                    data-preset-style={group.style}
-                    data-preset-index={preset.index}
+                    data-preset-crew={group.crew}
+                    data-preset-slug={preset.slug}
                     data-preset-name={preset.name}
                     aria-label={`${preset.name} 코드 복사`}
                   >
-                    <span class="hkui-avatar" data-size="l">
-                      <img src={preset.src} alt="" />
+                    <span class="hkui-avatar avatar-surface" data-size="l" data-gallery-avatar>
+                      <img
+                        src={preset.src2d}
+                        data-src-2d={preset.src2d}
+                        data-src-3d={preset.src3d}
+                        alt=""
+                      />
                     </span>
-                    <span class="preset-name">{preset.name}</span>
-                    <span class="preset-index">#{preset.index}</span>
+                    <span class="preset-name">
+                      {preset.name}
+                      {preset.glyph ? ` ${preset.glyph}` : ""}
+                    </span>
+                    <span class="preset-index">{preset.slug}</span>
                   </button>
                 </li>
               ))}
@@ -216,11 +243,15 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
 </ComponentDoc>
 
 <script>
-  import { pickAvatar, type AvatarPresetStyle } from "@haekii-studio/ui/assets/avatars";
+  import { pickAvatar, type AvatarCrew } from "@haekii-studio/ui/assets/avatars";
   import { showSiteToast } from "@/shared/lib/site-toast";
 
   const IMPORT = `import { avatarPresetDataUri } from "@haekii-studio/ui/assets/avatars";`;
   const DEFAULT_SEED = "member-01";
+  const URLS_3D = import.meta.glob<string>(
+    "/node_modules/@haekii-studio/ui/assets/crews/*/3d/avatars/*.webp",
+    { eager: true, query: "?url", import: "default" },
+  );
 
   let controller: AbortController | null = null;
   const timers = new Set<ReturnType<typeof setTimeout>>();
@@ -245,17 +276,25 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
     const { signal } = controller;
 
     const input = panel.querySelector<HTMLInputElement>("[data-seed-input]")!;
-    const results = [...panel.querySelectorAll<HTMLElement>("[data-seed-style]")];
+    const results = [...panel.querySelectorAll<HTMLElement>("[data-seed-crew]")];
+    let artMode: "2d" | "3d" = "2d";
     const seed = () => input.value.trim() || DEFAULT_SEED;
 
     const render = () => {
       for (const result of results) {
-        const picked = pickAvatar(seed(), result.dataset.seedStyle as AvatarPresetStyle);
+        const picked = pickAvatar(seed(), result.dataset.seedCrew as AvatarCrew);
         const img = result.querySelector<HTMLImageElement>("[data-seed-avatar] img")!;
-        img.src = picked.dataUri;
+        const url3d = URLS_3D[`/node_modules/@haekii-studio/ui/assets/crews/${picked.webpFile}`];
+        img.src = artMode === "3d" && url3d ? url3d : picked.dataUri;
         img.alt = picked.name;
         result.querySelector("[data-seed-name]")!.textContent = picked.name;
-        result.querySelector("[data-seed-index]")!.textContent = String(picked.index);
+        result.querySelector("[data-seed-slug]")!.textContent = picked.slug;
+      }
+
+      for (const img of gallery.querySelectorAll<HTMLImageElement>("img[data-src-2d]")) {
+        const next =
+          artMode === "3d" ? img.getAttribute("data-src-3d") : img.getAttribute("data-src-2d");
+        if (next && img.getAttribute("src") !== next) img.src = next;
       }
     };
 
@@ -266,9 +305,21 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
       (event) => {
         const option = event.target;
         if (!(option instanceof HTMLInputElement) || !option.dataset.seedOption) return;
-        const attribute = option.dataset.seedOption === "shape" ? "shape" : "size";
-        for (const avatar of panel.querySelectorAll<HTMLElement>("[data-seed-avatar]"))
+        const kind = option.dataset.seedOption;
+        if (kind === "art") {
+          artMode = option.value === "3d" ? "3d" : "2d";
+          render();
+          return;
+        }
+        const attribute = kind === "shape" ? "shape" : "size";
+        for (const avatar of panel.querySelectorAll<HTMLElement>("[data-seed-avatar]")) {
           avatar.dataset[attribute] = option.value;
+        }
+        if (kind === "shape") {
+          for (const avatar of gallery.querySelectorAll<HTMLElement>("[data-gallery-avatar]")) {
+            avatar.dataset.shape = option.value;
+          }
+        }
       },
       { signal },
     );
@@ -279,8 +330,12 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
       button.addEventListener(
         "click",
         async () => {
-          const style = button.dataset.seedCopy;
-          const code = `${IMPORT}\n\nconst src = avatarPresetDataUri({ style: "${style}", seed: ${JSON.stringify(seed())} });`;
+          const crew = button.dataset.seedCopy as AvatarCrew;
+          const picked = pickAvatar(seed(), crew);
+          const code =
+            artMode === "3d"
+              ? `import avatar3d from "${picked.webpSpecifier}";`
+              : `${IMPORT}\n\nconst src = avatarPresetDataUri({ crew: "${crew}", seed: ${JSON.stringify(seed())} });`;
           if (!(await copy(code))) return;
           button.dataset.variant = "accent";
           label.textContent = "복사됨";
@@ -302,15 +357,18 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
       "click",
       async (event) => {
         const button = (event.target as Element | null)?.closest<HTMLButtonElement>(
-          "[data-preset-style]",
+          "[data-preset-crew]",
         );
         if (!button) return;
-        const { presetStyle: style, presetIndex: index, presetName: name } = button.dataset;
-        const code = `${IMPORT}\n\nconst src = avatarPresetDataUri({ style: "${style}", index: ${index} });`;
+        const { presetCrew: crew, presetSlug: slug, presetName: name } = button.dataset;
+        const code =
+          artMode === "3d"
+            ? `import ${slug}Avatar from "@haekii-studio/ui/assets/crews/${crew}/3d/avatars/${slug}.webp";`
+            : `${IMPORT}\n\nconst src = avatarPresetDataUri({ crew: "${crew}", member: "${slug}" });`;
         if (!(await copy(code))) return;
         showSiteToast({
           title: "코드를 복사했습니다",
-          description: `${name} · ${style} #${index}`,
+          description: `${name} · ${crew}/${slug} (${artMode.toUpperCase()})`,
           color: "success",
         });
       },
@@ -336,8 +394,16 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
     gap: 2rem;
   }
 
-  .preset-gallery > h2 {
-    margin: 0;
+  .header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .preset-gallery h2 {
+    margin: 0 0 0.5rem;
     font-size: 1.25rem;
     font-weight: 600;
   }
@@ -358,7 +424,7 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
   .lead,
   .group-note {
     margin: 0;
-    max-width: 72ch;
+    max-width: 68ch;
     color: var(--hkui-sys-color-text-quiet);
     font-size: 0.9375rem;
     line-height: 1.65;
@@ -368,6 +434,10 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
     font-family: var(--hkui-sys-font-family-code);
   }
 
+  .avatar-surface {
+    background: var(--hkui-sys-color-surface-lowered);
+  }
+
   .seed-panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -375,8 +445,7 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
     padding: 1.25rem;
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-l);
-    corner-shape: var(--hkui-sys-corner-box);
+    border-radius: var(--hkui-sys-radius-box);
     background: var(--hkui-sys-color-surface-raised);
   }
 
@@ -417,7 +486,7 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
 
   .seed-results {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
     gap: 0.75rem;
     margin: 0;
     padding: 0;
@@ -431,16 +500,10 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
     gap: 0.875rem;
     min-width: 0;
     padding: 0.75rem;
-    border-radius: var(--hkui-sys-radius-m);
-    corner-shape: var(--hkui-sys-corner-box);
-    background: color-mix(
-      in oklch,
-      var(--hkui-sys-color-text-normal) 3.5%,
-      var(--hkui-sys-color-surface-default)
-    );
+    border-radius: var(--hkui-sys-radius-box);
+    background: var(--hkui-sys-color-surface-default);
   }
 
-  /* 크기를 바꿔도 줄 높이가 흔들리지 않도록 가장 큰 아바타 자리를 잡아 둔다. */
   .seed-avatar-box {
     display: grid;
     place-items: center;
@@ -486,8 +549,8 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
 
   .preset-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
-    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    gap: 0.625rem;
     margin: 0.25rem 0 0;
     padding: 0;
     list-style: none;
@@ -506,8 +569,7 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
     padding: 0.875rem 0.5rem 0.75rem;
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-l);
-    corner-shape: var(--hkui-sys-corner-box);
+    border-radius: var(--hkui-sys-radius-box);
     background: var(--hkui-sys-color-surface-default);
     color: var(--hkui-sys-color-text-normal);
     font: inherit;
@@ -516,11 +578,7 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
   }
 
   .preset:hover {
-    background: color-mix(
-      in oklch,
-      var(--hkui-sys-color-text-normal) 4%,
-      var(--hkui-sys-color-surface-default)
-    );
+    background: var(--hkui-sys-color-surface-raised);
   }
 
   .preset:focus-visible {
@@ -540,32 +598,6 @@ const MARKUP = `<!-- React: 위에서 만든 data URI를 src로 준다 -->
     font-family: var(--hkui-sys-font-family-code);
     font-size: 0.6875rem;
     color: var(--hkui-sys-color-text-quiet);
-  }
-
-  @media (max-width: 30rem) {
-    .seed-panel {
-      padding: 1rem;
-    }
-
-    .seed-result {
-      grid-template-columns: 5rem minmax(0, 1fr);
-    }
-
-    .seed-result > button {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .seed-results {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .seed-result {
-      grid-template-columns: minmax(0, 1fr);
-      justify-items: center;
-      text-align: center;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

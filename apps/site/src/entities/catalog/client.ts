@@ -136,6 +136,7 @@ export {
 export {
   emptyStateArtPath,
   emptyStateLineScene,
+  emptyStateScene2dUri,
   emptyStateText,
   type EmptyStateIcon,
   type EmptyStateValues,

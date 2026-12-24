@@ -81,6 +81,7 @@ import {
   type DatePickerValues,
   emptyStateArtPath,
   emptyStateLineScene,
+  emptyStateScene2dUri,
   emptyStateText,
   type EmptyStateValues,
   MENU_ITEMS,
@@ -124,7 +125,7 @@ import {
   type WorkLogValues,
   type Values,
 } from "@/entities/catalog/client";
-import { emptyStateArtUrl } from "@/shared/lib/empty-state-art";
+import { crewAssetUrl } from "@/shared/lib/crew-assets";
 import { Svg, ToastTriggerButton, type ExampleIcons } from "./react-stage-parts";
 
 export interface ReactContext {
@@ -456,6 +457,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
     const text = emptyStateText(item);
     const lineScene = emptyStateLineScene(item);
     const path = emptyStateArtPath(item);
+    const svg2dUri = emptyStateScene2dUri(item);
     const primary = item.withoutAction ? null : <Button color="brand">{text.action}</Button>;
     const secondary = item.secondary ? <Button variant="outlined">{text.secondary}</Button> : null;
     return (
@@ -463,10 +465,12 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         size={item.size}
         color={lineScene && item.color !== "brand" ? item.color : undefined}
         scene={lineScene ?? undefined}
-        art={path && item.art !== "none" && item.art !== "line-field" ? item.art : undefined}
+        art={path ? "3d" : svg2dUri ? "2d" : undefined}
         illustration={
           path ? (
-            <img src={emptyStateArtUrl(path)} alt="" />
+            <img src={crewAssetUrl(path)} alt="" />
+          ) : svg2dUri ? (
+            <img src={svg2dUri} alt="" />
           ) : item.icon ? (
             <Svg icon={icons.inbox} />
           ) : undefined

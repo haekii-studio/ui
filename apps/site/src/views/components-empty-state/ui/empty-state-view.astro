@@ -1,77 +1,62 @@
 ---
 import {
-  drawingRecolorMatrix,
-  EMPTY_STATE_ASSETS,
-  EMPTY_STATE_KIND_META,
-  EMPTY_STATE_KINDS,
   EMPTY_STATE_LINE_KINDS,
   EMPTY_STATE_LINE_META,
-  EMPTY_STATE_STYLE_META,
-  EMPTY_STATE_STYLES,
   renderEmptyStateLineSvg,
+  renderScene2dSvg,
+  SCENE_ASSETS,
+  SCENE_CREWS,
+  SCENE_KIND_META,
+  SCENE_KINDS,
+  CREW_META,
 } from "@haekii-studio/ui/assets/empty-state";
 import { EMPTY_STATE_GUIDE } from "@/entities/catalog";
-import { emptyStateAssetUrl } from "@/shared/lib/empty-state-art";
-import { CodeBlock, Icon } from "@/shared/ui";
+import { crewScene3dUrl } from "@/shared/lib/crew-assets";
+import { CodeBlock } from "@/shared/ui";
 import { ComponentDoc } from "@/widgets/component-doc";
 
-// 빈 상태 문서. 틀과 예시는 공통 위젯이 그리고, 그 아래에 @haekii-studio/ui/assets/empty-state의 드로잉 재착색 체험과 전체 일러스트 갤러리를 둔다.
 const IMPLS = {
   react: { name: "EmptyState" },
   angular: { name: "HkuiEmptyState" },
 };
 
-const STYLE_SHORT: Record<(typeof EMPTY_STATE_STYLES)[number], string> = {
-  drawing: "드로잉",
-  "modern-3d": "3D",
-  "pixel-8bit": "픽셀",
-};
+const USAGE = `// 1) 크루 3D Scenes (파일 단위 트리셰이킹)
+import notFoundArt from "@haekii-studio/ui/assets/crews/glyph/3d/scenes/not-found.webp";
 
-const PREVIEW_ART = EMPTY_STATE_ASSETS.find(
-  (asset) => asset.style === "drawing" && asset.kind === "empty" && asset.variant === 1,
-)!;
+// 2) 크루 2D 순수 SVG Scenes (외부 요청 없음)
+import { scene2dDataUri } from "@haekii-studio/ui/assets/empty-state";
+const src2d = scene2dDataUri("bite", "empty");
 
-// 재착색 체험의 처음 색. 밝은 바탕과 어두운 바탕에서 모두 잘 보이도록 컬러 스킴마다 따로 둔다.
-const RECOLOR_DEFAULTS = {
-  light: { ink: "#1f2a44", accent: "#e8590c" },
-  dark: { ink: "#e9ecf5", accent: "#ff922b" },
-};
-
-const USAGE = `// 그림은 파일 단위로 가져온다. 쓰는 그림만 번들에 실린다.
-import searchArt from "@haekii-studio/ui/assets/empty-state/drawing/search-01.webp";
-
-// 목록·경로·시드 고르기는 그림 없이 글자만 싣는다.
-import {
-  EMPTY_STATE_ASSETS,
-  emptyStateAssetSpecifier,
-  pickEmptyStateVariant,
-} from "@haekii-studio/ui/assets/empty-state";
-
-const variant = pickEmptyStateVariant("projects"); // 1 | 2 | 3, 같은 시드는 늘 같다
-emptyStateAssetSpecifier("modern-3d", "not-found", variant);
-// → "@haekii-studio/ui/assets/empty-state/modern-3d/not-found-0N.webp"`;
+// 3) 라인 필드 8종 (테마 브랜드 색·컬러 스킴 자동 추종)
+<EmptyState scene="all-done" color="success" title="모든 알림을 확인했습니다" />`;
 ---
 
 <ComponentDoc
   guide={{ ...EMPTY_STATE_GUIDE, slug: "empty-state" }}
   impls={IMPLS}
-  extraLabel="일러스트"
+  extraLabel="Scenes · 일러스트"
 >
   <section class="asset-gallery" slot="extra" aria-labelledby="empty-state-assets">
-    <h2 id="empty-state-assets">빈 상태 일러스트</h2>
-    <p class="lead">
-      <code>@haekii-studio/ui/assets/empty-state</code>에서 테마 색과 컬러 스킴에 자동 반응하는
-      <strong>라인 필드 순수 SVG 8종</strong>과 스타일·상황별 투명 바탕 WebP 일러스트 45장을 함께
-      제공합니다.
-    </p>
+    <div class="header-row">
+      <div>
+        <h2 id="empty-state-assets">Scenes 및 라인 필드 일러스트</h2>
+        <p class="lead">
+          <code>@haekii-studio/ui/assets/empty-state</code>에서 Bite Crew · Glyph Crew의{" "}
+          <strong>Scenes 14장(3D WebP + 2D 순수 SVG)</strong>과 테마 색에 자동 반응하는{" "}
+          <strong>라인 필드 순수 SVG 8종</strong>을 제공합니다.
+        </p>
+      </div>
+      <a class="hkui-button" data-variant="outlined" data-size="s" href="/crews/">
+        Crews 전용 페이지 →
+      </a>
+    </div>
 
     <div class="subsection">
       <h3 id="empty-state-line-field">라인 필드 8종 (테마 색 자동 연동)</h3>
       <p class="note">
         외부 이미지 요청 없이 <code>scene</code> 속성 한 줄로 화면 끝까지 펼쳐지는 순수 SVG 배경을
         얹습니다. 포인트 색은 현재 테마의 브랜드 색을 그대로 따르며, <code>color</code> 속성으로
-        의미 색(<code>success</code> · <code>warning</code> · <code>danger</code> 등)을 지정할 수도
-        있습니다.
+        의미 색을 지정할 수도 있습니다.
       </p>
 
       <ul class="line-grid">
@@ -81,7 +66,7 @@ emptyStateAssetSpecifier("modern-3d", "not-found", variant);
             <li class="line-card">
               <div class="hkui-empty-state line-card-stage" data-size="s">
                 <div
-                  slot="illustration"
+                  {...{ slot: "illustration" }}
                   data-art="line-field"
                   aria-hidden="true"
                   set:html={renderEmptyStateLineSvg(kind)}
@@ -93,7 +78,7 @@ emptyStateAssetSpecifier("modern-3d", "not-found", variant);
                 <span class="line-card-slug">
                   <code>{kind}</code>
                   <span class="hkui-badge" data-size="xs" data-variant="outlined">
-                    {meta.tier === "core" ? "핵심 5종" : "표준 확장 3종"}
+                    {meta.tier === "core" ? "핵심 5종" : "확장 3종"}
                   </span>
                 </span>
                 <button
@@ -114,194 +99,133 @@ emptyStateAssetSpecifier("modern-3d", "not-found", variant);
     </div>
 
     <div class="subsection">
-      <h3 id="empty-state-recolor">드로잉 재착색 체험</h3>
+      <h3 id="empty-state-crew-scenes">크루 상태 일러스트 (Scenes)</h3>
       <p class="note">
-        드로잉 스타일은 검은 선과 포인트 두 색만 사용해 다크 모드에서는 선이 자동으로 밝아집니다.
-        브랜드 색에 맞추려면 SVG 필터 하나로 선과 포인트 색을 따로 바꿀 수 있습니다.
+        크루와 스타일을 골라 7종 상태를 확인하고, 필요한 그림의 import 코드를 복사해 쓰세요.{" "}
+        <code>404</code> · <code>500</code> 숫자와 안내 문구·버튼은 HTML/CSS로 렌더링합니다.
       </p>
 
-      <div class="recolor" data-recolor data-defaults={JSON.stringify(RECOLOR_DEFAULTS)}>
-        <svg class="recolor-filter" width="0" height="0" aria-hidden="true" focusable="false">
-          <filter id="empty-state-recolor" color-interpolation-filters="sRGB">
-            <feColorMatrix
-              type="matrix"
-              values={drawingRecolorMatrix(
-                RECOLOR_DEFAULTS.light.ink,
-                RECOLOR_DEFAULTS.light.accent,
-              )}
-              data-recolor-matrix
-            ></feColorMatrix>
-          </filter>
-        </svg>
-
-        <div class="recolor-stage">
-          <div class="hkui-empty-state recolor-preview">
-            <div slot="illustration" data-art="drawing">
-              <img src={emptyStateAssetUrl(PREVIEW_ART)} alt="" width="640" height="427" />
-            </div>
-            <h4>아직 프로젝트가 없습니다</h4>
-            <p>첫 프로젝트를 만들어 팀과 일정을 정리해 보세요.</p>
-            <div slot="actions">
-              <button type="button" class="hkui-button" data-color="brand" tabindex="-1">
-                새 프로젝트
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="recolor-controls">
-          <div class="color-fields">
-            <label class="color-field">
-              <input type="color" value={RECOLOR_DEFAULTS.light.ink} data-recolor-input="ink" />
-              <span class="color-text">
-                <span class="color-label">선 색</span>
-                <code data-recolor-value="ink">{RECOLOR_DEFAULTS.light.ink}</code>
-              </span>
-            </label>
-            <label class="color-field">
-              <input
-                type="color"
-                value={RECOLOR_DEFAULTS.light.accent}
-                data-recolor-input="accent"
-              />
-              <span class="color-text">
-                <span class="color-label">포인트 색</span>
-                <code data-recolor-value="accent">{RECOLOR_DEFAULTS.light.accent}</code>
-              </span>
-            </label>
-            <button
-              type="button"
-              class="hkui-button"
-              data-variant="outlined"
-              data-size="s"
-              data-recolor-reset
-            >
-              <span slot="start" aria-hidden="true">
-                <Icon name="refresh" />
-              </span>
-              처음 색으로
-            </button>
-          </div>
-
-          <div class="live-code">
-            <div class="live-code-bar">
-              <span>필터 코드</span>
-              <button
-                type="button"
-                class="hkui-button"
-                data-variant="outlined"
-                data-size="xs"
-                data-recolor-copy
-              >
-                복사
-              </button>
-            </div>
-            <pre><code data-recolor-code></code></pre>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="subsection">
-      <h3 id="empty-state-all-art">전체 일러스트</h3>
-      <p class="note">
-        스타일과 상황별로 필터링해 보고, 필요한 그림의 import 코드를 바로 복사해 쓸 수 있습니다.
-      </p>
-
-      <div class="gallery" data-art-gallery>
+      <div class="gallery" data-scenes-gallery>
         <div class="filters">
           <fieldset class="option">
-            <legend>스타일</legend>
+            <legend>크루</legend>
             <div class="hkui-segmented-control" data-size="s">
               <label>
-                <input type="radio" name="art-style" value="" checked data-art-filter="style" />
+                <input type="radio" name="es-crew" value="" checked data-es-filter="crew" />
                 전체
               </label>
-              {EMPTY_STATE_STYLES.map((style) => (
+              {SCENE_CREWS.map((crew) => (
                 <label>
-                  <input type="radio" name="art-style" value={style} data-art-filter="style" />
-                  {STYLE_SHORT[style]}
+                  <input type="radio" name="es-crew" value={crew} data-es-filter="crew" />
+                  {CREW_META[crew].name}
                 </label>
               ))}
             </div>
           </fieldset>
+          <fieldset class="option">
+            <legend>스타일</legend>
+            <div class="hkui-segmented-control" data-size="s">
+              <label>
+                <input type="radio" name="es-style" value="3d" checked data-es-filter="style" />
+                3D 매트
+              </label>
+              <label>
+                <input type="radio" name="es-style" value="2d" data-es-filter="style" />
+                2D SVG
+              </label>
+            </div>
+          </fieldset>
           <div class="option">
-            <p class="option-label" id="art-kind-label">
-              상황
+            <p class="option-label" id="es-kind-label">
+              상태
             </p>
-            <div class="kinds" role="group" aria-labelledby="art-kind-label">
+            <div class="kinds" role="group" aria-labelledby="es-kind-label">
               <button
                 type="button"
                 class="hkui-button"
                 data-size="s"
                 data-variant="accent"
                 aria-pressed="true"
-                data-art-kind=""
+                data-es-kind=""
               >
                 전체
               </button>
-              {EMPTY_STATE_KINDS.map((kind) => (
+              {SCENE_KINDS.map((kind) => (
                 <button
                   type="button"
                   class="hkui-button"
                   data-size="s"
                   data-variant="outlined"
                   aria-pressed="false"
-                  data-art-kind={kind}
+                  data-es-kind={kind}
                 >
-                  {EMPTY_STATE_KIND_META[kind].title}
+                  {SCENE_KIND_META[kind].title}
                 </button>
               ))}
             </div>
           </div>
         </div>
 
-        <p class="count" aria-live="polite" data-art-count>
-          {EMPTY_STATE_ASSETS.length}장
+        <p class="count" aria-live="polite" data-es-count>
+          {SCENE_ASSETS.length}장
         </p>
 
         <ul class="art-grid">
-          {EMPTY_STATE_ASSETS.map((asset) => (
-            <li
-              class="hkui-empty-state art-item"
-              data-size="s"
-              data-art-style={asset.style}
-              data-art-item-kind={asset.kind}
-            >
-              <div slot="illustration" data-art={asset.style}>
-                <img
-                  src={emptyStateAssetUrl(asset)}
-                  alt=""
-                  width="640"
-                  height="427"
-                  loading="lazy"
-                  decoding="async"
+          {SCENE_ASSETS.map((asset) => {
+            const meta = SCENE_KIND_META[asset.kind];
+            return (
+              <li
+                class="hkui-empty-state art-item"
+                data-size="s"
+                data-es-item-crew={asset.crew}
+                data-es-item-kind={asset.kind}
+              >
+                <div {...{ slot: "illustration" }} data-art="3d" data-es-art="3d">
+                  <img
+                    src={crewScene3dUrl(asset.crew, asset.kind)}
+                    alt=""
+                    width="640"
+                    height="427"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div
+                  {...{ slot: "illustration" }}
+                  data-art="2d"
+                  data-es-art="2d"
+                  hidden
+                  set:html={renderScene2dSvg(asset.crew, asset.kind)}
                 />
-              </div>
-              <div class="art-badges">
-                <span class="hkui-badge" data-size="xs">
-                  {EMPTY_STATE_STYLE_META[asset.style].name}
-                </span>
-                <span class="hkui-badge" data-size="xs" data-variant="outlined">
-                  종류 {asset.variant}
-                </span>
-              </div>
-              <strong>{EMPTY_STATE_KIND_META[asset.kind].title}</strong>
-              <p>{asset.scene}</p>
-              <div slot="actions">
-                <button
-                  type="button"
-                  class="hkui-button"
-                  data-variant="outlined"
-                  data-size="xs"
-                  data-art-copy={asset.specifier}
-                  data-art-name={`${EMPTY_STATE_STYLE_META[asset.style].name} · ${asset.scene}`}
-                >
-                  import 복사
-                </button>
-              </div>
-            </li>
-          ))}
+                <div class="art-badges">
+                  <span class="hkui-badge" data-size="xs">
+                    {CREW_META[asset.crew].name}
+                  </span>
+                  {meta.httpCode && (
+                    <span class="hkui-badge" data-size="xs" data-variant="outlined">
+                      {meta.httpCode}
+                    </span>
+                  )}
+                </div>
+                <strong>{meta.title}</strong>
+                <p>{asset.cast}</p>
+                <div {...{ slot: "actions" }}>
+                  <button
+                    type="button"
+                    class="hkui-button"
+                    data-variant="outlined"
+                    data-size="xs"
+                    data-es-copy-crew={asset.crew}
+                    data-es-copy-kind={asset.kind}
+                    data-es-copy-spec={asset.specifier}
+                    data-es-copy-name={`${CREW_META[asset.crew].name} · ${meta.title}`}
+                  >
+                    import 복사
+                  </button>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </div>
@@ -309,8 +233,8 @@ emptyStateAssetSpecifier("modern-3d", "not-found", variant);
     <div class="subsection">
       <h3 id="empty-state-art-usage">코드에서 쓰기</h3>
       <p class="note">
-        그림 파일을 직접 불러와 빈 상태 컴포넌트에 넣으면 됩니다. 시드로 종류를 고르면 같은 화면을
-        다시 열어도 늘 같은 그림이 나옵니다.
+        3D WebP는 필요한 파일만 개별 import하고, 2D SVG나 라인 필드는 추가 파일 요청 없이 바로
+        그립니다.
       </p>
       <CodeBlock code={USAGE} lang="ts" />
     </div>
@@ -318,13 +242,9 @@ emptyStateAssetSpecifier("modern-3d", "not-found", variant);
 </ComponentDoc>
 
 <script>
-  import { drawingRecolorMatrix } from "@haekii-studio/ui/assets/empty-state";
   import { showSiteToast } from "@/shared/lib/site-toast";
 
-  type Colors = { ink: string; accent: string };
-
   let controller: AbortController | null = null;
-  const timers = new Set<ReturnType<typeof setTimeout>>();
 
   const copy = async (text: string) => {
     try {
@@ -335,164 +255,89 @@ emptyStateAssetSpecifier("modern-3d", "not-found", variant);
     }
   };
 
-  const isDark = () => {
-    const scheme = document.documentElement.dataset.hkuiColorScheme;
-    return scheme ? scheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  };
+  const init = () => {
+    const gallery = document.querySelector<HTMLElement>("[data-scenes-gallery]:not([data-bound])");
+    if (!gallery) return;
+    gallery.dataset.bound = "";
+    controller?.abort();
+    controller = new AbortController();
+    const { signal } = controller;
 
-  const recolorCode = ({ ink, accent }: Colors) =>
-    `import { renderDrawingRecolorFilterSvg } from "@haekii-studio/ui/assets/empty-state";
-
-// 문서에 필터를 한 번 넣고, 드로잉 그림에 filter: url(#brand-ink)를 겁니다.
-document.body.insertAdjacentHTML(
-  "beforeend",
-  renderDrawingRecolorFilterSvg("brand-ink", "${ink}", "${accent}"),
-);
-
-/* CSS */
-.hkui-empty-state [data-art="drawing"] img {
-  filter: url(#brand-ink);
-}`;
-
-  const initRecolor = (root: HTMLElement, signal: AbortSignal) => {
-    const defaults = JSON.parse(root.dataset.defaults ?? "{}") as Record<"light" | "dark", Colors>;
-    const matrix = root.querySelector<SVGFEColorMatrixElement>("[data-recolor-matrix]")!;
-    const inputs = {
-      ink: root.querySelector<HTMLInputElement>('[data-recolor-input="ink"]')!,
-      accent: root.querySelector<HTMLInputElement>('[data-recolor-input="accent"]')!,
-    };
-    const values = {
-      ink: root.querySelector<HTMLElement>('[data-recolor-value="ink"]')!,
-      accent: root.querySelector<HTMLElement>('[data-recolor-value="accent"]')!,
-    };
-    const code = root.querySelector<HTMLElement>("[data-recolor-code]")!;
-    const copyButton = root.querySelector<HTMLButtonElement>("[data-recolor-copy]")!;
-    let customized = false;
+    const items = [...gallery.querySelectorAll<HTMLElement>(".art-item")];
+    const kindButtons = [...gallery.querySelectorAll<HTMLButtonElement>("[data-es-kind]")];
+    const count = gallery.querySelector<HTMLElement>("[data-es-count]")!;
+    const state = { crew: "", style: "3d", kind: "" };
 
     const apply = () => {
-      const colors = { ink: inputs.ink.value, accent: inputs.accent.value };
-      matrix.setAttribute("values", drawingRecolorMatrix(colors.ink, colors.accent));
-      values.ink.textContent = colors.ink;
-      values.accent.textContent = colors.accent;
-      code.textContent = recolorCode(colors);
-    };
-    const reset = () => {
-      const colors = defaults[isDark() ? "dark" : "light"];
-      inputs.ink.value = colors.ink;
-      inputs.accent.value = colors.accent;
-      customized = false;
-      apply();
-    };
-
-    for (const input of Object.values(inputs))
-      input.addEventListener(
-        "input",
-        () => {
-          customized = true;
-          apply();
-        },
-        { signal },
-      );
-    root.querySelector("[data-recolor-reset]")!.addEventListener("click", reset, { signal });
-
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    copyButton.addEventListener(
-      "click",
-      async () => {
-        if (!(await copy(code.textContent ?? ""))) return;
-        copyButton.dataset.variant = "accent";
-        copyButton.textContent = "복사됨";
-        if (timer) {
-          clearTimeout(timer);
-          timers.delete(timer);
-        }
-        timer = setTimeout(() => {
-          copyButton.dataset.variant = "outlined";
-          copyButton.textContent = "복사";
-        }, 1400);
-        timers.add(timer);
-      },
-      { signal },
-    );
-
-    const follow = () => {
-      if (!customized) reset();
-    };
-    const observer = new MutationObserver(follow);
-    observer.observe(document.documentElement, { attributeFilter: ["data-hkui-color-scheme"] });
-    signal.addEventListener("abort", () => observer.disconnect());
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", follow, { signal });
-
-    reset();
-  };
-
-  const initGallery = (root: HTMLElement, signal: AbortSignal) => {
-    const items = [...root.querySelectorAll<HTMLElement>(".art-item")];
-    const kindButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-art-kind]")];
-    const count = root.querySelector<HTMLElement>("[data-art-count]")!;
-    const state = { style: "", kind: "" };
-
-    const filter = () => {
       let total = 0;
       for (const item of items) {
         const match =
-          (!state.style || item.dataset.artStyle === state.style) &&
-          (!state.kind || item.dataset.artItemKind === state.kind);
+          (!state.crew || item.dataset.esItemCrew === state.crew) &&
+          (!state.kind || item.dataset.esItemKind === state.kind);
         item.hidden = !match;
         if (match) total += 1;
+        for (const slot of item.querySelectorAll<HTMLElement>("[data-es-art]")) {
+          slot.hidden = slot.dataset.esArt !== state.style;
+        }
       }
       count.textContent = `${total}장`;
     };
 
-    root.addEventListener(
+    gallery.addEventListener(
       "change",
       (event) => {
         const input = event.target;
-        if (!(input instanceof HTMLInputElement) || input.dataset.artFilter !== "style") return;
-        state.style = input.value;
-        filter();
+        if (!(input instanceof HTMLInputElement)) return;
+        if (input.dataset.esFilter === "crew") state.crew = input.value;
+        if (input.dataset.esFilter === "style") state.style = input.value;
+        apply();
       },
       { signal },
     );
 
-    for (const button of kindButtons)
+    for (const button of kindButtons) {
       button.addEventListener(
         "click",
         () => {
-          state.kind = button.dataset.artKind ?? "";
+          state.kind = button.dataset.esKind ?? "";
           for (const other of kindButtons) {
             const on = other === button;
             other.setAttribute("aria-pressed", String(on));
             other.dataset.variant = on ? "accent" : "outlined";
           }
-          filter();
+          apply();
         },
         { signal },
       );
+    }
 
-    root.addEventListener(
+    gallery.addEventListener(
       "click",
       async (event) => {
         const button = (event.target as Element | null)?.closest<HTMLButtonElement>(
-          "[data-art-copy]",
+          "[data-es-copy-crew]",
         );
         if (!button) return;
-        if (!(await copy(`import art from "${button.dataset.artCopy}";`))) return;
+        const {
+          esCopyCrew: crew,
+          esCopyKind: kind,
+          esCopySpec: spec,
+          esCopyName: name,
+        } = button.dataset;
+        const code =
+          state.style === "2d"
+            ? `import { scene2dDataUri } from "@haekii-studio/ui/assets/empty-state";\nconst src = scene2dDataUri("${crew}", "${kind}");`
+            : `import art from "${spec}";`;
+        if (!(await copy(code))) return;
         showSiteToast({
-          title: "import 코드를 복사했습니다",
-          description: button.dataset.artName,
+          title: "코드를 복사했습니다",
+          description: `${name} (${state.style.toUpperCase()})`,
           color: "success",
         });
       },
       { signal },
     );
 
-    state.style =
-      root.querySelector<HTMLInputElement>('[data-art-filter="style"]:checked')?.value ?? "";
-    filter();
-  };
-
-  const initLineFieldCopy = (signal: AbortSignal) => {
     document.addEventListener(
       "click",
       async (event) => {
@@ -510,27 +355,14 @@ document.body.insertAdjacentHTML(
       },
       { signal },
     );
-  };
 
-  const init = () => {
-    const recolor = document.querySelector<HTMLElement>("[data-recolor]:not([data-bound])");
-    const gallery = document.querySelector<HTMLElement>("[data-art-gallery]:not([data-bound])");
-    if (!recolor || !gallery) return;
-    recolor.dataset.bound = "";
-    gallery.dataset.bound = "";
-    controller?.abort();
-    controller = new AbortController();
-    initRecolor(recolor, controller.signal);
-    initGallery(gallery, controller.signal);
-    initLineFieldCopy(controller.signal);
+    apply();
   };
 
   document.addEventListener("astro:page-load", init);
   document.addEventListener("astro:before-swap", () => {
     controller?.abort();
     controller = null;
-    for (const timer of timers) clearTimeout(timer);
-    timers.clear();
   });
 </script>
 
@@ -541,8 +373,16 @@ document.body.insertAdjacentHTML(
     gap: 2rem;
   }
 
-  .asset-gallery > h2 {
-    margin: 0;
+  .header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .asset-gallery h2 {
+    margin: 0 0 0.5rem;
     font-size: 1.25rem;
     font-weight: 600;
   }
@@ -563,7 +403,7 @@ document.body.insertAdjacentHTML(
   .lead,
   .note {
     margin: 0;
-    max-width: 72ch;
+    max-width: 68ch;
     color: var(--hkui-sys-color-text-quiet);
     font-size: 0.9375rem;
     line-height: 1.65;
@@ -588,8 +428,7 @@ document.body.insertAdjacentHTML(
     min-width: 0;
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-l);
-    corner-shape: var(--hkui-sys-corner-box);
+    border-radius: var(--hkui-sys-radius-box);
     background: var(--hkui-sys-color-surface-default);
     overflow: hidden;
   }
@@ -616,124 +455,11 @@ document.body.insertAdjacentHTML(
     font-size: 0.75rem;
   }
 
-  .recolor {
+  .gallery {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     min-width: 0;
-  }
-
-  .recolor-filter {
-    position: absolute;
-    width: 0;
-    height: 0;
-    overflow: hidden;
-  }
-
-  .recolor-stage {
-    display: grid;
-    place-items: center;
-    min-width: 0;
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-l);
-    corner-shape: var(--hkui-sys-corner-box);
-    background: var(--hkui-sys-color-surface-raised);
-  }
-
-  /* 레이어 밖 규칙이라 컴포넌트의 다크 모드 반전보다 앞선다. 고른 두 색이 그대로 보인다. */
-  .recolor-preview [data-art="drawing"] img {
-    filter: url(#empty-state-recolor);
-  }
-
-  .recolor-controls {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.875rem;
-    align-content: start;
-    min-width: 0;
-  }
-
-  .color-fields {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1rem;
-  }
-
-  .color-field {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    cursor: pointer;
-  }
-
-  .color-field input {
-    flex: none;
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0.1875rem;
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-neutral-border-loud);
-    border-radius: var(--hkui-sys-radius-field);
-    corner-shape: var(--hkui-sys-corner-box);
-    background: var(--hkui-sys-color-surface-default);
-    cursor: pointer;
-  }
-
-  .color-field input:focus-visible {
-    outline: 2px solid var(--hkui-sys-color-brand-border-loud);
-    outline-offset: 2px;
-  }
-
-  .color-text {
-    display: grid;
-    gap: 0.125rem;
-  }
-
-  .color-label {
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-
-  .color-text code {
-    font-size: 0.75rem;
-    color: var(--hkui-sys-color-text-quiet);
-  }
-
-  .live-code {
-    min-width: 0;
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    border-radius: 0.75rem;
-    overflow: hidden;
-    background: color-mix(
-      in oklch,
-      var(--hkui-sys-color-text-normal) 3.5%,
-      var(--hkui-sys-color-surface-default)
-    );
-  }
-
-  .live-code-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.375rem 0.5rem 0.375rem 1.125rem;
-    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--hkui-sys-color-text-quiet);
-  }
-
-  .live-code pre {
-    margin: 0;
-    padding: 0.875rem 1.125rem;
-    font-family: var(--hkui-sys-font-family-code);
-    font-size: 0.75rem;
-    line-height: 1.65;
-    overflow-x: auto;
   }
 
   .filters {
@@ -767,13 +493,6 @@ document.body.insertAdjacentHTML(
     gap: 0.375rem;
   }
 
-  .gallery {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    min-width: 0;
-  }
-
   .count {
     margin: 0;
     font-size: 0.8125rem;
@@ -783,7 +502,7 @@ document.body.insertAdjacentHTML(
 
   .art-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
     gap: 0.75rem;
     margin: 0;
     padding: 0;
@@ -794,11 +513,11 @@ document.body.insertAdjacentHTML(
     min-width: 0;
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-l);
-    corner-shape: var(--hkui-sys-corner-box);
+    border-radius: var(--hkui-sys-radius-box);
+    background: var(--hkui-sys-color-surface-raised);
   }
 
-  .art-item[hidden] {
+  .art-item [data-es-art][hidden] {
     display: none;
   }
 
@@ -807,55 +526,5 @@ document.body.insertAdjacentHTML(
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.25rem;
-  }
-
-  @media (min-width: 64rem) {
-    .line-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-      gap: 0.875rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .line-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-        var(--hkui-sys-color-surface-border);
-      border-radius: var(--hkui-sys-radius-l);
-      corner-shape: var(--hkui-sys-corner-box);
-      background: var(--hkui-sys-color-surface-default);
-      overflow: hidden;
-    }
-
-    .line-card-stage {
-      flex: 1;
-    }
-
-    .line-card-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.5rem 0.75rem;
-      border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-        var(--hkui-sys-color-surface-border);
-      background: var(--hkui-sys-color-surface-raised);
-    }
-
-    .line-card-slug {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.375rem;
-      font-size: 0.75rem;
-    }
-
-    .recolor {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: start;
-    }
   }
 </style>

@@ -25,9 +25,9 @@
             "styles": ["../../packages/ui/src/styles/index.css", "../site/src/shared/ui/stage.css"],
             "assets": [
               {
-                "glob": "*/*.webp",
-                "input": "node_modules/@haekii-studio/ui/assets/empty-state",
-                "output": "assets/empty-state"
+                "glob": "**/*.webp",
+                "input": "node_modules/@haekii-studio/ui/assets/crews",
+                "output": "assets/crews"
               }
             ]
           },
