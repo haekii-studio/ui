@@ -5,9 +5,15 @@ import { render } from "vitest-browser-react";
 import { Card } from "./card";
 
 describe("Card", () => {
-  it("재질을 data 속성으로 단다", async () => {
-    const { container } = await render(<Card material="frost">내용</Card>);
-    expect(container.querySelector<HTMLElement>(".hkui-card")!.dataset.material).toBe("frost");
+  it("재질과 입체감을 data 속성으로 단다", async () => {
+    const { container } = await render(
+      <Card material="frost" depth="raised">
+        내용
+      </Card>,
+    );
+    const card = container.querySelector<HTMLElement>(".hkui-card")!;
+    expect(card.dataset.material).toBe("frost");
+    expect(card.dataset.depth).toBe("raised");
   });
 
   it("디자인 시스템 마크업을 그리고 접근성 규칙 위반이 없다", async () => {

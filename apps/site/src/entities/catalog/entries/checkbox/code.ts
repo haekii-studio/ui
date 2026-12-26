@@ -6,6 +6,7 @@ import type { CheckboxValues } from "./sandbox";
 function block(item: CheckboxValues, impl: Impl, spread: string | null) {
   const look: string[] = [];
   if (spread === "size" || item.size !== "m") look.push(`size="${item.size}"`);
+  if (item.depth) look.push(`depth="${item.depth}"`);
   if (item.indeterminate) look.push("indeterminate");
   if (item.invalid) look.push("invalid");
   const native: string[] = [];

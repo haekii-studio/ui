@@ -20,6 +20,8 @@ export interface ModalDialogProps extends DialogHTMLAttributes<HTMLDialogElement
   placement?: ModalDialogContract["placement"];
   /** 면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 재질을 입힌다 */
   material?: ModalDialogContract["material"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: ModalDialogContract["depth"];
   /** 창 이름(aria-label) */
   label: string;
   children?: ReactNode;
@@ -42,6 +44,7 @@ export function ModalDialog({
   size,
   placement,
   material,
+  depth,
   label,
   className,
   children,
@@ -69,6 +72,7 @@ export function ModalDialog({
       data-size={size}
       data-placement={placement}
       data-material={material}
+      data-depth={depth}
       // React가 아직 모르는 속성이라 소문자 그대로 넘긴다. 가림막을 눌러도 닫히게 한다.
       {...{ closedby: "any" }}
       aria-label={label}

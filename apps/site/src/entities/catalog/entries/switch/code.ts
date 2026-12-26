@@ -5,6 +5,7 @@ import type { SwitchValues } from "./sandbox";
 
 function block(item: SwitchValues, impl: Impl, spread: string | null) {
   const look = spread === "size" || item.size !== "m" ? [`size="${item.size}"`] : [];
+  if (item.depth) look.push(`depth="${item.depth}"`);
   const native: string[] = [];
   if (item.checked) native.push(impl === "react" ? "defaultChecked" : "checked");
   if (item.disabled) native.push("disabled");

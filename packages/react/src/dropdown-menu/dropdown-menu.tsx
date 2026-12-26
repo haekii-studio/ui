@@ -55,6 +55,8 @@ export interface DropdownMenuProps {
   size?: ButtonContract["size"];
   /** 메뉴 면의 재질. 생략하면 테마 재질을 따른다 */
   material?: Contract["dropdownMenu"]["material"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: Contract["dropdownMenu"]["depth"];
   /**
    * 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
    * @default "auto"
@@ -76,6 +78,7 @@ export function DropdownMenu({
   variant = "outlined",
   size,
   material,
+  depth,
   presentation,
   defaultOpen,
 }: DropdownMenuProps) {
@@ -127,6 +130,7 @@ export function DropdownMenu({
         ref={contentRef}
         className="hkui-dropdown-menu-content"
         data-material={material}
+        data-depth={depth}
       >
         {items.map((item, index) =>
           item === "separator" ? (

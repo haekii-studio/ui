@@ -15,6 +15,7 @@ function block(item: CardValues, impl: Impl, spread: string | null) {
   for (const name of ["variant", "size", "material"] as const) {
     if (spread === name || item[name] !== defaultOf(name)) look.push(`${name}="${item[name]}"`);
   }
+  if (item.depth) look.push(`depth="${item.depth}"`);
   const hostAttrs = look.length > 0 ? ` ${look.join(" ")}` : "";
   const linkClass = impl === "react" ? 'className="hkui-card-link"' : 'class="hkui-card-link"';
   const title = item.link ? `<a ${linkClass} href="${T.href}">${T.title}</a>` : T.title;

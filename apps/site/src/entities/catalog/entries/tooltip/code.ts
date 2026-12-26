@@ -4,16 +4,18 @@ import type { Impl } from "../../model/types";
 import type { TooltipValues } from "./sandbox";
 
 function block(item: TooltipValues, impl: Impl) {
+  const depth = item.depth ? ` depth="${item.depth}"` : "";
   if (impl === "react")
     return [
-      `<Tooltip content="${item.text}">`,
+      `<Tooltip content="${item.text}"${depth}>`,
       `  <Button variant="filled" aria-label="${item.text}">`,
       `    <SearchIcon aria-hidden />`,
       `  </Button>`,
       `</Tooltip>`,
     ].join("\n");
+  const angularDepth = item.depth ? ` tooltipDepth="${item.depth}"` : "";
   return [
-    `<button hkuiButton variant="filled" aria-label="${item.text}" hkuiTooltip="${item.text}">`,
+    `<button hkuiButton variant="filled" aria-label="${item.text}" hkuiTooltip="${item.text}"${angularDepth}>`,
     `  <svg aria-hidden="true">…</svg>`,
     `</button>`,
   ].join("\n");

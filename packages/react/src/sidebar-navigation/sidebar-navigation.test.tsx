@@ -48,6 +48,7 @@ describe("SidebarNavigation", () => {
       <main>
         <SidebarNavigation
           size="l"
+          depth="raised"
           groups={GROUPS}
           header="작업 공간"
           footer={
@@ -64,6 +65,7 @@ describe("SidebarNavigation", () => {
     expect(nav.localName).toBe("nav");
     expect(nav.getAttribute("aria-label")).toBe("주 메뉴");
     expect(nav.dataset.size).toBe("l");
+    expect(nav.dataset.depth).toBe("raised");
     expect(nav.hasAttribute("data-collapsed")).toBe(false);
     expect([...nav.children].map((child) => child.className)).toEqual([
       "hkui-sidebar-navigation-header",

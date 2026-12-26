@@ -6,8 +6,16 @@ import { HkuiModalDialog } from "./modal-dialog";
 @Component({
   imports: [HkuiModalDialog, HkuiAlertDialog],
   template: `
-    <dialog hkuiModalDialog id="rename" size="s" placement="top" label="이름 바꾸기">내용</dialog>
-    <dialog hkuiAlertDialog id="delete" label="프로젝트 삭제" describedBy="delete-body">
+    <dialog hkuiModalDialog id="rename" size="s" placement="top" depth="raised" label="이름 바꾸기">
+      내용
+    </dialog>
+    <dialog
+      hkuiAlertDialog
+      id="delete"
+      depth="raised"
+      label="프로젝트 삭제"
+      describedBy="delete-body"
+    >
       <p id="delete-body">삭제한 프로젝트는 되돌릴 수 없습니다.</p>
     </dialog>
   `,
@@ -24,8 +32,10 @@ describe("HkuiModalDialog · HkuiAlertDialog", () => {
     expect(modal.className).toBe("hkui-modal-dialog");
     expect(modal.dataset["size"]).toBe("s");
     expect(modal.dataset["placement"]).toBe("top");
+    expect(modal.dataset["depth"]).toBe("raised");
     expect(modal.getAttribute("closedby")).toBe("any");
     expect(alert.className).toBe("hkui-alert-dialog");
+    expect(alert.dataset["depth"]).toBe("raised");
     expect(alert.getAttribute("role")).toBe("alertdialog");
     expect(alert.getAttribute("closedby")).toBe("closerequest");
     expect(alert.getAttribute("aria-describedby")).toBe("delete-body");

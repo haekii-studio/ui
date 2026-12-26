@@ -1,13 +1,14 @@
 // 텍스트 영역 작업대. 스타일·크기·크기 조절은 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 상태(오류 상태·읽기 전용·비활성), 글자, 프리셋만 적는다.
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
+import { DEPTH_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** 텍스트 영역 예시 하나의 값. 조작 이름과 같다. */
 export interface TextareaValues {
   variant: Contract["textarea"]["variant"];
   size: Contract["textarea"]["size"];
+  depth: Contract["textarea"]["depth"] | "";
   resize: Contract["textarea"]["resize"];
   invalid: boolean;
   readOnly: boolean;
@@ -35,6 +36,7 @@ export const TEXTAREA_SANDBOX: SandboxSpec = {
     ...contractControls(contract.textarea, {
       variant: VARIANT_LABEL,
       size: SIZE_LABEL,
+      depth: DEPTH_LABEL,
       resize: {
         label: "크기 조절",
         values: { vertical: "세로로 조절", none: "고정", auto: "내용에 맞춤" },

@@ -1,6 +1,6 @@
 // 얼럿 다이얼로그 샌드박스. 면의 재질은 계약에서, 여기서는 열어 두기와 쓰임 장면만 적는다.
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { MATERIAL_LABEL } from "../../model/labels";
+import { DEPTH_LABEL, MATERIAL_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** 견본 창의 문구. React·Angular 구현의 무대와 코드가 같은 글을 쓴다. */
@@ -17,6 +17,7 @@ export const ALERT_DIALOG_TEXT = {
 /** 얼럿 다이얼로그 견본 하나의 값. 조작 이름과 같다. */
 export interface AlertDialogValues {
   material: Contract["alertDialog"]["material"] | "";
+  depth: Contract["alertDialog"]["depth"] | "";
   open: boolean;
 }
 
@@ -24,7 +25,7 @@ export const ALERT_DIALOG_SANDBOX: SandboxSpec = {
   slug: "alert-dialog",
   stageMinHeight: "18rem",
   controls: [
-    ...contractControls(contract.alertDialog, { material: MATERIAL_LABEL }),
+    ...contractControls(contract.alertDialog, { material: MATERIAL_LABEL, depth: DEPTH_LABEL }),
     { kind: "flag", name: "open", label: "열어 두기", group: "보기" },
   ],
   scenes: [

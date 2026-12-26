@@ -8,7 +8,8 @@ function block(item: PopoverValues, impl: Impl, spread: string | null) {
   const placement =
     spread === "placement" || item.placement !== "bottom" ? ` placement="${item.placement}"` : "";
   const material = item.material ? ` material="${item.material}"` : "";
-  const attrs = `${placement}${material}`;
+  const depth = item.depth ? ` depth="${item.depth}"` : "";
+  const attrs = `${placement}${material}${depth}`;
   if (impl === "react")
     return [
       `<Button variant="filled" popoverTarget="view-options">${item.trigger}</Button>`,

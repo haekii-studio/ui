@@ -15,6 +15,7 @@ function block(item: DatePickerValues, impl: Impl, spread: string | null) {
       attrs.push(`variant="${item.variant}"`);
     if (spread === "size" || item.size !== "m") attrs.push(`size="${item.size}"`);
     if (item.material) attrs.push(`material="${item.material}"`);
+    if (item.depth) attrs.push(`depth="${item.depth}"`);
     if (item.invalid) attrs.push("invalid");
   }
   if (item.disabled) attrs.push("disabled");

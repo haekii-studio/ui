@@ -61,6 +61,7 @@ function block(item: TabsValues, impl: Impl, spread: string | null) {
   if (spread === "size" || item.size !== "m") parts.push(`size="${item.size}"`);
   if (spread === "orientation" || item.orientation !== "horizontal")
     parts.push(`orientation="${item.orientation}"`);
+  if (item.depth) parts.push(`depth="${item.depth}"`);
   const attrs = parts.length ? ` ${parts.join(" ")}` : "";
   if (impl === "react") return reactBlock(item, attrs);
   return angularBlock(item, attrs);

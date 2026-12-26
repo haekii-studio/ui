@@ -11,6 +11,8 @@ export interface AlertDialogProps extends DialogHTMLAttributes<HTMLDialogElement
   describedBy?: string;
   /** 면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 재질을 입힌다 */
   material?: Contract["alertDialog"]["material"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: Contract["alertDialog"]["depth"];
   children?: ReactNode;
   ref?: Ref<HTMLDialogElement>;
 }
@@ -24,6 +26,7 @@ export function AlertDialog({
   label,
   describedBy,
   material,
+  depth,
   className,
   children,
   ...rest
@@ -35,6 +38,7 @@ export function AlertDialog({
       className={className ? `hkui-alert-dialog ${className}` : "hkui-alert-dialog"}
       role="alertdialog"
       data-material={material}
+      data-depth={depth}
       // React가 아직 모르는 속성이라 소문자 그대로 넘긴다. 잘못 눌러 답 없이 닫히지 않게 한다.
       {...{ closedby: "closerequest" }}
       aria-label={label}

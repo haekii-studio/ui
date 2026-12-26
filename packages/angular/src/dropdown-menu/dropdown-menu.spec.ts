@@ -10,6 +10,7 @@ import { HkuiDropdownMenu, type DropdownMenuItem } from "./dropdown-menu";
     <hkui-dropdown-menu
       label="작업"
       material="frost"
+      depth="raised"
       presentation="popover"
       [items]="items"
       (itemSelected)="picked.push($event)"
@@ -75,6 +76,7 @@ describe("HkuiDropdownMenu", () => {
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(content.getAttribute("role")).toBe("menu");
     expect(content.dataset["material"]).toBe("frost");
+    expect(content.dataset["depth"]).toBe("raised");
     expect(content.hidden).toBe(true);
     expect(items().map((item) => item.getAttribute("role"))).toEqual([
       "menuitem",

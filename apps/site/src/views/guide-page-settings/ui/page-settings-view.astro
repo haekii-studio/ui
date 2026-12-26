@@ -1,8 +1,8 @@
 ---
 import { CodeBlock, DocArticle } from "@/shared/ui";
 
-const PAGE_SNIPPET = `<!-- 속성을 생략하면 기본 테마·운영체제 컬러 스킴·기본 배율로 동작합니다 -->
-<html data-hkui-color-scheme="dark" data-hkui-scale="105">
+const PAGE_SNIPPET = `<!-- 속성을 생략하면 기본 테마(flat · solid)·운영체제 컬러 스킴·기본 배율로 동작합니다 -->
+<html data-hkui-color-scheme="dark" data-hkui-depth="raised" data-hkui-scale="105">
   ...
 </html>`;
 
@@ -11,8 +11,14 @@ const SCOPE_SNIPPET = `<html data-hkui-color-scheme="light">
     <main>
       <button type="button" class="hkui-button">기본 영역</button>
 
-      <!-- 이 구역 안쪽만 직접 만든 테마·컬러 스킴·배율을 따로 전환 -->
-      <section data-hkui-theme="brand" data-hkui-color-scheme="dark" data-hkui-scale="95">
+      <!-- 이 구역 안쪽만 테마·컬러 스킴·입체감·재질·배율을 따로 전환 -->
+      <section
+        data-hkui-theme="brand"
+        data-hkui-color-scheme="dark"
+        data-hkui-depth="raised"
+        data-hkui-material="frost"
+        data-hkui-scale="95"
+      >
         <button type="button" class="hkui-button">강조 구역</button>
       </section>
     </main>
@@ -27,8 +33,9 @@ const POINTER_SNIPPET = `<!-- 입력 방식을 속성으로 고정할 수도 있
 
 <DocArticle eyebrow="시작하기" title="페이지 설정">
   <Fragment slot="lead">
-    테마, 컬러 스킴, 배율, 입력 방식은 HTML 속성으로 조절합니다. 각 설정은 서로 독립적으로 동작하며,
-    리액트·앵귤러·표준 CSS 환경 모두에서 페이지 전체나 원하는 영역에만 골라 적용할 수 있습니다.
+    테마, 컬러 스킴, 입체감, 재질, 배율, 입력 방식은 HTML 속성으로 조절합니다. 각 설정은 서로
+    독립적으로 동작하며, 리액트·앵귤러·표준 CSS 환경 모두에서 페이지 전체나 원하는 영역에만 골라
+    적용할 수 있습니다.
   </Fragment>
 
   <section aria-labelledby="axes">
@@ -37,9 +44,11 @@ const POINTER_SNIPPET = `<!-- 입력 방식을 속성으로 고정할 수도 있
     </p>
     <h2 id="axes">독립된 설정 축</h2>
     <p>
-      테마는 색감과 모서리, 여백 배율, 글꼴, 입체감을 함께 바꾸고, 컬러 스킴은 라이트와 다크를
-      고릅니다. 배율은 페이지 기본 글자 크기를 건드리지 않고 컴포넌트의 높이·여백·글자·아이콘 크기를
-      같은 비율로 키우거나 줄입니다.
+      테마는 색감과 모서리, 여백 배율, 글꼴, 기본 입체감과 재질을 함께 정합니다.
+      <code>data-hkui-depth="flat | raised"</code>와
+      <code>data-hkui-material="solid | frost | glass"</code>는 테마를 따로 만들지 않고도 입체감과
+      재질을 전환합니다. 컬러 스킴은 라이트와 다크를 고르고, 배율은 페이지 기본 글자 크기를 건드리지
+      않고 컴포넌트의 높이·여백·글자·아이콘 크기를 같은 비율로 키우거나 줄입니다.
     </p>
     <p>
       속성을 생략하면 기본 테마, 운영체제 컬러 스킴, 기본 배율로 동작합니다. 직접 만든 테마는 테마

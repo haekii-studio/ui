@@ -4,7 +4,9 @@ import { HkuiDrawer } from "./drawer";
 
 @Component({
   imports: [HkuiDrawer],
-  template: `<dialog hkuiDrawer id="filters" placement="start" label="필터">내용</dialog>`,
+  template: `<dialog hkuiDrawer id="filters" placement="start" depth="raised" label="필터">
+    내용
+  </dialog>`,
 })
 class Host {}
 
@@ -17,6 +19,7 @@ describe("HkuiDrawer", () => {
     const dialog = element.querySelector("dialog")!;
     expect(dialog.className).toBe("hkui-drawer");
     expect(dialog.dataset["placement"]).toBe("start");
+    expect(dialog.dataset["depth"]).toBe("raised");
     expect(dialog.getAttribute("closedby")).toBe("any");
     expect(dialog.getAttribute("aria-label")).toBe("필터");
     dialog.showModal();

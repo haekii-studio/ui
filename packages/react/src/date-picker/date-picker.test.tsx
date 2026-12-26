@@ -27,12 +27,19 @@ const parts = (container: HTMLElement) => ({
 describe("DatePicker", () => {
   it("디자인 시스템 마크업으로 고른 날짜를 보이고 팝업 연결을 갖는다", async () => {
     const { container } = await render(
-      <DatePicker label="마감일" defaultValue="2026-06-15" size="s" variant="filled" />,
+      <DatePicker
+        label="마감일"
+        defaultValue="2026-06-15"
+        size="s"
+        variant="filled"
+        depth="raised"
+      />,
     );
     const { trigger, value } = parts(container);
     const root = container.querySelector<HTMLElement>(".hkui-date-picker")!;
     expect(root.dataset.size).toBe("s");
     expect(root.dataset.variant).toBe("filled");
+    expect(root.dataset.depth).toBe("raised");
     expect(value().textContent).toBe(shown("2026-06-15"));
     expect(trigger().getAttribute("aria-label")).toBe(`마감일, ${shown("2026-06-15")}`);
     expect(trigger().getAttribute("aria-haspopup")).toBe("dialog");
@@ -181,7 +188,14 @@ describe("DatePicker", () => {
       const [value, setValue] = useState("2026-06-15");
       return (
         <main>
-          <DatePicker label="회의 날짜" inline value={value} onValueChange={setValue} name="day" />
+          <DatePicker
+            label="회의 날짜"
+            inline
+            depth="raised"
+            value={value}
+            onValueChange={setValue}
+            name="day"
+          />
           <output>{value}</output>
         </main>
       );
@@ -189,6 +203,7 @@ describe("DatePicker", () => {
     const { container } = await render(<Inline />);
     const root = container.querySelector<HTMLElement>(".hkui-date-picker")!;
     expect(root.hasAttribute("data-inline")).toBe(true);
+    expect(root.dataset.depth).toBe("raised");
     expect(container.querySelector(".hkui-date-picker-trigger")).toBeNull();
     expect(container.querySelector(".hkui-date-picker-calendar")!.getAttribute("aria-label")).toBe(
       "회의 날짜",

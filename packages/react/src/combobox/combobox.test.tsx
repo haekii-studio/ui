@@ -17,11 +17,21 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 50));
 describe("Combobox", () => {
   it("디자인 시스템 마크업과 이름을 갖는다", async () => {
     const { container } = await render(
-      <Combobox options={OPTIONS} label="담당자" placeholder="이름으로 찾기" size="s" />,
+      <Combobox
+        options={OPTIONS}
+        label="담당자"
+        placeholder="이름으로 찾기"
+        size="s"
+        material="frost"
+        depth="raised"
+      />,
     );
     const root = container.querySelector<HTMLElement>(".hkui-combobox")!;
+    const content = container.querySelector<HTMLElement>(".hkui-combobox-content")!;
     const input = container.querySelector<HTMLInputElement>(".hkui-combobox-input")!;
     expect(root.dataset.size).toBe("s");
+    expect(root.dataset.depth).toBe("raised");
+    expect(content.dataset.material).toBe("frost");
     expect(input.getAttribute("role")).toBe("combobox");
     expect(input.getAttribute("aria-label")).toBe("담당자");
     expect(container.querySelector(".hkui-combobox-trigger")!.getAttribute("data-state")).toBe(

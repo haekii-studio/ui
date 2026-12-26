@@ -1,11 +1,12 @@
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { SIZE_LABEL } from "../../model/labels";
+import { DEPTH_LABEL, SIZE_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 export interface ChatMessageValues {
   sender: Contract["chatMessage"]["sender"];
   variant: Contract["chatMessage"]["variant"];
   size: Contract["chatMessage"]["size"];
+  depth: Contract["chatMessage"]["depth"] | "";
   grouped: boolean;
   withFooter: boolean;
 }
@@ -42,6 +43,7 @@ export const CHAT_MESSAGE_SANDBOX: SandboxSpec = {
         values: { plain: "플레인(캔버스)", bubble: "말풍선" },
       },
       size: SIZE_LABEL,
+      depth: DEPTH_LABEL,
       grouped: { label: "연속 묶음", group: "상태" },
     }),
     { kind: "flag", name: "withFooter", label: "푸터 표시", group: "구성" },

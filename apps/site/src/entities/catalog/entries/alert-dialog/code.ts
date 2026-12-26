@@ -8,10 +8,12 @@ function block(item: AlertDialogValues, impl: Impl) {
   const open = `command="show-modal" commandfor="${T.id}"`;
   const close = `command="close" commandfor="${T.id}"`;
   const material = item.material ? ` material="${item.material}"` : "";
+  const depth = item.depth ? ` depth="${item.depth}"` : "";
+  const attrs = `${material}${depth}`;
   if (impl === "react")
     return [
       `<Button color="danger" variant="filled" ${open}>${T.trigger}</Button>`,
-      `<AlertDialog id="${T.id}"${material} label="${T.label}" describedBy="${T.bodyId}">`,
+      `<AlertDialog id="${T.id}"${attrs} label="${T.label}" describedBy="${T.bodyId}">`,
       `  <h2>${T.title}</h2>`,
       `  <p id="${T.bodyId}">${T.body}</p>`,
       `  <footer>`,
@@ -22,7 +24,7 @@ function block(item: AlertDialogValues, impl: Impl) {
     ].join("\n");
   return [
     `<button hkuiButton color="danger" variant="filled" ${open}>${T.trigger}</button>`,
-    `<dialog hkuiAlertDialog id="${T.id}"${material} label="${T.label}" describedBy="${T.bodyId}">`,
+    `<dialog hkuiAlertDialog id="${T.id}"${attrs} label="${T.label}" describedBy="${T.bodyId}">`,
     `  <h2>${T.title}</h2>`,
     `  <p id="${T.bodyId}">${T.body}</p>`,
     `  <footer>`,

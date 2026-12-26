@@ -8,6 +8,7 @@
  *
  * 속성
  *   data-size        xs · s · m(기본) · l · xl
+ *   data-depth       flat · raised   핸들의 입체감. 생략하면 테마 입체감을 따른다
  *   :checked         켜짐
  *   :disabled        비활성
  *
@@ -66,9 +67,10 @@
     border-radius: calc(var(--hkui-sys-radius-selector) * 4);
     corner-shape: var(--hkui-sys-corner-selector);
     background: var(--hkui-sys-color-surface-default);
-    box-shadow: var(--hkui-sys-shadow-s);
-    transition: inset-inline-start var(--hkui-sys-transition-normal)
-      var(--hkui-sys-transition-easing);
+    box-shadow: none;
+    transition:
+      inset-inline-start var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      box-shadow var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   .hkui-switch:checked {

@@ -17,6 +17,7 @@ type CheckboxContract = Contract["checkbox"];
   host: {
     class: "hkui-checkbox",
     "[attr.data-size]": "size() ?? null",
+    "[attr.data-depth]": "depth() || null",
     "[attr.aria-invalid]": 'invalid() ? "true" : null',
     "[indeterminate]": "indeterminate()",
   },
@@ -27,6 +28,8 @@ export class HkuiCheckbox {
    * @default "m"
    */
   readonly size = input<CheckboxContract["size"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<CheckboxContract["depth"]>();
   /** 일부만 켬(하위 항목 중 몇 개만 골랐을 때) */
   readonly indeterminate = input(false, { transform: booleanAttribute });
   /** 잘못된 값(aria-invalid). 필수 동의를 하지 않았을 때 등 */

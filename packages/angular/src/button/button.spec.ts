@@ -6,7 +6,9 @@ import { HkuiButton } from "./button";
 @Component({
   imports: [HkuiButton],
   template: `
-    <button hkuiButton color="danger" variant="filled" size="s" material="frost">삭제</button>
+    <button hkuiButton color="danger" variant="filled" size="s" material="frost" depth="raised">
+      삭제
+    </button>
     <button hkuiButton withCaret loading aria-label="검색">
       <svg aria-hidden="true"></svg>
     </button>
@@ -30,6 +32,7 @@ describe("HkuiButton", () => {
     expect(button.dataset["variant"]).toBe("filled");
     expect(button.dataset["size"]).toBe("s");
     expect(button.dataset["material"]).toBe("frost");
+    expect(button.dataset["depth"]).toBe("raised");
     expect(button.hasAttribute("data-icon-only")).toBe(false);
     expect(button.type).toBe("button");
   });

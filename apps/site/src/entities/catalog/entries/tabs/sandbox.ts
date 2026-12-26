@@ -2,7 +2,7 @@
 // 여기서는 이름표, 아이콘·배지·비활성 탭 켜기, 예시 탭 묶음, 프리셋만 적는다.
 import type { IconName } from "../../../../shared/config/site-icons";
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
+import { DEPTH_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** 탭 아이콘. 역할: 사이트 아이콘 이름. Angular 견본 앱의 아이콘 묶음도 여기서 읽는다. */
@@ -20,6 +20,7 @@ export interface TabsValues {
   variant: Contract["tabs"]["variant"];
   size: Contract["tabs"]["size"];
   orientation: Contract["tabs"]["orientation"];
+  depth: Contract["tabs"]["depth"] | "";
   /** 예시 탭 묶음. 문서 보기는 패널이 있고, 기간은 패널 없이 탭 목록만 둔다 */
   set: "document" | "period";
   /** 탭 이름 앞에 아이콘을 둔다 */
@@ -89,6 +90,7 @@ export const TABS_SANDBOX: SandboxSpec = {
       variant: VARIANT_LABEL,
       size: SIZE_LABEL,
       orientation: { label: "방향", values: { horizontal: "가로", vertical: "세로" } },
+      depth: DEPTH_LABEL,
     }),
     {
       kind: "enum",

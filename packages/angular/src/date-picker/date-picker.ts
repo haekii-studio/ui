@@ -129,6 +129,7 @@ const CALENDAR = `
     class: "hkui-date-picker",
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
+    "[attr.data-depth]": "depth() || null",
     "[attr.data-inline]": 'inline() ? "" : null',
     "[attr.data-invalid]": 'inline() && invalid() ? "" : null',
   },
@@ -207,6 +208,8 @@ export class HkuiDatePicker {
   readonly size = input<DatePickerContract["size"]>();
   /** 달력 팝업 면의 재질. 생략하면 테마 재질을 따른다 */
   readonly material = input<DatePickerContract["material"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<DatePickerContract["depth"]>();
   /** 여는 칸 없이 달력을 바로 그린다 */
   readonly inline = input(false, { transform: booleanAttribute });
   /** 비활성 */

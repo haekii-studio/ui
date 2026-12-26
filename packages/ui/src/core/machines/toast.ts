@@ -50,6 +50,9 @@ export type HkuiToastColor = "neutral" | "brand" | "info" | "success" | "warning
 /** 면의 재질. `@haekii-studio/ui` 계약의 toast.material과 같은 값이다. */
 export type HkuiToastMaterial = "solid" | "frost" | "glass";
 
+/** 면의 입체감. `@haekii-studio/ui` 계약의 toast.depth와 같은 값이다. */
+export type HkuiToastDepth = "flat" | "raised";
+
 /** 되돌리기 같은 동작 하나. 누르면 토스트도 닫힌다. */
 export interface HkuiToastAction {
   label: string;
@@ -66,6 +69,8 @@ export interface HkuiToastOptions {
   color?: HkuiToastColor;
   /** 면의 재질. 생략하면 테마 재질을 따른다 */
   material?: HkuiToastMaterial;
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: HkuiToastDepth;
   /**
    * 제목 앞 아이콘. 완성된 `<svg>` 문자열을 넘기면 그 아이콘을, `false`면 아이콘 없이 띄운다.
    * 생략하면 색에 맞는 기본 아이콘(`brand`·`info` 정보 · `success` · `warning` · `danger`)을 쓰고, `neutral`은 아이콘이 없다
@@ -79,10 +84,11 @@ export interface HkuiToastOptions {
   id?: string;
 }
 
-/** zag 토스트의 meta에 담아 두는 hkui 값. 어댑터가 data-color·data-material로 옮긴다. */
+/** zag 토스트의 meta에 담아 두는 hkui 값. 어댑터가 data-color·data-material·data-depth로 옮긴다. */
 export interface HkuiToastMeta {
   color: HkuiToastColor;
   material?: HkuiToastMaterial;
+  depth?: HkuiToastDepth;
   /** 제목 앞 아이콘. 문자열은 SVG, `false`는 아이콘 없음, 생략하면 색에 맞는 기본 아이콘 */
   icon?: string | false;
 }
@@ -112,6 +118,7 @@ export function toZagToastOptions(options: HkuiToastOptions): Options<string> {
   const duration = options.duration ?? TOAST_DEFAULT_DURATION;
   const meta: HkuiToastMeta = { color };
   if (options.material) meta.material = options.material;
+  if (options.depth) meta.depth = options.depth;
   if (options.icon !== undefined) meta.icon = options.icon;
   return {
     ...(options.id ? { id: options.id } : {}),

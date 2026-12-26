@@ -7,7 +7,7 @@ import { BottomSheet } from "./bottom-sheet";
 describe("BottomSheet", () => {
   it("모달 dialog로 열리고 Esc로 닫힌다", async () => {
     const { container } = await render(
-      <BottomSheet id="share" material="frost" label="공유 방법">
+      <BottomSheet id="share" material="frost" depth="raised" label="공유 방법">
         <button type="button">링크 복사</button>
       </BottomSheet>,
     );
@@ -15,6 +15,7 @@ describe("BottomSheet", () => {
     expect(dialog.className).toBe("hkui-bottom-sheet");
     expect(dialog.hasAttribute("data-size")).toBe(false);
     expect(dialog.dataset.material).toBe("frost");
+    expect(dialog.dataset.depth).toBe("raised");
     expect(dialog.getAttribute("closedby")).toBe("any");
     dialog.showModal();
     expect(dialog.matches(":modal")).toBe(true);

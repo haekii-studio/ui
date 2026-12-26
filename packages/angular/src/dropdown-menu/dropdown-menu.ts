@@ -73,6 +73,7 @@ let nextId = 0;
         <div
           class="hkui-dropdown-menu-content"
           [attr.data-material]="material() || null"
+          [attr.data-depth]="depth() || null"
           hidden
           [hkuiSpread]="parts()?.content"
         >
@@ -126,6 +127,8 @@ export class HkuiDropdownMenu {
   readonly size = input<ButtonContract["size"]>();
   /** 메뉴 면의 재질. 생략하면 테마 재질을 따른다 */
   readonly material = input<Contract["dropdownMenu"]["material"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<Contract["dropdownMenu"]["depth"]>();
   /**
    * 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
    * @default "auto"

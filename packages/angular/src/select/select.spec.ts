@@ -4,7 +4,15 @@ import { HkuiSelect } from "./select";
 
 @Component({
   imports: [HkuiSelect],
-  template: `<select hkuiSelect size="s" variant="filled" presentation="sheet" aria-label="상태">
+  template: `<select
+    hkuiSelect
+    size="s"
+    variant="filled"
+    material="frost"
+    depth="raised"
+    presentation="sheet"
+    aria-label="상태"
+  >
     <option value="todo">할 일</option>
   </select>`,
 })
@@ -18,6 +26,8 @@ describe("HkuiSelect", () => {
     expect(select.className).toBe("hkui-select");
     expect(select.dataset["size"]).toBe("s");
     expect(select.dataset["variant"]).toBe("filled");
+    expect(select.dataset["material"]).toBe("frost");
+    expect(select.dataset["depth"]).toBe("raised");
     expect(select.dataset["presentation"]).toBe("sheet");
   });
 });

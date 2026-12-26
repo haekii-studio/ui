@@ -53,6 +53,10 @@ export interface ComboboxProps {
    * @default "m"
    */
   size?: ComboboxContract["size"];
+  /** 목록 면의 재질. 생략하면 테마 재질을 따른다 */
+  material?: ComboboxContract["material"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: ComboboxContract["depth"];
   /**
    * 목록 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
    * @default "auto"
@@ -77,6 +81,8 @@ export function Combobox({
   name,
   variant,
   size,
+  material,
+  depth,
   presentation,
   disabled = false,
 }: ComboboxProps) {
@@ -126,7 +132,13 @@ export function Combobox({
   );
 
   return (
-    <div {...api.getRootProps()} className="hkui-combobox" data-variant={variant} data-size={size}>
+    <div
+      {...api.getRootProps()}
+      className="hkui-combobox"
+      data-variant={variant}
+      data-size={size}
+      data-depth={depth}
+    >
       <div {...api.getControlProps()} className="hkui-combobox-control">
         {/* 보이는 label 요소를 두지 않으므로 이름은 aria-label로 준다. */}
         <input
@@ -144,7 +156,12 @@ export function Combobox({
       </div>
       {/* 목록을 뿌리 요소 안에 두어 크기 변수(--_height 등)를 그대로 물려받게 한다. */}
       <div {...positionerProps} ref={positionerRef} className="hkui-combobox-positioner">
-        <ul {...api.getContentProps()} ref={contentRef} className="hkui-combobox-content">
+        <ul
+          {...api.getContentProps()}
+          ref={contentRef}
+          className="hkui-combobox-content"
+          data-material={material}
+        >
           {visible.length ? (
             visible.map((item) => (
               <li

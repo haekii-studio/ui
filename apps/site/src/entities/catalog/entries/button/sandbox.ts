@@ -2,7 +2,13 @@
 // 여기서는 화면에 붙일 이름표, 계약 밖의 조작(비활성·링크·아이콘·전체 너비·텍스트), 프리셋만 적는다.
 import type { IconName } from "../../../../shared/config/site-icons";
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { COLOR_LABEL, MATERIAL_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
+import {
+  COLOR_LABEL,
+  DEPTH_LABEL,
+  MATERIAL_LABEL,
+  SIZE_LABEL,
+  VARIANT_LABEL,
+} from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /**
@@ -21,6 +27,7 @@ export interface ButtonValues {
   variant: Contract["button"]["variant"];
   size: Contract["button"]["size"];
   material: Contract["button"]["material"];
+  depth: Contract["button"]["depth"] | "";
   loading: boolean;
   withCaret: boolean;
   /** 글자 앞에 아이콘 장식을 둔다(start 자리) */
@@ -45,6 +52,7 @@ export const BUTTON_SANDBOX: SandboxSpec = {
       variant: VARIANT_LABEL,
       size: SIZE_LABEL,
       material: MATERIAL_LABEL,
+      depth: DEPTH_LABEL,
       loading: { label: "로딩", group: "동작" },
       withCaret: { label: "화살표 표시" },
     }),

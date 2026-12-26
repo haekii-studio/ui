@@ -60,6 +60,8 @@ export interface TabsProps extends Omit<
    * @default "horizontal"
    */
   orientation?: TabsContract["orientation"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: TabsContract["depth"];
   /** 탭 목록의 이름(aria-label) */
   label?: string;
   /** items 대신 그릴 탭 목록과 패널 */
@@ -114,6 +116,7 @@ export function Tabs({
   variant,
   size,
   orientation,
+  depth,
   label,
   className,
   children,
@@ -165,6 +168,7 @@ export function Tabs({
         data-variant={variant}
         data-size={size}
         data-orientation={orientation}
+        data-depth={depth}
       >
         {items ? (
           <>

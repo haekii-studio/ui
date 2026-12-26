@@ -2,7 +2,7 @@
 // 여기서는 이름표, 비모달·긴 내용·열어 두기, 예시 문구, 프리셋만 적는다.
 // 시트 높이는 속성이 아니라 내용이 정하므로, 긴 내용 예시로 상한에서 본문만 스크롤되는 모습을 보인다.
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { MATERIAL_LABEL } from "../../model/labels";
+import { DEPTH_LABEL, MATERIAL_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** 견본 시트의 문구. React·Angular 구현의 무대와 코드가 같은 글을 쓴다. */
@@ -40,6 +40,7 @@ export const bottomSheetOptions = (values: { long?: boolean }): readonly string[
 export interface BottomSheetValues {
   backdrop: Contract["bottomSheet"]["backdrop"];
   material: Contract["bottomSheet"]["material"] | "";
+  depth: Contract["bottomSheet"]["depth"] | "";
   nonModal: boolean;
   long: boolean;
   open: boolean;
@@ -52,6 +53,7 @@ export const BOTTOM_SHEET_SANDBOX: SandboxSpec = {
     ...contractControls(contract.bottomSheet, {
       backdrop: { label: "백드롭", values: { dimmed: "어둡게", transparent: "투명" } },
       material: MATERIAL_LABEL,
+      depth: DEPTH_LABEL,
     }),
     {
       kind: "flag",

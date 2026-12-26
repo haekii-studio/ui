@@ -1115,7 +1115,12 @@ const TOC_ITEMS = [
     });
     observer.observe(docRoot, {
       attributes: true,
-      attributeFilter: ["data-hkui-color-scheme", "data-hkui-scale"],
+      attributeFilter: [
+        "data-hkui-color-scheme",
+        "data-hkui-scale",
+        "data-hkui-depth",
+        "data-hkui-material",
+      ],
     });
     signal.addEventListener("abort", () => {
       observer.disconnect();

@@ -8,7 +8,13 @@ describe("ChatMessage", () => {
   it("디자인 시스템 마크업을 그리고 접근성 규칙 위반이 없다", async () => {
     const { container } = await render(
       <main>
-        <ChatMessage sender="user" size="s" grouped actions={<button type="button">복사</button>}>
+        <ChatMessage
+          sender="user"
+          size="s"
+          depth="raised"
+          grouped
+          actions={<button type="button">복사</button>}
+        >
           <p>오늘 배포 일정을 알려 줘.</p>
         </ChatMessage>
         <ChatMessage
@@ -24,6 +30,7 @@ describe("ChatMessage", () => {
     const items = container.querySelectorAll<HTMLElement>(".hkui-chat-message");
     expect(items).toHaveLength(2);
     expect(items[0].dataset.sender).toBe("user");
+    expect(items[0].dataset.depth).toBe("raised");
     expect(items[0].hasAttribute("data-grouped")).toBe(true);
     expect(items[1].dataset.variant).toBe("bubble");
     expect((await axe.run(container)).violations).toEqual([]);

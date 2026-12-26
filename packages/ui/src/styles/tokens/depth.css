@@ -1,0 +1,674 @@
+/*
+ * depth · 전역·영역 입체감/재질 축과 컴포넌트 개별 입체감(data-depth).
+ *
+ * 1) 전역·영역 설정 축
+ *    data-hkui-depth="flat" | "raised"
+ *    data-hkui-material="solid" | "frost" | "glass"
+ *    아무 요소에나 두면 그 안쪽의 자동 추종 컴포넌트에 적용된다.
+ *
+ * 2) 컴포넌트 개별 입체감(23종)
+ *    기본값은 flat(면)이며, data-depth="flat" | "raised"를 주면 해당 요소 하나만 강제 고정한다.
+ *    --hkui-sys-depth를 덮어쓰지 않으므로 자손 컴포넌트로 번지지 않는다.
+ *
+ * 3) 직교 분리
+ *    --_shadow는 불투명 단색 면(solid + raised)의 베벨 림과 그림자 전체를 담고,
+ *    --_elevation은 외곽 확산 그림자만 담아 frost·glass 재질의 유리 림 라이트와 이중으로 겹치지 않게 한다.
+ */
+@layer theme {
+  [data-hkui-depth="flat"] {
+    --hkui-sys-depth: flat;
+  }
+
+  [data-hkui-depth="raised"] {
+    --hkui-sys-depth: raised;
+  }
+
+  [data-hkui-material="solid"] {
+    --hkui-sys-material: solid;
+  }
+
+  [data-hkui-material="frost"] {
+    --hkui-sys-material: frost;
+  }
+
+  [data-hkui-material="glass"] {
+    --hkui-sys-material: glass;
+  }
+}
+
+@layer components {
+  /* ---------- 1. 테마 입체감 자동 추종(data-depth 미지정 요소만) ---------- */
+  @container style(--hkui-sys-depth: raised) {
+    /* button */
+    .hkui-button:not([data-depth]):not([data-variant="plain"]):not(
+        :disabled,
+        [aria-disabled="true"]
+      ) {
+      --_elevation: var(--hkui-sys-shadow-s);
+      --_shadow: var(--hkui-sys-shadow-bevel-accent);
+      box-shadow: var(--_shadow);
+    }
+
+    .hkui-button:not([data-depth]):is(
+        [data-variant="filled"],
+        [data-variant="outlined"],
+        [data-variant="filled-outlined"]
+      ):not(:disabled, [aria-disabled="true"]) {
+      --_elevation: var(--hkui-sys-shadow-s);
+      --_shadow: var(--hkui-sys-shadow-bevel);
+      box-shadow: var(--_shadow);
+    }
+
+    .hkui-button:not([data-depth]):not([data-variant="plain"]):not(
+        :disabled,
+        [aria-disabled="true"]
+      ):active {
+      --_shadow: inset 0 1px 2px var(--hkui-sys-bevel-bottom);
+      box-shadow: var(--_shadow);
+    }
+
+    /* card */
+    .hkui-card:not([data-depth]):not([data-variant="plain"]) {
+      --_elevation: var(--hkui-sys-shadow-s);
+      --_shadow: var(--hkui-sys-shadow-bevel);
+      box-shadow: var(--_shadow);
+    }
+
+    .hkui-card:not([data-depth])[data-variant="accent"] {
+      --_elevation: var(--hkui-sys-shadow-s);
+      --_shadow: var(--hkui-sys-shadow-bevel-accent);
+      box-shadow: var(--_shadow);
+    }
+
+    /* chat-composer */
+    .hkui-chat-composer:not([data-depth]):not([data-disabled]) {
+      --_elevation: var(--hkui-sys-shadow-s);
+      --_shadow: var(--hkui-sys-shadow-tray);
+      box-shadow: var(--_shadow);
+    }
+
+    .hkui-chat-composer:not([data-depth]):not([data-disabled])
+      .hkui-chat-composer-submit:not(:disabled) {
+      box-shadow: var(--hkui-sys-shadow-bevel-accent);
+    }
+
+    /* popover · dropdown-menu · combobox · date-picker · toast · select picker */
+    .hkui-popover:not([data-depth]),
+    .hkui-dropdown-menu-positioner:not([data-sheet])
+      > .hkui-dropdown-menu-content:not([data-depth]),
+    .hkui-combobox:not([data-depth])
+      > .hkui-combobox-positioner:not([data-sheet])
+      > .hkui-combobox-content,
+    .hkui-date-picker:not([data-depth]) .hkui-date-picker-popup,
+    .hkui-toast:not([data-depth]) {
+      --_elevation: var(--hkui-sys-shadow-m);
+      --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--hkui-sys-shadow-m);
+      box-shadow: var(--_shadow);
+    }
+
+    @supports (appearance: base-select) {
+      .hkui-select:not([data-depth])[data-presentation="popover"]::picker(select) {
+        --_elevation: var(--hkui-sys-shadow-m);
+        --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--hkui-sys-shadow-m);
+        box-shadow: var(--_shadow);
+      }
+
+      @media (min-width: 768px) {
+        .hkui-select:not([data-depth]):not([data-presentation="sheet"])::picker(select) {
+          --_elevation: var(--hkui-sys-shadow-m);
+          --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--hkui-sys-shadow-m);
+          box-shadow: var(--_shadow);
+        }
+      }
+    }
+
+    /* select · combobox · date-picker control */
+    .hkui-select:not([data-depth]):not([data-variant="filled"], [data-variant="plain"]):not(
+        :disabled
+      ) {
+      box-shadow: var(--hkui-sys-shadow-bevel);
+    }
+
+    .hkui-select:not([data-depth])[data-variant="filled"]:not(:disabled) {
+      --_border: transparent;
+      box-shadow: inset 0 1px 1px var(--hkui-sys-bevel-bottom);
+    }
+
+    .hkui-combobox:not([data-depth]):not([data-variant="filled"], [data-variant="plain"])
+      > .hkui-combobox-control:not([data-disabled]) {
+      box-shadow: var(--hkui-sys-shadow-bevel);
+    }
+
+    .hkui-combobox:not([data-depth])[data-variant="filled"]
+      > .hkui-combobox-control:not([data-disabled]) {
+      --_border: transparent;
+      box-shadow: inset 0 1px 1px var(--hkui-sys-bevel-bottom);
+    }
+
+    .hkui-date-picker:not([data-depth]):not([data-variant="filled"], [data-inline])
+      .hkui-date-picker-trigger:not(:disabled) {
+      box-shadow: var(--hkui-sys-shadow-bevel);
+    }
+
+    .hkui-date-picker:not([data-depth])[data-variant="filled"]:not([data-inline])
+      .hkui-date-picker-trigger:not(:disabled) {
+      --_border: transparent;
+      box-shadow: inset 0 1px 1px var(--hkui-sys-bevel-bottom);
+    }
+
+    /* modal-dialog · alert-dialog */
+    :is(.hkui-modal-dialog, .hkui-alert-dialog):not([data-depth]) {
+      --_elevation: var(--hkui-sys-shadow-l);
+      --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--hkui-sys-shadow-l);
+      box-shadow: var(--_shadow);
+    }
+
+    /* drawer */
+    .hkui-drawer:not([data-depth]) {
+      --_elevation:
+        0 0 calc(2px * var(--hkui-sys-scale-shadow))
+          color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+        0 0 calc(40px * var(--hkui-sys-scale-shadow)) calc(-4px * var(--hkui-sys-scale-shadow))
+          var(--hkui-sys-color-shadow);
+      --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--_elevation);
+      box-shadow: var(--_shadow);
+    }
+
+    /* bottom-sheet · sheet overlays */
+    .hkui-bottom-sheet:not([data-depth]),
+    .hkui-dropdown-menu-positioner[data-sheet] > .hkui-dropdown-menu-content:not([data-depth]),
+    .hkui-combobox:not([data-depth])
+      > .hkui-combobox-positioner[data-sheet]
+      > .hkui-combobox-content {
+      --_elevation:
+        0 -1px calc(2px * var(--hkui-sys-scale-shadow))
+          color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+        0 calc(-10px * var(--hkui-sys-scale-shadow)) calc(32px * var(--hkui-sys-scale-shadow))
+          calc(-6px * var(--hkui-sys-scale-shadow)) var(--hkui-sys-color-shadow);
+      --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--_elevation);
+      box-shadow: var(--_shadow);
+    }
+
+    @supports (appearance: base-select) {
+      .hkui-select:not([data-depth])[data-presentation="sheet"]::picker(select) {
+        --_elevation:
+          0 -1px calc(2px * var(--hkui-sys-scale-shadow))
+            color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+          0 calc(-10px * var(--hkui-sys-scale-shadow)) calc(32px * var(--hkui-sys-scale-shadow))
+            calc(-6px * var(--hkui-sys-scale-shadow)) var(--hkui-sys-color-shadow),
+          0 0 0 100vmax var(--hkui-sys-color-overlay-modal);
+        --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--_elevation);
+        box-shadow: var(--_shadow);
+      }
+
+      @media (max-width: 767px) {
+        .hkui-select:not([data-depth]):not([data-presentation="popover"])::picker(select) {
+          --_elevation:
+            0 -1px calc(2px * var(--hkui-sys-scale-shadow))
+              color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+            0 calc(-10px * var(--hkui-sys-scale-shadow)) calc(32px * var(--hkui-sys-scale-shadow))
+              calc(-6px * var(--hkui-sys-scale-shadow)) var(--hkui-sys-color-shadow),
+            0 0 0 100vmax var(--hkui-sys-color-overlay-modal);
+          --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--_elevation);
+          box-shadow: var(--_shadow);
+        }
+      }
+    }
+
+    /* segmented-control */
+    .hkui-segmented-control:not([data-depth]) {
+      background: light-dark(
+        color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 18%, transparent),
+        color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 56%, transparent)
+      );
+      box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-surface-border);
+    }
+
+    .hkui-segmented-control:not([data-depth]) > label:has(:checked:not(:disabled)) {
+      border-color: transparent;
+      box-shadow: var(--hkui-sys-shadow-bevel);
+    }
+
+    /* switch */
+    .hkui-switch:not([data-depth]):not(:disabled)::before {
+      box-shadow: var(--hkui-sys-shadow-bevel);
+    }
+
+    /* tabs (filled 활성 탭만) */
+    .hkui-tabs:not([data-depth])[data-variant="filled"]
+      > .hkui-tabs-list
+      > .hkui-tabs-tab[aria-selected="true"]:not(:disabled, [aria-disabled="true"]) {
+      box-shadow: var(--hkui-sys-shadow-bevel);
+    }
+
+    /* sidebar-navigation (활성 항목만) */
+    .hkui-sidebar-navigation:not([data-depth])
+      .hkui-sidebar-navigation-item:is(
+        [aria-current="page"],
+        [aria-current="true"],
+        [data-active]
+      ):not(:disabled, [aria-disabled="true"]) {
+      box-shadow: var(--hkui-sys-shadow-bevel);
+    }
+
+    /* chat-message (말풍선만) */
+    .hkui-chat-message:not([data-depth])[data-sender="user"] .hkui-chat-message-body,
+    .hkui-chat-message:not([data-depth])[data-variant="bubble"]:not([data-sender="user"]):not(
+        [data-sender="system"]
+      )
+      .hkui-chat-message-body {
+      box-shadow: var(--hkui-sys-shadow-bevel);
+    }
+
+    /* text-field · textarea */
+    :is(.hkui-text-field, .hkui-text-field-control):not([data-depth]):not(
+        [data-variant="filled"],
+        [data-variant="plain"]
+      ):not(:disabled, :read-only, :has(.hkui-text-field:is(:disabled, :read-only))),
+    .hkui-textarea:not([data-depth]):not([data-variant="filled"], [data-variant="plain"]):not(
+        :disabled,
+        :read-only
+      ) {
+      box-shadow:
+        inset 0 1px 0 var(--hkui-sys-bevel-top),
+        var(--hkui-sys-shadow-s);
+    }
+
+    :is(.hkui-text-field, .hkui-text-field-control):not([data-depth])[data-variant="filled"]:not(
+        :disabled,
+        :read-only,
+        :has(.hkui-text-field:is(:disabled, :read-only))
+      ),
+    .hkui-textarea:not([data-depth])[data-variant="filled"]:not(:disabled, :read-only) {
+      --_border: transparent;
+      box-shadow: inset 0 1px 1px var(--hkui-sys-bevel-bottom);
+    }
+
+    /* checkbox */
+    .hkui-checkbox:not([data-depth]):not(:disabled, :checked, :indeterminate) {
+      box-shadow: var(--hkui-sys-shadow-bevel);
+    }
+
+    .hkui-checkbox:not([data-depth]):is(:checked, :indeterminate):not(:disabled) {
+      box-shadow: var(--hkui-sys-shadow-bevel-accent);
+    }
+
+    /* radio-group */
+    .hkui-radio-group:not([data-depth]) input[type="radio"]:not(:disabled) {
+      box-shadow: var(--hkui-sys-shadow-bevel);
+    }
+
+    /* tooltip */
+    .hkui-tooltip:not([data-depth]) {
+      box-shadow:
+        inset 0 1px 0 var(--hkui-sys-bevel-accent-top),
+        var(--hkui-sys-shadow-s);
+    }
+  }
+
+  /* ---------- 2. 컴포넌트 개별 강제 입체(data-depth="raised") ---------- */
+  .hkui-button[data-depth="raised"]:not([data-variant="plain"]):not(
+      :disabled,
+      [aria-disabled="true"]
+    ) {
+    --_elevation: var(--hkui-sys-shadow-s);
+    --_shadow: var(--hkui-sys-shadow-bevel-accent);
+    box-shadow: var(--_shadow);
+  }
+
+  .hkui-button[data-depth="raised"]:is(
+      [data-variant="filled"],
+      [data-variant="outlined"],
+      [data-variant="filled-outlined"]
+    ):not(:disabled, [aria-disabled="true"]) {
+    --_elevation: var(--hkui-sys-shadow-s);
+    --_shadow: var(--hkui-sys-shadow-bevel);
+    box-shadow: var(--_shadow);
+  }
+
+  .hkui-button[data-depth="raised"]:not([data-variant="plain"]):not(
+      :disabled,
+      [aria-disabled="true"]
+    ):active {
+    --_shadow: inset 0 1px 2px var(--hkui-sys-bevel-bottom);
+    box-shadow: var(--_shadow);
+  }
+
+  .hkui-card[data-depth="raised"]:not([data-variant="plain"]) {
+    --_elevation: var(--hkui-sys-shadow-s);
+    --_shadow: var(--hkui-sys-shadow-bevel);
+    box-shadow: var(--_shadow);
+  }
+
+  .hkui-card[data-depth="raised"][data-variant="accent"] {
+    --_elevation: var(--hkui-sys-shadow-s);
+    --_shadow: var(--hkui-sys-shadow-bevel-accent);
+    box-shadow: var(--_shadow);
+  }
+
+  .hkui-chat-composer[data-depth="raised"]:not([data-disabled]) {
+    --_elevation: var(--hkui-sys-shadow-s);
+    --_shadow: var(--hkui-sys-shadow-tray);
+    box-shadow: var(--_shadow);
+  }
+
+  .hkui-chat-composer[data-depth="raised"]:not([data-disabled])
+    .hkui-chat-composer-submit:not(:disabled) {
+    box-shadow: var(--hkui-sys-shadow-bevel-accent);
+  }
+
+  .hkui-popover[data-depth="raised"],
+  .hkui-dropdown-menu-positioner:not([data-sheet])
+    > .hkui-dropdown-menu-content[data-depth="raised"],
+  .hkui-combobox[data-depth="raised"]
+    > .hkui-combobox-positioner:not([data-sheet])
+    > .hkui-combobox-content,
+  .hkui-date-picker[data-depth="raised"] .hkui-date-picker-popup,
+  .hkui-toast[data-depth="raised"] {
+    --_elevation: var(--hkui-sys-shadow-m);
+    --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--hkui-sys-shadow-m);
+    box-shadow: var(--_shadow);
+  }
+
+  @supports (appearance: base-select) {
+    .hkui-select[data-depth="raised"][data-presentation="popover"]::picker(select) {
+      --_elevation: var(--hkui-sys-shadow-m);
+      --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--hkui-sys-shadow-m);
+      box-shadow: var(--_shadow);
+    }
+
+    @media (min-width: 768px) {
+      .hkui-select[data-depth="raised"]:not([data-presentation="sheet"])::picker(select) {
+        --_elevation: var(--hkui-sys-shadow-m);
+        --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--hkui-sys-shadow-m);
+        box-shadow: var(--_shadow);
+      }
+    }
+  }
+
+  .hkui-select[data-depth="raised"]:not([data-variant="filled"], [data-variant="plain"]):not(
+      :disabled
+    ) {
+    box-shadow: var(--hkui-sys-shadow-bevel);
+  }
+
+  .hkui-select[data-depth="raised"][data-variant="filled"]:not(:disabled) {
+    --_border: transparent;
+    box-shadow: inset 0 1px 1px var(--hkui-sys-bevel-bottom);
+  }
+
+  .hkui-combobox[data-depth="raised"]:not([data-variant="filled"], [data-variant="plain"])
+    > .hkui-combobox-control:not([data-disabled]) {
+    box-shadow: var(--hkui-sys-shadow-bevel);
+  }
+
+  .hkui-combobox[data-depth="raised"][data-variant="filled"]
+    > .hkui-combobox-control:not([data-disabled]) {
+    --_border: transparent;
+    box-shadow: inset 0 1px 1px var(--hkui-sys-bevel-bottom);
+  }
+
+  .hkui-date-picker[data-depth="raised"]:not([data-variant="filled"], [data-inline])
+    .hkui-date-picker-trigger:not(:disabled) {
+    box-shadow: var(--hkui-sys-shadow-bevel);
+  }
+
+  .hkui-date-picker[data-depth="raised"][data-variant="filled"]:not([data-inline])
+    .hkui-date-picker-trigger:not(:disabled) {
+    --_border: transparent;
+    box-shadow: inset 0 1px 1px var(--hkui-sys-bevel-bottom);
+  }
+
+  :is(.hkui-modal-dialog, .hkui-alert-dialog)[data-depth="raised"] {
+    --_elevation: var(--hkui-sys-shadow-l);
+    --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--hkui-sys-shadow-l);
+    box-shadow: var(--_shadow);
+  }
+
+  .hkui-drawer[data-depth="raised"] {
+    --_elevation:
+      0 0 calc(2px * var(--hkui-sys-scale-shadow))
+        color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+      0 0 calc(40px * var(--hkui-sys-scale-shadow)) calc(-4px * var(--hkui-sys-scale-shadow))
+        var(--hkui-sys-color-shadow);
+    --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--_elevation);
+    box-shadow: var(--_shadow);
+  }
+
+  .hkui-bottom-sheet[data-depth="raised"],
+  .hkui-dropdown-menu-positioner[data-sheet] > .hkui-dropdown-menu-content[data-depth="raised"],
+  .hkui-combobox[data-depth="raised"]
+    > .hkui-combobox-positioner[data-sheet]
+    > .hkui-combobox-content {
+    --_elevation:
+      0 -1px calc(2px * var(--hkui-sys-scale-shadow))
+        color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+      0 calc(-10px * var(--hkui-sys-scale-shadow)) calc(32px * var(--hkui-sys-scale-shadow))
+        calc(-6px * var(--hkui-sys-scale-shadow)) var(--hkui-sys-color-shadow);
+    --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--_elevation);
+    box-shadow: var(--_shadow);
+  }
+
+  @supports (appearance: base-select) {
+    .hkui-select[data-depth="raised"][data-presentation="sheet"]::picker(select) {
+      --_elevation:
+        0 -1px calc(2px * var(--hkui-sys-scale-shadow))
+          color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+        0 calc(-10px * var(--hkui-sys-scale-shadow)) calc(32px * var(--hkui-sys-scale-shadow))
+          calc(-6px * var(--hkui-sys-scale-shadow)) var(--hkui-sys-color-shadow),
+        0 0 0 100vmax var(--hkui-sys-color-overlay-modal);
+      --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--_elevation);
+      box-shadow: var(--_shadow);
+    }
+
+    @media (max-width: 767px) {
+      .hkui-select[data-depth="raised"]:not([data-presentation="popover"])::picker(select) {
+        --_elevation:
+          0 -1px calc(2px * var(--hkui-sys-scale-shadow))
+            color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+          0 calc(-10px * var(--hkui-sys-scale-shadow)) calc(32px * var(--hkui-sys-scale-shadow))
+            calc(-6px * var(--hkui-sys-scale-shadow)) var(--hkui-sys-color-shadow),
+          0 0 0 100vmax var(--hkui-sys-color-overlay-modal);
+        --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--_elevation);
+        box-shadow: var(--_shadow);
+      }
+    }
+  }
+
+  .hkui-segmented-control[data-depth="raised"] {
+    background: light-dark(
+      color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 18%, transparent),
+      color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 56%, transparent)
+    );
+    box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-surface-border);
+  }
+
+  .hkui-segmented-control[data-depth="raised"] > label:has(:checked:not(:disabled)) {
+    border-color: transparent;
+    box-shadow: var(--hkui-sys-shadow-bevel);
+  }
+
+  .hkui-switch[data-depth="raised"]:not(:disabled)::before {
+    box-shadow: var(--hkui-sys-shadow-bevel);
+  }
+
+  .hkui-tabs[data-depth="raised"][data-variant="filled"]
+    > .hkui-tabs-list
+    > .hkui-tabs-tab[aria-selected="true"]:not(:disabled, [aria-disabled="true"]) {
+    box-shadow: var(--hkui-sys-shadow-bevel);
+  }
+
+  .hkui-sidebar-navigation[data-depth="raised"]
+    .hkui-sidebar-navigation-item:is(
+      [aria-current="page"],
+      [aria-current="true"],
+      [data-active]
+    ):not(:disabled, [aria-disabled="true"]) {
+    box-shadow: var(--hkui-sys-shadow-bevel);
+  }
+
+  .hkui-chat-message[data-depth="raised"][data-sender="user"] .hkui-chat-message-body,
+  .hkui-chat-message[data-depth="raised"][data-variant="bubble"]:not([data-sender="user"]):not(
+      [data-sender="system"]
+    )
+    .hkui-chat-message-body {
+    box-shadow: var(--hkui-sys-shadow-bevel);
+  }
+
+  :is(.hkui-text-field, .hkui-text-field-control)[data-depth="raised"]:not(
+      [data-variant="filled"],
+      [data-variant="plain"]
+    ):not(:disabled, :read-only, :has(.hkui-text-field:is(:disabled, :read-only))),
+  .hkui-textarea[data-depth="raised"]:not([data-variant="filled"], [data-variant="plain"]):not(
+      :disabled,
+      :read-only
+    ) {
+    box-shadow:
+      inset 0 1px 0 var(--hkui-sys-bevel-top),
+      var(--hkui-sys-shadow-s);
+  }
+
+  :is(.hkui-text-field, .hkui-text-field-control)[data-depth="raised"][data-variant="filled"]:not(
+      :disabled,
+      :read-only,
+      :has(.hkui-text-field:is(:disabled, :read-only))
+    ),
+  .hkui-textarea[data-depth="raised"][data-variant="filled"]:not(:disabled, :read-only) {
+    --_border: transparent;
+    box-shadow: inset 0 1px 1px var(--hkui-sys-bevel-bottom);
+  }
+
+  .hkui-checkbox[data-depth="raised"]:not(:disabled, :checked, :indeterminate) {
+    box-shadow: var(--hkui-sys-shadow-bevel);
+  }
+
+  .hkui-checkbox[data-depth="raised"]:is(:checked, :indeterminate):not(:disabled) {
+    box-shadow: var(--hkui-sys-shadow-bevel-accent);
+  }
+
+  .hkui-radio-group[data-depth="raised"] input[type="radio"]:not(:disabled) {
+    box-shadow: var(--hkui-sys-shadow-bevel);
+  }
+
+  .hkui-tooltip[data-depth="raised"] {
+    box-shadow:
+      inset 0 1px 0 var(--hkui-sys-bevel-accent-top),
+      var(--hkui-sys-shadow-s);
+  }
+
+  /* ---------- 3. 컴포넌트 개별 강제 면(data-depth="flat") ---------- */
+  :is(
+    .hkui-button,
+    .hkui-card,
+    .hkui-chat-composer,
+    .hkui-popover,
+    .hkui-dropdown-menu-content,
+    .hkui-toast,
+    .hkui-modal-dialog,
+    .hkui-alert-dialog,
+    .hkui-drawer,
+    .hkui-bottom-sheet,
+    .hkui-switch,
+    .hkui-checkbox,
+    .hkui-tooltip
+  )[data-depth="flat"] {
+    --_elevation: 0 0 0 0 transparent;
+    --_shadow: none;
+    box-shadow: none;
+  }
+
+  .hkui-chat-composer[data-depth="flat"] .hkui-chat-composer-submit {
+    box-shadow: none;
+  }
+
+  .hkui-combobox[data-depth="flat"] > .hkui-combobox-control,
+  .hkui-combobox[data-depth="flat"] > .hkui-combobox-positioner > .hkui-combobox-content,
+  .hkui-date-picker[data-depth="flat"] .hkui-date-picker-trigger,
+  .hkui-date-picker[data-depth="flat"] .hkui-date-picker-popup,
+  .hkui-segmented-control[data-depth="flat"] > label:has(:checked),
+  .hkui-switch[data-depth="flat"]::before,
+  .hkui-tabs[data-depth="flat"] > .hkui-tabs-list > .hkui-tabs-tab[aria-selected="true"],
+  .hkui-sidebar-navigation[data-depth="flat"] .hkui-sidebar-navigation-item,
+  .hkui-chat-message[data-depth="flat"] .hkui-chat-message-body,
+  :is(.hkui-text-field, .hkui-text-field-control, .hkui-textarea, .hkui-select)[data-depth="flat"],
+  .hkui-radio-group[data-depth="flat"] input[type="radio"] {
+    --_elevation: 0 0 0 0 transparent;
+    --_shadow: none;
+    box-shadow: none;
+  }
+
+  .hkui-segmented-control[data-depth="flat"] {
+    background: var(--hkui-sys-color-surface-lowered);
+    box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-surface-border);
+  }
+
+  .hkui-segmented-control[data-depth="flat"] > label:has(:checked) {
+    border-color: var(--hkui-sys-color-neutral-border-loud);
+  }
+
+  :is(
+      .hkui-select,
+      .hkui-combobox,
+      .hkui-date-picker,
+      .hkui-text-field,
+      .hkui-text-field-control,
+      .hkui-textarea
+    )[data-depth="flat"][data-variant="filled"] {
+    --_border: var(--hkui-sys-color-surface-border);
+  }
+
+  @supports (appearance: base-select) {
+    .hkui-select[data-depth="flat"]::picker(select) {
+      --_elevation: 0 0 0 0 transparent;
+      --_shadow: none;
+      box-shadow: none;
+    }
+
+    .hkui-select[data-depth="flat"][data-presentation="sheet"]::picker(select) {
+      box-shadow: 0 0 0 100vmax var(--hkui-sys-color-overlay-modal);
+    }
+
+    @media (max-width: 767px) {
+      .hkui-select[data-depth="flat"]:not([data-presentation="popover"])::picker(select) {
+        box-shadow: 0 0 0 100vmax var(--hkui-sys-color-overlay-modal);
+      }
+    }
+  }
+
+  /* ---------- 4. 강제 색 모드: 모든 입체 그림자 제거 ---------- */
+  @media (forced-colors: active) {
+    :is(
+      .hkui-button,
+      .hkui-card,
+      .hkui-chat-composer,
+      .hkui-chat-composer-submit,
+      .hkui-popover,
+      .hkui-dropdown-menu-content,
+      .hkui-combobox-control,
+      .hkui-combobox-content,
+      .hkui-date-picker-trigger,
+      .hkui-date-picker-popup,
+      .hkui-toast,
+      .hkui-modal-dialog,
+      .hkui-alert-dialog,
+      .hkui-drawer,
+      .hkui-bottom-sheet,
+      .hkui-segmented-control,
+      .hkui-segmented-control > label,
+      .hkui-switch,
+      .hkui-switch::before,
+      .hkui-tabs-tab,
+      .hkui-sidebar-navigation-item,
+      .hkui-chat-message-body,
+      .hkui-select,
+      .hkui-text-field,
+      .hkui-text-field-control,
+      .hkui-textarea,
+      .hkui-checkbox,
+      .hkui-radio-group input[type="radio"],
+      .hkui-tooltip
+    ) {
+      box-shadow: none;
+    }
+  }
+}

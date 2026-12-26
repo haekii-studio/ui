@@ -1,7 +1,7 @@
 // 세그먼트 컨트롤 작업대. 크기는 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 계약 밖의 조작(전체 너비·비활성·예시 선택지 묶음), 프리셋만 적는다.
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { SIZE_LABEL } from "../../model/labels";
+import { DEPTH_LABEL, SIZE_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** 예시 선택지 묶음. React·Angular 구현의 미리보기와 코드가 같은 묶음을 쓴다. */
@@ -29,6 +29,7 @@ export const SEGMENT_SETS = {
 export interface SegmentedControlValues {
   size: Contract["segmentedControl"]["size"];
   fit: Contract["segmentedControl"]["fit"];
+  depth: Contract["segmentedControl"]["depth"] | "";
   /** 줄 폭을 채운다. 속성이 아니라 CSS width로 준다 */
   fullWidth: boolean;
   disabled: boolean;
@@ -41,6 +42,7 @@ export const SEGMENTED_CONTROL_SANDBOX: SandboxSpec = {
     ...contractControls(contract.segmentedControl, {
       size: SIZE_LABEL,
       fit: { label: "칸 폭", values: { equal: "균등", content: "내용 맞춤" } },
+      depth: DEPTH_LABEL,
     }),
     { kind: "flag", name: "fullWidth", label: "전체 너비", group: "모양" },
     {

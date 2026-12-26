@@ -19,6 +19,7 @@
  * 속성
  *   data-size       s · m(기본) · l   안쪽 여백과 글자 크기 단계
  *   data-material   solid(기본) · frost · glass   입력 면의 재질
+ *   data-depth      flat · raised   입력 면의 입체감. 생략하면 테마 입체감을 따른다
  *   data-streaming  응답 생성 중 상태. 전송 버튼이 중지 버튼으로 바뀐다
  *   data-disabled   비활성 상태
  *
@@ -52,7 +53,8 @@
   .hkui-chat-composer {
     --_bg: var(--hkui-sys-color-surface-raised);
     --_border: var(--hkui-sys-color-surface-border);
-    --_shadow: var(--hkui-sys-shadow-s);
+    --_elevation: 0 0 0 0 transparent;
+    --_shadow: none;
     --_pad-top: var(--hkui-sys-space-s);
     --_pad-bottom: var(--hkui-sys-space-xs);
     --_pad-x: var(--hkui-sys-space-m);

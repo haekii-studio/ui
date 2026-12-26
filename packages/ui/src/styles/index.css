@@ -18,6 +18,8 @@
  *
  *   data-hkui-theme="<이름>"                 테마(기본은 :root의 neutral. 직접 만든 테마도 같은 속성으로 건다)
  *   data-hkui-color-scheme="light" | "dark"  컬러 스킴(기본 운영체제 설정)
+ *   data-hkui-depth="flat" | "raised"        입체감(기본 테마 설정 flat)
+ *   data-hkui-material="solid" | "frost" | "glass"  재질(기본 테마 설정 solid)
  *   data-hkui-scale="90" … "110"             배율(기본 100)
  *   data-hkui-pointer="fine" | "coarse"     입력 방식(기본 기기를 따름. 터치는 조작 요소가 조금 커짐)
  */
@@ -77,6 +79,9 @@
 @import "./components/chat-message.css";
 @import "./components/chat-composer.css";
 @import "./components/work-log.css";
+
+/* 입체감(전역 축 data-hkui-depth·data-hkui-material과 컴포넌트 개별 data-depth). */
+@import "./tokens/depth.css";
 
 /* 재질(테마 자동 추종과 컴포넌트 개별 data-material 덮어쓰기). */
 @import "./tokens/material.css";

@@ -19,6 +19,8 @@ export interface TextFieldProps extends Omit<
    * @default "m"
    */
   size?: TextFieldContract["size"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: TextFieldContract["depth"];
   /** 오류 상태(aria-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
   invalid?: boolean;
   /** 칸 안 앞쪽에 둘 아이콘 등. 주면 칸을 감싼 .hkui-text-field-control로 그린다 */
@@ -39,6 +41,7 @@ export interface TextFieldProps extends Omit<
 export function TextField({
   variant,
   size,
+  depth,
   invalid,
   start,
   end,
@@ -54,6 +57,7 @@ export function TextField({
         className={className ? `hkui-text-field ${className}` : "hkui-text-field"}
         data-variant={variant}
         data-size={size}
+        data-depth={depth}
       />
     );
   }
@@ -63,6 +67,7 @@ export function TextField({
       className={className ? `hkui-text-field-control ${className}` : "hkui-text-field-control"}
       data-variant={variant}
       data-size={size}
+      data-depth={depth}
     >
       {start !== undefined && <span slot="start">{start}</span>}
       <input {...rest} {...field} className="hkui-text-field" />

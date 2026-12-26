@@ -144,6 +144,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         variant={item.variant}
         size={item.size}
         material={item.material}
+        depth={item.depth || undefined}
         loading={item.loading}
         withCaret={item.withCaret}
         disabled={item.disabled}
@@ -167,6 +168,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         options={[...set.options]}
         size={item.size}
         fit={item.fit === "content" ? item.fit : undefined}
+        depth={item.depth || undefined}
         style={item.fullWidth ? { width: "100%" } : undefined}
         disabled={item.disabled}
       />
@@ -179,6 +181,8 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
       <Select
         variant={item.variant}
         size={item.size}
+        material={item.material || undefined}
+        depth={item.depth || undefined}
         presentation={item.presentation !== "auto" ? item.presentation : undefined}
         disabled={item.disabled}
         name="status"
@@ -203,6 +207,8 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         options={[...COMBOBOX_OPTIONS]}
         variant={item.variant}
         size={item.size}
+        material={item.material || undefined}
+        depth={item.depth || undefined}
         presentation={item.presentation !== "auto" ? item.presentation : undefined}
         disabled={item.disabled}
       />
@@ -222,6 +228,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
           label={item.trigger}
           placement={item.placement !== "bottom" ? item.placement : undefined}
           material={item.material || undefined}
+          depth={item.depth || undefined}
         >
           <p>{POPOVER_BODY}</p>
         </Popover>
@@ -241,6 +248,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
           id={id}
           placement={item.placement}
           material={item.material || undefined}
+          depth={item.depth || undefined}
           label="필터"
         >
           <h2>필터</h2>
@@ -270,6 +278,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
           id={id}
           backdrop={item.backdrop !== "dimmed" ? item.backdrop : undefined}
           material={item.material || undefined}
+          depth={item.depth || undefined}
           nonModal={item.nonModal}
           label={T.title}
         >
@@ -300,6 +309,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
           size={item.size}
           placement={item.placement !== "center" ? item.placement : undefined}
           material={item.material || undefined}
+          depth={item.depth || undefined}
           label={T.title}
         >
           <h2>{T.title}</h2>
@@ -330,6 +340,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         <AlertDialog
           id={id}
           material={item.material || undefined}
+          depth={item.depth || undefined}
           label={T.label}
           describedBy={bodyId}
         >
@@ -357,6 +368,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         variant={item.variant}
         size={item.size}
         material={item.material || undefined}
+        depth={item.depth || undefined}
         presentation={item.presentation !== "auto" ? item.presentation : undefined}
       />
     );
@@ -365,7 +377,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
   tooltip(values, { icons }) {
     const item = values as unknown as TooltipValues;
     return (
-      <Tooltip content={item.text}>
+      <Tooltip content={item.text} depth={item.depth || undefined}>
         <Button variant="filled" aria-label={item.text}>
           <Svg icon={icons.only} />
         </Button>
@@ -504,6 +516,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         variant={item.variant}
         size={item.size}
         material={item.material}
+        depth={item.depth || undefined}
         media={item.media ? <div style={media} /> : undefined}
         header={
           item.link ? (
@@ -597,6 +610,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         variant={item.variant}
         size={item.size}
         material={item.material || undefined}
+        depth={item.depth || undefined}
         inline={item.inline}
         invalid={item.invalid}
         disabled={item.disabled}
@@ -615,6 +629,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         defaultValue={item.value}
         variant={item.variant}
         size={item.size}
+        depth={item.depth || undefined}
         invalid={item.invalid}
         readOnly={item.readOnly}
         disabled={item.disabled}
@@ -633,6 +648,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         defaultValue={item.value}
         variant={item.variant}
         size={item.size}
+        depth={item.depth || undefined}
         resize={item.resize}
         invalid={item.invalid}
         readOnly={item.readOnly}
@@ -693,6 +709,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
       <div style={{ width: SIDEBAR_NAVIGATION_TEXT.width, maxWidth: "100%" }}>
         <SidebarNavigation
           size={item.size}
+          depth={item.depth || undefined}
           collapsed={item.collapsed}
           header={data.header ?? undefined}
           footer={
@@ -726,6 +743,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         defaultValue={data.value}
         variant={item.variant}
         size={item.size}
+        depth={item.depth || undefined}
         orientation={item.orientation}
         items={data.tabs.map((tab) => ({
           value: tab.value,
@@ -831,6 +849,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         <Checkbox
           name="notify"
           size={item.size}
+          depth={item.depth || undefined}
           indeterminate={item.indeterminate}
           invalid={item.invalid}
           defaultChecked={item.checked}
@@ -848,6 +867,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         <Switch
           name="alerts"
           size={item.size}
+          depth={item.depth || undefined}
           defaultChecked={item.checked}
           disabled={item.disabled}
         />
@@ -864,6 +884,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         options={[...RADIO_OPTIONS]}
         defaultValue="team"
         size={item.size}
+        depth={item.depth || undefined}
         orientation={item.orientation}
         disabled={item.disabled}
       />
@@ -904,6 +925,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         sender={item.sender}
         variant={item.variant}
         size={item.size}
+        depth={item.depth || undefined}
         grouped={item.grouped}
         footer={item.withFooter && text.footer ? <span>{text.footer}</span> : undefined}
       >
@@ -920,6 +942,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         key={`${item.value}-${item.streaming}`}
         size={item.size}
         material={item.material || undefined}
+        depth={item.depth || undefined}
         defaultValue={item.value}
         placeholder={T.placeholder}
         streaming={item.streaming}

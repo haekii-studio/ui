@@ -13,7 +13,14 @@ const TABS = [
 @Component({
   imports: [HkuiTabs, HkuiTabsList, HkuiTabsTab, HkuiTabsPanel],
   template: `
-    <div hkuiTabs label="문서 보기" size="s" [orientation]="orientation()" [(value)]="value">
+    <div
+      hkuiTabs
+      label="문서 보기"
+      size="s"
+      depth="raised"
+      [orientation]="orientation()"
+      [(value)]="value"
+    >
       <div hkuiTabsList>
         @for (tab of tabs; track tab.value) {
           <button hkuiTabsTab [value]="tab.value" [disabled]="!!tab.disabled">
@@ -95,6 +102,7 @@ describe("HkuiTabs", () => {
     const root = element.querySelector<HTMLElement>(".hkui-tabs")!;
     const list = element.querySelector<HTMLElement>(".hkui-tabs-list")!;
     expect(root.dataset["size"]).toBe("s");
+    expect(root.dataset["depth"]).toBe("raised");
     expect(list.getAttribute("role")).toBe("tablist");
     expect(list.getAttribute("aria-label")).toBe("문서 보기");
     expect(list.hasAttribute("aria-orientation")).toBe(false);

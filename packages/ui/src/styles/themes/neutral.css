@@ -47,8 +47,8 @@
     /* 그림자 진하기. 정적 면은 그림자가 없고, 떠 있는 크롬·오버레이에만 절제된 그림자를 드리운다. */
     --hkui-thm-shadow-strength: 32%;
 
-    /* 효과. depth는 raised, 기본 재질은 단색 면(solid)이고 glass는 74%/62% 단계로 opt-in 적용한다. 노이즈는 off다. */
-    --hkui-thm-depth: raised;
+    /* 효과. 기본 입체감은 flat(면), 기본 재질은 단색 면(solid)이고 glass는 74%/62% 단계로 opt-in 적용한다. 노이즈는 off다. */
+    --hkui-thm-depth: flat;
     --hkui-thm-material: solid;
     --hkui-thm-glass-opacity: 74%;
     --hkui-thm-noise: off;

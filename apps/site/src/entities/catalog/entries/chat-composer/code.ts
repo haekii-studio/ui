@@ -7,6 +7,7 @@ function block(item: ChatComposerValues, impl: Impl, spread: string | null) {
   const parts: string[] = [];
   if (spread === "size" || item.size !== "m") parts.push(`size="${item.size}"`);
   if (spread === "material" || item.material !== "solid") parts.push(`material="${item.material}"`);
+  if (item.depth) parts.push(`depth="${item.depth}"`);
   if (item.value) parts.push(`${impl === "react" ? "defaultValue" : "value"}="${item.value}"`);
   parts.push(`placeholder="${T.placeholder}"`);
   if (item.streaming) parts.push("streaming");

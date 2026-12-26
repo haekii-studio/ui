@@ -34,6 +34,8 @@ export interface SegmentedControlProps {
    * @default "equal"
    */
   fit?: SegmentedControlContract["fit"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: SegmentedControlContract["depth"];
   /** 묶음 전체 비활성 */
   disabled?: boolean;
   /** 바깥에서 더할 클래스 */
@@ -55,6 +57,7 @@ export function SegmentedControl({
   name,
   size,
   fit,
+  depth,
   disabled = false,
   className,
   style,
@@ -72,6 +75,7 @@ export function SegmentedControl({
       aria-disabled={disabled ? true : undefined}
       data-size={size}
       data-fit={fit}
+      data-depth={depth}
     >
       {options.map((option) => (
         <label key={option.value}>

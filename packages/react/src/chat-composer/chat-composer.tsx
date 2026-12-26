@@ -25,6 +25,8 @@ export interface ChatComposerProps extends Omit<
    * @default "solid"
    */
   material?: ChatComposerContract["material"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: ChatComposerContract["depth"];
   /** 제어 모드 입력 값 */
   value?: string;
   /** 비제어 모드 초기 입력 값 */
@@ -81,6 +83,7 @@ export interface ChatComposerProps extends Omit<
 export function ChatComposer({
   size,
   material,
+  depth,
   value,
   defaultValue = "",
   onValueChange,
@@ -146,6 +149,7 @@ export function ChatComposer({
         className="hkui-chat-composer"
         data-size={size}
         data-material={material}
+        data-depth={depth}
         data-streaming={streaming ? "" : undefined}
         data-disabled={disabled ? "" : undefined}
       >

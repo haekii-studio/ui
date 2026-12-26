@@ -2,7 +2,7 @@
 // 여기서는 이름표, 접는 묶음·배지·하위 메뉴·비활성 항목·머리말과 푸터 켜기, 예시 메뉴, 프리셋만 적는다.
 import type { IconName } from "../../../../shared/config/site-icons";
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { SIZE_LABEL } from "../../model/labels";
+import { DEPTH_LABEL, SIZE_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** 항목 아이콘. 역할: 사이트 아이콘 이름. Angular 견본 앱의 아이콘 묶음도 여기서 읽는다. */
@@ -19,6 +19,7 @@ export type SidebarNavigationIcon = keyof typeof SIDEBAR_NAVIGATION_ICONS;
 /** 사이드바 예시 하나의 값. 조작 이름과 같다. */
 export interface SidebarNavigationValues {
   size: Contract["sidebarNavigation"]["size"];
+  depth: Contract["sidebarNavigation"]["depth"] | "";
   collapsed: boolean;
   /** 프로젝트 묶음을 제목을 눌러 접고 펼친다 */
   collapsible: boolean;
@@ -126,6 +127,7 @@ export const SIDEBAR_NAVIGATION_SANDBOX: SandboxSpec = {
   controls: [
     ...contractControls(contract.sidebarNavigation, {
       size: SIZE_LABEL,
+      depth: DEPTH_LABEL,
       collapsed: { label: "접힌 레일", group: "모양" },
     }),
     { kind: "flag", name: "collapsible", label: "접는 묶음", group: "동작" },

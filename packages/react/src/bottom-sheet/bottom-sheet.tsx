@@ -15,6 +15,8 @@ export interface BottomSheetProps extends DialogHTMLAttributes<HTMLDialogElement
   backdrop?: BottomSheetContract["backdrop"];
   /** 면의 재질. 어두운 백드롭에서는 기본 불투명(solid)을, 투명 백드롭·비모달에서는 테마 재질을 따른다 */
   material?: BottomSheetContract["material"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: BottomSheetContract["depth"];
   /** 뒤 화면을 함께 쓰는 비모달 시트. show()로 열고 백드롭으로는 닫히지 않는다 */
   nonModal?: boolean;
   /** 시트 이름(aria-label) */
@@ -39,6 +41,7 @@ export function BottomSheet({
   id,
   backdrop,
   material,
+  depth,
   nonModal = false,
   label,
   className,
@@ -67,6 +70,7 @@ export function BottomSheet({
       className={className ? `hkui-bottom-sheet ${className}` : "hkui-bottom-sheet"}
       data-backdrop={backdrop}
       data-material={material}
+      data-depth={depth}
       // React가 아직 모르는 속성이라 소문자 그대로 넘긴다. 비모달은 백드롭이 없어 눌러도 닫히지 않게 한다.
       {...{ closedby: nonModal ? "none" : "any" }}
       aria-label={label}

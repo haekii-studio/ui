@@ -137,6 +137,7 @@ function block(item: SidebarNavigationValues, impl: Impl, spread: string | null)
   // 기본값은 적지 않는다. 다만 펼쳐 비교하는 축은 줄마다 차이가 보이도록 늘 적는다.
   const parts: string[] = [];
   if (spread === "size" || item.size !== "m") parts.push(`size="${item.size}"`);
+  if (item.depth) parts.push(`depth="${item.depth}"`);
   if (item.collapsed) parts.push("collapsed");
   const attrs = parts.length > 0 ? ` ${parts.join(" ")}` : "";
   return impl === "react" ? reactBlock(item, attrs) : angularBlock(item, attrs);

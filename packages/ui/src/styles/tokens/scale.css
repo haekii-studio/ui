@@ -125,5 +125,17 @@
         color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
       0 20px calc(44px * var(--hkui-sys-scale-shadow)) calc(-8px * var(--hkui-sys-scale-shadow))
         var(--hkui-sys-color-shadow);
+    /* 절제된 입체 베벨과 이중 트레이. 불투명 단색 면 위에서 1px 상·하단 림과 접촉 그림자를 조합한다. */
+    --hkui-sys-shadow-bevel:
+      inset 0 1px 0 var(--hkui-sys-bevel-top), inset 0 -1px 0 var(--hkui-sys-bevel-bottom),
+      var(--hkui-sys-shadow-s);
+    --hkui-sys-shadow-bevel-accent:
+      inset 0 1px 0 var(--hkui-sys-bevel-accent-top),
+      inset 0 -1px 0 var(--hkui-sys-bevel-accent-bottom), var(--hkui-sys-shadow-s);
+    --hkui-sys-shadow-tray:
+      0 0 0 3px var(--hkui-sys-color-surface-lowered),
+      0 0 0 4px var(--hkui-sys-color-surface-border), inset 0 1px 0 var(--hkui-sys-bevel-top),
+      inset 0 -1px 0 var(--hkui-sys-bevel-bottom),
+      0 5px calc(10px * var(--hkui-sys-scale-shadow)) -2px var(--hkui-sys-color-shadow);
   }
 }

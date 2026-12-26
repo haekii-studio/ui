@@ -22,6 +22,7 @@ type DrawerContract = Contract["drawer"];
     closedby: "any",
     "[attr.data-placement]": "placement() ?? null",
     "[attr.data-material]": "material() || null",
+    "[attr.data-depth]": "depth() || null",
     "[attr.aria-label]": "label()",
   },
 })
@@ -35,6 +36,8 @@ export class HkuiDrawer {
   readonly label = input.required<string>();
   /** 면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 재질을 입힌다 */
   readonly material = input<DrawerContract["material"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<DrawerContract["depth"]>();
 
   constructor() {
     const element = inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement;

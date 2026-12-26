@@ -1,7 +1,7 @@
 // 카드 작업대. 스타일·크기(여백)는 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 자리(미디어·푸터)와 클릭 가능 카드 켜기, 예시 문구, 프리셋만 적는다.
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { MATERIAL_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
+import { DEPTH_LABEL, MATERIAL_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** 카드 예시 하나의 값. 조작 이름과 같다. */
@@ -9,6 +9,7 @@ export interface CardValues {
   variant: Contract["card"]["variant"];
   size: Contract["card"]["size"];
   material: Contract["card"]["material"];
+  depth: Contract["card"]["depth"] | "";
   /** 미디어 자리를 둔다 */
   media: boolean;
   /** 푸터를 둔다 */
@@ -36,6 +37,7 @@ export const CARD_SANDBOX: SandboxSpec = {
       variant: VARIANT_LABEL,
       size: SIZE_LABEL,
       material: MATERIAL_LABEL,
+      depth: DEPTH_LABEL,
     }),
     { kind: "flag", name: "media", label: "미디어", group: "자리" },
     { kind: "flag", name: "footer", label: "푸터", group: "자리" },

@@ -17,6 +17,8 @@ export interface PopoverProps extends Omit<HTMLAttributes<HTMLDivElement>, "popo
   placement?: PopoverContract["placement"];
   /** 면의 재질. 생략하면 테마 재질을 따른다 */
   material?: PopoverContract["material"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: PopoverContract["depth"];
   children?: ReactNode;
   ref?: Ref<HTMLDivElement>;
 }
@@ -37,6 +39,7 @@ export function Popover({
   label,
   placement,
   material,
+  depth,
   className,
   children,
   ref,
@@ -63,6 +66,7 @@ export function Popover({
       popover="auto"
       data-placement={placement}
       data-material={material}
+      data-depth={depth}
       aria-label={label}
     >
       {children}

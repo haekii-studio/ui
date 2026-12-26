@@ -30,6 +30,7 @@
  *
  * 속성
  *   data-size        s · m(기본) · l   항목 높이와 글자 크기 단계
+ *   data-depth       flat · raised   활성 항목의 입체감. 생략하면 테마 입체감을 따른다
  *   data-collapsed   아이콘만 남는 좁은 레일로 접는다
  *
  * 아이콘 자리(.hkui-sidebar-navigation-icon)는 svg에 바로 주거나, 아이콘을 감싸는 요소에 준다.
@@ -233,6 +234,7 @@
     cursor: pointer;
     transition:
       background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      box-shadow var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
       color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 

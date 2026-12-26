@@ -20,6 +20,8 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, "color">
    * @default "solid"
    */
   material?: CardContract["material"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: CardContract["depth"];
   /** 가장자리까지 채우는 미디어 자리 */
   media?: ReactNode;
   /** 제목 자리. 클릭 가능한 카드는 이 안의 링크·버튼에 className="hkui-card-link"를 준다 */
@@ -36,6 +38,7 @@ export function Card({
   variant,
   size,
   material,
+  depth,
   media,
   header,
   footer,
@@ -50,6 +53,7 @@ export function Card({
       data-variant={variant}
       data-size={size}
       data-material={material}
+      data-depth={depth}
     >
       {media !== undefined && <div slot="media">{media}</div>}
       {header !== undefined && <div slot="header">{header}</div>}

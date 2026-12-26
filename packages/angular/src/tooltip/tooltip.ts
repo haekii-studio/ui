@@ -1,5 +1,6 @@
 import { DestroyRef, Directive, effect, ElementRef, inject, input } from "@angular/core";
 import { connect, machine, TOOLTIP_DEFAULTS } from "@haekii-studio/ui/core/tooltip";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { createZagMachine, spreadAttrs } from "../shared/zag";
 
 let nextId = 0;
@@ -22,6 +23,8 @@ let nextId = 0;
 export class HkuiTooltip {
   /** 띄울 설명 */
   readonly hkuiTooltip = input.required<string>();
+  /** 툴팁 면의 입체감. 버튼 등 같은 요소의 다른 디렉티브 depth와 겹치지 않게 별도 이름을 쓴다 */
+  readonly tooltipDepth = input<Contract["tooltip"]["depth"]>();
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly positioner = document.createElement("div");
@@ -44,6 +47,11 @@ export class HkuiTooltip {
       this.tip.textContent = this.hkuiTooltip();
       // 처음 만들 때 요소가 아직 문서에 붙기 전이었으면, 붙은 뒤에 설명 면을 요소 바로 뒤에 둔다.
       if (this.positioner.parentNode !== this.host.parentNode) this.host.after(this.positioner);
+    });
+    effect(() => {
+      const depth = this.tooltipDepth();
+      if (depth) this.tip.setAttribute("data-depth", depth);
+      else this.tip.removeAttribute("data-depth");
     });
     spreadAttrs(this.host, () => this.api()?.getTriggerProps());
     spreadAttrs(this.positioner, () => this.api()?.getPositionerProps());

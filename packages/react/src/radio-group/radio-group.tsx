@@ -34,6 +34,8 @@ export interface RadioGroupProps {
    * @default "vertical"
    */
   orientation?: RadioGroupContract["orientation"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: RadioGroupContract["depth"];
   /** 묶음 전체 비활성 */
   disabled?: boolean;
 }
@@ -51,6 +53,7 @@ export function RadioGroup({
   name,
   size,
   orientation,
+  depth,
   disabled = false,
 }: RadioGroupProps) {
   const autoName = useId();
@@ -65,6 +68,7 @@ export function RadioGroup({
       aria-disabled={disabled ? true : undefined}
       data-size={size}
       data-orientation={orientation}
+      data-depth={depth}
     >
       {options.map((option) => (
         <label key={option.value}>

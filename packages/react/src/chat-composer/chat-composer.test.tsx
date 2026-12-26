@@ -13,11 +13,15 @@ describe("ChatComposer", () => {
         <ChatComposer
           defaultValue="요약해 줘"
           material="frost"
+          depth="raised"
           onSubmit={onSubmit}
           onStop={onStop}
         />
       </main>,
     );
+    const composer = container.querySelector<HTMLElement>(".hkui-chat-composer")!;
+    expect(composer.dataset.material).toBe("frost");
+    expect(composer.dataset.depth).toBe("raised");
     const textarea = container.querySelector<HTMLTextAreaElement>(".hkui-chat-composer-input")!;
     textarea.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     expect(onSubmit).toHaveBeenCalledWith("요약해 줘");

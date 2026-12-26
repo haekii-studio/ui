@@ -18,6 +18,7 @@ type TextFieldContract = Contract["textField"];
     class: "hkui-text-field",
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
+    "[attr.data-depth]": "depth() || null",
     "[attr.aria-invalid]": 'invalid() ? "true" : null',
   },
 })
@@ -32,6 +33,8 @@ export class HkuiTextField {
    * @default "m"
    */
   readonly size = input<TextFieldContract["size"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<TextFieldContract["depth"]>();
   /** 오류 상태(aria-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
   readonly invalid = input(false, { transform: booleanAttribute });
 }
@@ -55,6 +58,7 @@ export class HkuiTextField {
     class: "hkui-text-field-control",
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
+    "[attr.data-depth]": "depth() || null",
   },
 })
 export class HkuiTextFieldControl {
@@ -68,4 +72,6 @@ export class HkuiTextFieldControl {
    * @default "m"
    */
   readonly size = input<TextFieldContract["size"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<TextFieldContract["depth"]>();
 }

@@ -18,6 +18,7 @@ type SwitchContract = Contract["switch"];
     class: "hkui-switch",
     role: "switch",
     "[attr.data-size]": "size() ?? null",
+    "[attr.data-depth]": "depth() || null",
   },
 })
 export class HkuiSwitch {
@@ -26,4 +27,6 @@ export class HkuiSwitch {
    * @default "m"
    */
   readonly size = input<SwitchContract["size"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<SwitchContract["depth"]>();
 }

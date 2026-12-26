@@ -95,6 +95,8 @@ const lines = [
   "",
   `- data-hkui-theme: ${themes.join(" · ")}(기본) 또는 직접 만든 테마 이름(생략 시 기본 테마)`,
   "- data-hkui-color-scheme: light · dark (없으면 운영체제 설정)",
+  "- data-hkui-depth: flat · raised (없으면 테마 기본 flat)",
+  "- data-hkui-material: solid · frost · glass (없으면 테마 기본 solid)",
   "- data-hkui-scale: 컴포넌트 크기 배율(예: 90, 110). 없으면 100",
   "- data-hkui-pointer: fine · coarse (마우스·터치 크기로 고정. 없으면 기기의 입력 방식을 따름)",
   "",

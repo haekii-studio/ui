@@ -1,4 +1,5 @@
 import { connect, machine, TOOLTIP_DEFAULTS } from "@haekii-studio/ui/core/tooltip";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, type ReactElement } from "react";
 import { createPortal } from "react-dom";
@@ -13,6 +14,8 @@ export interface TooltipProps {
   children: ReactElement;
   /** 처음에 띄워 둔다 */
   defaultOpen?: boolean;
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: Contract["tooltip"]["depth"];
 }
 
 /**
@@ -20,7 +23,7 @@ export interface TooltipProps {
  * 열고 닫기·지연·위치 계산과 tooltip 역할·aria-describedby 연결은 `@haekii-studio/ui`의 Zag.js 툴팁 기계가 맡고,
  * 생김새는 디자인 시스템 CSS(.hkui-tooltip)가 맡는다. 감싼 요소에는 여는 데 필요한 속성과 ref를 합쳐 넘긴다.
  */
-export function Tooltip({ content, children, defaultOpen = false }: TooltipProps) {
+export function Tooltip({ content, children, defaultOpen = false, depth }: TooltipProps) {
   const id = useId();
   const service = useMachine(machine, { ...TOOLTIP_DEFAULTS, id, defaultOpen });
   const api = connect(service, normalizeProps);
@@ -29,7 +32,7 @@ export function Tooltip({ content, children, defaultOpen = false }: TooltipProps
 
   const tip = (
     <div {...api.getPositionerProps()} className="hkui-tooltip-positioner">
-      <div {...api.getContentProps()} className="hkui-tooltip">
+      <div {...api.getContentProps()} className="hkui-tooltip" data-depth={depth}>
         {content}
       </div>
     </div>

@@ -7,7 +7,15 @@ import { Select } from "./select";
 describe("Select", () => {
   it("브라우저 기본 select에 디자인 시스템 클래스와 data 속성을 단다", async () => {
     const { container } = await render(
-      <Select size="s" variant="filled" name="status" aria-label="상태" defaultValue="doing">
+      <Select
+        size="s"
+        variant="filled"
+        material="frost"
+        depth="raised"
+        name="status"
+        aria-label="상태"
+        defaultValue="doing"
+      >
         <option value="todo">할 일</option>
         <option value="doing">진행 중</option>
       </Select>,
@@ -16,6 +24,8 @@ describe("Select", () => {
     expect(select.className).toBe("hkui-select");
     expect(select.dataset.size).toBe("s");
     expect(select.dataset.variant).toBe("filled");
+    expect(select.dataset.material).toBe("frost");
+    expect(select.dataset.depth).toBe("raised");
     expect(select.value).toBe("doing");
     expect((await axe.run(container)).violations).toEqual([]);
   });

@@ -26,6 +26,8 @@ export interface ChatMessageProps extends HTMLAttributes<HTMLElement> {
    * @default "m"
    */
   size?: ChatMessageContract["size"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: ChatMessageContract["depth"];
   /** 같은 주체의 연속 메시지. 위 간격과 인접 모서리를 줄인다 */
   grouped?: boolean;
   /** 메시지 접근성 이름(생략하면 발화 주체에 맞는 기본 이름 사용) */
@@ -48,6 +50,7 @@ export function ChatMessage({
   sender,
   variant,
   size,
+  depth,
   grouped,
   label,
   avatar,
@@ -67,6 +70,7 @@ export function ChatMessage({
       data-sender={sender}
       data-variant={variant}
       data-size={size}
+      data-depth={depth}
       data-grouped={grouped ? "" : undefined}
       aria-label={ariaLabel}
     >

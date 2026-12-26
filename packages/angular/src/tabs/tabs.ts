@@ -50,6 +50,7 @@ let nextId = 0;
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
     "[attr.data-orientation]": "orientation() ?? null",
+    "[attr.data-depth]": "depth() || null",
   },
 })
 export class HkuiTabs {
@@ -72,6 +73,8 @@ export class HkuiTabs {
    * @default "horizontal"
    */
   readonly orientation = input<TabsContract["orientation"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<TabsContract["depth"]>();
 
   readonly baseId = `hkui-tabs-${++nextId}`;
   readonly tabs = contentChildren(HkuiTabsTab, { descendants: true });
