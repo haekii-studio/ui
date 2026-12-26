@@ -73,6 +73,8 @@ export interface DatePickerProps {
   size?: DatePickerContract["size"];
   /** 달력 팝업 면의 재질. 생략하면 테마 재질을 따른다 */
   material?: DatePickerContract["material"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: DatePickerContract["depth"];
   /** 여는 칸 없이 달력을 바로 그린다 */
   inline?: boolean;
   /** 비활성 */
@@ -250,6 +252,7 @@ export function DatePicker({
   variant,
   size,
   material,
+  depth,
   inline = false,
   disabled,
   invalid,
@@ -397,6 +400,7 @@ export function DatePicker({
         className={rootClass}
         data-variant={variant}
         data-size={size}
+        data-depth={depth}
         data-inline=""
         data-required={field.required ? "" : undefined}
         data-invalid={field["aria-invalid"] ? "" : undefined}
@@ -422,6 +426,7 @@ export function DatePicker({
       className={rootClass}
       data-variant={variant}
       data-size={size}
+      data-depth={depth}
       data-required={field.required ? "" : undefined}
     >
       <button

@@ -1,13 +1,14 @@
 // 토스트 작업대. 색은 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 동작 버튼, 띄워 두기, 예시 문구, 프리셋만 적는다.
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { COLOR_LABEL, MATERIAL_LABEL } from "../../model/labels";
+import { COLOR_LABEL, DEPTH_LABEL, MATERIAL_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** 토스트 예시 하나의 값. 조작 이름과 같다. */
 export interface ToastValues {
   color: Contract["toast"]["color"];
   material: Contract["toast"]["material"] | "";
+  depth: Contract["toast"]["depth"] | "";
   action: boolean;
   open: boolean;
 }
@@ -59,6 +60,7 @@ export const toastOptions = (item: ToastValues, onAction: () => void = () => {})
     description: text.description,
     color: item.color,
     material: item.material || undefined,
+    depth: item.depth || undefined,
     action: item.action ? { label: text.action, onClick: onAction } : undefined,
     duration: item.open ? 0 : 5000,
   };
@@ -72,6 +74,7 @@ export const TOAST_SANDBOX: SandboxSpec = {
     ...contractControls(contract.toast, {
       color: COLOR_LABEL,
       material: MATERIAL_LABEL,
+      depth: DEPTH_LABEL,
     }),
     { kind: "flag", name: "action", label: "동작 버튼", group: "모양" },
     { kind: "flag", name: "open", label: "띄워 두기", group: "보기" },

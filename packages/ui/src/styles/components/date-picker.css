@@ -32,6 +32,7 @@
  *   data-variant   outlined(기본) · filled   여는 칸의 스타일
  *   data-size      xs · s · m(기본) · l · xl   여는 칸의 크기
  *   data-material  solid · frost · glass   달력 팝업 면의 재질. 생략하면 테마 재질을 따른다
+ *   data-depth     flat · raised   여는 칸과 팝업 면의 입체감. 생략하면 테마 입체감을 따른다
  *
  * 인라인 달력은 .hkui-date-picker에 data-inline을 붙이고 여는 칸과 팝업 없이 달력(.hkui-date-picker-calendar)을 바로 둔다.
  * 바텀 시트·팝오버·폼 본문에 그대로 끼워 넣을 때 쓴다.
@@ -138,7 +139,9 @@
     font-size: max(var(--hkui-sys-font-size-input-min), var(--_font-size));
     text-align: start;
     cursor: pointer;
-    transition: border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+    transition:
+      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
   .hkui-date-picker-trigger:hover:not(:disabled) {
@@ -218,7 +221,8 @@
   .hkui-date-picker-popup {
     --_bg: var(--hkui-sys-color-surface-raised);
     --_border: var(--hkui-sys-color-surface-border);
-    --_shadow: var(--hkui-sys-shadow-m);
+    --_elevation: 0 0 0 0 transparent;
+    --_shadow: none;
 
     box-sizing: border-box;
     width: max-content;
@@ -244,12 +248,6 @@
     border-radius: var(--hkui-sys-radius-box);
     corner-shape: var(--hkui-sys-corner-box);
     background-color: var(--hkui-sys-color-surface-raised);
-  }
-
-  @container style(--hkui-sys-depth: flat) {
-    .hkui-date-picker-popup {
-      --_shadow: 0 0 0 0 transparent;
-    }
   }
 
   /* ---------- 달력 머리: 이전 달 · 제목 · 다음 달 ---------- */

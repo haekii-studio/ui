@@ -34,6 +34,11 @@ export const MATERIAL_LABEL = {
   values: { solid: "솔리드", frost: "프로스트", glass: "글래스" },
 };
 
+export const DEPTH_LABEL = {
+  label: "입체감",
+  values: { flat: "면", raised: "입체" },
+};
+
 export const PRESENTATION_LABEL = {
   label: "표시 방식",
   values: { auto: "자동", popover: "팝오버", sheet: "시트" },

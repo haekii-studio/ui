@@ -14,12 +14,13 @@ const OPTIONS = [
 describe("SegmentedControl", () => {
   it("라디오 묶음을 그리고 첫 선택지를 고른다", async () => {
     const { container } = await render(
-      <SegmentedControl options={OPTIONS} label="보기" size="s" />,
+      <SegmentedControl options={OPTIONS} label="보기" size="s" depth="raised" />,
     );
     const group = container.querySelector<HTMLElement>(".hkui-segmented-control")!;
     expect(group.getAttribute("role")).toBe("radiogroup");
     expect(group.getAttribute("aria-label")).toBe("보기");
     expect(group.dataset.size).toBe("s");
+    expect(group.dataset.depth).toBe("raised");
     const radios = [...container.querySelectorAll<HTMLInputElement>("input[type=radio]")];
     expect(radios.map((radio) => radio.checked)).toEqual([true, false, false]);
     expect(radios[2].disabled).toBe(true);

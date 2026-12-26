@@ -21,6 +21,7 @@
  * 속성
  *   data-color      neutral(기본) · brand · info · success · warning · danger   결과의 성격. 실패처럼 바로잡아야 할 결과는 danger
  *   data-material   solid · frost · glass   면의 재질. 생략하면 테마 재질을 따른다
+ *   data-depth      flat · raised   면의 입체감. 생략하면 테마 입체감을 따른다
  *
  * 아이콘: 제목 앞 아이콘(.hkui-toast-icon)을 두면 첫 열에 놓이고 글은 그 옆 열에 쌓인다.
  * 닫기 버튼이 비어 있으면 아이콘 대신 CSS로 그린 × 표시가 보인다.
@@ -68,7 +69,8 @@
     --_fg: var(--hkui-sys-color-text-normal);
     --_muted: var(--hkui-sys-color-text-quiet);
     --_border: var(--hkui-sys-color-surface-border);
-    --_shadow: var(--hkui-sys-shadow-m);
+    --_elevation: 0 0 0 0 transparent;
+    --_shadow: none;
 
     display: grid;
     grid-template-columns: 1fr auto;
@@ -112,12 +114,6 @@
     --_fg: var(--hkui-sys-color-on-normal);
     --_muted: var(--hkui-sys-color-on-normal);
     --_border: transparent;
-  }
-
-  @container style(--hkui-sys-depth: flat) {
-    .hkui-toast {
-      --_shadow: 0 0 0 0 transparent;
-    }
   }
 
   /* 제목은 구현에 따라 p나 h2로 그려진다. 어느 쪽이든 같은 크기로 둔다. */

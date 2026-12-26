@@ -13,15 +13,16 @@ const ITEMS: (DropdownMenuItem | "separator")[] = [
 ];
 
 describe("DropdownMenu", () => {
-  it("재질을 메뉴 면에 단고, 부분 테마 영역 안에 있으면 면도 그 안에 그린다", async () => {
+  it("재질과 입체감을 메뉴 면에 단고, 부분 테마 영역 안에 있으면 면도 그 안에 그린다", async () => {
     const screen = await render(
       <div data-hkui-theme="neutral">
-        <DropdownMenu label="작업" items={ITEMS} material="frost" />
+        <DropdownMenu label="작업" items={ITEMS} material="frost" depth="raised" />
       </div>,
     );
     await screen.getByRole("button", { name: "작업" }).click();
     const menu = screen.getByRole("menu").element() as HTMLElement;
     expect(menu.dataset.material).toBe("frost");
+    expect(menu.dataset.depth).toBe("raised");
     expect(menu.closest("[data-hkui-theme]")).not.toBeNull();
   });
 

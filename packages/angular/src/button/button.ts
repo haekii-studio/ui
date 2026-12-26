@@ -32,6 +32,7 @@ type ButtonContract = Contract["button"];
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
     "[attr.data-material]": "material() || null",
+    "[attr.data-depth]": "depth() || null",
     "[attr.data-loading]": 'loading() && !isLink ? "" : null',
     "[attr.aria-busy]": 'loading() && !isLink ? "true" : null',
     "[attr.data-with-caret]": 'withCaret() ? "" : null',
@@ -63,6 +64,8 @@ export class HkuiButton {
    * @default "solid"
    */
   readonly material = input<ButtonContract["material"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<ButtonContract["depth"]>();
   /** 로딩 중. 글자 자리에 도는 고리를 그리고 폭은 그대로 둔다 */
   readonly loading = input(false, { transform: booleanAttribute });
   /** 끝에 아래 화살표. 메뉴·팝오버를 여는 버튼임을 알린다 */

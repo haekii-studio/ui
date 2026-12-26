@@ -14,6 +14,7 @@
  * 속성
  *   data-placement   end(기본) · start   밀려 나오는 가장자리(글 방향 기준)
  *   data-material    solid · frost · glass   면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 반투명 재질을 입힌다
+ *   data-depth       flat · raised   면의 입체감. 생략하면 테마 입체감을 따른다
  *
  * 접근성
  *   - 모달 dialog로 열어 초점을 패널 안에 가두고 뒤 화면을 비활성으로 만든다(브라우저가 처리).
@@ -30,12 +31,8 @@
     --_from: 100%;
     --_bg: var(--hkui-sys-color-surface-raised);
     --_border: var(--hkui-sys-color-surface-border);
-    /* 가장자리 접촉 그림자와 음수 퍼짐의 넓은 확산 그림자 두 겹. 열리는 방향과 상관없이 둘레로 고르게 번진다. */
-    --_shadow:
-      0 0 calc(2px * var(--hkui-sys-scale-shadow))
-        color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
-      0 0 calc(40px * var(--hkui-sys-scale-shadow)) calc(-4px * var(--hkui-sys-scale-shadow))
-        var(--hkui-sys-color-shadow);
+    --_elevation: 0 0 0 0 transparent;
+    --_shadow: none;
 
     position: fixed;
     inset-block: 0;
@@ -97,12 +94,6 @@
   @starting-style {
     .hkui-drawer[open] {
       translate: var(--_from) 0;
-    }
-  }
-
-  @container style(--hkui-sys-depth: flat) {
-    .hkui-drawer {
-      --_shadow: 0 0 0 0 transparent;
     }
   }
 

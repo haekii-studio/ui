@@ -14,19 +14,20 @@
 
 `index.css`의 import 순서와 각 파일 역할은 다음과 같습니다.
 
-| 순서 | 파일                       | 레이어       | 역할                                                                                |
-| ---- | -------------------------- | ------------ | ----------------------------------------------------------------------------------- |
-| 1    | `tokens/color-scheme.css`  | `theme`      | 컬러 스킴(`data-hkui-color-scheme`)에 따라 `color-scheme` 지정                      |
-| 2    | `themes/neutral.css`       | `theme`      | 기본 테마(뉴트럴)의 설정값 `--hkui-thm-*` (`:root`와 `[data-hkui-theme="neutral"]`) |
-| 3    | `tokens/palette.css`       | `theme`      | 색 설정값으로 색 계단 `--hkui-pal-*` 계산                                           |
-| 4    | `tokens/system.css`        | `theme`      | 컴포넌트에 공개하는 색 역할·모서리·테두리·재질·움직임·초점 `--hkui-sys-*`           |
-| 5    | `tokens/scale.css`         | `theme`      | 배율(`data-hkui-scale`)과 배수(`--hkui-sys-scale-*`)·여백·글자·그림자 눈금          |
-| 6    | `base/icons.css`           | `base`       | 방향이 있는 아이콘(`svg[data-flip-rtl]`)의 RTL 좌우 뒤집기                          |
-| 7    | `base/selection.css`       | `base`       | 글 선택 영역(`::selection`), 입력 커서(`caret-color`), 모바일 탭 하이라이트 해제    |
-| 8    | `base/overlay.css`         | `base`       | 모달 `<dialog>` 배경 스크롤 잠금(`:has(dialog:modal)`)과 백드롭 터치 잠금           |
-| 9    | `base/view-transition.css` | `base`       | 옵트인 본문 범위 View Transitions(`hkui-content`)                                   |
-| 10   | `components/<slug>.css`    | `components` | 개별 컴포넌트 스타일 (예: `components/button.css`)                                  |
-| 11   | `tokens/material.css`      | `components` | 재질(테마 자동 추종과 컴포넌트 개별 `data-material` 덮어쓰기)                       |
+| 순서 | 파일                       | 레이어                 | 역할                                                                                |
+| ---- | -------------------------- | ---------------------- | ----------------------------------------------------------------------------------- |
+| 1    | `tokens/color-scheme.css`  | `theme`                | 컬러 스킴(`data-hkui-color-scheme`)에 따라 `color-scheme` 지정                      |
+| 2    | `themes/neutral.css`       | `theme`                | 기본 테마(뉴트럴)의 설정값 `--hkui-thm-*` (`:root`와 `[data-hkui-theme="neutral"]`) |
+| 3    | `tokens/palette.css`       | `theme`                | 색 설정값으로 색 계단 `--hkui-pal-*` 계산                                           |
+| 4    | `tokens/system.css`        | `theme`                | 컴포넌트에 공개하는 색 역할·모서리·테두리·재질·움직임·초점 `--hkui-sys-*`           |
+| 5    | `tokens/scale.css`         | `theme`                | 배율(`data-hkui-scale`)과 배수(`--hkui-sys-scale-*`)·여백·글자·그림자 눈금          |
+| 6    | `base/icons.css`           | `base`                 | 방향이 있는 아이콘(`svg[data-flip-rtl]`)의 RTL 좌우 뒤집기                          |
+| 7    | `base/selection.css`       | `base`                 | 글 선택 영역(`::selection`), 입력 커서(`caret-color`), 모바일 탭 하이라이트 해제    |
+| 8    | `base/overlay.css`         | `base`                 | 모달 `<dialog>` 배경 스크롤 잠금(`:has(dialog:modal)`)과 백드롭 터치 잠금           |
+| 9    | `base/view-transition.css` | `base`                 | 옵트인 본문 범위 View Transitions(`hkui-content`)                                   |
+| 10   | `components/<slug>.css`    | `components`           | 개별 컴포넌트 스타일 (예: `components/button.css`)                                  |
+| 11   | `tokens/depth.css`         | `theme` · `components` | 전역 축(`data-hkui-depth`·`data-hkui-material`)과 컴포넌트 개별 `data-depth` 입체감 |
+| 12   | `tokens/material.css`      | `components`           | 재질(테마 자동 추종과 컴포넌트 개별 `data-material` 덮어쓰기)                       |
 
 ## 2. 토큰 층과 참조 순서
 
@@ -69,7 +70,7 @@
 
 ## 3. 독립 축과 특수 칸 규칙
 
-전역 축인 **컬러 스킴(`data-hkui-color-scheme`)**, **테마(`data-hkui-theme`)**, **배율(`data-hkui-scale`)**, **입력 방식(`data-hkui-pointer`)**은 서로 독립이며, 아무 요소에나 붙여 그 영역 안쪽만 바꿀 수 있습니다.
+전역 축인 **컬러 스킴(`data-hkui-color-scheme`)**, **테마(`data-hkui-theme`)**, **입체감(`data-hkui-depth`)**, **재질(`data-hkui-material`)**, **배율(`data-hkui-scale`)**, **입력 방식(`data-hkui-pointer`)**은 서로 독립이며, 아무 요소에나 붙여 그 영역 안쪽만 바꿀 수 있습니다.
 
 - **컬러 스킴 (`tokens/color-scheme.css`)**: 색 값은 두지 않고 `color-scheme`만 정합니다. 기본 `:root`는 `light dark`(운영체제 설정 따름)이며, `[data-hkui-color-scheme="light"]`·`[data-hkui-color-scheme="dark"]`로 고정합니다.
 - **배율 (`tokens/scale.css`)**: `--hkui-sys-scale` 숫자 하나를 상속으로 전합니다. 기본값은 `1`이고 `data-hkui-scale` 값 `90`·`95`·`100`·`105`·`110`이 각각 `0.9`~`1.1`에 대응합니다. 페이지 `:root`의 `font-size`는 건드리지 않아 쓰는 쪽 앱의 `rem` 화면에 영향을 주지 않습니다.
@@ -128,6 +129,7 @@
 | `data-variant`  | 스타일. `accent` · `filled` · `outlined` · `filled-outlined` · `plain` | 컴포넌트마다 정한 기본값         |
 | `data-size`     | 크기 단계. `xs` · `s` · `m` · `l` · `xl`                               | `m`                              |
 | `data-material` | 재질 덮어쓰기. `solid` · `frost` · `glass`                             | 떠 있는 면은 테마, 바닥은 솔리드 |
+| `data-depth`    | 입체감 덮어쓰기. `flat` · `raised`                                     | 테마 기본(`flat`)                |
 | `disabled`      | 비활성(`:disabled`·`aria-disabled`)                                    | 켜져 있습니다                    |
 
 같은 이름의 값은 같은 칠을 뜻합니다. 예를 들어 `outlined`는 어느 컴포넌트에서나 투명 바탕에 테두리로 칠합니다. 모든 컴포넌트가 모든 속성이나 값을 받지는 않습니다. 재질을 적용한 면 안에 다시 재질 요소를 중첩하지 않습니다.

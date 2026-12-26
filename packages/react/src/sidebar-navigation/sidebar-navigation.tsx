@@ -47,6 +47,8 @@ export interface SidebarNavigationProps extends HTMLAttributes<HTMLElement> {
    * @default "m"
    */
   size?: SidebarNavigationContract["size"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: SidebarNavigationContract["depth"];
   /** 아이콘만 남는 좁은 레일로 접는다. 이름은 화면에서만 숨겨 그대로 읽힌다 */
   collapsed?: boolean;
   /** 본문 위에 고정되는 머리말 자리 */
@@ -202,6 +204,7 @@ function renderItems(items: readonly SidebarNavigationItemData[]) {
 export function SidebarNavigation({
   label = "주 메뉴",
   size,
+  depth,
   collapsed,
   header,
   footer,
@@ -216,6 +219,7 @@ export function SidebarNavigation({
       {...rest}
       className={cx("hkui-sidebar-navigation", className)}
       data-size={size}
+      data-depth={depth}
       data-collapsed={collapsed ? "" : undefined}
     >
       {header !== undefined && <div className="hkui-sidebar-navigation-header">{header}</div>}

@@ -7,7 +7,7 @@ import { HkuiSidebarNavigation } from "./sidebar-navigation";
   imports: [HkuiSidebarNavigation],
   template: `
     <main>
-      <nav hkuiSidebarNavigation size="s" [collapsed]="collapsed()">
+      <nav hkuiSidebarNavigation size="s" depth="raised" [collapsed]="collapsed()">
         <div class="hkui-sidebar-navigation-header">작업 공간</div>
         <div class="hkui-sidebar-navigation-body">
           <section class="hkui-sidebar-navigation-group" aria-labelledby="nav-work">
@@ -75,6 +75,7 @@ describe("HkuiSidebarNavigation", () => {
     expect(nav.className).toBe("hkui-sidebar-navigation");
     expect(nav.getAttribute("aria-label")).toBe("주 메뉴");
     expect(nav.dataset["size"]).toBe("s");
+    expect(nav.dataset["depth"]).toBe("raised");
     expect(nav.hasAttribute("data-collapsed")).toBe(false);
     expect(other.getAttribute("aria-label")).toBe("보조 메뉴");
     expect(other.hasAttribute("data-size")).toBe(false);

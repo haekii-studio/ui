@@ -22,6 +22,7 @@ type PopoverContract = Contract["popover"];
     "[attr.aria-label]": "label()",
     "[attr.data-placement]": "placement() ?? null",
     "[attr.data-material]": "material() || null",
+    "[attr.data-depth]": "depth() || null",
   },
 })
 export class HkuiPopover {
@@ -34,6 +35,8 @@ export class HkuiPopover {
   readonly placement = input<PopoverContract["placement"]>();
   /** 면의 재질. 생략하면 테마 재질을 따른다 */
   readonly material = input<PopoverContract["material"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<PopoverContract["depth"]>();
 
   constructor() {
     const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

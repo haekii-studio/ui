@@ -37,7 +37,7 @@ const PLAIN_SETTINGS = {
   cornerBox: { setting: "corner-box", query: "cb", default: "round" },
   cornerField: { setting: "corner-field", query: "cf", default: "round" },
   cornerSelector: { setting: "corner-selector", query: "cs2", default: "round" },
-  depth: { setting: "depth", query: "d", default: "raised", toggle: { on: "raised", off: "flat" } },
+  depth: { setting: "depth", query: "d", default: "flat", toggle: { on: "raised", off: "flat" } },
   noise: { setting: "noise", query: "nz", default: "off", toggle: { on: "on", off: "off" } },
   material: { setting: "material", query: "mt", default: "solid" },
   lineStrength: { setting: "border-strength", query: "ls", default: "0", unit: "%" },

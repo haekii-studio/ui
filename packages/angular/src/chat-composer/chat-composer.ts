@@ -23,6 +23,7 @@ type ChatComposerContract = Contract["chatComposer"];
       class="hkui-chat-composer"
       [attr.data-size]="size() ?? null"
       [attr.data-material]="material() || null"
+      [attr.data-depth]="depth() || null"
       [attr.data-streaming]="streaming() ? '' : null"
       [attr.data-disabled]="disabled() ? '' : null"
     >
@@ -86,6 +87,8 @@ export class HkuiChatComposer {
    * @default "solid"
    */
   readonly material = input<ChatComposerContract["material"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<ChatComposerContract["depth"]>();
   /** 입력된 글자(양방향 바인딩 지원) */
   readonly value = model("");
   /**

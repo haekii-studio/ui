@@ -9,6 +9,7 @@
  *
  * 속성
  *   data-size        xs · s · m(기본) · l · xl
+ *   data-depth       flat · raised   상자 면의 입체감. 생략하면 테마 입체감을 따른다
  *   :checked         선택됨
  *   :indeterminate   일부 선택(하위 항목 중 몇 개만 골랐을 때). 스크립트의 indeterminate 속성으로 정한다
  *   :disabled        비활성
@@ -52,7 +53,8 @@
     appearance: none;
     transition:
       background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      box-shadow var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   /* 표시(체크·가로줄)는 글자색으로 칠한 면을 모양대로 오려 그린다. 그림 파일 없이 색이 테마를 따른다. */

@@ -8,7 +8,7 @@ import { ModalDialog } from "./modal-dialog";
 describe("ModalDialog", () => {
   it("모달 dialog로 열리고 Esc로 닫힌다", async () => {
     const { container } = await render(
-      <ModalDialog id="rename" size="s" placement="top" label="이름 바꾸기">
+      <ModalDialog id="rename" size="s" placement="top" depth="raised" label="이름 바꾸기">
         <h2>이름 바꾸기</h2>
       </ModalDialog>,
     );
@@ -16,6 +16,7 @@ describe("ModalDialog", () => {
     expect(dialog.className).toBe("hkui-modal-dialog");
     expect(dialog.dataset.size).toBe("s");
     expect(dialog.dataset.placement).toBe("top");
+    expect(dialog.dataset.depth).toBe("raised");
     expect(dialog.getAttribute("closedby")).toBe("any");
     dialog.showModal();
     expect(dialog.matches(":modal")).toBe(true);
@@ -27,13 +28,14 @@ describe("ModalDialog", () => {
 describe("AlertDialog", () => {
   it("alertdialog 역할과 설명 연결을 주고 가림막으로는 닫히지 않게 한다", async () => {
     const { container } = await render(
-      <AlertDialog id="delete" label="프로젝트 삭제" describedBy="delete-body">
+      <AlertDialog id="delete" label="프로젝트 삭제" describedBy="delete-body" depth="raised">
         <h2>프로젝트를 삭제할까요?</h2>
         <p id="delete-body">삭제한 프로젝트는 되돌릴 수 없습니다.</p>
       </AlertDialog>,
     );
     const dialog = container.querySelector("dialog")!;
     expect(dialog.className).toBe("hkui-alert-dialog");
+    expect(dialog.dataset.depth).toBe("raised");
     expect(dialog.getAttribute("role")).toBe("alertdialog");
     expect(dialog.getAttribute("closedby")).toBe("closerequest");
     expect(dialog.getAttribute("aria-describedby")).toBe("delete-body");

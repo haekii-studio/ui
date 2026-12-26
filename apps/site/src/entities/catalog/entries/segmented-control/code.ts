@@ -8,6 +8,7 @@ function block(item: SegmentedControlValues, impl: Impl, spread: string | null) 
   const parts = [`label="${set.label}"`];
   if (spread === "size" || item.size !== "m") parts.push(`size="${item.size}"`);
   if (spread === "fit" || (item.fit && item.fit !== "equal")) parts.push(`fit="${item.fit}"`);
+  if (item.depth) parts.push(`depth="${item.depth}"`);
   if (item.fullWidth)
     parts.push(impl === "react" ? 'style={{ width: "100%" }}' : 'style="width: 100%"');
   if (item.disabled) parts.push("disabled");

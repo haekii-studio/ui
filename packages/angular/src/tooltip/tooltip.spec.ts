@@ -7,7 +7,9 @@ import { HkuiTooltip } from "./tooltip";
 @Component({
   imports: [HkuiTooltip],
   template: `<main>
-    <button type="button" aria-label="이름 바꾸기" hkuiTooltip="이름 바꾸기">✎</button>
+    <button type="button" aria-label="이름 바꾸기" hkuiTooltip="이름 바꾸기" tooltipDepth="raised">
+      ✎
+    </button>
   </main>`,
 })
 class Host {
@@ -43,6 +45,7 @@ describe("HkuiTooltip", () => {
     expect(button.nextElementSibling).toBe(positioner);
     expect(tip.parentElement).toBe(positioner);
     expect(tip.getAttribute("role")).toBe("tooltip");
+    expect(tip.dataset["depth"]).toBe("raised");
     expect(tip.textContent).toBe("이름 바꾸기");
     expect(tip.hidden).toBe(true);
     expect(button.hasAttribute("aria-describedby")).toBe(false);

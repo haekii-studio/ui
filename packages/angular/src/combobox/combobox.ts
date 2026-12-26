@@ -58,6 +58,7 @@ let nextId = 0;
       class="hkui-combobox"
       [attr.data-variant]="variant() ?? null"
       [attr.data-size]="size() ?? null"
+      [attr.data-depth]="depth() || null"
       [hkuiSpread]="parts()?.root"
     >
       <div class="hkui-combobox-control" [hkuiSpread]="parts()?.control">
@@ -73,7 +74,11 @@ let nextId = 0;
       </div>
       <!-- 목록을 뿌리 요소 안에 두어 크기 변수를 그대로 물려받게 한다. 위치는 기계가 Floating UI로 계산한다. -->
       <div class="hkui-combobox-positioner" [hkuiSpread]="parts()?.positioner">
-        <ul class="hkui-combobox-content" [hkuiSpread]="parts()?.content">
+        <ul
+          class="hkui-combobox-content"
+          [attr.data-material]="material() || null"
+          [hkuiSpread]="parts()?.content"
+        >
           @for (option of visible(); track option.value) {
             <li
               class="hkui-combobox-item"
@@ -111,6 +116,10 @@ export class HkuiCombobox {
    * @default "m"
    */
   readonly size = input<ComboboxContract["size"]>();
+  /** 목록 면의 재질. 생략하면 테마 재질을 따른다 */
+  readonly material = input<ComboboxContract["material"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<ComboboxContract["depth"]>();
   /**
    * 목록 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
    * @default "auto"

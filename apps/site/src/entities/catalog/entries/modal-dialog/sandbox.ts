@@ -1,7 +1,7 @@
 // 모달 다이얼로그 작업대. 창 크기는 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 열어 두기, 예시 문구, 프리셋만 적는다.
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { MATERIAL_LABEL, SIZE_LABEL } from "../../model/labels";
+import { DEPTH_LABEL, MATERIAL_LABEL, SIZE_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** 예시 창의 문구. React·Angular 구현의 미리보기와 코드가 같은 글을 쓴다. */
@@ -19,6 +19,7 @@ export interface ModalDialogValues {
   size: Contract["modalDialog"]["size"];
   placement: Contract["modalDialog"]["placement"];
   material: Contract["modalDialog"]["material"] | "";
+  depth: Contract["modalDialog"]["depth"] | "";
   open: boolean;
 }
 
@@ -30,6 +31,7 @@ export const MODAL_DIALOG_SANDBOX: SandboxSpec = {
       size: SIZE_LABEL,
       placement: { label: "위치", values: { center: "가운데", top: "위쪽" } },
       material: MATERIAL_LABEL,
+      depth: DEPTH_LABEL,
     }),
     { kind: "flag", name: "open", label: "열어 두기", group: "보기" },
   ],

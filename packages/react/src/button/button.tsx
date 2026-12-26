@@ -38,6 +38,8 @@ export interface ButtonProps extends Omit<
    * @default "solid"
    */
   material?: ButtonContract["material"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: ButtonContract["depth"];
   /** 로딩 중. 글자 자리에 도는 고리를 그리고 폭은 그대로 둔다 */
   loading?: boolean;
   /** 끝에 아래 화살표. 메뉴·팝오버를 여는 버튼임을 알린다 */
@@ -95,6 +97,7 @@ export function Button({
   variant,
   size,
   material,
+  depth,
   loading = false,
   withCaret = false,
   start,
@@ -116,6 +119,7 @@ export function Button({
     "data-variant": variant,
     "data-size": size,
     "data-material": material,
+    "data-depth": depth,
     "data-with-caret": withCaret ? "" : undefined,
   };
   const content = (

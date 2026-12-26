@@ -7,7 +7,15 @@ import { HkuiTextarea } from "./textarea";
   imports: [HkuiTextarea],
   template: `<main>
     <label for="summary">설명</label>
-    <textarea hkuiTextarea id="summary" size="s" variant="filled" resize="auto" invalid>
+    <textarea
+      hkuiTextarea
+      id="summary"
+      size="s"
+      variant="filled"
+      resize="auto"
+      depth="raised"
+      invalid
+    >
 이번 분기 목표</textarea>
   </main>`,
 })
@@ -23,6 +31,7 @@ describe("HkuiTextarea", () => {
     expect(textarea.dataset["size"]).toBe("s");
     expect(textarea.dataset["variant"]).toBe("filled");
     expect(textarea.dataset["resize"]).toBe("auto");
+    expect(textarea.dataset["depth"]).toBe("raised");
     expect(textarea.getAttribute("aria-invalid")).toBe("true");
     expect(textarea.value).toBe("이번 분기 목표");
     expect((await axe.run(element)).violations).toEqual([]);

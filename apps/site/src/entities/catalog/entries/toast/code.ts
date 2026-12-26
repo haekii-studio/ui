@@ -9,6 +9,7 @@ function options(item: ToastValues, indent: string, spread: string | null) {
   // 기본값은 적지 않는다. 다만 펼쳐 비교하는 축은 줄마다 차이가 보이도록 늘 적는다.
   if (spread === "color" || item.color !== "neutral") lines.push(`color: "${item.color}",`);
   if (item.material) lines.push(`material: "${item.material}",`);
+  if (item.depth) lines.push(`depth: "${item.depth}",`);
   if (item.action) lines.push(`action: { label: "${text.action}", onClick: undo },`);
   return lines.map((line) => `${indent}${line}`).join("\n");
 }

@@ -18,6 +18,8 @@ type SelectContract = Contract["select"];
     class: "hkui-select",
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
+    "[attr.data-material]": "material() || null",
+    "[attr.data-depth]": "depth() || null",
     "[attr.data-presentation]": "presentation() ?? null",
   },
 })
@@ -32,6 +34,10 @@ export class HkuiSelect {
    * @default "m"
    */
   readonly size = input<SelectContract["size"]>();
+  /** 펼친 목록의 재질. 생략하면 테마 재질을 따른다 */
+  readonly material = input<SelectContract["material"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<SelectContract["depth"]>();
   /**
    * 펼친 목록 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
    * @default "auto"

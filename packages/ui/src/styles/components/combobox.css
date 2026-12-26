@@ -25,6 +25,8 @@
  * 속성
  *   data-variant       outlined(기본) · filled   스타일
  *   data-size          xs · s · m(기본) · l · xl
+ *   data-material      solid · frost · glass   목록 면의 재질. 생략하면 테마 재질을 따른다
+ *   data-depth         flat · raised   입력 칸과 목록 면의 입체감. 생략하면 테마 입체감을 따른다
  *   data-presentation  auto(기본) · popover · sheet   좁은 화면에서 목록을 하단 시트로 전환
  *
  * 폭: 담는 칸의 폭을 채운다. 좁히려면 감싸는 칸이나 .hkui-combobox에 CSS로 width를 준다.
@@ -57,22 +59,16 @@
   /* ---------- 스타일 ---------- */
   .hkui-combobox[data-variant="filled"] {
     --_bg: var(--hkui-sys-color-neutral-fill-quiet);
-    --_border: transparent;
+    --_border: var(--hkui-sys-color-surface-border);
   }
 
   .hkui-combobox[data-variant="filled"] .hkui-combobox-control:hover:not([data-disabled]) {
     background-color: var(--hkui-sys-color-neutral-fill-normal);
-    border-color: transparent;
+    border-color: var(--hkui-sys-color-surface-border);
   }
 
   .hkui-combobox[data-variant="filled"] .hkui-combobox-control:focus-within:not([data-disabled]) {
     border-color: var(--hkui-sys-color-surface-border);
-  }
-
-  @container style(--hkui-sys-depth: flat) {
-    .hkui-combobox[data-variant="filled"] {
-      --_border: var(--hkui-sys-color-surface-border);
-    }
   }
 
   /* ---------- 크기 ---------- */
@@ -113,7 +109,9 @@
     background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;
     color: var(--hkui-sys-color-text-normal);
-    transition: border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+    transition:
+      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
   .hkui-combobox-control:hover:not([data-disabled]) {
@@ -211,7 +209,8 @@
   .hkui-combobox-content {
     --_bg: var(--hkui-sys-color-surface-raised);
     --_border: var(--hkui-sys-color-surface-border);
-    --_shadow: var(--hkui-sys-shadow-m);
+    --_elevation: 0 0 0 0 transparent;
+    --_shadow: none;
     --_pad: var(--hkui-sys-space-2xs);
 
     display: flex;
@@ -294,13 +293,6 @@
     color: var(--hkui-sys-color-text-quiet);
   }
 
-  /* 판판한 테마는 목록 면에 그림자를 두지 않는다. */
-  @container style(--hkui-sys-depth: flat) {
-    .hkui-combobox-content {
-      --_shadow: 0 0 0 0 transparent;
-    }
-  }
-
   /* ---------- 시트 표시(좁은 화면 auto 또는 presentation="sheet") ---------- */
   /* 입력 칸을 가리지 않고 화면 아래로만 도킹해 타이핑하며 목록을 좁히는 흐름을 지킨다. */
   .hkui-combobox-positioner[data-sheet]:not([data-open]) {
@@ -328,11 +320,7 @@
     corner-shape: var(--hkui-sys-corner-box);
     overscroll-behavior: contain;
     touch-action: pan-y;
-    box-shadow:
-      0 -1px calc(2px * var(--hkui-sys-scale-shadow))
-        color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
-      0 calc(-10px * var(--hkui-sys-scale-shadow)) calc(32px * var(--hkui-sys-scale-shadow))
-        calc(-6px * var(--hkui-sys-scale-shadow)) var(--hkui-sys-color-shadow);
+    box-shadow: var(--_shadow);
     translate: 0 0;
     transition: translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing);
   }

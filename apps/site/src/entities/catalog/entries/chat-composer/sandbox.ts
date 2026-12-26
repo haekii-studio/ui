@@ -1,10 +1,11 @@
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { MATERIAL_LABEL, SIZE_LABEL } from "../../model/labels";
+import { DEPTH_LABEL, MATERIAL_LABEL, SIZE_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 export interface ChatComposerValues {
   size: Contract["chatComposer"]["size"];
   material: Contract["chatComposer"]["material"];
+  depth: Contract["chatComposer"]["depth"] | "";
   value: string;
   streaming: boolean;
   disabled: boolean;
@@ -26,6 +27,7 @@ export const CHAT_COMPOSER_SANDBOX: SandboxSpec = {
     ...contractControls(contract.chatComposer, {
       size: SIZE_LABEL,
       material: MATERIAL_LABEL,
+      depth: DEPTH_LABEL,
       streaming: { label: "응답 생성 중", group: "상태" },
       disabled: { label: "비활성", group: "상태" },
     }),

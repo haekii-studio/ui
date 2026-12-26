@@ -11,12 +11,13 @@ describe("Checkbox", () => {
   it("진짜 체크박스에 클래스와 data 속성을 달고, 일부만 켬을 반영한다", async () => {
     const { container } = await render(
       <label>
-        <Checkbox size="s" indeterminate invalid /> 알림 받기
+        <Checkbox size="s" depth="raised" indeterminate invalid /> 알림 받기
       </label>,
     );
     const input = container.querySelector("input")!;
     expect(input.className).toBe("hkui-checkbox");
     expect(input.dataset.size).toBe("s");
+    expect(input.dataset.depth).toBe("raised");
     expect(input.indeterminate).toBe(true);
     expect(input.getAttribute("aria-invalid")).toBe("true");
   });
@@ -39,11 +40,12 @@ describe("Switch", () => {
   it("진짜 체크박스를 스위치 역할과 모양으로 그리고 Space로 켠다", async () => {
     const { container } = await render(
       <label>
-        <Switch size="s" /> 알림
+        <Switch size="s" depth="raised" /> 알림
       </label>,
     );
     const input = container.querySelector("input")!;
     expect(input.className).toBe("hkui-switch");
+    expect(input.dataset.depth).toBe("raised");
     expect(input.getAttribute("role")).toBe("switch");
     input.focus();
     await userEvent.keyboard(" ");
@@ -80,12 +82,14 @@ describe("RadioGroup", () => {
         defaultValue="team"
         size="s"
         orientation="horizontal"
+        depth="raised"
         onValueChange={onValueChange}
       />,
     );
     const group = container.querySelector<HTMLElement>(".hkui-radio-group")!;
     expect(group.getAttribute("role")).toBe("radiogroup");
     expect(group.dataset.orientation).toBe("horizontal");
+    expect(group.dataset.depth).toBe("raised");
     const radios = [...container.querySelectorAll<HTMLInputElement>("input")];
     expect(radios.map((radio) => radio.checked)).toEqual([false, true, false]);
     await userEvent.click(container.querySelectorAll("label")[0]);

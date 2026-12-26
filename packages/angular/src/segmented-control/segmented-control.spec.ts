@@ -9,6 +9,7 @@ import { HkuiSegmentedControl } from "./segmented-control";
     label="보기"
     size="s"
     fit="content"
+    depth="raised"
     [options]="options"
     [(value)]="value"
   />`,
@@ -31,6 +32,7 @@ describe("HkuiSegmentedControl", () => {
     expect(group.getAttribute("role")).toBe("radiogroup");
     expect(group.dataset["size"]).toBe("s");
     expect(group.dataset["fit"]).toBe("content");
+    expect(group.dataset["depth"]).toBe("raised");
     const radios = [...element.querySelectorAll<HTMLInputElement>("input")];
     expect(radios.map((radio) => radio.checked)).toEqual([true, false, false]);
     expect(radios[2].disabled).toBe(true);

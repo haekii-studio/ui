@@ -9,6 +9,7 @@ function block(item: DropdownMenuValues, impl: Impl, spread: string | null) {
   if (spread === "variant" || item.variant !== "outlined") parts.push(`variant="${item.variant}"`);
   if (spread === "size" || item.size !== "m") parts.push(`size="${item.size}"`);
   if (item.material) parts.push(`material="${item.material}"`);
+  if (item.depth) parts.push(`depth="${item.depth}"`);
   if (spread === "presentation" || item.presentation !== "auto")
     parts.push(`presentation="${item.presentation}"`);
   const attrs = parts.join(" ");

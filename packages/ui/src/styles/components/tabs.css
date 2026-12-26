@@ -20,6 +20,7 @@
  *   data-variant      plain(기본) · filled          스타일. plain은 밑줄, filled는 연한 채움 칸
  *   data-size         s · m(기본) · l               탭 높이와 글자 크기 단계
  *   data-orientation  horizontal(기본) · vertical   탭 목록 방향. vertical은 목록을 패널 왼쪽 열에 세운다
+ *   data-depth        flat · raised   채움 활성 탭의 입체감. 생략하면 테마 입체감을 따른다
  *
  * 탭 안에는 글자 앞에 아이콘(svg)을, 글자 뒤에 개수 배지를 둘 수 있다. 아이콘은 글자 크기(1em)를 따른다.
  * 비활성 탭은 button이면 disabled, 아니면 aria-disabled="true"를 준다.
@@ -149,6 +150,7 @@
     -webkit-tap-highlight-color: transparent;
     transition:
       background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      box-shadow var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
       color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 

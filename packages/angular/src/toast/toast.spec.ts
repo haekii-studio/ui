@@ -63,10 +63,16 @@ describe("HkuiToaster · HkuiToastService", () => {
 
   it("실패 토스트는 위험 색과 alert 역할을 주고, 재질을 data 속성으로 단다", async () => {
     const { service } = await setup();
-    service.show({ title: "저장하지 못했습니다", color: "danger", material: "glass" });
+    service.show({
+      title: "저장하지 못했습니다",
+      color: "danger",
+      material: "glass",
+      depth: "raised",
+    });
     const item = await vi.waitFor(firstItem);
     expect(item.dataset["color"]).toBe("danger");
     expect(item.dataset["material"]).toBe("glass");
+    expect(item.dataset["depth"]).toBe("raised");
     expect(item.getAttribute("role")).toBe("alert");
   });
 

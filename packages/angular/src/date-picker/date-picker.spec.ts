@@ -25,6 +25,7 @@ import { HkuiDatePicker } from "./date-picker";
         size="s"
         variant="filled"
         material="frost"
+        depth="raised"
         [min]="min()"
         [max]="max()"
         [invalid]="invalid()"
@@ -101,6 +102,7 @@ describe("HkuiDatePicker", () => {
     const root = element.querySelector<HTMLElement>(".hkui-date-picker")!;
     expect(root.dataset["size"]).toBe("s");
     expect(root.dataset["variant"]).toBe("filled");
+    expect(root.dataset["depth"]).toBe("raised");
     expect(element.querySelector(".hkui-date-picker-value")!.textContent?.trim()).toBe(
       shown("2026-06-15"),
     );

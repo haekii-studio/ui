@@ -15,6 +15,7 @@
  *   data-variant   accent · filled · outlined(기본) · filled-outlined · plain   스타일
  *   data-size      s · m(기본) · l   안쪽 여백 단계
  *   data-material  solid(기본) · frost · glass   면의 재질(plain · accent 제외)
+ *   data-depth     flat · raised   면의 입체감. 생략하면 테마 입체감을 따른다
  *
  * 자리: 안쪽 요소에 slot="media"(미디어, 가장자리까지 채움)·slot="header"(제목)·slot="footer"(푸터)를 준다.
  * 자리를 주지 않은 요소는 본문이다. 마크업 순서와 상관없이 미디어 → 제목 → 본문 → 푸터 순서로 놓인다.
@@ -57,7 +58,9 @@
     /* 본문은 한 단계 작은 글자로 두어 제목(m)이 먼저 읽힌다. */
     font-size: var(--hkui-sys-font-size-s);
     line-height: 1.6;
-    transition: border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+    transition:
+      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
   .hkui-card > * {

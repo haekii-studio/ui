@@ -9,6 +9,8 @@ import { HkuiCombobox } from "./combobox";
     label="담당자"
     name="owner"
     size="s"
+    material="frost"
+    depth="raised"
     presentation="popover"
     [options]="options"
     [(value)]="value"
@@ -38,7 +40,12 @@ describe("HkuiCombobox", () => {
     document.body.append(element);
     const input = element.querySelector<HTMLInputElement>(".hkui-combobox-input")!;
     const trigger = element.querySelector<HTMLButtonElement>(".hkui-combobox-trigger")!;
-    expect(element.querySelector<HTMLElement>(".hkui-combobox")!.dataset["size"]).toBe("s");
+    const root = element.querySelector<HTMLElement>(".hkui-combobox")!;
+    expect(root.dataset["size"]).toBe("s");
+    expect(root.dataset["depth"]).toBe("raised");
+    expect(element.querySelector<HTMLElement>(".hkui-combobox-content")!.dataset["material"]).toBe(
+      "frost",
+    );
     expect(input.getAttribute("role")).toBe("combobox");
     expect(input.getAttribute("aria-label")).toBe("담당자");
     expect(input.hasAttribute("aria-labelledby")).toBe(false);

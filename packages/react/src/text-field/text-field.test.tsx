@@ -8,12 +8,20 @@ import { TextField } from "./text-field";
 describe("TextField", () => {
   it("진짜 input에 디자인 시스템 클래스와 data 속성을 단다", async () => {
     const { container } = await render(
-      <TextField size="s" variant="filled" invalid aria-label="제목" defaultValue="주간 회의" />,
+      <TextField
+        size="s"
+        variant="filled"
+        depth="raised"
+        invalid
+        aria-label="제목"
+        defaultValue="주간 회의"
+      />,
     );
     const input = container.querySelector("input")!;
     expect(input.className).toBe("hkui-text-field");
     expect(input.dataset.size).toBe("s");
     expect(input.dataset.variant).toBe("filled");
+    expect(input.dataset.depth).toBe("raised");
     expect(input.getAttribute("aria-invalid")).toBe("true");
     expect(input.value).toBe("주간 회의");
   });
@@ -33,6 +41,7 @@ describe("TextField", () => {
       <TextField
         size="l"
         variant="filled"
+        depth="raised"
         className="search"
         aria-label="검색"
         defaultValue="회의록"
@@ -48,11 +57,13 @@ describe("TextField", () => {
     expect(control.className).toBe("hkui-text-field-control search");
     expect(control.dataset.size).toBe("l");
     expect(control.dataset.variant).toBe("filled");
+    expect(control.dataset.depth).toBe("raised");
     expect(getComputedStyle(control).display).toBe("flex");
     const [start, input, end] = [...control.children] as HTMLElement[];
     expect(start.getAttribute("slot")).toBe("start");
     expect(input.className).toBe("hkui-text-field");
     expect(input.hasAttribute("data-size")).toBe(false);
+    expect(input.hasAttribute("data-depth")).toBe(false);
     expect((input as HTMLInputElement).value).toBe("회의록");
     expect(getComputedStyle(input).borderStyle).toBe("none");
     expect(end.getAttribute("slot")).toBe("end");

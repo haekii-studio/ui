@@ -20,6 +20,7 @@ import type { Contract } from "@haekii-studio/ui/contract";
     "[attr.aria-label]": "label()",
     "[attr.aria-describedby]": "describedBy() ?? null",
     "[attr.data-material]": "material() || null",
+    "[attr.data-depth]": "depth() || null",
   },
 })
 export class HkuiAlertDialog {
@@ -29,4 +30,6 @@ export class HkuiAlertDialog {
   readonly describedBy = input<string>();
   /** 면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 재질을 입힌다 */
   readonly material = input<Contract["alertDialog"]["material"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<Contract["alertDialog"]["depth"]>();
 }

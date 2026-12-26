@@ -9,7 +9,8 @@ function block(item: ModalDialogValues, impl: Impl, spread: string | null) {
   const placement =
     spread === "placement" || item.placement !== "center" ? ` placement="${item.placement}"` : "";
   const material = item.material ? ` material="${item.material}"` : "";
-  const attrs = `${size}${placement}${material}`;
+  const depth = item.depth ? ` depth="${item.depth}"` : "";
+  const attrs = `${size}${placement}${material}${depth}`;
   const open = `command="show-modal" commandfor="${T.id}"`;
   const close = `command="close" commandfor="${T.id}"`;
   if (impl === "react")

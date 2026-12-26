@@ -17,6 +17,7 @@
                 [variant]="values.variant"
                 [size]="values.size"
                 [material]="values.material"
+                [depth]="values.depth || undefined"
                 [withCaret]="values.withCaret"
                 [disabled]="values.disabled"
                 [style.width]="values.fullWidth ? '100%' : null"
@@ -30,6 +31,7 @@
                 [variant]="values.variant"
                 [size]="values.size"
                 [material]="values.material"
+                [depth]="values.depth || undefined"
                 [loading]="values.loading"
                 [withCaret]="values.withCaret"
                 [disabled]="values.disabled"
@@ -67,6 +69,7 @@
               [options]="[...set.options]"
               [size]="values.size"
               [fit]="values.fit === 'content' ? 'content' : undefined"
+              [depth]="values.depth || undefined"
               [style.width]="values.fullWidth ? '100%' : null"
               [disabled]="values.disabled"
             />
@@ -78,6 +81,8 @@
               aria-label="상태"
               [variant]="values.variant"
               [size]="values.size"
+              [material]="values.material || undefined"
+              [depth]="values.depth || undefined"
               [presentation]="values.presentation !== 'auto' ? values.presentation : undefined"
               [disabled]="values.disabled"
             >
@@ -94,6 +99,8 @@
               [options]="comboboxOptions"
               [variant]="values.variant"
               [size]="values.size"
+              [material]="values.material || undefined"
+              [depth]="values.depth || undefined"
               [presentation]="values.presentation !== 'auto' ? values.presentation : undefined"
               [disabled]="values.disabled"
             />
@@ -114,6 +121,7 @@
               [label]="values.trigger"
               [placement]="values.placement !== 'bottom' ? values.placement : undefined"
               [material]="values.material || undefined"
+              [depth]="values.depth || undefined"
             >
               <p>{{ popoverBody }}</p>
             </div>
@@ -131,6 +139,7 @@
               [variant]="values.variant"
               [size]="values.size"
               [material]="values.material || undefined"
+              [depth]="values.depth || undefined"
               [inline]="values.inline"
               [invalid]="values.invalid"
               [disabled]="values.disabled"
@@ -145,6 +154,7 @@
               [value]="values.value"
               [variant]="values.variant"
               [size]="values.size"
+              [depth]="values.depth || undefined"
               [invalid]="values.invalid"
               [readOnly]="values.readOnly"
               [disabled]="values.disabled"
@@ -159,6 +169,7 @@
               [value]="values.value"
               [variant]="values.variant"
               [size]="values.size"
+              [depth]="values.depth || undefined"
               [resize]="values.resize"
               [invalid]="values.invalid"
               [readOnly]="values.readOnly"
@@ -185,6 +196,7 @@
                 hkuiCheckbox
                 name="notify"
                 [size]="values.size"
+                [depth]="values.depth || undefined"
                 [indeterminate]="values.indeterminate"
                 [invalid]="values.invalid"
                 [checked]="values.checked"
@@ -200,6 +212,7 @@
                 hkuiSwitch
                 name="alerts"
                 [size]="values.size"
+                [depth]="values.depth || undefined"
                 [checked]="values.checked"
                 [disabled]="values.disabled"
               />
@@ -212,6 +225,7 @@
               value="team"
               [options]="radioOptions"
               [size]="values.size"
+              [depth]="values.depth || undefined"
               [orientation]="values.orientation"
               [disabled]="values.disabled"
             />
@@ -219,7 +233,9 @@
           @case ("drawer") {
             @let id =
               drawerId(
-                values.material ? values.placement + "-" + values.material : values.placement,
+                values.placement +
+                  (values.material ? "-" + values.material : "") +
+                  (values.depth ? "-" + values.depth : ""),
                 spread()
               );
             <button hkuiButton variant="filled" command="show-modal" [attr.commandfor]="id">
@@ -230,6 +246,7 @@
               [id]="id"
               [placement]="values.placement"
               [material]="values.material || undefined"
+              [depth]="values.depth || undefined"
               label="필터"
               [attr.data-open-on-render]="values.open ? '' : null"
             >
@@ -253,6 +270,7 @@
               [id]="t.id"
               [backdrop]="values.backdrop !== 'dimmed' ? values.backdrop : undefined"
               [material]="values.material || undefined"
+              [depth]="values.depth || undefined"
               [nonModal]="values.nonModal"
               [label]="t.title"
               [attr.data-non-modal]="values.nonModal ? '' : null"
@@ -278,6 +296,7 @@
               label="작업"
               [items]="menuItems"
               [material]="values.material || undefined"
+              [depth]="values.depth || undefined"
               [presentation]="values.presentation !== 'auto' ? values.presentation : undefined"
               [variant]="values.variant"
               [size]="values.size"
@@ -290,6 +309,7 @@
               variant="filled"
               [attr.aria-label]="values.text"
               [hkuiTooltip]="values.text"
+              [tooltipDepth]="values.depth || undefined"
               data-open-by="focus"
               [attr.data-open-on-render]="values.open ? '' : null"
             >
@@ -423,6 +443,7 @@
               [variant]="values.variant"
               [size]="values.size"
               [material]="values.material"
+              [depth]="values.depth || undefined"
             >
               @if (values.media) {
                 <div slot="media" [attr.style]="cardMediaStyle"></div>
@@ -482,7 +503,12 @@
             @let nav = sidebarNavigationData(values);
             <!-- 미리보기에서는 사이드바를 담는 칸의 폭을 준다. 실제 화면에서는 쓰는 쪽 배치가 정한다. -->
             <div [style.width]="sidebarNavigationText.width" style="max-width: 100%">
-              <nav hkuiSidebarNavigation [size]="values.size" [collapsed]="values.collapsed">
+              <nav
+                hkuiSidebarNavigation
+                [size]="values.size"
+                [depth]="values.depth || undefined"
+                [collapsed]="values.collapsed"
+              >
                 @if (nav.header) {
                   <div class="hkui-sidebar-navigation-header">{{ nav.header }}</div>
                 }
@@ -539,6 +565,7 @@
               [value]="tabs.value"
               [variant]="values.variant"
               [size]="values.size"
+              [depth]="values.depth || undefined"
               [orientation]="values.orientation"
             >
               <div hkuiTabsList>
@@ -694,6 +721,7 @@
               [size]="values.size"
               [placement]="values.placement !== 'center' ? values.placement : undefined"
               [material]="values.material || undefined"
+              [depth]="values.depth || undefined"
               [label]="t.title"
               [attr.data-open-on-render]="values.open ? '' : null"
             >
@@ -725,6 +753,7 @@
               [label]="t.label"
               [describedBy]="t.bodyId"
               [material]="values.material || undefined"
+              [depth]="values.depth || undefined"
               [attr.data-open-on-render]="values.open ? '' : null"
             >
               <h2>{{ t.title }}</h2>
@@ -771,6 +800,7 @@
               [sender]="values.sender"
               [variant]="values.variant"
               [size]="values.size"
+              [depth]="values.depth || undefined"
               [grouped]="values.grouped"
             >
               <p>{{ msg.body }}</p>
@@ -786,6 +816,7 @@
               hkuiChatComposer
               [size]="values.size"
               [material]="values.material"
+              [depth]="values.depth || undefined"
               [value]="values.value"
               [placeholder]="chatComposerText.placeholder"
               [streaming]="values.streaming"

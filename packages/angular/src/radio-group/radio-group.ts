@@ -33,6 +33,7 @@ let nextId = 0;
       [attr.aria-disabled]="disabled() ? 'true' : null"
       [attr.data-size]="size() ?? null"
       [attr.data-orientation]="orientation() ?? null"
+      [attr.data-depth]="depth() || null"
     >
       @for (option of options(); track option.value) {
         <label>
@@ -68,6 +69,8 @@ export class HkuiRadioGroup {
    * @default "vertical"
    */
   readonly orientation = input<RadioGroupContract["orientation"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<RadioGroupContract["depth"]>();
   /** 묶음 전체 비활성 */
   readonly disabled = input(false, { transform: booleanAttribute });
 }

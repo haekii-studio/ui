@@ -117,16 +117,17 @@ describe("toast", () => {
     expect(toast.toZagToastOptions({ title: "곧 닫힘", duration: 1000 }).duration).toBe(1000);
   });
 
-  it("색을 zag 종류로 옮기고 원래 색·재질은 meta에 남긴다", () => {
+  it("색을 zag 종류로 옮기고 원래 색·재질·입체감은 meta에 남긴다", () => {
     const options = toast.toZagToastOptions({
       title: "저장하지 못했습니다",
       description: "잠시 뒤 다시 시도해 주세요.",
       color: "danger",
       material: "glass",
+      depth: "raised",
     });
     expect(options.type).toBe("error");
     expect(options.description).toBe("잠시 뒤 다시 시도해 주세요.");
-    expect(options.meta).toEqual({ color: "danger", material: "glass" });
+    expect(options.meta).toEqual({ color: "danger", material: "glass", depth: "raised" });
     const type = (color: toast.HkuiToastColor) =>
       toast.toZagToastOptions({ title: "a", color }).type;
     expect(type("success")).toBe("success");

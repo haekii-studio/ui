@@ -16,6 +16,7 @@ function attributes(item: ButtonValues, impl: Impl, spread: string | null) {
   for (const name of ["color", "variant", "size", "material"] as const) {
     if (name === spread || item[name] !== defaultOf(name)) parts.push(`${name}="${item[name]}"`);
   }
+  if (item.depth) parts.push(`depth="${item.depth}"`);
   for (const name of ["loading", "withCaret", "disabled"] as const) {
     if (item[name]) parts.push(name);
   }

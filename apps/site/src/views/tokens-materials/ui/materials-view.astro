@@ -10,8 +10,8 @@ const MATERIALS = [
   { value: "glass", title: "글래스", text: "라이트 74% · 다크 62%. 맑게 비치고 광택이 맺힙니다." },
 ];
 const DEPTHS = [
-  { value: "raised", label: "그림자로 띄움" },
-  { value: "flat", label: "테두리만 둠" },
+  { value: "flat", label: "면 · 테두리로 구분 (기본)" },
+  { value: "raised", label: "입체 · 베벨 림과 그림자" },
 ];
 const SETTINGS = ["material", "depth", "shadow-strength", "noise"];
 
@@ -20,11 +20,15 @@ const MATERIAL_SNIPPET = `<!-- 바닥에 놓인 카드·버튼은 고른 한 면
 <button class="hkui-button" data-variant="outlined" data-material="frost">보기</button>
 
 <!-- 어두운 백드롭 없이 떠 있는 면(팝오버·메뉴·목록·토스트 등)은 테마 재질을 따르고, 속성을 주면 그 요소만 바꿉니다 -->
-<div class="hkui-popover" popover data-material="solid">…</div>`;
+<div class="hkui-popover" popover data-material="solid">…</div>
+
+<!-- 개별 컴포넌트만 전역 입체감과 무관하게 면(flat)이나 입체(raised)로 고정할 수 있습니다 -->
+<button class="hkui-button" data-depth="raised">입체 버튼</button>
+<section data-hkui-depth="raised" data-hkui-material="frost">…</section>`;
 const THEME_SNIPPET = `[data-hkui-theme="my"] {
-  --hkui-thm-material: frost;     /* solid · frost · glass */
-  --hkui-thm-depth: flat;         /* raised · flat */
-  --hkui-thm-shadow-strength: 60%;
+  --hkui-thm-material: solid;     /* solid · frost · glass */
+  --hkui-thm-depth: flat;         /* flat · raised */
+  --hkui-thm-shadow-strength: 32%;
   --hkui-thm-noise: off;          /* on · off */
 }`;
 ---
@@ -86,18 +90,29 @@ const THEME_SNIPPET = `[data-hkui-theme="my"] {
     </p>
     <h2 id="depth">입체감</h2>
     <p>
-      입체감은 떠 있는 면과 선택된 칸을 그림자로 띄울지, 테두리만으로 구분할지를 정합니다. 아래
-      견본은 같은 토스트와 세그먼트 컨트롤을 두 입체감으로 나란히 보입니다.
+      입체감은 조작 요소와 떠 있는 면을 담백한 단색 면(<code>flat</code>, 기본)으로 둘지, 상·하단
+      베벨 림과 그림자(<code>raised</code>)로 띄울지 정합니다. 문서나 영역에
+      <code>data-hkui-depth="raised"</code>를 걸거나 개별 컴포넌트에
+      <code>data-depth="flat | raised"</code>를 줄 수 있습니다. 아래 견본은 같은 토스트, 버튼,
+      세그먼트 컨트롤을 두 입체감으로 나란히 보입니다.
     </p>
     <div class="depth-grid">
       {DEPTHS.map((depth) => (
-        <div class="depth-cell" style={`--hkui-sys-depth: ${depth.value}`}>
+        <div class="depth-cell" data-hkui-depth={depth.value}>
           <p class="cell-label">
             <code>{depth.value}</code> · {depth.label}
           </p>
           <div class="hkui-toast">
             <p class="hkui-toast-title">문서를 저장했습니다</p>
             <p class="hkui-toast-description">방금 고친 내용이 반영되었습니다.</p>
+          </div>
+          <div class="depth-controls">
+            <button type="button" class="hkui-button" data-size="s">
+              저장
+            </button>
+            <button type="button" class="hkui-button" data-variant="outlined" data-size="s">
+              취소
+            </button>
           </div>
           <div class="hkui-segmented-control" data-size="s" role="radiogroup" aria-label="보기">
             <label>
@@ -233,6 +248,12 @@ const THEME_SNIPPET = `[data-hkui-theme="my"] {
 
   .depth-cell .hkui-toast {
     width: 100%;
+  }
+
+  .depth-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
   .cell-label {

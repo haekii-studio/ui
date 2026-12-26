@@ -1,7 +1,13 @@
 // 드롭다운 메뉴 작업대. 메뉴 자체에는 고를 속성이 없어, 여는 버튼의 스타일·크기를 버튼 계약(CSS 머리말)에서 가져오고
 // 여기서는 이름표, 열어 두기, 예시 항목, 프리셋만 적는다.
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { MATERIAL_LABEL, PRESENTATION_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
+import {
+  DEPTH_LABEL,
+  MATERIAL_LABEL,
+  PRESENTATION_LABEL,
+  SIZE_LABEL,
+  VARIANT_LABEL,
+} from "../../model/labels";
 import { contractControls, type Control, type SandboxSpec } from "../../model/sandbox";
 
 /** 예시 항목. 구분선은 "separator"다. React·Angular 구현의 미리보기와 코드가 같은 목록을 쓴다. */
@@ -20,6 +26,7 @@ export interface DropdownMenuValues {
   variant: Contract["button"]["variant"];
   size: Contract["button"]["size"];
   material: Contract["dropdownMenu"]["material"] | "";
+  depth: Contract["dropdownMenu"]["depth"] | "";
   presentation: Contract["dropdownMenu"]["presentation"];
   open: boolean;
 }
@@ -53,6 +60,7 @@ export const DROPDOWN_MENU_SANDBOX: SandboxSpec = {
     buttonControl("size", "버튼 크기", SIZE_LABEL.values, "m"),
     ...contractControls(contract.dropdownMenu, {
       material: MATERIAL_LABEL,
+      depth: DEPTH_LABEL,
       presentation: PRESENTATION_LABEL,
     }),
     { kind: "flag", name: "open", label: "열어 두기", group: "보기" },

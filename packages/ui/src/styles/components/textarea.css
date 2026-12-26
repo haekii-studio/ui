@@ -11,6 +11,7 @@
  * 속성
  *   data-variant  outlined(기본) · filled · plain   스타일
  *   data-size     xs · s · m(기본) · l · xl
+ *   data-depth    flat · raised   입력 칸의 입체감. 생략하면 테마 입체감을 따른다
  *   data-resize   vertical(기본) · none · auto   크기 조절. auto는 내용에 맞춰 높이가 늘어난다
  *   :disabled     비활성
  *   :read-only    읽기 전용
@@ -62,7 +63,8 @@
     resize: vertical;
     transition:
       background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
   .hkui-textarea::placeholder {
@@ -106,22 +108,16 @@
   /* ---------- 스타일: filled는 평소 테두리 없이 연한 면으로 구분해 폼 밀도를 낮춘다 ---------- */
   .hkui-textarea[data-variant="filled"] {
     --_bg: var(--hkui-sys-color-neutral-fill-quiet);
-    --_border: transparent;
+    --_border: var(--hkui-sys-color-surface-border);
   }
 
   .hkui-textarea[data-variant="filled"]:hover:not(:disabled, :read-only) {
     background-color: var(--hkui-sys-color-neutral-fill-normal);
-    border-color: transparent;
+    border-color: var(--hkui-sys-color-surface-border);
   }
 
   .hkui-textarea[data-variant="filled"]:focus:not(:disabled, :read-only) {
     border-color: var(--hkui-sys-color-surface-border);
-  }
-
-  @container style(--hkui-sys-depth: flat) {
-    .hkui-textarea[data-variant="filled"] {
-      --_border: var(--hkui-sys-color-surface-border);
-    }
   }
 
   /* ---------- 스타일: plain은 테두리와 배경 없이 본문 작성 영역으로 녹아든다 ---------- */

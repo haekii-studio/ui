@@ -26,6 +26,7 @@ const DEFAULT_LABEL: Record<NonNullable<ChatMessageContract["sender"]>, string> 
     "[attr.data-sender]": "sender() ?? null",
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
+    "[attr.data-depth]": "depth() || null",
     "[attr.data-grouped]": 'grouped() ? "" : null',
     "[attr.aria-label]": "resolvedLabel()",
   },
@@ -57,6 +58,8 @@ export class HkuiChatMessage {
    * @default "m"
    */
   readonly size = input<ChatMessageContract["size"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<ChatMessageContract["depth"]>();
   /** 같은 주체의 연속 메시지. 위 간격과 인접 모서리를 줄인다 */
   readonly grouped = input(false, { transform: booleanAttribute });
   /** 메시지 접근성 이름(생략하면 발화 주체에 맞는 기본 이름 사용) */

@@ -5,7 +5,9 @@ import { HkuiBottomSheet } from "./bottom-sheet";
 @Component({
   imports: [HkuiBottomSheet],
   template: `
-    <dialog hkuiBottomSheet id="share" material="frost" label="공유 방법">내용</dialog>
+    <dialog hkuiBottomSheet id="share" material="frost" depth="raised" label="공유 방법">
+      내용
+    </dialog>
     <dialog hkuiBottomSheet id="options" nonModal label="옵션">내용</dialog>
     <dialog hkuiBottomSheet id="outside" backdrop="transparent" label="바깥">내용</dialog>
   `,
@@ -22,6 +24,7 @@ describe("HkuiBottomSheet", () => {
     expect(dialog.className).toBe("hkui-bottom-sheet");
     expect(dialog.hasAttribute("data-size")).toBe(false);
     expect(dialog.dataset["material"]).toBe("frost");
+    expect(dialog.dataset["depth"]).toBe("raised");
     expect(dialog.getAttribute("closedby")).toBe("any");
     expect(dialog.getAttribute("aria-label")).toBe("공유 방법");
     dialog.showModal();

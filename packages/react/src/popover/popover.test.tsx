@@ -7,15 +7,16 @@ import { Button } from "../button/button";
 import { Popover } from "./popover";
 
 describe("Popover", () => {
-  it("배치 방향과 재질을 data 속성으로 단다", async () => {
+  it("배치 방향·재질·입체감을 data 속성으로 단다", async () => {
     const { container } = await render(
-      <Popover id="options" label="보기 옵션" placement="top" material="glass">
+      <Popover id="options" label="보기 옵션" placement="top" material="glass" depth="raised">
         내용
       </Popover>,
     );
     const panel = container.querySelector<HTMLElement>(".hkui-popover")!;
     expect(panel.dataset.placement).toBe("top");
     expect(panel.dataset.material).toBe("glass");
+    expect(panel.dataset.depth).toBe("raised");
   });
 
   it("여는 버튼이 popover 면을 열고 Esc로 닫는다", async () => {

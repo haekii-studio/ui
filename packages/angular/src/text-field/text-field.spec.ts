@@ -7,7 +7,15 @@ import { HkuiTextField, HkuiTextFieldControl } from "./text-field";
   imports: [HkuiTextField],
   template: `<main>
     <label for="title">제목</label>
-    <input hkuiTextField id="title" size="s" variant="filled" invalid value="주간 회의" />
+    <input
+      hkuiTextField
+      id="title"
+      size="s"
+      variant="filled"
+      depth="raised"
+      invalid
+      value="주간 회의"
+    />
   </main>`,
 })
 class Host {}
@@ -15,7 +23,7 @@ class Host {}
 @Component({
   imports: [HkuiTextField, HkuiTextFieldControl],
   template: `<main>
-    <div hkuiTextFieldControl size="l" variant="filled">
+    <div hkuiTextFieldControl size="l" variant="filled" depth="raised">
       <span slot="start" aria-hidden="true">#</span>
       <input hkuiTextField aria-label="태그" value="회의" />
       <span slot="end"><button type="button" aria-label="지우기">×</button></span>
@@ -33,6 +41,7 @@ describe("HkuiTextField", () => {
     expect(input.className).toBe("hkui-text-field");
     expect(input.dataset["size"]).toBe("s");
     expect(input.dataset["variant"]).toBe("filled");
+    expect(input.dataset["depth"]).toBe("raised");
     expect(input.getAttribute("aria-invalid")).toBe("true");
     expect(input.value).toBe("주간 회의");
     expect((await axe.run(element)).violations).toEqual([]);
@@ -46,9 +55,11 @@ describe("HkuiTextField", () => {
     expect(control.className).toBe("hkui-text-field-control");
     expect(control.dataset["size"]).toBe("l");
     expect(control.dataset["variant"]).toBe("filled");
+    expect(control.dataset["depth"]).toBe("raised");
     const input = control.querySelector("input")!;
     expect(input.className).toBe("hkui-text-field");
     expect(input.hasAttribute("data-size")).toBe(false);
+    expect(input.hasAttribute("data-depth")).toBe(false);
     expect(control.querySelector('[slot="start"]')!.nextElementSibling).toBe(input);
     expect((await axe.run(element)).violations).toEqual([]);
   });

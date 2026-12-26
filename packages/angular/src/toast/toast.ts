@@ -39,6 +39,8 @@ export interface ToastOptions {
   color?: Contract["toast"]["color"];
   /** 면의 재질. 생략하면 테마 재질을 따른다 */
   material?: Contract["toast"]["material"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: Contract["toast"]["depth"];
   /**
    * 제목 앞 아이콘. 믿을 수 있는 SVG 문자열을 주면 그 아이콘을, false면 아이콘 없이 띄운다.
    * 생략하면 색에 맞는 기본 아이콘(brand·info 정보 · success · warning · danger)을 쓰고, neutral은 아이콘이 없다
@@ -106,6 +108,7 @@ export class HkuiToastService implements OnDestroy {
     class: "hkui-toast",
     "[attr.data-color]": 'color() && color() !== "neutral" ? color() : null',
     "[attr.data-material]": "meta()?.material ?? null",
+    "[attr.data-depth]": "meta()?.depth ?? null",
     "[attr.role]": 'color() === "danger" ? "alert" : null',
   },
   template: `

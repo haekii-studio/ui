@@ -34,6 +34,7 @@ type SidebarNavigationContract = Contract["sidebarNavigation"];
     class: "hkui-sidebar-navigation",
     "[attr.aria-label]": "label()",
     "[attr.data-size]": "size() ?? null",
+    "[attr.data-depth]": "depth() || null",
     "[attr.data-collapsed]": "collapsed() ? '' : null",
   },
 })
@@ -43,6 +44,8 @@ export class HkuiSidebarNavigation {
    * @default "m"
    */
   readonly size = input<SidebarNavigationContract["size"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<SidebarNavigationContract["depth"]>();
   /** 아이콘만 남는 좁은 레일로 접는다. 이름은 화면에서만 숨겨 그대로 읽힌다 */
   readonly collapsed = input(false, { transform: booleanAttribute });
   /**

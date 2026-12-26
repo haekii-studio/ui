@@ -10,6 +10,7 @@ function block(item: TextareaValues, impl: Impl, spread: string | null) {
   const look: string[] = [];
   if (spread === "variant" || item.variant !== "outlined") look.push(`variant="${item.variant}"`);
   if (spread === "size" || item.size !== "m") look.push(`size="${item.size}"`);
+  if (item.depth) look.push(`depth="${item.depth}"`);
   if (spread === "resize" || item.resize !== "vertical") look.push(`resize="${item.resize}"`);
   if (item.invalid) look.push("invalid");
   const native = [`name="${TEXTAREA_TEXT.name}"`, `aria-label="${TEXTAREA_TEXT.label}"`];

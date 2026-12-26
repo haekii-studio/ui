@@ -15,6 +15,7 @@ describe("Textarea", () => {
         size="s"
         variant="filled"
         resize="auto"
+        depth="raised"
         invalid
         aria-label="설명"
         defaultValue="이번 분기 목표"
@@ -26,6 +27,7 @@ describe("Textarea", () => {
     expect(textarea.dataset.size).toBe("s");
     expect(textarea.dataset.variant).toBe("filled");
     expect(textarea.dataset.resize).toBe("auto");
+    expect(textarea.dataset.depth).toBe("raised");
     expect(textarea.getAttribute("aria-invalid")).toBe("true");
     expect(textarea.value).toBe("이번 분기 목표");
     expect(getComputedStyle(textarea).resize).toBe("none");

@@ -21,6 +21,7 @@
  *   data-sender   assistant(기본) · user · system   발화 주체와 배치 방향
  *   data-variant  plain(기본) · bubble   스타일. plain은 어시스턴트를 테두리 없는 본문으로 둔다
  *   data-size     s · m(기본) · l   글자와 여백 단계
+ *   data-depth    flat · raised   말풍선 면의 입체감. 생략하면 테마 입체감을 따른다
  *   data-grouped  같은 주체의 연속 메시지. 위 간격과 인접 모서리를 줄인다
  *
  * 자리: slot="avatar"(선택 아바타), slot="header"(작업 로그·발신자 머리말),

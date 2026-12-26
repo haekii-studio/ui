@@ -7,6 +7,7 @@ function block(item: RadioGroupValues, impl: Impl, spread: string | null) {
   const parts = ['label="공개 범위"'];
   if (spread === "size" || item.size !== "m") parts.push(`size="${item.size}"`);
   if (item.orientation !== "vertical") parts.push(`orientation="${item.orientation}"`);
+  if (item.depth) parts.push(`depth="${item.depth}"`);
   if (item.disabled) parts.push("disabled");
   const attrs = parts.join(" ");
   if (impl === "react") return `<RadioGroup ${attrs} options={visibilities} defaultValue="team" />`;

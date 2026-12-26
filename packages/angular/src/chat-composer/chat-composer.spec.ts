@@ -10,6 +10,7 @@ import { HkuiChatComposer } from "./chat-composer";
       [(value)]="text"
       [streaming]="streaming()"
       material="frost"
+      depth="raised"
       (submitted)="submitted.set($event)"
       (stopped)="stopped.set(true)"
     ></div>
@@ -27,6 +28,9 @@ describe("HkuiChatComposer", () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     const host = fixture.nativeElement as HTMLElement;
+    const composer = host.querySelector<HTMLElement>(".hkui-chat-composer")!;
+    expect(composer.dataset["material"]).toBe("frost");
+    expect(composer.dataset["depth"]).toBe("raised");
     const textarea = host.querySelector<HTMLTextAreaElement>(".hkui-chat-composer-input")!;
     textarea.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     expect(fixture.componentInstance.submitted()).toBe("요약해 줘");

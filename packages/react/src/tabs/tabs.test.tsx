@@ -21,10 +21,13 @@ const selected = (container: HTMLElement) =>
 
 describe("Tabs", () => {
   it("탭 목록과 패널을 그리고 서로 잇는다", async () => {
-    const { container } = await render(<Tabs items={ITEMS} label="문서 보기" size="s" />);
+    const { container } = await render(
+      <Tabs items={ITEMS} label="문서 보기" size="s" depth="raised" />,
+    );
     const root = container.querySelector<HTMLElement>(".hkui-tabs")!;
     const list = container.querySelector<HTMLElement>(".hkui-tabs-list")!;
     expect(root.dataset.size).toBe("s");
+    expect(root.dataset.depth).toBe("raised");
     expect(list.getAttribute("role")).toBe("tablist");
     expect(list.getAttribute("aria-label")).toBe("문서 보기");
     const tabs = tabsOf(container);

@@ -5,7 +5,7 @@ import { HkuiCard } from "./card";
 @Component({
   imports: [HkuiCard],
   template: `
-    <article hkuiCard variant="plain" size="s" material="frost">
+    <article hkuiCard variant="plain" size="s" material="frost" depth="raised">
       <h3 slot="header">주간 회의록</h3>
       <p>지난주 결정 사항을 정리했습니다.</p>
     </article>
@@ -22,6 +22,7 @@ describe("HkuiCard", () => {
     expect(card.dataset["variant"]).toBe("plain");
     expect(card.dataset["size"]).toBe("s");
     expect(card.dataset["material"]).toBe("frost");
+    expect(card.dataset["depth"]).toBe("raised");
     expect(card.querySelector('[slot="header"]')!.textContent).toBe("주간 회의록");
   });
 });

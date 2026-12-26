@@ -28,6 +28,7 @@
  *
  * 속성
  *   data-material      solid · frost · glass   메뉴 면의 재질. 생략하면 테마 재질을 따른다
+ *   data-depth         flat · raised   메뉴 면의 입체감. 생략하면 테마 입체감을 따른다
  *   data-presentation  auto(기본) · popover · sheet   좁은 화면에서 메뉴를 하단 시트로 전환
  *
  * 항목 속성
@@ -48,7 +49,8 @@
   .hkui-dropdown-menu-content {
     --_bg: var(--hkui-sys-color-surface-raised);
     --_border: var(--hkui-sys-color-surface-border);
-    --_shadow: var(--hkui-sys-shadow-m);
+    --_elevation: 0 0 0 0 transparent;
+    --_shadow: none;
     --_pad: var(--hkui-sys-space-2xs);
 
     display: flex;
@@ -72,12 +74,6 @@
 
   .hkui-dropdown-menu-content[hidden] {
     display: none;
-  }
-
-  @container style(--hkui-sys-depth: flat) {
-    .hkui-dropdown-menu-content {
-      --_shadow: 0 0 0 0 transparent;
-    }
   }
 
   /* 안쪽 항목 반경은 바깥 박스 반경에서 테두리와 안쪽 여백을 뺀 동심 곡선으로 맞춘다. */
@@ -194,11 +190,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     touch-action: pan-y;
-    box-shadow:
-      0 -1px calc(2px * var(--hkui-sys-scale-shadow))
-        color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
-      0 calc(-10px * var(--hkui-sys-scale-shadow)) calc(32px * var(--hkui-sys-scale-shadow))
-        calc(-6px * var(--hkui-sys-scale-shadow)) var(--hkui-sys-color-shadow);
+    box-shadow: var(--_shadow);
     translate: 0 0;
     transition: translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing);
   }

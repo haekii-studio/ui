@@ -24,6 +24,8 @@ export interface TextareaProps extends Omit<
    * @default "vertical"
    */
   resize?: TextareaContract["resize"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: TextareaContract["depth"];
   /** 오류 상태(aria-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
   invalid?: boolean;
   /** 바깥에서 더할 클래스 */
@@ -36,7 +38,15 @@ export interface TextareaProps extends Omit<
  * 입력·폼 제출은 브라우저가, 생김새는 디자인 시스템 CSS가 맡는다. 폭은 담는 칸을 채운다.
  * 폼 필드(Field) 안에 두면 라벨·도움말·오류 문구와 저절로 이어진다.
  */
-export function Textarea({ variant, size, resize, invalid, className, ...rest }: TextareaProps) {
+export function Textarea({
+  variant,
+  size,
+  resize,
+  depth,
+  invalid,
+  className,
+  ...rest
+}: TextareaProps) {
   const field = useFieldControl(rest, invalid);
   return (
     <textarea
@@ -46,6 +56,7 @@ export function Textarea({ variant, size, resize, invalid, className, ...rest }:
       data-variant={variant}
       data-size={size}
       data-resize={resize}
+      data-depth={depth}
     />
   );
 }

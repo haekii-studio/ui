@@ -5,17 +5,21 @@ import { render } from "vitest-browser-react";
 import { Button } from "./button";
 
 describe("Button", () => {
-  it("재질을 버튼과 링크 모두에 data 속성으로 단다", async () => {
+  it("재질과 입체감을 버튼과 링크 모두에 data 속성으로 단다", async () => {
     const { container } = await render(
       <>
-        <Button material="frost">저장</Button>
-        <Button href="/docs" material="glass">
+        <Button material="frost" depth="raised">
+          저장
+        </Button>
+        <Button href="/docs" material="glass" depth="raised">
           문서
         </Button>
       </>,
     );
     expect(container.querySelector<HTMLElement>("button")!.dataset.material).toBe("frost");
+    expect(container.querySelector<HTMLElement>("button")!.dataset.depth).toBe("raised");
     expect(container.querySelector<HTMLElement>("a")!.dataset.material).toBe("glass");
+    expect(container.querySelector<HTMLElement>("a")!.dataset.depth).toBe("raised");
   });
 
   it("디자인 시스템 클래스와 data 속성을 단다", async () => {
@@ -75,7 +79,12 @@ describe("Button", () => {
   it("render로 넘긴 요소에 버튼 속성과 아이콘 전용 표시를 입혀 중첩 없이 그린다", async () => {
     const { container } = await render(
       <>
-        <Button render={<a href="/docs" className="custom-link" />} variant="outlined" size="s">
+        <Button
+          render={<a href="/docs" className="custom-link" />}
+          variant="outlined"
+          size="s"
+          depth="raised"
+        >
           문서로 이동
         </Button>
         <Button render={<a href="/back" />} aria-label="뒤로" disabled>
@@ -89,6 +98,7 @@ describe("Button", () => {
     expect(first.className).toContain("custom-link");
     expect(first.dataset.variant).toBe("outlined");
     expect(first.dataset.size).toBe("s");
+    expect(first.dataset.depth).toBe("raised");
     expect(first.textContent).toBe("문서로 이동");
     expect(second.dataset.iconOnly).toBe("");
     expect(second.getAttribute("aria-disabled")).toBe("true");

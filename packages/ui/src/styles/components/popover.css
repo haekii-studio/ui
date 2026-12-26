@@ -10,6 +10,7 @@
  * 속성
  *   data-placement  bottom(기본) · top · start · end   기준 버튼 대비 열리는 방향. 화면이 좁으면 반대쪽으로 뒤집는다
  *   data-material   solid · frost · glass   면의 재질. 생략하면 테마 재질을 따른다
+ *   data-depth      flat · raised   면의 입체감. 생략하면 테마 입체감을 따른다
  *
  * 위치
  *   여는 버튼(popovertarget·commandfor)을 기준점으로 삼아 그 아래, 버튼의 시작 쪽 가장자리에 맞춘다.
@@ -28,7 +29,8 @@
   .hkui-popover {
     --_bg: var(--hkui-sys-color-surface-raised);
     --_border: var(--hkui-sys-color-surface-border);
-    --_shadow: var(--hkui-sys-shadow-m);
+    --_elevation: 0 0 0 0 transparent;
+    --_shadow: none;
     --_enter-x: 0;
     --_enter-y: -0.25rem;
 
@@ -106,12 +108,6 @@
     .hkui-popover:popover-open {
       opacity: 0;
       translate: var(--_enter-x) var(--_enter-y);
-    }
-  }
-
-  @container style(--hkui-sys-depth: flat) {
-    .hkui-popover {
-      --_shadow: 0 0 0 0 transparent;
     }
   }
 

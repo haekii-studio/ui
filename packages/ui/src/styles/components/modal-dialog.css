@@ -18,6 +18,7 @@
  *   data-size       s · m(기본) · l · xl   창 폭. xl은 좁은 화면(40rem 아래)에서 화면 전체를 채운다
  *   data-placement  center(기본) · top     창의 세로 위치. top은 위쪽 여백에 고정해 높이가 변해도 상단이 흔들리지 않는다
  *   data-material   solid · frost · glass   면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 반투명 재질을 입힌다
+ *   data-depth      flat · raised   면의 입체감. 생략하면 테마 입체감을 따른다
  *
  * 접근성
  *   - 모달 dialog로 열어 초점을 창 안에 가두고 뒤 화면을 비활성으로 만든다(브라우저가 처리).
@@ -38,7 +39,8 @@
     --_width: 32rem;
     --_bg: var(--hkui-sys-color-surface-raised);
     --_border: var(--hkui-sys-color-surface-border);
-    --_shadow: var(--hkui-sys-shadow-l);
+    --_elevation: 0 0 0 0 transparent;
+    --_shadow: none;
 
     position: fixed;
     inset: 0;
@@ -115,12 +117,6 @@
       margin: 0;
       border: 0;
       border-radius: 0;
-    }
-  }
-
-  @container style(--hkui-sys-depth: flat) {
-    :is(.hkui-modal-dialog, .hkui-alert-dialog) {
-      --_shadow: 0 0 0 0 transparent;
     }
   }
 

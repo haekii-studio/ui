@@ -13,6 +13,8 @@ export interface CheckboxProps extends Omit<
    * @default "m"
    */
   size?: CheckboxContract["size"];
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  depth?: CheckboxContract["depth"];
   /** 일부만 켬(하위 항목 중 몇 개만 골랐을 때) */
   indeterminate?: boolean;
   /** 잘못된 값(aria-invalid). 필수 동의를 하지 않았을 때 등 */
@@ -27,6 +29,7 @@ export interface CheckboxProps extends Omit<
  */
 export function Checkbox({
   size,
+  depth,
   indeterminate = false,
   invalid = false,
   className,
@@ -46,6 +49,7 @@ export function Checkbox({
       type="checkbox"
       className={className ? `hkui-checkbox ${className}` : "hkui-checkbox"}
       data-size={size}
+      data-depth={depth}
       aria-invalid={invalid ? true : undefined}
     />
   );

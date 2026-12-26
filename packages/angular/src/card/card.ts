@@ -22,6 +22,7 @@ type CardContract = Contract["card"];
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
     "[attr.data-material]": "material() || null",
+    "[attr.data-depth]": "depth() || null",
   },
 })
 export class HkuiCard {
@@ -40,4 +41,6 @@ export class HkuiCard {
    * @default "solid"
    */
   readonly material = input<CardContract["material"]>();
+  /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
+  readonly depth = input<CardContract["depth"]>();
 }
