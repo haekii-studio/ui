@@ -350,9 +350,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: calc(1.75rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    height: calc(2rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
     margin: 0;
-    padding: 0 var(--hkui-sys-space-s);
+    padding: 0 var(--hkui-sys-space-m);
     border: 0;
     border-radius: var(--hkui-sys-radius-s);
     corner-shape: var(--hkui-sys-corner-box);
@@ -360,7 +360,7 @@
     background-image: linear-gradient(var(--_layer), var(--_layer));
     color: var(--hkui-sys-color-brand-on-loud);
     font: inherit;
-    font-size: var(--hkui-sys-font-size-xs);
+    font-size: var(--hkui-sys-font-size-s);
     font-weight: 600;
     cursor: pointer;
   }
