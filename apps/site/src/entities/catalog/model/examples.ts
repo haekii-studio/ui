@@ -12,6 +12,7 @@ import {
 } from "./sandbox";
 import { TEXTAREA_TEXT } from "../entries/textarea/sandbox";
 import { DATE_PICKER_TEXT } from "../entries/date-picker/sandbox";
+import { TIME_PICKER_TEXT } from "../entries/time-picker/sandbox";
 
 export interface ExampleSection {
   id: string;
@@ -126,6 +127,19 @@ const STATES: Partial<Record<string, PresetEntry[]>> = {
       label: "비활성",
       code: "disabled",
       values: { disabled: true, value: DATE_PICKER_TEXT.value },
+    },
+  ],
+  "time-picker": [
+    { label: "값이 있을 때", values: { value: TIME_PICKER_TEXT.value } },
+    {
+      label: "오류 상태",
+      code: "invalid",
+      values: { invalid: true, value: TIME_PICKER_TEXT.value },
+    },
+    {
+      label: "비활성",
+      code: "disabled",
+      values: { disabled: true, value: TIME_PICKER_TEXT.value },
     },
   ],
   checkbox: [
@@ -269,6 +283,18 @@ const PATTERNS: Partial<Record<string, PresetEntry[]>> = {
       label: "선택 범위 제한",
       code: "min · max",
       values: { inline: true, limited: true, value: DATE_PICKER_TEXT.value },
+    },
+  ],
+  "time-picker": [
+    {
+      label: "인라인 패널",
+      code: "inline",
+      values: { inline: true, value: TIME_PICKER_TEXT.value },
+    },
+    {
+      label: "선택 범위 제한",
+      code: "min · max",
+      values: { inline: true, limited: true, hourCycle: "24", value: TIME_PICKER_TEXT.value },
     },
   ],
 };

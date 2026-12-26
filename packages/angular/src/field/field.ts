@@ -18,7 +18,8 @@ type Synced = "invalid" | "required" | "disabled";
  * 필드가 찾아 잇는 입력 칸. 처음 나오는 하나만 잇는다.
  * 날짜 선택기는 폼 값을 숨은 input에 담고 실제로 누르는 칸은 여는 버튼이라, 숨은 input을 빼고 그 버튼을 잇는다.
  */
-const CONTROL = "input:not([type='hidden']), textarea, select, .hkui-date-picker-trigger";
+const CONTROL =
+  "input:not([type='hidden']), textarea, select, .hkui-date-picker-trigger, .hkui-time-picker-trigger";
 
 let count = 0;
 

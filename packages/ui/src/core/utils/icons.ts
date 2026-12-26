@@ -1,7 +1,7 @@
 /**
- * 컴포넌트가 기본으로 쓰는 최소 내장 아이콘(10종)과 전역 교체 레지스트리.
+ * 컴포넌트가 기본으로 쓰는 최소 내장 아이콘과 전역 교체 레지스트리.
  *
- * `@haekii-studio/ui`를 설치하지 않아도 날짜 선택기·콜아웃·토스트·셀렉트·콤보박스가 즉시 동작하도록
+ * `@haekii-studio/ui`를 설치하지 않아도 날짜·시간 선택기·콜아웃·토스트·셀렉트·콤보박스가 즉시 동작하도록
  * 24×24 Soft Squircle 규격의 초경량 SVG 경로만 내장한다.
  * 앱 진입점에서 `configureIcons()`를 호출하면 Solar·Lucide 등 원하는 SVG나
  * `duotone`·`solid` 표현으로 모든 컴포넌트의 기본 아이콘을 일괄 바꿀 수 있다.
@@ -25,6 +25,7 @@
 /** 컴포넌트가 기본 내장 아이콘을 요청하는 자리 이름. */
 export const ICON_SLOTS = [
   "calendar",
+  "clock",
   "close",
   "check",
   "chevron-down",
@@ -58,6 +59,13 @@ const DEFAULT_ICONS: Readonly<Record<IconSlot, BuiltinIconData>> = {
       '<path d="M3.2 10.2C3.35 5.45 4.85 4.5 12 4.5s8.65.95 8.8 5.7H3.2Z" fill="currentColor" fill-opacity="0.16" stroke="none"/><path d="M3 12.75C3 5.7 4.3 4.5 12 4.5s9 1.2 9 8.25-1.3 8.25-9 8.25-9-1.2-9-8.25Z"/><path d="M8 2.75v3M16 2.75v3M3.35 10h17.3"/><path d="M8 14.75h3"/><circle cx="15.5" cy="14.75" r="1.1" fill="currentColor" stroke="none"/>',
     solid:
       '<path d="M8 2.5a.85.85 0 0 1 .85.85v1.4h6.3v-1.4a.85.85 0 0 1 1.7 0v1.55C20.25 5.4 21 7.2 21 12.75c0 7.05-1.3 8.25-9 8.25s-9-1.2-9-8.25c0-5.55.75-7.35 4.15-7.85V3.35A.85.85 0 0 1 8 2.5ZM6.5 9a.75.75 0 0 0 0 1.5h11a.75.75 0 0 0 0-1.5h-11ZM8 14a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5H8Zm7.5-.3a1.05 1.05 0 1 0 0 2.1 1.05 1.05 0 0 0 0-2.1Z" fill="currentColor" fill-rule="evenodd" stroke="none"/>',
+  },
+  clock: {
+    linear: '<circle cx="12" cy="12" r="9.25"/><path d="M12 7.25v4.75l3.25 2"/>',
+    duotone:
+      '<circle cx="12" cy="12" r="9.25" fill="currentColor" fill-opacity="0.16" stroke="none"/><circle cx="12" cy="12" r="9.25"/><path d="M12 7.25v4.75l3.25 2"/>',
+    solid:
+      '<path d="M12 2.75a9.25 9.25 0 1 0 0 18.5 9.25 9.25 0 0 0 0-18.5Zm.8 4.5a.8.8 0 0 0-1.6 0v4.75c0 .27.14.52.36.67l3.25 2a.8.8 0 1 0 .84-1.36L12.8 11.55V7.25Z" fill="currentColor" fill-rule="evenodd" stroke="none"/>',
   },
   close: {
     linear: '<path d="M6.75 6.75 17.25 17.25M17.25 6.75 6.75 17.25"/>',

@@ -116,6 +116,14 @@ export const COMPONENTS = [
       "마감일이나 회의 날짜처럼 날짜 하나를 달력에서 고를 때 씁니다. 칸을 눌러 여는 달력과 바로 펼쳐 두는 인라인 달력을 지원합니다.",
   },
   {
+    href: "/components/time-picker/",
+    category: "selection-and-input",
+    label: "시간 선택기",
+    name: "시간 선택기(Time Picker)",
+    description:
+      "회의 시간이나 무음 시간처럼 시각 하나를 고를 때 씁니다. 오전·오후와 시·분 열을 지원하고 바로 펼쳐 두는 인라인 패널로도 씁니다.",
+  },
+  {
     href: "/components/field/",
     category: "selection-and-input",
     label: "폼 필드",

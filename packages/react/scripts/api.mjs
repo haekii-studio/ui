@@ -57,6 +57,7 @@ const COMPONENTS = [
   { name: "Table", file: "src/table/table.tsx", props: "TableProps" },
   { name: "Tabs", file: "src/tabs/tabs.tsx", props: "TabsProps" },
   { name: "DatePicker", file: "src/date-picker/date-picker.tsx", props: "DatePickerProps" },
+  { name: "TimePicker", file: "src/time-picker/time-picker.tsx", props: "TimePickerProps" },
   { name: "EmptyState", file: "src/empty-state/empty-state.tsx", props: "EmptyStateProps" },
   { name: "ChatThread", file: "src/chat-thread/chat-thread.tsx", props: "ChatThreadProps" },
   { name: "ChatMessage", file: "src/chat-message/chat-message.tsx", props: "ChatMessageProps" },

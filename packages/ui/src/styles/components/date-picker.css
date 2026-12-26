@@ -250,7 +250,11 @@
     background-color: var(--hkui-sys-color-surface-raised);
   }
 
-  /* ---------- 달력 머리: 이전 달 · 제목 · 다음 달 ---------- */
+  /* ---------- 달력 머리: 이전 · 제목(보기 전환) · 다음 ---------- */
+  .hkui-date-picker-calendar {
+    width: calc(var(--_day) * 7 + 14px);
+  }
+
   .hkui-date-picker-header {
     display: grid;
     grid-template-columns: auto 1fr auto;
@@ -260,10 +264,58 @@
   }
 
   .hkui-date-picker-title {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hkui-sys-space-2xs);
+    justify-self: center;
+    height: var(--_day);
+    margin: 0;
+    padding: 0 var(--hkui-sys-space-xs);
+    border: 0;
+    border-radius: var(--hkui-sys-radius-s);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: transparent;
+    color: var(--hkui-sys-color-text-normal);
+    font: inherit;
     font-size: var(--hkui-sys-font-size-s);
     font-weight: 600;
     text-align: center;
     font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  .hkui-date-picker-title:hover:not(:disabled) {
+    background: var(--hkui-sys-color-neutral-fill-quiet);
+  }
+
+  .hkui-date-picker-title:focus-visible {
+    outline: none;
+    background: var(--hkui-sys-color-neutral-fill-normal);
+  }
+
+  .hkui-date-picker-title:disabled {
+    color: var(--hkui-sys-color-disabled-text);
+    cursor: not-allowed;
+  }
+
+  .hkui-date-picker-title-icon {
+    display: inline-flex;
+    align-items: center;
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--hkui-sys-color-text-quiet);
+    transition: rotate var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+  }
+
+  .hkui-date-picker-title-icon > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hkui-date-picker-title:not([data-view="day"]) .hkui-date-picker-title-icon {
+    rotate: 180deg;
   }
 
   .hkui-date-picker-nav {
@@ -427,13 +479,87 @@
     cursor: not-allowed;
   }
 
+  /* ---------- 월 · 연도 선택 격자 (3열 × 4행) ---------- */
+  .hkui-date-picker-period-grid {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+    margin: 0;
+  }
+
+  .hkui-date-picker-period-grid td {
+    padding: 2px;
+    text-align: center;
+  }
+
+  .hkui-date-picker-period {
+    --_layer: transparent;
+
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(var(--_day) * 1.35);
+    margin: 0;
+    padding: 0 var(--hkui-sys-space-2xs);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) transparent;
+    border-radius: var(--hkui-sys-radius-s);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: transparent;
+    background-image: linear-gradient(var(--_layer), var(--_layer));
+    color: var(--hkui-sys-color-text-normal);
+    font: inherit;
+    font-size: var(--hkui-sys-font-size-s);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  .hkui-date-picker-period:hover:not(:disabled) {
+    --_layer: color-mix(in oklch, currentColor var(--hkui-sys-color-mix-hover), transparent);
+  }
+
+  .hkui-date-picker-period:active:not(:disabled) {
+    --_layer: color-mix(in oklch, currentColor var(--hkui-sys-color-mix-active), transparent);
+  }
+
+  .hkui-date-picker-period:focus,
+  .hkui-date-picker-period:focus-visible {
+    outline: none;
+  }
+
+  .hkui-date-picker-period:focus-visible {
+    border-color: var(--hkui-sys-color-neutral-border-normal);
+    --_layer: color-mix(in oklch, currentColor var(--hkui-sys-color-mix-hover), transparent);
+  }
+
+  .hkui-date-picker-period[aria-current="true"] {
+    border-color: var(--hkui-sys-color-border-loud);
+    font-weight: 600;
+  }
+
+  [aria-selected="true"] > .hkui-date-picker-period {
+    border-color: transparent;
+    background-color: var(--hkui-sys-color-brand-fill-loud);
+    color: var(--hkui-sys-color-brand-on-loud);
+    font-weight: 600;
+  }
+
+  .hkui-date-picker-period:disabled {
+    --_layer: transparent;
+    color: var(--hkui-sys-color-disabled-text);
+    cursor: not-allowed;
+  }
+
   @media (forced-colors: active) {
     .hkui-date-picker-trigger {
       border-color: ButtonText;
     }
 
     .hkui-date-picker-trigger:focus-visible,
-    .hkui-date-picker-day:focus-visible {
+    .hkui-date-picker-title:focus-visible,
+    .hkui-date-picker-day:focus-visible,
+    .hkui-date-picker-period:focus-visible {
       outline: 2px solid Highlight;
       outline-offset: 1px;
     }
@@ -447,17 +573,20 @@
       color: GrayText;
     }
 
-    .hkui-date-picker-day[aria-current="date"] {
+    .hkui-date-picker-day[aria-current="date"],
+    .hkui-date-picker-period[aria-current="true"] {
       outline: 1px solid CanvasText;
     }
 
-    [aria-selected="true"] > .hkui-date-picker-day {
+    [aria-selected="true"] > .hkui-date-picker-day,
+    [aria-selected="true"] > .hkui-date-picker-period {
       background-color: Highlight;
       color: HighlightText;
       forced-color-adjust: none;
     }
 
-    .hkui-date-picker-day:disabled {
+    .hkui-date-picker-day:disabled,
+    .hkui-date-picker-period:disabled {
       color: GrayText;
     }
 

@@ -63,6 +63,8 @@ import { tabsCode } from "./entries/tabs/code";
 import { TABS_SANDBOX } from "./entries/tabs/sandbox";
 import { datePickerCode } from "./entries/date-picker/code";
 import { DATE_PICKER_SANDBOX } from "./entries/date-picker/sandbox";
+import { timePickerCode } from "./entries/time-picker/code";
+import { TIME_PICKER_SANDBOX } from "./entries/time-picker/sandbox";
 import { emptyStateCode } from "./entries/empty-state/code";
 import { EMPTY_STATE_SANDBOX } from "./entries/empty-state/sandbox";
 import { chatThreadCode } from "./entries/chat-thread/code";
@@ -134,6 +136,11 @@ export {
   type DatePickerValues,
 } from "./entries/date-picker/sandbox";
 export {
+  TIME_PICKER_TEXT,
+  timePickerRange,
+  type TimePickerValues,
+} from "./entries/time-picker/sandbox";
+export {
   emptyStateArtPath,
   emptyStateLineScene,
   emptyStateScene2dUri,
@@ -180,6 +187,7 @@ export const SANDBOXES = {
   table: { spec: TABLE_SANDBOX, code: tableCode },
   tabs: { spec: TABS_SANDBOX, code: tabsCode },
   "date-picker": { spec: DATE_PICKER_SANDBOX, code: datePickerCode },
+  "time-picker": { spec: TIME_PICKER_SANDBOX, code: timePickerCode },
   "empty-state": { spec: EMPTY_STATE_SANDBOX, code: emptyStateCode },
   "chat-thread": { spec: CHAT_THREAD_SANDBOX, code: chatThreadCode },
   "chat-message": { spec: CHAT_MESSAGE_SANDBOX, code: chatMessageCode },

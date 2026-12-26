@@ -595,6 +595,7 @@
       .hkui-select[data-variant="filled"],
       .hkui-combobox[data-variant="filled"] .hkui-combobox-control,
       .hkui-date-picker[data-variant="filled"] .hkui-date-picker-trigger,
+      .hkui-time-picker[data-variant="filled"] .hkui-time-picker-trigger,
       .hkui-checkbox:is(:checked, :indeterminate),
       .hkui-radio-group input[type="radio"]:checked,
       .hkui-switch,

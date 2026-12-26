@@ -67,6 +67,7 @@ const VALUES: Partial<Record<Slug, Values>> = {
   divider: { label: true },
   table: { size: "s", compact: true },
   "sidebar-navigation": { compact: true, badges: true },
+  "time-picker": { value: "09:30" },
 };
 
 // 다른 요소의 id를 가리키는 속성. 공백으로 여러 id를 나열하는 속성도 있다.
@@ -181,6 +182,7 @@ const TILE_SCENES: Partial<Record<Slug, string>> = {
   checkbox: "checked",
   combobox: "variants",
   "date-picker": "variants",
+  "time-picker": "variants",
   divider: "variants",
   field: "group",
   select: "variants",

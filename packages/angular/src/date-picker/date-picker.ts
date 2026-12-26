@@ -15,19 +15,28 @@ import {
 import {
   addMonths,
   type CalendarDate,
+  type CalendarView,
   clamp,
   compareMonth,
   firstOfMonth,
   formatter,
+  isMonthOutOfRange,
   isOutOfRange,
+  isYearOutOfRange,
+  isYearRangeOutOfRange,
   monthWeeks,
   moveByKey,
+  moveMonthByKey,
+  moveYearByKey,
   normalizeWeekStart,
   parseIso,
   sameDay,
   sameMonth,
   toIso,
   today,
+  YEAR_GRID_SIZE,
+  yearRangeStart,
+  yearsInBlock,
 } from "@haekii-studio/ui/core/date";
 import { connect, DATE_PICKER_POPOVER_DEFAULTS, machine } from "@haekii-studio/ui/core/popover";
 import type { Contract } from "@haekii-studio/ui/contract";
@@ -38,82 +47,159 @@ type DatePickerContract = Contract["datePicker"];
 
 let nextId = 0;
 
-// 달력 한 장. 인라인과 팝업이 같은 마크업을 쓴다.
+function chunk3<T>(items: T[]): T[][] {
+  return Array.from({ length: Math.ceil(items.length / 3) }, (_, row) =>
+    items.slice(row * 3, row * 3 + 3),
+  );
+}
+
+// 달력 한 장. 날짜·월·연도 보기를 전환하며 인라인과 팝업이 같은 마크업을 쓴다.
 const CALENDAR = `
     <div
       class="hkui-date-picker-calendar"
       [attr.role]="inline() && label() ? 'group' : null"
       [attr.aria-label]="inline() && label() ? label() : null"
+      (keydown)="onCalendarKeydown($event)"
     >
       <div class="hkui-date-picker-header">
         <button
           type="button"
           class="hkui-date-picker-nav"
           data-direction="prev"
-          aria-label="이전 달"
+          [attr.aria-label]="prevLabel()"
           [disabled]="disabled() || atMin()"
           [innerHTML]="previousIcon()"
-          (click)="moveMonth(-1)"
+          (click)="onPrev()"
         ></button>
-        <div [id]="baseId + '-title'" class="hkui-date-picker-title" aria-live="polite">
-          {{ format().title(month()) }}
-        </div>
+        <button
+          type="button"
+          class="hkui-date-picker-title"
+          [attr.data-view]="view()"
+          [disabled]="disabled()"
+          [attr.aria-label]="titleAriaLabel()"
+          (click)="cycleView()"
+        >
+          <span [id]="baseId + '-title'" aria-live="polite">{{ heading() }}</span>
+          <span
+            class="hkui-date-picker-title-icon"
+            aria-hidden="true"
+            [innerHTML]="caretIcon()"
+          ></span>
+        </button>
         <button
           type="button"
           class="hkui-date-picker-nav"
           data-direction="next"
-          aria-label="다음 달"
+          [attr.aria-label]="nextLabel()"
           [disabled]="disabled() || atMax()"
           [innerHTML]="nextIcon()"
-          (click)="moveMonth(1)"
+          (click)="onNext()"
         ></button>
       </div>
-      <table
-        class="hkui-date-picker-grid"
-        role="grid"
-        [attr.aria-labelledby]="baseId + '-title'"
-        (keydown)="onGridKeydown($event)"
-      >
-        <thead>
-          <tr>
-            @for (day of format().weekdays(weekStart()); track day.long) {
-              <th scope="col" [attr.abbr]="day.long">{{ day.short }}</th>
-            }
-          </tr>
-        </thead>
-        <tbody>
-          @for (week of weeks(); track week[0].iso) {
+      @if (view() === "day") {
+        <table
+          class="hkui-date-picker-grid"
+          role="grid"
+          [attr.aria-labelledby]="baseId + '-title'"
+          (keydown)="onGridKeydown($event)"
+        >
+          <thead>
             <tr>
-              @for (cell of week; track cell.iso) {
-                <td [attr.aria-selected]="isSelected(cell.date) ? 'true' : null">
-                  <button
-                    type="button"
-                    class="hkui-date-picker-day"
-                    [attr.tabindex]="isFocused(cell.date) && !disabled() ? 0 : -1"
-                    [attr.data-date]="cell.iso"
-                    [attr.data-outside]="cell.outside ? '' : null"
-                    [attr.aria-current]="isToday(cell.date) ? 'date' : null"
-                    [disabled]="disabled() || isBlocked(cell.date)"
-                    (click)="choose(cell.date)"
-                  >
-                    <span aria-hidden="true">{{ cell.date.day }}</span>
-                    <span class="hkui-date-picker-day-label">{{ format().full(cell.date) }}</span>
-                  </button>
-                </td>
+              @for (day of format().weekdays(weekStart()); track day.long) {
+                <th scope="col" [attr.abbr]="day.long">{{ day.short }}</th>
               }
             </tr>
-          }
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            @for (week of weeks(); track week[0].iso) {
+              <tr>
+                @for (cell of week; track cell.iso) {
+                  <td [attr.aria-selected]="isSelected(cell.date) ? 'true' : null">
+                    <button
+                      type="button"
+                      class="hkui-date-picker-day"
+                      [attr.tabindex]="isFocused(cell.date) && !disabled() ? 0 : -1"
+                      [attr.data-date]="cell.iso"
+                      [attr.data-outside]="cell.outside ? '' : null"
+                      [attr.aria-current]="isToday(cell.date) ? 'date' : null"
+                      [disabled]="disabled() || isBlocked(cell.date)"
+                      (click)="choose(cell.date)"
+                    >
+                      <span aria-hidden="true">{{ cell.date.day }}</span>
+                      <span class="hkui-date-picker-day-label">{{ format().full(cell.date) }}</span>
+                    </button>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else if (view() === "month") {
+        <table
+          class="hkui-date-picker-period-grid"
+          role="grid"
+          [attr.aria-labelledby]="baseId + '-title'"
+          (keydown)="onMonthKeydown($event)"
+        >
+          <tbody>
+            @for (row of monthRows(); track row[0].month) {
+              <tr>
+                @for (item of row; track item.month) {
+                  <td [attr.aria-selected]="isMonthSelected(item.month) ? 'true' : null">
+                    <button
+                      type="button"
+                      class="hkui-date-picker-period"
+                      [attr.data-month]="item.month"
+                      [attr.tabindex]="item.month === monthTabTarget() && !isMonthBlocked(item.month) ? 0 : -1"
+                      [attr.aria-label]="item.long"
+                      [attr.aria-current]="isMonthCurrent(item.month) ? 'true' : null"
+                      [disabled]="disabled() || isMonthBlocked(item.month)"
+                      (click)="chooseMonth(item.month)"
+                    >
+                      {{ item.short }}
+                    </button>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <table
+          class="hkui-date-picker-period-grid"
+          role="grid"
+          [attr.aria-labelledby]="baseId + '-title'"
+          (keydown)="onYearKeydown($event)"
+        >
+          <tbody>
+            @for (row of yearRows(); track row[0]) {
+              <tr>
+                @for (y of row; track y) {
+                  <td [attr.aria-selected]="isYearSelected(y) ? 'true' : null">
+                    <button
+                      type="button"
+                      class="hkui-date-picker-period"
+                      [attr.data-year]="y"
+                      [attr.tabindex]="y === yearTabTarget() && !isYearBlocked(y) ? 0 : -1"
+                      [attr.aria-current]="isYearCurrent(y) ? 'true' : null"
+                      [disabled]="disabled() || isYearBlocked(y)"
+                      (click)="chooseYear(y)"
+                    >
+                      {{ y }}
+                    </button>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
     </div>
 `;
 
 /**
  * 날짜 선택기. 원래 div 요소에 붙여 디자인 시스템 CSS(.hkui-date-picker)의 여는 칸과 달력 팝업을 그린다.
- * 누르거나 ↓를 누르면 달력이 열리고, 방향키·Home·End·PageUp·PageDown으로 날짜를 옮겨 Enter·Space로 고른다.
- * Esc와 바깥 누르기로 닫는다. inline을 주면 여는 칸 없이 달력을 바로 그린다.
- * 팝업의 열고 닫기·위치 계산(Floating UI)·바깥 누르기와 Esc로 닫기·초점 되돌리기는 `@haekii-studio/ui`의 Zag.js 팝오버 기계가,
- * 날짜 계산과 표시는 `@haekii-studio/ui/core/date`(표준 Date와 Intl)가 맡는다. 값은 "YYYY-MM-DD" 문자열로 주고받는다.
+ * 제목을 눌러 날짜·월·연도 보기를 전환하며 빠르게 이동할 수 있다.
  *
  * @example
  * ```html
@@ -152,7 +238,6 @@ const CALENDAR = `
         <span class="hkui-date-picker-icon" aria-hidden="true" [innerHTML]="calendarIcon()"></span>
       </button>
       <div class="hkui-date-picker-positioner" [hkuiSpread]="parts()?.positioner">
-        <!-- 팝업 이름은 aria-label로 준다. zag의 제목·설명 연결은 쓰지 않는다. -->
         <div
           class="hkui-date-picker-popup"
           [attr.aria-label]="label() ? label() + ' 선택' : '날짜 선택'"
@@ -224,8 +309,10 @@ export class HkuiDatePicker {
   protected readonly baseId = `hkui-date-picker-${++nextId}`;
   /** 팝업이 열려 있는지. */
   readonly open = signal(false);
+  protected readonly view = signal<CalendarView>("day");
   protected readonly month = signal<CalendarDate>(firstOfMonth(today()));
   protected readonly focused = signal<CalendarDate>(today());
+  protected readonly focusedYear = signal<number>(today().year);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly icons = injectIcons();
@@ -235,9 +322,8 @@ export class HkuiDatePicker {
   });
   protected readonly previousIcon = computed(() => this.icons.html("chevron-left"));
   protected readonly nextIcon = computed(() => this.icons.html("chevron-right"));
-  /** 다음에 그린 뒤 초점을 받을 날짜 칸으로 초점을 옮길지. */
+  protected readonly caretIcon = computed(() => this.icons.html("chevron-down"));
   private pendingFocus = false;
-  /** 닫을 때 여는 칸으로 초점을 돌릴지. 팝업 안에 초점이 있었을 때만 돌린다. */
   private returnFocus = false;
 
   protected readonly selected = computed(() => parseIso(this.value()));
@@ -248,21 +334,64 @@ export class HkuiDatePicker {
   protected readonly weekStart = computed(() => normalizeWeekStart(this.weekStartsOn()));
   protected readonly format = computed(() => formatter(this.locale()));
   protected readonly weeks = computed(() => monthWeeks(this.month(), this.weekStart()));
+  protected readonly blockStart = computed(() => yearRangeStart(this.focusedYear()));
+  protected readonly monthRows = computed(() => chunk3(this.format().months()));
+  protected readonly yearRows = computed(() => chunk3(yearsInBlock(this.blockStart())));
+
+  protected readonly heading = computed(() => {
+    const view = this.view();
+    if (view === "day") return this.format().title(this.month());
+    if (view === "month") return this.format().year(this.month().year);
+    return this.format().yearRange(this.blockStart());
+  });
+  protected readonly titleAriaLabel = computed(() => {
+    const view = this.view();
+    const heading = this.heading();
+    if (view === "day") return `${heading}, 월 선택`;
+    if (view === "month") return `${heading}, 연도 선택`;
+    return `${heading}, 달력으로 돌아가기`;
+  });
+  protected readonly prevLabel = computed(() => {
+    const view = this.view();
+    return view === "day" ? "이전 달" : view === "month" ? "이전 해" : "이전 12년";
+  });
+  protected readonly nextLabel = computed(() => {
+    const view = this.view();
+    return view === "day" ? "다음 달" : view === "month" ? "다음 해" : "다음 12년";
+  });
   protected readonly text = computed(() => {
     const selected = this.selected();
     return selected ? this.format().value(selected) : this.placeholder();
   });
-  // 범위 밖의 달로는 넘어가지 않는다.
   protected readonly atMin = computed(() => {
-    const { min } = this.range();
-    return Boolean(min && compareMonth(addMonths(this.month(), -1), min) < 0);
+    const { min, max } = this.range();
+    const view = this.view();
+    if (view === "day") return Boolean(min && compareMonth(addMonths(this.month(), -1), min) < 0);
+    if (view === "month") return isYearOutOfRange(this.month().year - 1, min, max);
+    return isYearRangeOutOfRange(this.blockStart() - YEAR_GRID_SIZE, min, max);
   });
   protected readonly atMax = computed(() => {
-    const { max } = this.range();
-    return Boolean(max && compareMonth(addMonths(this.month(), 1), max) > 0);
+    const { min, max } = this.range();
+    const view = this.view();
+    if (view === "day") return Boolean(max && compareMonth(addMonths(this.month(), 1), max) > 0);
+    if (view === "month") return isYearOutOfRange(this.month().year + 1, min, max);
+    return isYearRangeOutOfRange(this.blockStart() + YEAR_GRID_SIZE, min, max);
+  });
+  protected readonly monthTabTarget = computed(() => {
+    const { min, max } = this.range();
+    const m = this.month();
+    if (!isMonthOutOfRange(m.year, m.month, min, max)) return m.month;
+    return this.format()
+      .months()
+      .find((item) => !isMonthOutOfRange(m.year, item.month, min, max))?.month;
+  });
+  protected readonly yearTabTarget = computed(() => {
+    const { min, max } = this.range();
+    const current = this.focusedYear();
+    if (!isYearOutOfRange(current, min, max)) return current;
+    return yearsInBlock(this.blockStart()).find((y) => !isYearOutOfRange(y, min, max));
   });
 
-  // 열림은 open 신호가 정하고(제어 모드), 기계가 열거나 닫으려 하면 onOpenChange로 open을 바꾼다.
   private readonly api = createZagMachine(
     machine,
     (service, normalize) => connect(service, normalize),
@@ -274,12 +403,12 @@ export class HkuiDatePicker {
         content: `${this.baseId}-popup`,
         positioner: `${this.baseId}-positioner`,
       },
+      closeOnEscape: this.view() === "day",
       open: this.open() && !this.inline(),
       onOpenChange: ({ open }) => {
         if (open) this.show();
         else this.close(this.host.contains(document.activeElement));
       },
-      // 팝업 안에 초점이 없었으면(스크립트로 닫거나 다른 칸을 눌러 닫음) 지금 초점을 그대로 둔다.
       finalFocusEl: () =>
         this.returnFocus
           ? this.host.querySelector<HTMLElement>(".hkui-date-picker-trigger")
@@ -287,7 +416,6 @@ export class HkuiDatePicker {
     }),
   ).api;
 
-  /** 여는 칸·위치 잡는 틀·팝업에 입힐 zag 속성. 팝업 이름은 aria-label로 주므로 zag의 제목·설명 연결은 뺀다. */
   protected readonly parts = computed(() => {
     const api = this.api();
     if (!api) return undefined;
@@ -299,7 +427,6 @@ export class HkuiDatePicker {
   });
 
   constructor() {
-    // 바깥에서 값을 바꾸면 닫혀 있는 동안 그 달을 보인다.
     effect(() => {
       const selected = this.selected();
       untracked(() => {
@@ -307,26 +434,42 @@ export class HkuiDatePicker {
         this.showMonth(selected ?? today());
       });
     });
-    // 막혀 있거나 인라인이 되면 열린 팝업을 닫는다.
     effect(() => {
       if (this.open() && (this.disabled() || this.inline())) untracked(() => this.close(false));
     });
-    // 팝업이 실제로 보인 뒤에 날짜 칸으로 초점을 옮긴다. 숨은 요소는 초점을 받지 못한다.
-    // 팝업은 화면에 고정해 띄우고 위치는 Floating UI가 잡으므로, 자리 잡기 전 위치로 페이지가 스크롤되지 않게 막는다.
     afterEveryRender(() => {
       if (!this.pendingFocus || (!this.inline() && !this.api()?.open)) return;
       this.pendingFocus = false;
-      this.host
-        .querySelector<HTMLButtonElement>(
-          `.hkui-date-picker-day[data-date="${toIso(this.focused())}"]`,
-        )
-        ?.focus({ preventScroll: !this.inline() });
+      const view = this.view();
+      if (view === "day") {
+        this.host
+          .querySelector<HTMLButtonElement>(
+            `.hkui-date-picker-day[data-date="${toIso(this.focused())}"]`,
+          )
+          ?.focus({ preventScroll: !this.inline() });
+        return;
+      }
+      if (view === "month") {
+        const target =
+          this.host.querySelector<HTMLButtonElement>(
+            `.hkui-date-picker-period[data-month="${this.month().month}"]:not(:disabled)`,
+          ) ??
+          this.host.querySelector<HTMLButtonElement>(".hkui-date-picker-period:not(:disabled)");
+        target?.focus({ preventScroll: !this.inline() });
+        return;
+      }
+      const target =
+        this.host.querySelector<HTMLButtonElement>(
+          `.hkui-date-picker-period[data-year="${this.focusedYear()}"]:not(:disabled)`,
+        ) ?? this.host.querySelector<HTMLButtonElement>(".hkui-date-picker-period:not(:disabled)");
+      target?.focus({ preventScroll: !this.inline() });
     });
   }
 
   /** 팝업을 연다. 고른 날짜(없으면 오늘)에 초점이 간다. */
   show() {
     if (this.disabled() || this.inline() || this.open()) return;
+    this.view.set("day");
     this.showMonth(this.selected() ?? today());
     this.pendingFocus = true;
     this.open.set(true);
@@ -343,15 +486,43 @@ export class HkuiDatePicker {
   protected isBlocked = (date: CalendarDate) =>
     isOutOfRange(date, this.range().min, this.range().max);
 
+  protected isMonthSelected = (monthNumber: number) => {
+    const selected = this.selected();
+    return Boolean(
+      selected && selected.year === this.month().year && selected.month === monthNumber,
+    );
+  };
+  protected isMonthCurrent = (monthNumber: number) => {
+    const now = today();
+    return now.year === this.month().year && now.month === monthNumber;
+  };
+  protected isMonthBlocked = (monthNumber: number) =>
+    isMonthOutOfRange(this.month().year, monthNumber, this.range().min, this.range().max);
+
+  protected isYearSelected = (year: number) => {
+    const selected = this.selected();
+    return Boolean(selected && selected.year === year);
+  };
+  protected isYearCurrent = (year: number) => today().year === year;
+  protected isYearBlocked = (year: number) =>
+    isYearOutOfRange(year, this.range().min, this.range().max);
+
   protected onTriggerKeydown(event: KeyboardEvent) {
     if (event.key !== "ArrowDown") return;
     event.preventDefault();
     this.show();
   }
 
-  /** Zag가 Esc로 팝업을 닫았으면, 그 Esc가 감싼 대화상자·바텀 시트까지 닫지 않게 막는다. */
   protected onPopupKeydown(event: KeyboardEvent) {
     if (event.key === "Escape" && event.defaultPrevented) event.stopPropagation();
+  }
+
+  protected onCalendarKeydown(event: KeyboardEvent) {
+    if (event.key === "Escape" && this.view() !== "day") {
+      event.preventDefault();
+      event.stopPropagation();
+      this.stepBackView();
+    }
   }
 
   protected onGridKeydown(event: KeyboardEvent) {
@@ -362,10 +533,106 @@ export class HkuiDatePicker {
     this.moveTo(clamp(next, min, max), true);
   }
 
+  protected onMonthKeydown(event: KeyboardEvent) {
+    const next = moveMonthByKey(this.month(), event.key);
+    if (!next) return;
+    event.preventDefault();
+    const { min, max } = this.range();
+    const clamped = firstOfMonth(
+      clamp(next, min ? firstOfMonth(min) : undefined, max ? firstOfMonth(max) : undefined),
+    );
+    this.month.set(clamped);
+    this.focused.set(this.focusIn(clamped));
+    this.focusedYear.set(clamped.year);
+    this.pendingFocus = true;
+  }
+
+  protected onYearKeydown(event: KeyboardEvent) {
+    const next = moveYearByKey(this.focusedYear(), event.key);
+    if (next === undefined) return;
+    event.preventDefault();
+    const { min, max } = this.range();
+    const clamped = min && next < min.year ? min.year : max && next > max.year ? max.year : next;
+    this.focusedYear.set(clamped);
+    this.pendingFocus = true;
+  }
+
+  protected onPrev() {
+    const view = this.view();
+    if (view === "day") this.moveMonth(-1);
+    else if (view === "month") this.moveMonth(-12);
+    else this.focusedYear.update((prev) => prev - YEAR_GRID_SIZE);
+  }
+
+  protected onNext() {
+    const view = this.view();
+    if (view === "day") this.moveMonth(1);
+    else if (view === "month") this.moveMonth(12);
+    else this.focusedYear.update((prev) => prev + YEAR_GRID_SIZE);
+  }
+
+  protected cycleView() {
+    const view = this.view();
+    if (view === "day") {
+      this.view.set("month");
+      this.pendingFocus = true;
+    } else if (view === "month") {
+      this.focusedYear.set(this.month().year);
+      this.view.set("year");
+      this.pendingFocus = true;
+    } else {
+      this.view.set("day");
+      this.pendingFocus = true;
+    }
+  }
+
+  protected stepBackView() {
+    const view = this.view();
+    if (view === "year") {
+      this.view.set("month");
+      this.pendingFocus = true;
+    } else if (view === "month") {
+      this.view.set("day");
+      this.pendingFocus = true;
+    }
+  }
+
   protected moveMonth(step: number) {
-    const month = addMonths(this.month(), step);
+    const { min, max } = this.range();
+    const month = firstOfMonth(
+      clamp(
+        addMonths(this.month(), step),
+        min ? firstOfMonth(min) : undefined,
+        max ? firstOfMonth(max) : undefined,
+      ),
+    );
     this.month.set(month);
     this.focused.set(this.focusIn(month));
+    this.focusedYear.set(month.year);
+  }
+
+  protected chooseMonth(monthNumber: number) {
+    const { min, max } = this.range();
+    if (this.disabled() || isMonthOutOfRange(this.month().year, monthNumber, min, max)) return;
+    const next = firstOfMonth({ year: this.month().year, month: monthNumber, day: 1 });
+    this.month.set(next);
+    this.focused.set(this.focusIn(next));
+    this.view.set("day");
+    this.pendingFocus = true;
+  }
+
+  protected chooseYear(year: number) {
+    const { min, max } = this.range();
+    if (this.disabled() || isYearOutOfRange(year, min, max)) return;
+    let nextMonthNumber = this.month().month;
+    if (min && year === min.year && nextMonthNumber < min.month) nextMonthNumber = min.month;
+    if (max && year === max.year && nextMonthNumber > max.month) nextMonthNumber = max.month;
+    const next = firstOfMonth({ year, month: nextMonthNumber, day: 1 });
+    this.month.set(next);
+    this.focused.set(this.focusIn(next));
+    this.focusedYear.set(year);
+    this.view.set("month");
+    this.pendingFocus = true;
   }
 
   protected choose(date: CalendarDate) {
@@ -379,29 +646,31 @@ export class HkuiDatePicker {
 
   private moveTo(date: CalendarDate, focus: boolean) {
     this.focused.set(date);
-    if (!sameMonth(date, this.month())) this.month.set(firstOfMonth(date));
+    if (!sameMonth(date, this.month())) {
+      this.month.set(firstOfMonth(date));
+      this.focusedYear.set(date.year);
+    }
     if (focus) this.pendingFocus = true;
   }
 
-  /** 그 날짜가 든 달을 보이고, 그 달에서 초점을 받을 날짜를 정한다. */
   private showMonth(date: CalendarDate) {
     const { min, max } = this.range();
     const target = clamp(date, min, max);
     this.month.set(firstOfMonth(target));
     this.focused.set(target);
+    this.focusedYear.set(target.year);
   }
 
-  /** 달 안에서 Tab으로 닿을 날짜. 고른 날짜, 오늘, 그 달 1일 순으로 그 달에 있는 것을 고른다. */
   private focusIn(month: CalendarDate) {
     const { min, max } = this.range();
     const candidate = [this.selected(), today()].find((date) => date && sameMonth(date, month));
     return clamp(candidate ?? month, min, max);
   }
 
-  /** 팝업을 닫는다. 초점을 되돌리는 일은 Zag가 닫은 뒤에 한다(finalFocusEl). */
   private close(returnFocus: boolean) {
     if (!this.open()) return;
     this.returnFocus = returnFocus;
+    this.view.set("day");
     this.open.set(false);
   }
 }

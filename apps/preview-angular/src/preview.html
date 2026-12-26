@@ -145,6 +145,27 @@
               [disabled]="values.disabled"
             ></div>
           }
+          @case ("time-picker") {
+            @let range = timePickerRange(values);
+            <div
+              hkuiTimePicker
+              [label]="timePickerText.label"
+              [name]="timePickerText.name"
+              [placeholder]="timePickerText.placeholder"
+              [value]="values.value || undefined"
+              [hourCycle]="values.hourCycle"
+              [step]="+values.step"
+              [min]="range.min"
+              [max]="range.max"
+              [variant]="values.variant"
+              [size]="values.size"
+              [material]="values.material || undefined"
+              [depth]="values.depth || undefined"
+              [inline]="values.inline"
+              [invalid]="values.invalid"
+              [disabled]="values.disabled"
+            ></div>
+          }
           @case ("text-field") {
             <input
               hkuiTextField

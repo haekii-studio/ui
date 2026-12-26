@@ -12,6 +12,7 @@ export { HkuiChatThread } from "./chat-thread/chat-thread";
 export { HkuiCheckbox } from "./checkbox/checkbox";
 export { HkuiCombobox, type ComboboxOption } from "./combobox/combobox";
 export { HkuiDatePicker } from "./date-picker/date-picker";
+export { HkuiTimePicker } from "./time-picker/time-picker";
 export { HkuiDivider } from "./divider/divider";
 export { HkuiDrawer } from "./drawer/drawer";
 export { HkuiDropdownMenu, type DropdownMenuItem } from "./dropdown-menu/dropdown-menu";

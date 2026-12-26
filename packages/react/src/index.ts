@@ -12,6 +12,7 @@ export { ChatThread, type ChatThreadProps } from "./chat-thread/chat-thread.js";
 export { Checkbox, type CheckboxProps } from "./checkbox/checkbox.js";
 export { Combobox, type ComboboxOption, type ComboboxProps } from "./combobox/combobox.js";
 export { DatePicker, type DatePickerProps } from "./date-picker/date-picker.js";
+export { TimePicker, type TimePickerProps } from "./time-picker/time-picker.js";
 export { Divider, type DividerProps } from "./divider/divider.js";
 export { Drawer, type DrawerProps } from "./drawer/drawer.js";
 export {

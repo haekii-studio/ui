@@ -34,6 +34,7 @@
     "./core/toast": "./src/core/machines/toast.ts",
     "./core/popover": "./src/core/machines/popover.ts",
     "./core/date": "./src/core/utils/date.ts",
+    "./core/time": "./src/core/utils/time.ts",
     "./core/initials": "./src/core/utils/initials.ts",
     "./core/sheet-gestures": "./src/core/utils/sheet-gestures.ts",
     "./core/overlay-dismiss": "./src/core/utils/overlay-dismiss.ts",
@@ -90,6 +91,10 @@
       "./core/date": {
         "types": "./dist/core/utils/date.d.ts",
         "default": "./dist/core/utils/date.js"
+      },
+      "./core/time": {
+        "types": "./dist/core/utils/time.d.ts",
+        "default": "./dist/core/utils/time.js"
       },
       "./core/initials": {
         "types": "./dist/core/utils/initials.d.ts",

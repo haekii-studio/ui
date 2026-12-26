@@ -100,6 +100,7 @@
       > .hkui-combobox-positioner:not([data-sheet])
       > .hkui-combobox-content,
     .hkui-date-picker:not([data-depth]) .hkui-date-picker-popup,
+    .hkui-time-picker:not([data-depth]) .hkui-time-picker-popup,
     .hkui-toast:not([data-depth]) {
       --_elevation: var(--hkui-sys-shadow-m);
       --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--hkui-sys-shadow-m);
@@ -146,12 +147,16 @@
     }
 
     .hkui-date-picker:not([data-depth]):not([data-variant="filled"], [data-inline])
-      .hkui-date-picker-trigger:not(:disabled) {
+      .hkui-date-picker-trigger:not(:disabled),
+    .hkui-time-picker:not([data-depth]):not([data-variant="filled"], [data-inline])
+      .hkui-time-picker-trigger:not(:disabled) {
       box-shadow: var(--hkui-sys-shadow-bevel);
     }
 
     .hkui-date-picker:not([data-depth])[data-variant="filled"]:not([data-inline])
-      .hkui-date-picker-trigger:not(:disabled) {
+      .hkui-date-picker-trigger:not(:disabled),
+    .hkui-time-picker:not([data-depth])[data-variant="filled"]:not([data-inline])
+      .hkui-time-picker-trigger:not(:disabled) {
       --_border: transparent;
       box-shadow: inset 0 1px 1px var(--hkui-sys-bevel-bottom);
     }
@@ -364,6 +369,7 @@
     > .hkui-combobox-positioner:not([data-sheet])
     > .hkui-combobox-content,
   .hkui-date-picker[data-depth="raised"] .hkui-date-picker-popup,
+  .hkui-time-picker[data-depth="raised"] .hkui-time-picker-popup,
   .hkui-toast[data-depth="raised"] {
     --_elevation: var(--hkui-sys-shadow-m);
     --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--hkui-sys-shadow-m);
@@ -409,12 +415,16 @@
   }
 
   .hkui-date-picker[data-depth="raised"]:not([data-variant="filled"], [data-inline])
-    .hkui-date-picker-trigger:not(:disabled) {
+    .hkui-date-picker-trigger:not(:disabled),
+  .hkui-time-picker[data-depth="raised"]:not([data-variant="filled"], [data-inline])
+    .hkui-time-picker-trigger:not(:disabled) {
     box-shadow: var(--hkui-sys-shadow-bevel);
   }
 
   .hkui-date-picker[data-depth="raised"][data-variant="filled"]:not([data-inline])
-    .hkui-date-picker-trigger:not(:disabled) {
+    .hkui-date-picker-trigger:not(:disabled),
+  .hkui-time-picker[data-depth="raised"][data-variant="filled"]:not([data-inline])
+    .hkui-time-picker-trigger:not(:disabled) {
     --_border: transparent;
     box-shadow: inset 0 1px 1px var(--hkui-sys-bevel-bottom);
   }
@@ -585,6 +595,8 @@
   .hkui-combobox[data-depth="flat"] > .hkui-combobox-positioner > .hkui-combobox-content,
   .hkui-date-picker[data-depth="flat"] .hkui-date-picker-trigger,
   .hkui-date-picker[data-depth="flat"] .hkui-date-picker-popup,
+  .hkui-time-picker[data-depth="flat"] .hkui-time-picker-trigger,
+  .hkui-time-picker[data-depth="flat"] .hkui-time-picker-popup,
   .hkui-segmented-control[data-depth="flat"] > label:has(:checked),
   .hkui-switch[data-depth="flat"]::before,
   .hkui-tabs[data-depth="flat"] > .hkui-tabs-list > .hkui-tabs-tab[aria-selected="true"],
@@ -610,6 +622,7 @@
       .hkui-select,
       .hkui-combobox,
       .hkui-date-picker,
+      .hkui-time-picker,
       .hkui-text-field,
       .hkui-text-field-control,
       .hkui-textarea
@@ -648,6 +661,8 @@
       .hkui-combobox-content,
       .hkui-date-picker-trigger,
       .hkui-date-picker-popup,
+      .hkui-time-picker-trigger,
+      .hkui-time-picker-popup,
       .hkui-toast,
       .hkui-modal-dialog,
       .hkui-alert-dialog,

@@ -14,6 +14,7 @@ import {
   Checkbox,
   Combobox,
   DatePicker,
+  TimePicker,
   Divider,
   Drawer,
   DropdownMenu,
@@ -79,6 +80,9 @@ import {
   DATE_PICKER_TEXT,
   datePickerRange,
   type DatePickerValues,
+  TIME_PICKER_TEXT,
+  timePickerRange,
+  type TimePickerValues,
   emptyStateArtPath,
   emptyStateLineScene,
   emptyStateScene2dUri,
@@ -607,6 +611,29 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         placeholder={DATE_PICKER_TEXT.placeholder}
         defaultValue={item.value || null}
         {...datePickerRange(item)}
+        variant={item.variant}
+        size={item.size}
+        material={item.material || undefined}
+        depth={item.depth || undefined}
+        inline={item.inline}
+        invalid={item.invalid}
+        disabled={item.disabled}
+      />
+    );
+  },
+
+  "time-picker"(values) {
+    const item = values as unknown as TimePickerValues;
+    return (
+      <TimePicker
+        key={`${item.value}-${item.hourCycle}-${item.step}`}
+        label={TIME_PICKER_TEXT.label}
+        name={TIME_PICKER_TEXT.name}
+        placeholder={TIME_PICKER_TEXT.placeholder}
+        defaultValue={item.value || null}
+        hourCycle={item.hourCycle}
+        step={Number(item.step)}
+        {...timePickerRange(item)}
         variant={item.variant}
         size={item.size}
         material={item.material || undefined}

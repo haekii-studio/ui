@@ -38,6 +38,7 @@ export { BREADCRUMB_GUIDE } from "./entries/breadcrumb/guide";
 export { TABLE_GUIDE } from "./entries/table/guide";
 export { TABS_GUIDE } from "./entries/tabs/guide";
 export { DATE_PICKER_GUIDE } from "./entries/date-picker/guide";
+export { TIME_PICKER_GUIDE } from "./entries/time-picker/guide";
 export { EMPTY_STATE_GUIDE } from "./entries/empty-state/guide";
 export { CHAT_THREAD_GUIDE } from "./entries/chat-thread/guide";
 export { CHAT_MESSAGE_GUIDE } from "./entries/chat-message/guide";

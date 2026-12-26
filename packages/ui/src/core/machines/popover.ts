@@ -24,3 +24,13 @@ export const DATE_PICKER_POPOVER_DEFAULTS = {
   autoFocus: false,
   portalled: true,
 } as const;
+
+/**
+ * 시간 선택기 팝업의 기본값. 칸 아래 시작 쪽에 4px 띄워 붙는다.
+ * 팝업이 열리면 시간 선택기가 현재 시각 항목으로 직접 초점을 옮기므로 autoFocus를 끈다.
+ */
+export const TIME_PICKER_POPOVER_DEFAULTS = {
+  positioning: { placement: "bottom-start", gutter: 4, strategy: "fixed" },
+  autoFocus: false,
+  portalled: true,
+} as const;

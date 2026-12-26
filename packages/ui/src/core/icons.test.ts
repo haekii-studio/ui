@@ -16,8 +16,8 @@ afterEach(() => {
 });
 
 describe("icons", () => {
-  it("기본 내장 10종 모두 linear·duotone·solid SVG를 내고 내부 id를 쓰지 않는다", () => {
-    expect(ICON_SLOTS).toHaveLength(10);
+  it("기본 내장 11종 모두 linear·duotone·solid SVG를 내고 내부 id를 쓰지 않는다", () => {
+    expect(ICON_SLOTS).toHaveLength(11);
     expect(ICON_VARIANTS).toEqual(["linear", "duotone", "solid"]);
     for (const slot of ICON_SLOTS) {
       for (const variant of ICON_VARIANTS) {
@@ -34,6 +34,7 @@ describe("icons", () => {
     expect(getIconSvg("chevron-left")).toContain('data-flip-rtl=""');
     expect(getIconSvg("chevron-right")).toContain('data-flip-rtl=""');
     expect(getIconSvg("calendar")).not.toContain("data-flip-rtl");
+    expect(getIconSvg("clock")).not.toContain("data-flip-rtl");
   });
 
   it("configureIcons로 표현과 개별 아이콘 SVG를 바꾸고 구독자에게 알린다", () => {
@@ -85,5 +86,6 @@ describe("icons", () => {
     expect(getIconSvg("chevron-left")).toContain("data-flip-rtl");
     expect(getIconSvg("chevron-right")).toContain("data-flip-rtl");
     expect(getIconSvg("calendar")).not.toContain("data-flip-rtl");
+    expect(getIconSvg("clock")).not.toContain("data-flip-rtl");
   });
 });

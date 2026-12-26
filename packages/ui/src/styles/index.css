@@ -74,6 +74,7 @@
 @import "./components/table.css";
 @import "./components/tabs.css";
 @import "./components/date-picker.css";
+@import "./components/time-picker.css";
 @import "./components/empty-state.css";
 @import "./components/chat-thread.css";
 @import "./components/chat-message.css";

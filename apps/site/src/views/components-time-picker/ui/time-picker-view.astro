@@ -1,0 +1,12 @@
+---
+import { TIME_PICKER_GUIDE } from "@/entities/catalog";
+import { ComponentDoc } from "@/widgets/component-doc";
+
+// 시간 선택기 문서. 틀과 예시는 공통 위젯이 그리고, 여기서는 쓰임과 구현별 쓰는 모양만 넘긴다.
+const IMPLS = {
+  react: { name: "TimePicker" },
+  angular: { name: "HkuiTimePicker" },
+};
+---
+
+<ComponentDoc guide={{ ...TIME_PICKER_GUIDE, slug: "time-picker" }} impls={IMPLS} />

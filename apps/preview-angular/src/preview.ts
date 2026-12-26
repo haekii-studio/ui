@@ -26,6 +26,7 @@ import {
   HkuiCheckbox,
   HkuiCombobox,
   HkuiDatePicker,
+  HkuiTimePicker,
   HkuiDivider,
   HkuiDrawer,
   HkuiDropdownMenu,
@@ -85,6 +86,10 @@ import {
   DATE_PICKER_TEXT,
   datePickerRange,
 } from "../../site/src/entities/catalog/entries/date-picker/sandbox";
+import {
+  TIME_PICKER_TEXT,
+  timePickerRange,
+} from "../../site/src/entities/catalog/entries/time-picker/sandbox";
 import { drawerId } from "../../site/src/entities/catalog/entries/drawer/sandbox";
 import {
   EMPTY_STATE_ICONS,
@@ -138,6 +143,7 @@ import type { StageDivided, StageItem } from "../../site/src/entities/catalog/mo
     HkuiCheckbox,
     HkuiCombobox,
     HkuiDatePicker,
+    HkuiTimePicker,
     HkuiDivider,
     HkuiDrawer,
     HkuiDropdownMenu,
@@ -188,6 +194,8 @@ export class Preview {
   protected readonly comboboxOptions = [...COMBOBOX_OPTIONS];
   protected readonly datePickerText = DATE_PICKER_TEXT;
   protected readonly datePickerRange = datePickerRange;
+  protected readonly timePickerText = TIME_PICKER_TEXT;
+  protected readonly timePickerRange = timePickerRange;
   protected readonly popoverBody = POPOVER_BODY;
   protected readonly radioOptions = [...RADIO_OPTIONS];
   protected readonly drawerId = drawerId;

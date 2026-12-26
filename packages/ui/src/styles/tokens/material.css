@@ -30,7 +30,8 @@
       .hkui-bottom-sheet:is([data-backdrop="transparent"], :not(:modal)),
       .hkui-dropdown-menu-positioner:not([data-sheet]) > .hkui-dropdown-menu-content,
       .hkui-combobox-content,
-      .hkui-date-picker-popup
+      .hkui-date-picker-popup,
+      .hkui-time-picker-popup
     ):not([data-material]),
     .hkui-toast:not([data-material]):not([data-color]:not([data-color="neutral"])) {
       background-color: light-dark(
@@ -55,7 +56,8 @@
       .hkui-bottom-sheet:is([data-backdrop="transparent"], :not(:modal)),
       .hkui-dropdown-menu-positioner:not([data-sheet]) > .hkui-dropdown-menu-content,
       .hkui-combobox-content,
-      .hkui-date-picker-popup
+      .hkui-date-picker-popup,
+      .hkui-time-picker-popup
     ):not([data-material]),
     .hkui-toast:not([data-material]):not([data-color]:not([data-color="neutral"])) {
       background-color: light-dark(
@@ -415,6 +417,7 @@
       .hkui-dropdown-menu-content,
       .hkui-combobox-content,
       .hkui-date-picker-popup,
+      .hkui-time-picker-popup,
       .hkui-toast,
       .hkui-chat-composer,
       .hkui-card:not([data-variant="plain"]):not([data-variant="accent"]),
@@ -440,6 +443,7 @@
       .hkui-dropdown-menu-content,
       .hkui-combobox-content,
       .hkui-date-picker-popup,
+      .hkui-time-picker-popup,
       .hkui-toast,
       .hkui-chat-composer,
       .hkui-card:not([data-variant="plain"]):not([data-variant="accent"])
@@ -486,6 +490,7 @@
       .hkui-dropdown-menu-content,
       .hkui-combobox-content,
       .hkui-date-picker-popup,
+      .hkui-time-picker-popup,
       .hkui-toast,
       .hkui-chat-composer,
       .hkui-card:not([data-variant="plain"]):not([data-variant="accent"]),
@@ -511,6 +516,7 @@
       .hkui-dropdown-menu-content,
       .hkui-combobox-content,
       .hkui-date-picker-popup,
+      .hkui-time-picker-popup,
       .hkui-toast,
       .hkui-chat-composer,
       .hkui-card:not([data-variant="plain"]):not([data-variant="accent"])

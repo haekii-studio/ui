@@ -42,6 +42,7 @@ const DIRECTIVES = [
   { name: "HkuiTabsTab", file: "src/tabs/tabs.ts" },
   { name: "HkuiTabsPanel", file: "src/tabs/tabs.ts" },
   { name: "HkuiDatePicker", file: "src/date-picker/date-picker.ts" },
+  { name: "HkuiTimePicker", file: "src/time-picker/time-picker.ts" },
   { name: "HkuiEmptyState", file: "src/empty-state/empty-state.ts" },
   { name: "HkuiChatThread", file: "src/chat-thread/chat-thread.ts" },
   { name: "HkuiChatMessage", file: "src/chat-message/chat-message.ts" },

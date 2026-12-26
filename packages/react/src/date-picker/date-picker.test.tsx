@@ -289,4 +289,90 @@ describe("DatePicker", () => {
     expect(icon.querySelectorAll("svg")).toHaveLength(1);
     expect(icon.querySelector("svg.my-icon")).not.toBeNull();
   });
+
+  it("제목을 눌러 월·연도 보기를 오가며 과거 연도를 빠르게 고른다", async () => {
+    const onValueChange = vi.fn();
+    const { container } = await render(
+      <main>
+        <DatePicker label="생일" defaultValue="2026-06-15" onValueChange={onValueChange} />
+      </main>,
+    );
+    const { trigger, popup, title, day } = parts(container);
+    await userEvent.click(trigger());
+    await settle();
+    expect(title().textContent).toBe("2026년 6월");
+
+    // 날짜 -> 월 보기
+    await userEvent.click(title());
+    await settle();
+    expect(title().textContent).toBe("2026년");
+    expect((await axe.run(container)).violations).toEqual([]);
+
+    // 월 -> 연도 보기
+    await userEvent.click(title());
+    await settle();
+    expect(title().textContent).toBe("2016년 – 2027년");
+    expect((await axe.run(container)).violations).toEqual([]);
+
+    // 이전 12년(2004 ~ 2015)으로 이동해 2010년 -> 3월 -> 12일 선택
+    await userEvent.click(container.querySelector<HTMLButtonElement>('[data-direction="prev"]')!);
+    await settle();
+    expect(title().textContent).toBe("2004년 – 2015년");
+    await userEvent.click(
+      container.querySelector<HTMLButtonElement>('.hkui-date-picker-period[data-year="2010"]')!,
+    );
+    await settle();
+    expect(title().textContent).toBe("2010년");
+    await userEvent.click(
+      container.querySelector<HTMLButtonElement>('.hkui-date-picker-period[data-month="3"]')!,
+    );
+    await settle();
+    expect(title().textContent).toBe("2010년 3월");
+    await userEvent.click(day("2010-03-12"));
+    await settle();
+    expect(onValueChange).toHaveBeenCalledWith("2010-03-12");
+    expect(popup()!.hidden).toBe(true);
+  });
+
+  it("월·연도 보기에서 Esc는 팝업을 닫지 않고 한 단계씩 돌아가고 min·max 밖은 막는다", async () => {
+    const { container } = await render(
+      <DatePicker label="일정" defaultValue="2026-06-15" min="2026-03-10" max="2026-09-20" />,
+    );
+    const { trigger, popup, title } = parts(container);
+    await userEvent.click(trigger());
+    await settle();
+    await userEvent.click(title());
+    await settle();
+    expect(
+      container.querySelector<HTMLButtonElement>('.hkui-date-picker-period[data-month="2"]')!
+        .disabled,
+    ).toBe(true);
+    expect(
+      container.querySelector<HTMLButtonElement>('.hkui-date-picker-period[data-month="10"]')!
+        .disabled,
+    ).toBe(true);
+    await userEvent.click(title());
+    await settle();
+    expect(
+      container.querySelector<HTMLButtonElement>('.hkui-date-picker-period[data-year="2025"]')!
+        .disabled,
+    ).toBe(true);
+
+    // year -> month
+    await userEvent.keyboard("{Escape}");
+    await settle();
+    expect(popup()!.hidden).toBe(false);
+    expect(title().textContent).toBe("2026년");
+
+    // month -> day
+    await userEvent.keyboard("{Escape}");
+    await settle();
+    expect(popup()!.hidden).toBe(false);
+    expect(title().textContent).toBe("2026년 6월");
+
+    // day -> close
+    await userEvent.keyboard("{Escape}");
+    await settle();
+    expect(popup()!.hidden).toBe(true);
+  });
 });
