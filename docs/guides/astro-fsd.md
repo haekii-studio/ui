@@ -29,7 +29,7 @@ FSD v2.1을 따르며 Astro 라우터(`src/pages/`)와 화면 슬라이스(`src/
 
 ## 3. 보기 설정 초기화와 저장
 
-- 상단 중앙 플로팅 `frost + raised` 필 바(`app/shell/site-shell.astro`)는 `브랜드 · 맵 · 컴포넌트 · 문서 · ⌘K 검색 · 라이트/다크 토글` 순서입니다. 라이트/다크 토글은 `data-hkui-color-scheme`를 즉시 전환하고 `localStorage["hkui-site-color-scheme"]`에 저장합니다.
+- 상단 중앙 플로팅 `frost + raised` 필 바(`app/shell/site-shell.astro`)는 `브랜드 · 문서 · 컴포넌트 · 에셋 · ⌘K 검색 · 라이트/다크 토글` 순서입니다. 라이트/다크 토글은 `data-hkui-color-scheme`를 즉시 전환하고 `localStorage["hkui-site-color-scheme"]`에 저장합니다.
 - 설정마다 저장 키·속성·선택지를 `shared/config/`의 파일 하나(예: `color-scheme.ts`)에 두고, `app/layouts/base-layout.astro`의 `<head>` 인라인 스크립트에는 `define:vars`로 넘겨 첫 그림 전에 적용합니다.
 - 테마 선택지(`shared/config/theme.ts`)는 디자인 시스템 테마 파일(`themes/*.css`)에서 읽습니다. 기본 번들에 없는 테마 파일을 더하면 `app/styles/global.css`에도 불러오기를 추가합니다.
 
@@ -46,7 +46,8 @@ FSD v2.1을 따르며 Astro 라우터(`src/pages/`)와 화면 슬라이스(`src/
 
 ## 5. 시스템 맵과 컴포넌트 스튜디오
 
-- 시스템 맵(`/map/`)은 `views/system-map/`이 바깥 프레임 없는 전면 바탕 위에 `1px` 헤어라인으로 색·타이포그래피·곡률/여백·재질/입체감·전체 컴포넌트 목록(`컴포넌트`)을 보여 줍니다. 기존 `/components/overview/` 주소는 `/map/`으로 리다이렉트합니다.
+- 컴포넌트(`/components/`)는 `views/system-map/`이 2×2 청사진 격자(색·타이포그래피·곡률/여백·재질/입체감)와 38종 빌드 타임 정적 미니 프리뷰 카드를 보여 줍니다. 기존 `/map/`·`/components/overview/` 주소는 `/components/`로 리다이렉트합니다.
+- 에셋(`/assets/`)은 `views/assets/`가 Bite Crew · Glyph Crew 아바타(3D · 2D · 32×32 Pixel), 상태 일러스트(Scenes 7종), 라인 필드 8종, `pickAvatar` 시드 테스트를 제공합니다. 기존 `/crews/` 주소는 `/assets/`로 리다이렉트합니다.
 - 컴포넌트 페이지(`/components/<slug>/`)는 `SiteShell`의 `nav={false}` 위에 `widgets/component-doc/ui/component-doc.astro`가 중앙 집중 스튜디오(`ComponentStudio`)를 그립니다. 데스크톱은 좌측 열린 와이어프레임 스포트라이트 무대(하단 컷신 썸네일 바)와 우측 둥근 인스펙터(`옵션 · 쓰임 · 코드`)를 상단 정렬해 배치하고, 모바일(`< 64rem`)은 하단 고정 `frost + raised` 3탭 필 도크와 바텀 시트로 조작합니다. 예전 `/components/<slug>/sandbox/` 주소는 컴포넌트 페이지로 이동시키는 최소 리다이렉트 페이지가 받습니다.
 - 커스터마이징(`/customize/`)은 ADR 0039의 바텀 시트 규칙을 유지합니다. 좁은 화면에서는 미리보기를 먼저 보이고, 테마 목록(모달)과 편집기(비모달)를 하단 고정 도크 버튼으로 여는 바텀 시트에 담습니다.
 

@@ -1,22 +1,8 @@
 ---
-// 컴포넌트 갈래의 첫 주소. 첫 컴포넌트 플레이그라운드로 보낸다.
-import { COMPONENTS } from "@/shared/config/components";
-
-const href = COMPONENTS[0].href;
+import SiteShell from "@/app/shell/site-shell.astro";
+import { SystemMapView } from "@/views/system-map";
 ---
 
-<!doctype html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="robots" content="noindex" />
-    <link rel="canonical" href={href} />
-    <meta http-equiv="refresh" content={`0; url=${href}`} />
-    <title>컴포넌트 플레이그라운드로 이동</title>
-  </head>
-  <body>
-    <p>
-      <a href={href}>컴포넌트 플레이그라운드로 이동합니다.</a>
-    </p>
-  </body>
-</html>
+<SiteShell title="컴포넌트" nav={false}>
+  <SystemMapView />
+</SiteShell>

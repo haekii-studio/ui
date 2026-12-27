@@ -1,5 +1,4 @@
 import type { IconName } from "./site-icons";
-import { COMPONENTS } from "./components";
 import { TEMPLATES } from "./templates";
 
 interface NavItem {
@@ -24,22 +23,8 @@ interface SiteSection {
   nav: readonly NavGroup[];
 }
 
-// 사이트의 큰 갈래와 갈래마다의 사이드바 목록. 상단 플로팅 필 바는 맵 · 컴포넌트 · 문서 세 갈래만 노출한다.
+// 사이트의 큰 갈래와 갈래마다의 사이드바 목록. 상단 플로팅 필 바는 문서 · 컴포넌트 · 에셋 세 갈래만 노출한다.
 const SITE_SECTIONS: readonly SiteSection[] = [
-  {
-    label: "맵",
-    href: "/map/",
-    icon: "layers",
-    match: ["/map"],
-    nav: [],
-  },
-  {
-    label: "컴포넌트",
-    href: COMPONENTS[0].href,
-    icon: "grid",
-    match: ["/components/"],
-    nav: [],
-  },
   {
     label: "문서",
     href: "/guide/introduction/",
@@ -86,19 +71,25 @@ const SITE_SECTIONS: readonly SiteSection[] = [
     ],
   },
   {
+    label: "컴포넌트",
+    href: "/components/",
+    icon: "grid",
+    match: ["/components/", "/map"],
+    nav: [],
+  },
+  {
+    label: "에셋",
+    href: "/assets/",
+    icon: "sparkles",
+    match: ["/assets", "/crews"],
+    nav: [],
+  },
+  {
     label: "Templates",
     href: TEMPLATES[0].href,
     icon: "layout",
     hidden: true,
     match: ["/templates/"],
-    nav: [],
-  },
-  {
-    label: "Crews",
-    href: "/crews/",
-    icon: "sparkles",
-    hidden: true,
-    match: ["/crews/"],
     nav: [],
   },
   {

@@ -1,8 +1,20 @@
 ---
-import SiteShell from "@/app/shell/site-shell.astro";
-import { SystemMapView } from "@/views/system-map";
+// 기존 /map/ 주소를 컴포넌트(/components/)로 안내한다.
+const href = "/components/";
 ---
 
-<SiteShell title="시스템 맵" nav={false}>
-  <SystemMapView />
-</SiteShell>
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={href} />
+    <meta http-equiv="refresh" content={`0; url=${href}`} />
+    <title>컴포넌트로 이동</title>
+  </head>
+  <body>
+    <p>
+      <a href={href}>컴포넌트 페이지로 이동합니다.</a>
+    </p>
+  </body>
+</html>

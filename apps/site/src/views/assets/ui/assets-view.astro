@@ -1,0 +1,1164 @@
+---
+// 에셋 (/assets/). Bite Crew · Glyph Crew 아바타(3D · 2D · 32×32 Pixel), 상태 일러스트(Scenes 7종),
+// 라인 필드 8종, pickAvatar 시드 테스트, 사용 코드를 한곳에 담는다.
+import {
+  avatar3dRelativePath,
+  avatarPixelDataUri,
+  avatarPresetDataUri,
+  listAvatarPresets,
+  pickAvatar,
+} from "@haekii-studio/ui/assets/avatars";
+import {
+  CREW_ART_STYLE_META,
+  CREW_ART_STYLES,
+  CREW_IDS,
+  CREW_META,
+} from "@haekii-studio/ui/assets/crews";
+import {
+  EMPTY_STATE_LINE_KINDS,
+  EMPTY_STATE_LINE_META,
+  renderEmptyStateLineSvg,
+  renderScene2dSvg,
+  renderScenePixelSvg,
+  SCENE_KIND_META,
+  SCENE_KINDS,
+  scene3dRelativePath,
+  scene3dSpecifier,
+} from "@haekii-studio/ui/assets/empty-state";
+import { crewAvatar3dUrl, crewScene3dUrl } from "@/shared/lib/crew-assets";
+import { CodeBlock, Icon } from "@/shared/ui";
+
+const DEFAULT_SEED = "member-01";
+const SEED_SAMPLES = [
+  "member-01",
+  "haekii-dev",
+  "design-ops",
+  "studio-04",
+  "product-lead",
+  "pixel-fox",
+];
+
+const ROSTERS = CREW_IDS.map((crew) => ({
+  meta: CREW_META[crew],
+  members: listAvatarPresets(crew).map((preset) => ({
+    ...preset,
+    url3d: crewAvatar3dUrl(crew, preset.slug),
+    svg2d: avatarPresetDataUri({ crew, member: preset.slug }),
+    svgPixel: avatarPixelDataUri({ crew, member: preset.slug }),
+    file3d: avatar3dRelativePath(crew, preset.slug),
+  })),
+  seeded: pickAvatar(DEFAULT_SEED, crew),
+}));
+
+const SCENES_BY_CREW = CREW_IDS.map((crew) => ({
+  crew,
+  items: SCENE_KINDS.map((kind) => {
+    const meta = SCENE_KIND_META[kind];
+    return {
+      kind,
+      meta,
+      url3d: crewScene3dUrl(crew, kind),
+      svg2d: renderScene2dSvg(crew, kind),
+      svgPixel: renderScenePixelSvg(crew, kind),
+      file3d: scene3dRelativePath(crew, kind),
+      spec3d: scene3dSpecifier(crew, kind),
+    };
+  }),
+}));
+
+const USAGE_TS = `// 1) 아바타: 3D 투명 WebP · 2D 순수 SVG · 픽셀(32×32 SVG)
+import { avatarPixelDataUri, avatarPresetDataUri, pickAvatar } from "@haekii-studio/ui/assets/avatars";
+import donutAvatar3d from "@haekii-studio/ui/assets/crews/bite/3d/avatars/donut.webp";
+
+const src = avatarPresetDataUri({ crew: "bite", seed: member.id });
+const pixelSrc = avatarPixelDataUri({ crew: "bite", seed: member.id });
+const { name, slug, webpSpecifier } = pickAvatar(member.id, "glyph");
+
+// 2) 상태 일러스트(Scenes): 3D 투명 WebP · 2D 순수 SVG · 픽셀(96×64 SVG)
+import notFoundArt from "@haekii-studio/ui/assets/crews/glyph/3d/scenes/not-found.webp";
+import { scene2dDataUri, scenePixelDataUri } from "@haekii-studio/ui/assets/empty-state";
+
+const fallback2d = scene2dDataUri("glyph", "not-found");
+const fallbackPixel = scenePixelDataUri("glyph", "not-found");`;
+
+const USAGE_UI = `<!-- React -->
+<Avatar src={donutAvatar3d} name="김지현" size="l" shape="circle" />
+<EmptyState
+  art="3d"
+  illustration={<img src={notFoundArt} alt="" />}
+  title="페이지를 찾지 못했습니다"
+  description="주소가 바뀌었거나 삭제된 공간입니다."
+  actions={<Button color="brand">홈으로 돌아가기</Button>}
+/>
+<EmptyState scene="all-done" color="success" title="모든 알림을 확인했습니다" />
+
+<!-- Angular -->
+<span hkuiAvatar [src]="src" name="김지현" size="l" shape="rounded"></span>
+<div hkuiEmptyState>
+  <div slot="illustration" data-art="3d"><img [src]="notFoundArt" alt="" /></div>
+  <h2>페이지를 찾지 못했습니다</h2>
+  <p>주소가 바뀌었거나 삭제된 공간입니다.</p>
+</div>`;
+---
+
+<div class="assets-page" data-assets-page data-seed-samples={JSON.stringify(SEED_SAMPLES)}>
+  <header class="assets-header">
+    <div class="assets-title-group">
+      <span class="assets-eyebrow">ASSETS</span>
+      <h1>에셋</h1>
+      <p class="assets-lead">
+        무채색 UI에 온기와 맥락을 더하는 크루 아바타(3D · 2D · 32×32 Pixel), 상태 일러스트, 라인
+        필드 자산
+      </p>
+    </div>
+    <nav class="assets-links" aria-label="관련 컴포넌트">
+      <a href="/components/avatar/">아바타 컴포넌트 →</a>
+      <a href="/components/empty-state/">빈 상태 컴포넌트 →</a>
+    </nav>
+  </header>
+
+  <!-- 전역 컨트롤 바: 딱 2축(크루 · 스타일). 배경 토글은 상단 플로팅 필과 일원화. -->
+  <div class="assets-controls" role="region" aria-label="에셋 보기 설정">
+    <div class="ctrl-seg ctrl-crew" role="group" aria-label="크루 선택">
+      {CREW_IDS.map((id, idx) => (
+        <button
+          type="button"
+          class="ctrl-btn"
+          data-crew-btn={id}
+          aria-pressed={idx === 0 ? "true" : "false"}
+        >
+          {CREW_META[id].name}
+        </button>
+      ))}
+    </div>
+
+    <div class="ctrl-seg ctrl-style" role="group" aria-label="스타일 선택">
+      {CREW_ART_STYLES.map((style, idx) => (
+        <button
+          type="button"
+          class="ctrl-btn"
+          data-style-btn={style}
+          aria-pressed={idx === 0 ? "true" : "false"}
+        >
+          {style === "pixel" ? "Pixel" : CREW_ART_STYLE_META[style].shortName}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- 섹션 1 · 5인 로스터 & 아바타 -->
+  <section class="assets-section" aria-labelledby="assets-roster-heading">
+    <div class="section-head">
+      <div class="section-title-block">
+        <h2 id="assets-roster-heading">5인 로스터 & 아바타</h2>
+        <p class="section-note" data-crew-desc>
+          {CREW_META.bite.description}
+        </p>
+      </div>
+      <div class="ctrl-seg ctrl-shape" role="group" aria-label="아바타 크롭 모양">
+        <button type="button" class="ctrl-btn" data-shape-btn="circle" aria-pressed="true">
+          원형
+        </button>
+        <button type="button" class="ctrl-btn" data-shape-btn="rounded" aria-pressed="false">
+          사각
+        </button>
+      </div>
+    </div>
+
+    {ROSTERS.map(({ meta, members }, idx) => (
+      <ul class="roster-grid" data-crew-panel={meta.id} hidden={idx !== 0}>
+        {members.map((member) => (
+          <li class="member-card">
+            <div class="avatar-stage">
+              <span class="hkui-avatar avatar-xl" data-shape="circle" data-crew-avatar>
+                <img
+                  src={member.url3d}
+                  data-src-3d={member.url3d}
+                  data-src-2d={member.svg2d}
+                  data-src-pixel={member.svgPixel}
+                  alt={`${member.name} (${member.label})`}
+                  width="512"
+                  height="512"
+                />
+              </span>
+            </div>
+            <div class="member-info">
+              <div class="member-name-row">
+                <strong>
+                  {member.name}
+                  {member.glyph && <span class="member-glyph">{member.glyph}</span>}
+                </strong>
+                <code>{member.slug}</code>
+              </div>
+              <div class="member-foot">
+                <span class="member-swatches" aria-label="색상 팔레트">
+                  <i style={`background:${member.primaryColor}`} aria-hidden="true" />
+                  {member.secondaryColor && (
+                    <i style={`background:${member.secondaryColor}`} aria-hidden="true" />
+                  )}
+                </span>
+                <button
+                  type="button"
+                  class="mini-copy-btn"
+                  data-copy-avatar={meta.id}
+                  data-copy-slug={member.slug}
+                  data-copy-name={member.name}
+                  aria-label={`${member.name} 코드 복사`}
+                >
+                  <Icon name="copy" size={13} />
+                  <span>복사</span>
+                </button>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ))}
+
+    <!-- 1행 인라인 시드 테스트 (pickAvatar) -->
+    <div class="seed-strip" data-assets-seed>
+      <div class="seed-label-group">
+        <label for="assets-seed-input">시드 테스트</label>
+        <code>pickAvatar</code>
+      </div>
+      <div class="seed-input-wrap">
+        <input
+          id="assets-seed-input"
+          class="hkui-text-field seed-input"
+          data-size="s"
+          type="text"
+          value={DEFAULT_SEED}
+          placeholder="사용자 ID 또는 이메일"
+          autocomplete="off"
+          spellcheck="false"
+          data-seed-input
+        />
+        <button
+          type="button"
+          class="hkui-button"
+          data-variant="outlined"
+          data-size="s"
+          data-seed-random
+          aria-label="랜덤 시드"
+          title="랜덤 시드"
+        >
+          <Icon name="shuffle" size={14} />
+        </button>
+      </div>
+      <div class="seed-result" data-seed-result>
+        <span class="hkui-avatar" data-size="l" data-shape="circle" data-crew-avatar>
+          <img src={ROSTERS[0].members[0].url3d} alt={ROSTERS[0].seeded.name} />
+        </span>
+        <div class="seed-result-meta">
+          <strong data-seed-name>{ROSTERS[0].seeded.name}</strong>
+          <code data-seed-slug>{ROSTERS[0].seeded.slug}</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 섹션 2 · 상태 일러스트 (Scenes · 7종) -->
+  <section class="assets-section" aria-labelledby="assets-scenes-heading">
+    <div class="section-head">
+      <div class="section-title-block">
+        <h2 id="assets-scenes-heading">상태 일러스트 (Scenes · 7종)</h2>
+        <p class="section-note">
+          핵심 5종과 확장 2종(<code>welcome</code> · <code>done</code>)을 제공합니다.{" "}
+          <code>404</code> · <code>500</code> 숫자와 문구는 HTML/CSS로 분리합니다.
+        </p>
+      </div>
+    </div>
+
+    {SCENES_BY_CREW.map(({ crew, items }, idx) => (
+      <ul class="scenes-grid" data-crew-panel={crew} hidden={idx !== 0}>
+        {items.map((item) => (
+          <li class="scene-card">
+            <div class="scene-stage">
+              <div class="scene-art" data-scene-art="3d">
+                <img
+                  src={item.url3d}
+                  alt=""
+                  width="640"
+                  height="427"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div
+                class="scene-art"
+                data-art="2d"
+                data-scene-art="2d"
+                hidden
+                set:html={item.svg2d}
+              />
+              <div
+                class="scene-art"
+                data-art="pixel"
+                data-scene-art="pixel"
+                hidden
+                set:html={item.svgPixel}
+              />
+              {item.meta.httpCode && (
+                <span class="http-badge">{item.meta.httpCode === "40x" ? "404" : "500"}</span>
+              )}
+            </div>
+            <div class="scene-foot">
+              <div class="scene-meta">
+                <div class="scene-title-row">
+                  <strong>{item.meta.title}</strong>
+                  <code>{item.kind}</code>
+                </div>
+                <span class="scene-cast">{item.meta.cast[crew]}</span>
+              </div>
+              <button
+                type="button"
+                class="mini-copy-btn"
+                data-copy-scene={crew}
+                data-copy-kind={item.kind}
+                data-copy-title={item.meta.title}
+                aria-label={`${item.meta.title} 코드 복사`}
+              >
+                <Icon name="copy" size={13} />
+                <span>복사</span>
+              </button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </section>
+
+  <!-- 섹션 3 · 라인 필드 8종 -->
+  <section class="assets-section" aria-labelledby="assets-line-heading">
+    <div class="section-head">
+      <div class="section-title-block">
+        <h2 id="assets-line-heading">라인 필드 8종 (테마 색 자동 연동)</h2>
+        <p class="section-note">
+          <code>scene</code> 속성 한 줄로 테마 브랜드 색과 라이트·다크 모드를 자동 추종하는 순수 SVG
+          배경입니다.
+        </p>
+      </div>
+    </div>
+
+    <ul class="line-grid">
+      {EMPTY_STATE_LINE_KINDS.map((kind) => {
+        const meta = EMPTY_STATE_LINE_META[kind];
+        return (
+          <li class="line-card">
+            <div class="hkui-empty-state line-stage" data-size="s">
+              <div
+                {...{ slot: "illustration" }}
+                data-art="line-field"
+                aria-hidden="true"
+                set:html={renderEmptyStateLineSvg(kind)}
+              />
+              <strong>{meta.title}</strong>
+            </div>
+            <div class="line-foot">
+              <code>{kind}</code>
+              <button
+                type="button"
+                class="mini-copy-btn"
+                data-copy-line={kind}
+                data-copy-name={meta.title}
+                aria-label={`${meta.title} 라인 필드 코드 복사`}
+              >
+                <Icon name="copy" size={13} />
+                <span>복사</span>
+              </button>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <!-- 섹션 4 · 코드에서 쓰기 -->
+  <section class="assets-section usage-section" aria-labelledby="assets-usage-heading">
+    <div class="section-head">
+      <div class="section-title-block">
+        <h2 id="assets-usage-heading">코드에서 쓰기</h2>
+        <p class="section-note">
+          개별 3D WebP는 파일 단위로 트리셰이킹되고, 2D · 32×32 픽셀 순수 SVG는 추가 요청 없이
+          인라인 또는 data URI로 즉시 렌더링됩니다.
+        </p>
+      </div>
+    </div>
+    <div class="usage-blocks">
+      <CodeBlock code={USAGE_TS} lang="ts" />
+      <CodeBlock code={USAGE_UI} lang="html" />
+    </div>
+  </section>
+</div>
+
+<script>
+  import { pickAvatar, type AvatarCrew } from "@haekii-studio/ui/assets/avatars";
+  import { CREW_META, type CrewArtStyle, type CrewId } from "@haekii-studio/ui/assets/crews";
+  import { showSiteToast } from "@/shared/lib/site-toast";
+
+  const copyText = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  let controller: AbortController | null = null;
+
+  const initAssetsPage = () => {
+    const root = document.querySelector<HTMLElement>("[data-assets-page]:not([data-assets-bound])");
+    if (!root) return;
+    root.dataset.assetsBound = "";
+    controller?.abort();
+    controller = new AbortController();
+    const { signal } = controller;
+
+    const desc = root.querySelector<HTMLElement>("[data-crew-desc]")!;
+    const seedInput = root.querySelector<HTMLInputElement>("[data-seed-input]")!;
+    const seedResult = root.querySelector<HTMLElement>("[data-seed-result]")!;
+    const seedImg = seedResult.querySelector<HTMLImageElement>("img")!;
+    const seedName = seedResult.querySelector<HTMLElement>("[data-seed-name]")!;
+    const seedSlug = seedResult.querySelector<HTMLElement>("[data-seed-slug]")!;
+    const samples: string[] = JSON.parse(root.dataset.seedSamples ?? '["member-01"]');
+
+    const state: { crew: CrewId; style: CrewArtStyle; shape: "circle" | "rounded" } = {
+      crew: "bite",
+      style: "3d",
+      shape: "circle",
+    };
+
+    // 사전 렌더링된 실제 3D WebP URL 맵 (0ms 시드 결과 전환용)
+    const avatarUrls3d = new Map<string, string>();
+    for (const img of root.querySelectorAll<HTMLImageElement>("img[data-src-3d]")) {
+      const card = img.closest<HTMLElement>("li");
+      const btn = card?.querySelector<HTMLButtonElement>("[data-copy-avatar]");
+      if (btn?.dataset.copyAvatar && btn?.dataset.copySlug) {
+        avatarUrls3d.set(
+          `${btn.dataset.copyAvatar}:${btn.dataset.copySlug}`,
+          img.dataset.src3d ?? "",
+        );
+      }
+    }
+
+    const render = () => {
+      desc.textContent = CREW_META[state.crew].description;
+
+      for (const btn of root.querySelectorAll<HTMLButtonElement>("[data-crew-btn]")) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.crewBtn === state.crew));
+      }
+      for (const btn of root.querySelectorAll<HTMLButtonElement>("[data-style-btn]")) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.styleBtn === state.style));
+      }
+      for (const btn of root.querySelectorAll<HTMLButtonElement>("[data-shape-btn]")) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.shapeBtn === state.shape));
+      }
+
+      for (const panel of root.querySelectorAll<HTMLElement>("[data-crew-panel]")) {
+        panel.hidden = panel.dataset.crewPanel !== state.crew;
+      }
+
+      for (const avatar of root.querySelectorAll<HTMLElement>("[data-crew-avatar]")) {
+        avatar.dataset.shape = state.shape;
+        if (state.style === "pixel") avatar.dataset.art = "pixel";
+        else delete avatar.dataset.art;
+      }
+
+      for (const img of root.querySelectorAll<HTMLImageElement>("img[data-src-3d]")) {
+        const next =
+          state.style === "2d"
+            ? img.dataset.src2d
+            : state.style === "pixel"
+              ? img.dataset.srcPixel
+              : img.dataset.src3d;
+        if (next && img.getAttribute("src") !== next) img.src = next;
+      }
+
+      for (const slot of root.querySelectorAll<HTMLElement>("[data-scene-art]")) {
+        slot.hidden = slot.dataset.sceneArt !== state.style;
+      }
+
+      const seed = seedInput.value.trim() || "member-01";
+      const picked = pickAvatar(seed, state.crew as AvatarCrew, {
+        style: state.style === "pixel" ? "pixel" : "2d",
+      });
+      const src =
+        state.style === "3d"
+          ? (avatarUrls3d.get(`${state.crew}:${picked.slug}`) ?? picked.dataUri)
+          : picked.dataUri;
+      seedImg.src = src;
+      seedImg.alt = picked.name;
+      seedName.textContent = picked.name;
+      seedSlug.textContent = picked.slug;
+    };
+
+    root.addEventListener(
+      "click",
+      async (event) => {
+        const target = event.target as Element | null;
+
+        const crewBtn = target?.closest<HTMLButtonElement>("[data-crew-btn]");
+        if (crewBtn?.dataset.crewBtn) {
+          state.crew = crewBtn.dataset.crewBtn as CrewId;
+          render();
+          return;
+        }
+
+        const styleBtn = target?.closest<HTMLButtonElement>("[data-style-btn]");
+        if (styleBtn?.dataset.styleBtn) {
+          state.style = styleBtn.dataset.styleBtn as CrewArtStyle;
+          render();
+          return;
+        }
+
+        const shapeBtn = target?.closest<HTMLButtonElement>("[data-shape-btn]");
+        if (shapeBtn?.dataset.shapeBtn) {
+          state.shape = shapeBtn.dataset.shapeBtn as "circle" | "rounded";
+          render();
+          return;
+        }
+
+        if (target?.closest("[data-seed-random]")) {
+          const current = seedInput.value.trim();
+          const pool = samples.filter((s) => s !== current);
+          seedInput.value = pool[Math.floor(Math.random() * pool.length)] ?? samples[0];
+          render();
+          return;
+        }
+
+        const avatarCopy = target?.closest<HTMLButtonElement>("[data-copy-avatar]");
+        if (avatarCopy) {
+          const crew = avatarCopy.dataset.copyAvatar!;
+          const slug = avatarCopy.dataset.copySlug!;
+          const name = avatarCopy.dataset.copyName!;
+          const code =
+            state.style === "2d"
+              ? `import { avatarPresetDataUri } from "@haekii-studio/ui/assets/avatars";\n\nconst src = avatarPresetDataUri({ crew: "${crew}", member: "${slug}" });`
+              : state.style === "pixel"
+                ? `import { avatarPixelDataUri } from "@haekii-studio/ui/assets/avatars";\n\nconst src = avatarPixelDataUri({ crew: "${crew}", member: "${slug}" });`
+                : `import ${slug}Avatar from "@haekii-studio/ui/assets/crews/${crew}/3d/avatars/${slug}.webp";`;
+          if (!(await copyText(code))) return;
+          showSiteToast({
+            title: "아바타 코드를 복사했습니다",
+            description: `${name} (${crew}/${state.style}/${slug})`,
+            color: "success",
+          });
+          return;
+        }
+
+        const sceneCopy = target?.closest<HTMLButtonElement>("[data-copy-scene]");
+        if (sceneCopy) {
+          const crew = sceneCopy.dataset.copyScene!;
+          const kind = sceneCopy.dataset.copyKind!;
+          const title = sceneCopy.dataset.copyTitle!;
+          const code =
+            state.style === "2d"
+              ? `import { scene2dDataUri } from "@haekii-studio/ui/assets/empty-state";\n\nconst src = scene2dDataUri("${crew}", "${kind}");`
+              : state.style === "pixel"
+                ? `import { scenePixelDataUri } from "@haekii-studio/ui/assets/empty-state";\n\nconst src = scenePixelDataUri("${crew}", "${kind}");`
+                : `import sceneArt from "@haekii-studio/ui/assets/crews/${crew}/3d/scenes/${kind}.webp";`;
+          if (!(await copyText(code))) return;
+          showSiteToast({
+            title: "씬 코드를 복사했습니다",
+            description: `${title} (${crew}/${state.style}/${kind})`,
+            color: "success",
+          });
+          return;
+        }
+
+        const lineCopy = target?.closest<HTMLButtonElement>("[data-copy-line]");
+        if (lineCopy) {
+          const kind = lineCopy.dataset.copyLine!;
+          const name = lineCopy.dataset.copyName!;
+          const code = `<EmptyState scene="${kind}" title="${name}" />`;
+          if (!(await copyText(code))) return;
+          showSiteToast({
+            title: "라인 필드 코드를 복사했습니다",
+            description: `${name} (${kind})`,
+            color: "success",
+          });
+        }
+      },
+      { signal },
+    );
+
+    seedInput.addEventListener("input", render, { signal });
+    render();
+  };
+
+  document.addEventListener("astro:page-load", initAssetsPage);
+  document.addEventListener("astro:before-swap", () => {
+    controller?.abort();
+    controller = null;
+  });
+</script>
+
+<style>
+  .assets-page {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 1.5rem 0 4.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  .assets-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  .assets-title-group {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .assets-eyebrow {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.71875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .assets-header h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.45rem + 1vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .assets-lead {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .assets-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .assets-links a {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--hkui-sys-color-text-quiet);
+    text-decoration: none;
+  }
+
+  .assets-links a:hover {
+    color: var(--hkui-sys-color-text-normal);
+    text-decoration: underline;
+  }
+
+  /* 전역 2축 컨트롤 바: 모바일 100% 2단 균등 그리드, 데스크톱 1행 정렬 */
+  .assets-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+    width: 100%;
+  }
+
+  .ctrl-seg {
+    display: grid;
+    padding: 0.25rem;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: 0.75rem;
+    background: var(--hkui-sys-color-surface-lowered);
+    gap: 0.25rem;
+  }
+
+  .ctrl-crew {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ctrl-style {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ctrl-shape {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: max-content;
+    flex: none;
+  }
+
+  .ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.125rem;
+    padding: 0 0.9375rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--hkui-sys-color-text-quiet);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      box-shadow 140ms ease;
+  }
+
+  .ctrl-btn:hover {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .ctrl-btn[aria-pressed="true"] {
+    background: var(--hkui-sys-color-surface-default);
+    color: var(--hkui-sys-color-text-normal);
+    font-weight: 600;
+    box-shadow: 0 1px 2px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 32%));
+  }
+
+  .assets-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.875rem 1.5rem;
+  }
+
+  .section-title-block {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .section-note {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--hkui-sys-color-text-quiet);
+    line-height: 1.55;
+  }
+
+  /* 5인 로스터 & 아바타 */
+  .roster-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .roster-grid[hidden],
+  .scenes-grid[hidden] {
+    display: none;
+  }
+
+  .member-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: 0.875rem;
+    overflow: hidden;
+    background: var(--hkui-sys-color-surface-default);
+  }
+
+  .avatar-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    padding: 1.25rem;
+    background: var(--hkui-sys-color-surface-lowered);
+    border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .avatar-xl {
+    --_size: 6rem;
+    background: transparent;
+  }
+
+  .avatar-xl::after {
+    display: none;
+  }
+
+  .avatar-xl[data-shape="circle"] {
+    background: var(--hkui-sys-color-surface-default);
+    border: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .avatar-xl[data-shape="rounded"] {
+    background: var(--hkui-sys-color-surface-default);
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: 1rem;
+  }
+
+  .avatar-xl > img {
+    object-fit: contain;
+    padding: 0.375rem;
+    box-sizing: border-box;
+  }
+
+  .avatar-xl[data-art="pixel"] > img {
+    padding: 0.125rem;
+  }
+
+  .member-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 0.875rem;
+  }
+
+  .member-name-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .member-name-row strong {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .member-glyph {
+    margin-inline-start: 0.25rem;
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.78125rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .member-name-row code {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .member-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .member-swatches {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .member-swatches i {
+    display: block;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in oklch, var(--hkui-sys-color-text-normal) 14%, transparent);
+  }
+
+  .mini-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: 1.75rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: 0.5rem;
+    background: var(--hkui-sys-color-surface-default);
+    color: var(--hkui-sys-color-text-quiet);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    flex: none;
+    transition:
+      border-color 120ms ease,
+      color 120ms ease;
+  }
+
+  .mini-copy-btn:hover {
+    border-color: var(--hkui-sys-color-neutral-border-loud);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  /* 1행 인라인 시드 테스트 */
+  .seed-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.875rem 1.25rem;
+    padding: 0.875rem 1.125rem;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: 0.875rem;
+    background: var(--hkui-sys-color-surface-lowered);
+  }
+
+  .seed-label-group {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .seed-label-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .seed-label-group code {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.71875rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .seed-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1 1 14rem;
+    max-width: 22rem;
+  }
+
+  .seed-input {
+    width: 100%;
+  }
+
+  .seed-result {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .seed-result .hkui-avatar {
+    background: var(--hkui-sys-color-surface-default);
+    border: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .seed-result .hkui-avatar > img {
+    object-fit: contain;
+    padding: 0.25rem;
+    box-sizing: border-box;
+  }
+
+  .seed-result-meta {
+    display: grid;
+    gap: 0.125rem;
+  }
+
+  .seed-result-meta strong {
+    font-size: 0.84375rem;
+    font-weight: 600;
+  }
+
+  .seed-result-meta code {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  /* 상태 일러스트 (Scenes · 7종) */
+  .scenes-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .scene-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: 0.875rem;
+    overflow: hidden;
+    background: var(--hkui-sys-color-surface-default);
+  }
+
+  .scene-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 3 / 2;
+    padding: 1.25rem;
+    background: var(--hkui-sys-color-surface-lowered);
+    border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .scene-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .scene-art[hidden] {
+    display: none;
+  }
+
+  .scene-art > img,
+  .scene-art > :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .scene-art[data-art="pixel"] > :global(svg) {
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+  }
+
+  .http-badge {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    padding: 0.1875rem 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-default);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .scene-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+  }
+
+  .scene-meta {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .scene-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.375rem 0.5rem;
+  }
+
+  .scene-title-row strong {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .scene-title-row code {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .scene-cast {
+    font-size: 0.75rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  /* 라인 필드 8종 */
+  .line-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .line-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: 0.875rem;
+    overflow: hidden;
+    background: var(--hkui-sys-color-surface-default);
+  }
+
+  .line-stage {
+    --_canvas-min-height: 9.5rem;
+    --_canvas-top-offset: 1.125rem;
+
+    justify-content: flex-start;
+    border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-lowered);
+    padding-block: 1.125rem 3.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .line-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.625rem 0.875rem;
+  }
+
+  .line-foot code {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.71875rem;
+    color: var(--hkui-sys-color-text-quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .usage-blocks {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (width >= 48rem) {
+    .assets-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      width: auto;
+    }
+
+    .ctrl-crew,
+    .ctrl-style {
+      width: max-content;
+    }
+
+    .roster-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .scenes-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .line-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ctrl-btn,
+    .mini-copy-btn {
+      transition: none;
+    }
+  }
+</style>

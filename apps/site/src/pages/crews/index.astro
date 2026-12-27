@@ -1,8 +1,20 @@
 ---
-import SiteShell from "@/app/shell/site-shell.astro";
-import { CrewsView } from "@/views/crews";
+// 기존 /crews/ 주소를 에셋(/assets/)으로 안내한다.
+const href = "/assets/";
 ---
 
-<SiteShell title="Crews" nav={false}>
-  <CrewsView />
-</SiteShell>
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={href} />
+    <meta http-equiv="refresh" content={`0; url=${href}`} />
+    <title>에셋으로 이동</title>
+  </head>
+  <body>
+    <p>
+      <a href={href}>에셋 페이지로 이동합니다.</a>
+    </p>
+  </body>
+</html>

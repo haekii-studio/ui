@@ -4,7 +4,7 @@
  * Bite Crew 5인(`donut` · `cheese` · `onigiri` · `pudding` · `mochi`)과
  * Glyph Crew 5인(`asterisk` · `ampersand` · `plus` · `tilde` · `bang`)을 제공한다.
  * 2D는 외부 요청 없는 경량 순수 SVG(viewBox="0 0 128 128", 중앙 55~62% 안전 여백),
- * 픽셀은 24×24 도트 매트릭스 순수 SVG(viewBox="0 0 24 24", crispEdges),
+ * 픽셀은 32×32 도트 매트릭스 순수 SVG(viewBox="0 0 32 32", crispEdges),
  * 3D는 투명 배경 WebP(`@haekii-studio/ui/assets/crews/<crew>/3d/avatars/<slug>.webp`)다.
  */
 import {
@@ -129,7 +129,7 @@ export function renderAvatarPresetSvg(
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${AVATAR_VIEWBOX}">${backgroundRect(128, options?.bg)}${MEMBER_2D_INNER[preset.slug]}</svg>`;
 }
 
-/** 멤버 슬러그나 순서로 24×24 픽셀 순수 SVG 문자열을 만든다. */
+/** 멤버 슬러그나 순서로 32×32 픽셀 순수 SVG 문자열을 만든다. */
 export function renderAvatarPixelSvg(
   crew: AvatarCrew,
   memberOrIndex: CrewMemberSlug | number,
@@ -185,7 +185,7 @@ export function avatarPresetDataUri(
   return svgToDataUri(renderAvatarPresetSvg(crew, 0, svgOptions));
 }
 
-/** `<img src>`에 바로 넣을 수 있는 24×24 픽셀 SVG data URI. */
+/** `<img src>`에 바로 넣을 수 있는 32×32 픽셀 SVG data URI. */
 export function avatarPixelDataUri(
   options: {
     crew?: AvatarCrew;

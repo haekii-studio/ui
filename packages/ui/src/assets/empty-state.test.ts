@@ -85,7 +85,7 @@ describe("크루 상태 일러스트(Scenes) 및 라인 필드", () => {
     expect(renderScene2dSvg("glyph", "error")).toContain("#FAF9FC");
   });
 
-  it("픽셀 씬 SVG 14종은 정수 격자 72×48 crispEdges이고 그라데이션·필터·순흑 없이 투명 바탕으로 그린다", () => {
+  it("픽셀 씬 SVG 14종은 정수 격자 96×64 crispEdges이고 그라데이션·필터·순흑 없이 투명 바탕으로 그린다", () => {
     for (const crew of SCENE_CREWS) {
       for (const kind of SCENE_KINDS) {
         const svg = renderScenePixelSvg(crew, kind);

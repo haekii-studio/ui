@@ -9,6 +9,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   site: "https://ui.haekii.org",
   output: "static",
+  prefetch: {
+    defaultStrategy: "hover",
+  },
   // 렌더된 HTML의 article 안 제목(h2)으로 문서 오른쪽 빠른 목차를 채운다.
   // React는 컴포넌트 문서에서 React 어댑터 견본을 아일랜드로 그릴 때 쓴다.
   integrations: [astroToc(), react()],

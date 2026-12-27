@@ -162,7 +162,49 @@ const { title = "Haekii UI" } = Astro.props;
         );
       };
 
-      document.addEventListener("astro:before-preparation", startPending);
+      const preloadNewStylesheets = async (nextDoc: Document) => {
+        const loadedHrefs = new Set(
+          Array.from(document.head.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).map(
+            (el) => el.href,
+          ),
+        );
+        const pending: Promise<void>[] = [];
+        for (const nextLink of nextDoc.head.querySelectorAll<HTMLLinkElement>(
+          'link[rel="stylesheet"][href]',
+        )) {
+          const rawHref = nextLink.getAttribute("href");
+          if (!rawHref) continue;
+          const absHref = new URL(rawHref, location.href).href;
+          if (loadedHrefs.has(absHref)) continue;
+          loadedHrefs.add(absHref);
+          const link = document.importNode(nextLink, false);
+          pending.push(
+            new Promise<void>((resolve) => {
+              let done = false;
+              const finish = () => {
+                if (done) return;
+                done = true;
+                resolve();
+              };
+              link.addEventListener("load", finish, { once: true });
+              link.addEventListener("error", finish, { once: true });
+              window.setTimeout(finish, 2500);
+              document.head.append(link);
+              if (link.sheet) finish();
+            }),
+          );
+        }
+        if (pending.length) await Promise.all(pending);
+      };
+
+      document.addEventListener("astro:before-preparation", (event) => {
+        startPending();
+        const origLoader = event.loader;
+        event.loader = async () => {
+          await origLoader();
+          await preloadNewStylesheets(event.newDocument);
+        };
+      });
       document.addEventListener("astro:page-load", finishPending);
 
       // 호스트 앱의 iframe 안에서 열렸을 때 컬러 스킴과 딥링크를 맞춘다(Den Tier 1 인앱 브리지).

@@ -2,7 +2,7 @@
 export type { ComponentGuide, Impl } from "./model/types";
 export { defaultValues } from "./model/sandbox";
 export { EXAMPLE_ICONS } from "./lib/example-icons";
-export { tileHtml, variantTable } from "./lib/preview";
+export { cardPreviewHtml, tileHtml, variantTable } from "./lib/preview";
 export { BUTTON_GUIDE } from "./entries/button/guide";
 export { CHECKBOX_GUIDE } from "./entries/checkbox/guide";
 export { RADIO_GROUP_GUIDE } from "./entries/radio-group/guide";

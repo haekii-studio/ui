@@ -93,7 +93,7 @@ describe("크루 아바타 프리셋", () => {
     expect(renderAvatarPresetSvg("glyph", "bang")).toContain("#FAF9FC");
   });
 
-  it("픽셀 SVG 10종은 24×24 crispEdges 도트 매트릭스이고 그라데이션·순흑 없이 투명 바탕으로 그린다", () => {
+  it("픽셀 SVG 10종은 32×32 crispEdges 도트 매트릭스이고 그라데이션·순흑 없이 투명 바탕으로 그린다", () => {
     for (const preset of listAvatarPresets()) {
       const svg = renderAvatarPixelSvg(preset.crew, preset.slug);
       expect(svg).toBe(renderAvatarPresetSvg(preset.crew, preset.slug, { style: "pixel" }));
@@ -118,7 +118,7 @@ describe("크루 아바타 프리셋", () => {
     expect(cheese).toContain("#EBC660");
     expect(renderAvatarPixelSvg("glyph", "bang")).toContain("#FAF9FC");
     const picked = pickAvatar("member-17", "bite", { style: "pixel", bg: "#F4F4F5" });
-    expect(picked.svg).toContain('<rect width="24" height="24" fill="#F4F4F5"/>');
+    expect(picked.svg).toContain('<rect width="32" height="32" fill="#F4F4F5"/>');
     expect(picked.svg).toContain('shape-rendering="crispEdges"');
   });
 

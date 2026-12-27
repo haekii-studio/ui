@@ -3,7 +3,7 @@
  *
  * 1) 크루 상태 일러스트(Scenes): Bite Crew · Glyph Crew 각 7종(`empty`, `search`, `not-found`,
  *    `error`, `unselected`, `welcome`, `done`). 3D는 투명 배경 WebP(640×427, 3:2),
- *    2D는 그림자·외곽선 없는 경량 순수 SVG(480×320), 픽셀은 정수 도트 격자 순수 SVG(72×48)다.
+ *    2D는 그림자·외곽선 없는 경량 순수 SVG(480×320), 픽셀은 정수 도트 격자 순수 SVG(96×64)다.
  * 2) 라인 필드(`line-field`): 화면 끝까지 펼쳐지는 순수 SVG 배경 8종.
  */
 import {
@@ -279,11 +279,11 @@ export function scene2dDataUri(crew: SceneCrew, kind: SceneKind): string {
   return svgToDataUri(renderScene2dSvg(crew, kind));
 }
 
-export const SCENE_PIXEL_VIEWBOX = "0 0 72 48";
+export const SCENE_PIXEL_VIEWBOX = "0 0 96 64";
 
 interface PixelPlacement {
   readonly slug: CrewMemberSlug;
-  /** 24×24 멤버 원본 좌표(0, 0)를 놓을 정수 격자 위치 */
+  /** 32×32 멤버 원본 좌표(0, 0)를 놓을 정수 격자 위치 */
   readonly x: number;
   readonly y: number;
 }
@@ -296,88 +296,88 @@ const SCENE_PIXEL_LAYOUTS: Readonly<
 > = {
   bite: {
     empty: [
-      { slug: "onigiri", x: 14, y: 13 },
-      { slug: "mochi", x: 36, y: 16 },
+      { slug: "onigiri", x: 18, y: 16 },
+      { slug: "mochi", x: 46, y: 19 },
     ],
     search: [
-      { slug: "cheese", x: 4, y: 16 },
-      { slug: "donut", x: 24, y: 9 },
-      { slug: "mochi", x: 44, y: 17 },
+      { slug: "cheese", x: 4, y: 20 },
+      { slug: "donut", x: 32, y: 10 },
+      { slug: "mochi", x: 60, y: 21 },
     ],
     "not-found": [
-      { slug: "pudding", x: 24, y: 7 },
-      { slug: "donut", x: 6, y: 16 },
-      { slug: "onigiri", x: 42, y: 12 },
-      { slug: "cheese", x: 24, y: 23 },
+      { slug: "pudding", x: 32, y: 6 },
+      { slug: "donut", x: 6, y: 20 },
+      { slug: "onigiri", x: 58, y: 14 },
+      { slug: "cheese", x: 32, y: 30 },
     ],
     error: [
-      { slug: "onigiri", x: 5, y: 14 },
-      { slug: "donut", x: 43, y: 9 },
-      { slug: "pudding", x: 24, y: 15 },
-      { slug: "mochi", x: 38, y: 22 },
+      { slug: "onigiri", x: 5, y: 16 },
+      { slug: "donut", x: 59, y: 10 },
+      { slug: "pudding", x: 31, y: 18 },
+      { slug: "mochi", x: 52, y: 29 },
     ],
     unselected: [
-      { slug: "cheese", x: 4, y: 14 },
-      { slug: "pudding", x: 24, y: 13 },
-      { slug: "onigiri", x: 44, y: 13 },
+      { slug: "cheese", x: 3, y: 17 },
+      { slug: "pudding", x: 32, y: 16 },
+      { slug: "onigiri", x: 61, y: 16 },
     ],
     welcome: [
-      { slug: "pudding", x: 24, y: 18 },
-      { slug: "mochi", x: 24, y: 6 },
-      { slug: "onigiri", x: 4, y: 18 },
-      { slug: "donut", x: 45, y: 16 },
-      { slug: "cheese", x: 33, y: 24 },
+      { slug: "pudding", x: 32, y: 25 },
+      { slug: "mochi", x: 32, y: 1 },
+      { slug: "onigiri", x: 2, y: 22 },
+      { slug: "donut", x: 62, y: 19 },
+      { slug: "cheese", x: 45, y: 31 },
     ],
     done: [
-      { slug: "pudding", x: 24, y: 18 },
-      { slug: "mochi", x: 24, y: 6 },
-      { slug: "onigiri", x: 5, y: 19 },
-      { slug: "donut", x: 43, y: 19 },
+      { slug: "pudding", x: 32, y: 25 },
+      { slug: "mochi", x: 32, y: 1 },
+      { slug: "onigiri", x: 4, y: 22 },
+      { slug: "donut", x: 60, y: 22 },
     ],
   },
   glyph: {
     empty: [
-      { slug: "plus", x: 14, y: 13 },
-      { slug: "tilde", x: 36, y: 16 },
+      { slug: "plus", x: 18, y: 16 },
+      { slug: "tilde", x: 46, y: 18 },
     ],
     search: [
-      { slug: "ampersand", x: 24, y: 7 },
-      { slug: "asterisk", x: 6, y: 16 },
-      { slug: "tilde", x: 42, y: 19 },
+      { slug: "ampersand", x: 32, y: 7 },
+      { slug: "asterisk", x: 5, y: 20 },
+      { slug: "tilde", x: 58, y: 22 },
     ],
     "not-found": [
-      { slug: "plus", x: 24, y: 7 },
-      { slug: "asterisk", x: 4, y: 15 },
-      { slug: "bang", x: 45, y: 12 },
-      { slug: "tilde", x: 23, y: 24 },
+      { slug: "plus", x: 32, y: 7 },
+      { slug: "asterisk", x: 4, y: 18 },
+      { slug: "bang", x: 60, y: 14 },
+      { slug: "tilde", x: 32, y: 30 },
     ],
     error: [
-      { slug: "asterisk", x: 5, y: 15 },
-      { slug: "ampersand", x: 42, y: 16 },
-      { slug: "bang", x: 24, y: 10 },
+      { slug: "asterisk", x: 5, y: 18 },
+      { slug: "ampersand", x: 58, y: 19 },
+      { slug: "bang", x: 32, y: 11 },
     ],
     unselected: [
-      { slug: "ampersand", x: 5, y: 13 },
-      { slug: "plus", x: 24, y: 13 },
-      { slug: "tilde", x: 43, y: 15 },
+      { slug: "ampersand", x: 5, y: 16 },
+      { slug: "plus", x: 32, y: 16 },
+      { slug: "tilde", x: 59, y: 18 },
     ],
     welcome: [
-      { slug: "plus", x: 5, y: 20 },
-      { slug: "asterisk", x: 10, y: 3 },
-      { slug: "ampersand", x: 27, y: 10 },
-      { slug: "bang", x: 47, y: 11 },
-      { slug: "tilde", x: 25, y: 24 },
+      { slug: "plus", x: 4, y: 25 },
+      { slug: "asterisk", x: 12, y: 3 },
+      { slug: "ampersand", x: 34, y: 12 },
+      { slug: "bang", x: 62, y: 13 },
+      { slug: "tilde", x: 33, y: 30 },
     ],
     done: [
-      { slug: "plus", x: 24, y: 9 },
-      { slug: "asterisk", x: 6, y: 16 },
-      { slug: "ampersand", x: 42, y: 13 },
-      { slug: "tilde", x: 24, y: 24 },
+      { slug: "plus", x: 32, y: 9 },
+      { slug: "asterisk", x: 6, y: 20 },
+      { slug: "ampersand", x: 58, y: 16 },
+      { slug: "tilde", x: 32, y: 30 },
     ],
   },
 };
 
-/** 크루와 상태에 맞는 정수 격자 픽셀 순수 SVG 문자열(`viewBox="0 0 72 48"`). */
+/** 크루와 상태에 맞는 정수 격자 픽셀 순수 SVG 문자열(`viewBox="0 0 96 64"`). */
 export function renderScenePixelSvg(crew: SceneCrew, kind: SceneKind): string {
   const body = SCENE_PIXEL_LAYOUTS[crew][kind].map(placePixel).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${SCENE_PIXEL_VIEWBOX}" shape-rendering="crispEdges" fill="none" aria-hidden="true" focusable="false">${body}</svg>`;
