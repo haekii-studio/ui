@@ -102,7 +102,6 @@
   height: clamp(22rem, 48dvh, 27rem);
   padding: 0.875rem 0 0.75rem;
   border-radius: 1rem;
-  border: 1px solid color-mix(in oklch, var(--hkui-sys-color-surface-border) 80%, transparent);
   background-color: var(--hkui-sys-color-surface-default);
   background-image: radial-gradient(
     color-mix(in oklch, var(--hkui-sys-color-text-normal) 13%, transparent) 1px,
