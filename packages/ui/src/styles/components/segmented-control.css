@@ -36,10 +36,10 @@
     --_height: 1.5rem;
     --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
     --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
-    /* 동심 곡률: 트랙 반경 = 필드 반경 + min(필드 반경, 패딩), 내부 칸 반경 = 트랙 반경 - 패딩 (오차 0px). */
+    /* 동심 곡률: 트랙 반경 = 선택 요소 반경 + min(선택 요소 반경, 패딩), 내부 칸 반경 = 트랙 반경 - 패딩 (오차 0px). */
     --_track-pad: var(--hkui-sys-space-2xs);
     --_track-radius: calc(
-      var(--hkui-sys-radius-field) + min(var(--hkui-sys-radius-field), var(--_track-pad))
+      var(--hkui-sys-radius-selector) + min(var(--hkui-sys-radius-selector), var(--_track-pad))
     );
 
     /* 칸을 같은 폭(1fr)으로 둔다. 폭을 주지 않으면 가장 긴 칸에 맞추고, 주면 그 폭을 똑같이 나눈다. */

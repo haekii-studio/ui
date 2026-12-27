@@ -49,8 +49,8 @@ describe("SegmentedControl", () => {
     const { container } = await render(<SegmentedControl options={OPTIONS} label="보기" />);
     const group = container.querySelector<HTMLElement>(".hkui-segmented-control")!;
     const label = group.querySelector("label")!;
-    expect(getComputedStyle(group).borderTopLeftRadius).toBe("12px");
-    expect(getComputedStyle(label).borderTopLeftRadius).toBe("8px");
+    expect(getComputedStyle(group).borderTopLeftRadius).toBe("10px");
+    expect(getComputedStyle(label).borderTopLeftRadius).toBe("6px");
   });
 
   it("접근성 규칙을 어기지 않는다", async () => {
