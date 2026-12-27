@@ -222,6 +222,15 @@
   max-width: 100%;
 }
 
+.wf-live-fluid > .hkui-table-scroll {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.wf-live-fluid > .hkui-table-scroll > .hkui-table {
+  width: 100%;
+}
+
 /* 굵은 중립선 와이어프레임 요소들 */
 .wf-bar {
   display: block;
@@ -751,6 +760,7 @@
 
 .cs-inspector-body {
   flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   padding: 0.25rem 0.125rem;
 }
@@ -770,7 +780,7 @@
 
 .cs-prop-row {
   display: grid;
-  grid-template-columns: 4.875rem minmax(0, 1fr);
+  grid-template-columns: 5.25rem minmax(0, 1fr);
   gap: 0.625rem;
   align-items: center;
 }
@@ -1499,9 +1509,10 @@
 /* ---------- 데스크톱 상단 정렬 중앙 집중 클러스터 ---------- */
 @media (width >= 64rem) {
   .cs-studio {
-    grid-template-columns: minmax(0, 1fr) 24.5rem;
+    max-width: 80rem;
+    grid-template-columns: minmax(0, 1fr) 28.5rem;
     gap: 2rem;
-    padding: 1.5rem 0 4rem;
+    padding: 1rem 0 1.25rem;
   }
 
   .wf-stage {
@@ -1514,7 +1525,8 @@
     display: flex;
     flex-direction: column;
     gap: 0.875rem;
-    max-height: calc(100dvh - 6.5rem);
+    max-height: calc(100dvh - var(--header-height, 4.5rem) - 2.25rem);
+    min-height: 0;
     padding: 0.875rem;
     border-radius: 1rem;
     border: 1px solid light-dark(var(--hkui-sys-color-surface-border), oklch(1 0 0 / 10%));

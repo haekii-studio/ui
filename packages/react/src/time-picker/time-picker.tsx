@@ -1,4 +1,11 @@
 import {
+  applySheetPositionerProps,
+  attachPopupSheetGestures,
+  isNarrowViewport,
+  resolvePresentation,
+  subscribeNarrowViewport,
+} from "@haekii-studio/ui/core/adaptive-presentation";
+import {
   clampTime,
   type ClockTime,
   defaultTime,
@@ -29,6 +36,7 @@ import {
   useId,
   useRef,
   useState,
+  useSyncExternalStore,
   type KeyboardEvent,
   type ReactNode,
   type RefObject,
@@ -38,6 +46,8 @@ import { useIconSvg } from "../shared/icons.js";
 
 type TimePickerContract = Contract["timePicker"];
 type TimeColumn = "meridiem" | "hour" | "minute";
+
+const subscribeNarrow = (callback: () => void) => subscribeNarrowViewport(() => callback());
 
 /** 시간 선택기 속성. 이 인터페이스에 직접 적은 속성이 문서 속성 표가 된다. */
 export interface TimePickerProps {
@@ -87,6 +97,11 @@ export interface TimePickerProps {
   material?: TimePickerContract["material"];
   /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
   depth?: TimePickerContract["depth"];
+  /**
+   * 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
+   * @default "auto"
+   */
+  presentation?: TimePickerContract["presentation"];
   /** 여는 칸 없이 시간 패널을 바로 그린다 */
   inline?: boolean;
   /** 비활성 */
@@ -469,6 +484,7 @@ export function TimePicker({
   size,
   material,
   depth,
+  presentation,
   inline = false,
   disabled,
   invalid,
@@ -492,8 +508,12 @@ export function TimePicker({
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const positionerRef = useRef<HTMLDivElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
   const pendingFocus = useRef(false);
   const returnFocus = useRef(false);
+  const narrow = useSyncExternalStore(subscribeNarrow, isNarrowViewport, () => false);
+  const isSheet = !inline && resolvePresentation(presentation, narrow) === "sheet";
 
   const emit = (next: ClockTime) => {
     if (isDisabled || isTimeOutOfRange(next, minTime, maxTime)) return;
@@ -518,6 +538,9 @@ export function TimePicker({
 
   const service = useMachine(machine, {
     ...TIME_PICKER_POPOVER_DEFAULTS,
+    positioning: isSheet
+      ? { ...TIME_PICKER_POPOVER_DEFAULTS.positioning, applyStyles: false, listeners: false }
+      : TIME_PICKER_POPOVER_DEFAULTS.positioning,
     id: baseId,
     ids: {
       trigger: field.id ?? `${baseId}trigger`,
@@ -535,6 +558,17 @@ export function TimePicker({
         : (document.activeElement as HTMLElement | null),
   });
   const api = connect(service, normalizeProps);
+
+  useEffect(() => {
+    if (!api.open || !isSheet) return;
+    const positioner = positionerRef.current;
+    const popup = popupRef.current;
+    if (!positioner || !popup) return;
+    return attachPopupSheetGestures(positioner, popup, () => {
+      returnFocus.current = true;
+      setOpen(false);
+    });
+  }, [api.open, isSheet]);
 
   useEffect(() => {
     if (!pendingFocus.current || (!inline && !api.open)) return;
@@ -629,6 +663,12 @@ export function TimePicker({
     ? field["aria-describedby"]
     : [valueId, field["aria-describedby"]].filter(Boolean).join(" ");
   const triggerProps = api.getTriggerProps();
+  const positionerProps = applySheetPositionerProps(
+    api.getPositionerProps() as Record<string, unknown>,
+    isSheet,
+    api.open,
+    { lockScroll: true },
+  );
 
   return (
     <div
@@ -664,9 +704,10 @@ export function TimePicker({
         <ClockIcon icon={icon} />
       </button>
       {hidden}
-      <div {...api.getPositionerProps()} className="hkui-time-picker-positioner">
+      <div {...positionerProps} ref={positionerRef} className="hkui-time-picker-positioner">
         <div
           {...api.getContentProps()}
+          ref={popupRef}
           className="hkui-time-picker-popup"
           aria-label={label ? `${label} 선택` : "시간 선택"}
           aria-labelledby={undefined}

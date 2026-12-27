@@ -220,7 +220,7 @@ const CARD_OVERLAY_PREVIEWS: Partial<Record<Slug, CardPreview>> = {
 
 const CARD_SCALES: Partial<Record<Slug, CardPreview["scale"]>> = {
   card: "mini",
-  table: "mini",
+  table: "compact",
   "sidebar-navigation": "mini",
   "empty-state": "mini",
   "chat-thread": "mini",

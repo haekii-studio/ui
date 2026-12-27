@@ -31,7 +31,7 @@ export const SIZE_LABEL = {
 
 export const MATERIAL_LABEL = {
   label: "재질",
-  values: { solid: "솔리드", frost: "프로스트", glass: "글래스" },
+  values: { solid: "솔리드", frost: "프로스트" },
 };
 
 export const DEPTH_LABEL = {

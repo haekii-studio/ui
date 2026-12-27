@@ -5,13 +5,12 @@ import { THEMES } from "@/shared/lib/design-tokens";
 import { sketchBox } from "@/shared/lib/sketch-svg";
 import { DocDiagram } from "@/shared/ui";
 
-const CARD_W = 148;
+const CARD_W = 228;
 const CARD_H = 92;
 const CARD_Y = 48;
 const MATERIALS = [
-  { value: "solid", label: "불투명", x: 30, seed: 12 },
-  { value: "frost", label: "간유리", x: 206, seed: 19 },
-  { value: "glass", label: "맑은 유리", x: 382, seed: 27 },
+  { value: "solid", label: "솔리드 · 불투명", x: 30, seed: 12 },
+  { value: "frost", label: "프로스트 · 간유리", x: 302, seed: 19 },
 ];
 const PANEL_D = sketchBox(8, 26, 544, 146, 15, 5);
 const CARD_PATHS = MATERIALS.map((material) => ({
@@ -44,7 +43,7 @@ const FLAT_D = sketchBox(302, 228, 228, 60, 13, 53);
   <svg
     viewBox="0 0 560 426"
     role="img"
-    aria-label={`재질과 입체감 그림. 같은 무늬 배경 위에 불투명한 solid, 뒤가 흐리게 비치는 frost, 맑게 비치는 glass 면이 놓여 있습니다. 아래에는 그림자로 떠 보이는 raised와 테두리만 있는 flat 면, 그리고 테마별 그림자 진하기(${SHADOWS.map((s) => `${s.theme} ${s.strength}`).join(", ")})를 비교합니다.`}
+    aria-label={`재질과 입체감 그림. 같은 무늬 배경 위에 불투명한 solid, 뒤가 흐리게 비치는 frost 면이 놓여 있습니다. 아래에는 그림자로 떠 보이는 raised와 테두리만 있는 flat 면, 그리고 테마별 그림자 진하기(${SHADOWS.map((s) => `${s.theme} ${s.strength}`).join(", ")})를 비교합니다.`}
   >
     <defs>
       <clipPath id="mat-panel">
@@ -58,16 +57,9 @@ const FLAT_D = sketchBox(302, 228, 228, 60, 13, 53);
       <filter id="mat-blur-frost" x="-10%" y="-10%" width="120%" height="120%">
         <feGaussianBlur stdDeviation="4"></feGaussianBlur>
       </filter>
-      <filter id="mat-blur-glass" x="-10%" y="-10%" width="120%" height="120%">
-        <feGaussianBlur stdDeviation="7"></feGaussianBlur>
-      </filter>
       <filter id="mat-shadow" x="-20%" y="-30%" width="140%" height="180%">
         <feGaussianBlur stdDeviation="6"></feGaussianBlur>
       </filter>
-      <linearGradient id="mat-sheen" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" style="stop-color: white; stop-opacity: 0.45"></stop>
-        <stop offset="0.55" style="stop-color: white; stop-opacity: 0"></stop>
-      </linearGradient>
       <g id="mat-bg">
         <rect
           x="8"
@@ -129,29 +121,6 @@ const FLAT_D = sketchBox(302, 228, 228, 60, 13, 53);
       ></rect>
     </g>
     <path class="dg-line" d={CARD_PATHS[1].d}></path>
-
-    <!-- glass: 더 흐리고 더 비치는 면 + 대각선 광택 + 안쪽 림 -->
-    <g clip-path="url(#mat-clip-glass)">
-      <use href="#mat-bg" filter="url(#mat-blur-glass)"></use>
-      <rect
-        x={CARD_PATHS[2].x}
-        y={CARD_Y}
-        width={CARD_W}
-        height={CARD_H}
-        style="fill: var(--hkui-sys-color-surface-raised); fill-opacity: 0.42"
-      ></rect>
-      <rect
-        x={CARD_PATHS[2].x}
-        y={CARD_Y}
-        width={CARD_W}
-        height={CARD_H}
-        style="fill: url(#mat-sheen)"
-      ></rect>
-    </g>
-    <path
-      d={CARD_PATHS[2].d}
-      style="fill: none; stroke: white; stroke-opacity: 0.62; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"
-    ></path>
 
     {CARD_PATHS.map((material) => (
       <g>

@@ -1,12 +1,6 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  EMPTY_STATE_LINE_KINDS,
-  EMPTY_STATE_LINE_META,
-  EMPTY_STATE_LINE_SCENES,
-  EMPTY_STATE_LINE_VIEWBOX,
-  isEmptyStateLineKind,
-  renderEmptyStateLineSvg,
   renderScene2dSvg,
   renderScenePixelSvg,
   SCENE_2D_VIEWBOX,
@@ -25,7 +19,7 @@ import {
 
 const CREWS_ROOT = new URL("../../assets/crews/", import.meta.url);
 
-describe("크루 상태 일러스트(Scenes) 및 라인 필드", () => {
+describe("크루 상태 일러스트(Scenes)", () => {
   it("Scenes 목록은 2 크루 × 7 상태 = 14장이고 3d·2d·pixel 스타일이 모두 활성화되어 있다", () => {
     expect(SCENE_CREWS).toEqual(["bite", "glyph"]);
     expect(SCENE_STYLES).toEqual(["3d", "2d", "pixel"]);
@@ -101,21 +95,5 @@ describe("크루 상태 일러스트(Scenes) 및 라인 필드", () => {
     }
     expect(renderScenePixelSvg("glyph", "not-found")).toContain("#FAF9FC");
     expect(renderScenePixelSvg("glyph", "error")).toContain("#FAF9FC");
-  });
-
-  it("라인 필드 8종 SVG는 하드코딩 색 없이 컴포넌트 색 변수(--_line-*, --_accent)만 참조한다", () => {
-    expect(EMPTY_STATE_LINE_KINDS).toHaveLength(8);
-    expect(Object.keys(EMPTY_STATE_LINE_META)).toEqual([...EMPTY_STATE_LINE_KINDS]);
-    expect(Object.keys(EMPTY_STATE_LINE_SCENES)).toEqual([...EMPTY_STATE_LINE_KINDS]);
-    expect(isEmptyStateLineKind("all-done")).toBe(true);
-    expect(isEmptyStateLineKind("unknown")).toBe(false);
-    for (const kind of EMPTY_STATE_LINE_KINDS) {
-      const svg = renderEmptyStateLineSvg(kind);
-      expect(svg).toContain(`viewBox="${EMPTY_STATE_LINE_VIEWBOX}"`);
-      expect(svg).toContain('aria-hidden="true"');
-      expect(svg).toContain("var(--_accent)");
-      expect(svg).toContain("var(--_line-strong)");
-      expect(svg).not.toMatch(/#[0-9a-f]{3,8}\b/i);
-    }
   });
 });

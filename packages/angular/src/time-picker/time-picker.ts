@@ -3,6 +3,7 @@ import {
   booleanAttribute,
   Component,
   computed,
+  DestroyRef,
   effect,
   ElementRef,
   inject,
@@ -12,6 +13,13 @@ import {
   signal,
   untracked,
 } from "@angular/core";
+import {
+  applySheetPositionerProps,
+  attachPopupSheetGestures,
+  isNarrowViewport,
+  resolvePresentation,
+  subscribeNarrowViewport,
+} from "@haekii-studio/ui/core/adaptive-presentation";
 import {
   clampTime,
   type ClockTime,
@@ -254,6 +262,11 @@ export class HkuiTimePicker {
   readonly material = input<TimePickerContract["material"]>();
   /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
   readonly depth = input<TimePickerContract["depth"]>();
+  /**
+   * 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
+   * @default "auto"
+   */
+  readonly presentation = input<TimePickerContract["presentation"]>();
   /** 여는 칸 없이 시간 패널을 바로 그린다 */
   readonly inline = input(false, { transform: booleanAttribute });
   /** 비활성 */
@@ -271,6 +284,10 @@ export class HkuiTimePicker {
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly icons = injectIcons();
+  private readonly narrow = signal(isNarrowViewport());
+  private readonly isSheet = computed(
+    () => !this.inline() && resolvePresentation(this.presentation(), this.narrow()) === "sheet",
+  );
   protected readonly clockIcon = computed(() => {
     const custom = this.icon();
     return custom ? this.icons.trust(custom) : this.icons.html("clock");
@@ -360,6 +377,9 @@ export class HkuiTimePicker {
     (service, normalize) => connect(service, normalize),
     () => ({
       ...TIME_PICKER_POPOVER_DEFAULTS,
+      positioning: this.isSheet()
+        ? { ...TIME_PICKER_POPOVER_DEFAULTS.positioning, applyStyles: false, listeners: false }
+        : TIME_PICKER_POPOVER_DEFAULTS.positioning,
       id: this.baseId,
       ids: {
         trigger: `${this.baseId}-trigger`,
@@ -381,14 +401,27 @@ export class HkuiTimePicker {
   protected readonly parts = computed(() => {
     const api = this.api();
     if (!api) return undefined;
+    const isSheet = this.isSheet();
     return {
       trigger: api.getTriggerProps(),
-      positioner: api.getPositionerProps(),
+      positioner: applySheetPositionerProps(api.getPositionerProps(), isSheet, api.open, {
+        lockScroll: true,
+      }),
       content: omitAttrs(api.getContentProps(), ["aria-labelledby", "aria-describedby"]),
     };
   });
 
   constructor() {
+    inject(DestroyRef).onDestroy(subscribeNarrowViewport((value) => this.narrow.set(value)));
+
+    effect((onCleanup) => {
+      if (!this.open() || !this.isSheet()) return;
+      const positioner = this.host.querySelector<HTMLElement>(".hkui-time-picker-positioner");
+      const popup = this.host.querySelector<HTMLElement>(".hkui-time-picker-popup");
+      if (!positioner || !popup) return;
+      onCleanup(attachPopupSheetGestures(positioner, popup, () => this.close(true)));
+    });
+
     effect(() => {
       if (this.open() && (this.disabled() || this.inline())) untracked(() => this.close(false));
     });

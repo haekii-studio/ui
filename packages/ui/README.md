@@ -33,11 +33,7 @@ import { createBootCoverMarkup, createBootInitScript } from "@haekii-studio/ui/c
 
 // Bite Crew · Glyph Crew 아바타 및 상태 일러스트(Scenes) 자산 (쓰는 것만 트리셰이킹)
 import { avatarPixelDataUri, avatarPresetDataUri } from "@haekii-studio/ui/assets/avatars";
-import {
-  renderEmptyStateLineSvg,
-  renderScene2dSvg,
-  renderScenePixelSvg,
-} from "@haekii-studio/ui/assets/empty-state";
+import { renderScene2dSvg, renderScenePixelSvg } from "@haekii-studio/ui/assets/empty-state";
 import notFoundArt from "@haekii-studio/ui/assets/crews/glyph/3d/scenes/not-found.webp";
 ```
 

@@ -142,7 +142,6 @@ export {
 } from "./entries/time-picker/sandbox";
 export {
   emptyStateArtPath,
-  emptyStateLineScene,
   emptyStateScene2dUri,
   emptyStateScenePixelUri,
   emptyStateText,

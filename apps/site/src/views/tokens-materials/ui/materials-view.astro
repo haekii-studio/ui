@@ -5,9 +5,16 @@ import MaterialsDiagram from "./materials-diagram.astro";
 
 // 재질 값과 설정값 이름은 디자인 시스템 원본(카드 CSS 머리말·테마 파일)과 같다.
 const MATERIALS = [
-  { value: "solid", title: "면", text: "100% 불투명 단색 면입니다. 모든 컴포넌트 기본값입니다." },
-  { value: "frost", title: "반투명", text: "라이트 84% · 다크 78%. 뒤가 은은하게 번져 비칩니다." },
-  { value: "glass", title: "글래스", text: "라이트 74% · 다크 62%. 맑게 비치고 광택이 맺힙니다." },
+  {
+    value: "solid",
+    title: "솔리드",
+    text: "100% 불투명 단색 면입니다. 모든 컴포넌트 기본값입니다.",
+  },
+  {
+    value: "frost",
+    title: "프로스트",
+    text: "라이트 84% · 다크 78%. 뒤가 은은하게 번져 비칩니다.",
+  },
 ];
 const DEPTHS = [
   { value: "flat", label: "면 · 테두리로 구분 (기본)" },
@@ -16,7 +23,7 @@ const DEPTHS = [
 const SETTINGS = ["material", "depth", "shadow-strength", "noise"];
 
 const MATERIAL_SNIPPET = `<!-- 바닥에 놓인 카드·버튼은 고른 한 면만 재질을 입습니다 -->
-<article class="hkui-card" data-material="glass">…</article>
+<article class="hkui-card" data-material="frost">…</article>
 <button class="hkui-button" data-variant="outlined" data-material="frost">보기</button>
 
 <!-- 어두운 백드롭 없이 떠 있는 면(팝오버·메뉴·목록·토스트 등)은 테마 재질을 따르고, 속성을 주면 그 요소만 바꿉니다 -->
@@ -26,7 +33,7 @@ const MATERIAL_SNIPPET = `<!-- 바닥에 놓인 카드·버튼은 고른 한 면
 <button class="hkui-button" data-depth="raised">입체 버튼</button>
 <section data-hkui-depth="raised" data-hkui-material="frost">…</section>`;
 const THEME_SNIPPET = `[data-hkui-theme="my"] {
-  --hkui-thm-material: solid;     /* solid · frost · glass */
+  --hkui-thm-material: solid;     /* solid · frost */
   --hkui-thm-depth: flat;         /* flat · raised */
   --hkui-thm-shadow-strength: 32%;
   --hkui-thm-noise: off;          /* on · off */
@@ -41,7 +48,7 @@ const THEME_SNIPPET = `[data-hkui-theme="my"] {
   <DocFigure
     slot="header"
     src="/docs/materials-depth.webp"
-    alt="은은한 빛이 번지는 배경 앞에 불투명한 흰 판, 뒤가 흐리게 비치는 간유리 판, 맑게 비치는 유리 판이 나란히 서 있는 그림"
+    alt="은은한 빛이 번지는 배경 앞에 불투명한 흰 판과 뒤가 흐리게 비치는 간유리 판이 나란히 서 있는 그림"
     eager
   />
 

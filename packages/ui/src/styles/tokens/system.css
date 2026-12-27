@@ -479,7 +479,7 @@
 
     /*
      * 입체감과 재질. 컴포넌트는 @container style(--hkui-sys-depth: raised)와
-     * @container style(--hkui-sys-material: frost | glass)로 이 값을 읽는다.
+     * @container style(--hkui-sys-material: frost)로 이 값을 읽는다.
      * 모든 요소가 스타일 컨테이너라 따로 container-type을 두지 않아도 된다.
      */
     --hkui-sys-depth: var(--hkui-thm-depth);

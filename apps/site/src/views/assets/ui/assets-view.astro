@@ -1,6 +1,6 @@
 ---
-// 에셋 (/assets/). Bite Crew · Glyph Crew 아바타(3D · 2D · 32×32 Pixel), 상태 일러스트(Scenes 7종),
-// 라인 필드 8종, pickAvatar 시드 테스트, 사용 코드를 한곳에 담는다.
+// 에셋 (/assets/). Bite Crew · Glyph Crew 아바타(클레이 · 일러스트 · 픽셀), 상태 일러스트(Scenes 7종),
+// pickAvatar 시드 테스트, 사용 코드를 한곳에 담는다.
 import {
   avatar3dRelativePath,
   avatarPixelDataUri,
@@ -15,9 +15,6 @@ import {
   CREW_META,
 } from "@haekii-studio/ui/assets/crews";
 import {
-  EMPTY_STATE_LINE_KINDS,
-  EMPTY_STATE_LINE_META,
-  renderEmptyStateLineSvg,
   renderScene2dSvg,
   renderScenePixelSvg,
   SCENE_KIND_META,
@@ -66,7 +63,7 @@ const SCENES_BY_CREW = CREW_IDS.map((crew) => ({
   }),
 }));
 
-const USAGE_TS = `// 1) 아바타: 3D 투명 WebP · 2D 순수 SVG · 픽셀(32×32 SVG)
+const USAGE_TS = `// 1) 아바타: 클레이(WebP) · 일러스트(SVG) · 픽셀(32×32 SVG)
 import { avatarPixelDataUri, avatarPresetDataUri, pickAvatar } from "@haekii-studio/ui/assets/avatars";
 import donutAvatar3d from "@haekii-studio/ui/assets/crews/bite/3d/avatars/donut.webp";
 
@@ -74,7 +71,7 @@ const src = avatarPresetDataUri({ crew: "bite", seed: member.id });
 const pixelSrc = avatarPixelDataUri({ crew: "bite", seed: member.id });
 const { name, slug, webpSpecifier } = pickAvatar(member.id, "glyph");
 
-// 2) 상태 일러스트(Scenes): 3D 투명 WebP · 2D 순수 SVG · 픽셀(96×64 SVG)
+// 2) 상태 일러스트(Scenes): 클레이(WebP) · 일러스트(SVG) · 픽셀(96×64 SVG)
 import notFoundArt from "@haekii-studio/ui/assets/crews/glyph/3d/scenes/not-found.webp";
 import { scene2dDataUri, scenePixelDataUri } from "@haekii-studio/ui/assets/empty-state";
 
@@ -90,7 +87,6 @@ const USAGE_UI = `<!-- React -->
   description="주소가 바뀌었거나 삭제된 공간입니다."
   actions={<Button color="brand">홈으로 돌아가기</Button>}
 />
-<EmptyState scene="all-done" color="success" title="모든 알림을 확인했습니다" />
 
 <!-- Angular -->
 <span hkuiAvatar [src]="src" name="김지현" size="l" shape="rounded"></span>
@@ -107,8 +103,7 @@ const USAGE_UI = `<!-- React -->
       <span class="assets-eyebrow">ASSETS</span>
       <h1>에셋</h1>
       <p class="assets-lead">
-        무채색 UI에 온기와 맥락을 더하는 크루 아바타(3D · 2D · 32×32 Pixel), 상태 일러스트, 라인
-        필드 자산
+        무채색 UI에 온기와 맥락을 더하는 크루 아바타(클레이 · 일러스트 · 픽셀)와 상태 일러스트 자산
       </p>
     </div>
     <nav class="assets-links" aria-label="관련 컴포넌트">
@@ -140,7 +135,7 @@ const USAGE_UI = `<!-- React -->
           data-style-btn={style}
           aria-pressed={idx === 0 ? "true" : "false"}
         >
-          {style === "pixel" ? "Pixel" : CREW_ART_STYLE_META[style].shortName}
+          {CREW_ART_STYLE_META[style].shortName}
         </button>
       ))}
     </div>
@@ -247,7 +242,13 @@ const USAGE_UI = `<!-- React -->
       </div>
       <div class="seed-result" data-seed-result>
         <span class="hkui-avatar" data-size="l" data-shape="circle" data-crew-avatar>
-          <img src={ROSTERS[0].members[0].url3d} alt={ROSTERS[0].seeded.name} />
+          <img
+            src={
+              ROSTERS[0].members.find((m) => m.slug === ROSTERS[0].seeded.slug)?.url3d ??
+              ROSTERS[0].members[0].url3d
+            }
+            alt={ROSTERS[0].seeded.name}
+          />
         </span>
         <div class="seed-result-meta">
           <strong data-seed-name>{ROSTERS[0].seeded.name}</strong>
@@ -328,58 +329,13 @@ const USAGE_UI = `<!-- React -->
     ))}
   </section>
 
-  <!-- 섹션 3 · 라인 필드 8종 -->
-  <section class="assets-section" aria-labelledby="assets-line-heading">
-    <div class="section-head">
-      <div class="section-title-block">
-        <h2 id="assets-line-heading">라인 필드 8종 (테마 색 자동 연동)</h2>
-        <p class="section-note">
-          <code>scene</code> 속성 한 줄로 테마 브랜드 색과 라이트·다크 모드를 자동 추종하는 순수 SVG
-          배경입니다.
-        </p>
-      </div>
-    </div>
-
-    <ul class="line-grid">
-      {EMPTY_STATE_LINE_KINDS.map((kind) => {
-        const meta = EMPTY_STATE_LINE_META[kind];
-        return (
-          <li class="line-card">
-            <div class="hkui-empty-state line-stage" data-size="s">
-              <div
-                {...{ slot: "illustration" }}
-                data-art="line-field"
-                aria-hidden="true"
-                set:html={renderEmptyStateLineSvg(kind)}
-              />
-              <strong>{meta.title}</strong>
-            </div>
-            <div class="line-foot">
-              <code>{kind}</code>
-              <button
-                type="button"
-                class="mini-copy-btn"
-                data-copy-line={kind}
-                data-copy-name={meta.title}
-                aria-label={`${meta.title} 라인 필드 코드 복사`}
-              >
-                <Icon name="copy" size={13} />
-                <span>복사</span>
-              </button>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  </section>
-
-  <!-- 섹션 4 · 코드에서 쓰기 -->
+  <!-- 섹션 3 · 코드에서 쓰기 -->
   <section class="assets-section usage-section" aria-labelledby="assets-usage-heading">
     <div class="section-head">
       <div class="section-title-block">
         <h2 id="assets-usage-heading">코드에서 쓰기</h2>
         <p class="section-note">
-          개별 3D WebP는 파일 단위로 트리셰이킹되고, 2D · 32×32 픽셀 순수 SVG는 추가 요청 없이
+          개별 클레이 WebP는 파일 단위로 트리셰이킹되고, 일러스트 · 픽셀 순수 SVG는 추가 요청 없이
           인라인 또는 data URI로 즉시 렌더링됩니다.
         </p>
       </div>
@@ -429,16 +385,16 @@ const USAGE_UI = `<!-- React -->
       shape: "circle",
     };
 
-    // 사전 렌더링된 실제 3D WebP URL 맵 (0ms 시드 결과 전환용)
+    // 사전 렌더링된 클레이 WebP · 픽셀 SVG URL 맵 (0ms 시드 결과 전환용)
     const avatarUrls3d = new Map<string, string>();
+    const avatarUrlsPixel = new Map<string, string>();
     for (const img of root.querySelectorAll<HTMLImageElement>("img[data-src-3d]")) {
       const card = img.closest<HTMLElement>("li");
       const btn = card?.querySelector<HTMLButtonElement>("[data-copy-avatar]");
       if (btn?.dataset.copyAvatar && btn?.dataset.copySlug) {
-        avatarUrls3d.set(
-          `${btn.dataset.copyAvatar}:${btn.dataset.copySlug}`,
-          img.dataset.src3d ?? "",
-        );
+        const key = `${btn.dataset.copyAvatar}:${btn.dataset.copySlug}`;
+        avatarUrls3d.set(key, img.getAttribute("data-src-3d") ?? "");
+        avatarUrlsPixel.set(key, img.getAttribute("data-src-pixel") ?? "");
       }
     }
 
@@ -468,10 +424,10 @@ const USAGE_UI = `<!-- React -->
       for (const img of root.querySelectorAll<HTMLImageElement>("img[data-src-3d]")) {
         const next =
           state.style === "2d"
-            ? img.dataset.src2d
+            ? img.getAttribute("data-src-2d")
             : state.style === "pixel"
-              ? img.dataset.srcPixel
-              : img.dataset.src3d;
+              ? img.getAttribute("data-src-pixel")
+              : img.getAttribute("data-src-3d");
         if (next && img.getAttribute("src") !== next) img.src = next;
       }
 
@@ -483,10 +439,13 @@ const USAGE_UI = `<!-- React -->
       const picked = pickAvatar(seed, state.crew as AvatarCrew, {
         style: state.style === "pixel" ? "pixel" : "2d",
       });
+      const key = `${state.crew}:${picked.slug}`;
       const src =
         state.style === "3d"
-          ? (avatarUrls3d.get(`${state.crew}:${picked.slug}`) ?? picked.dataUri)
-          : picked.dataUri;
+          ? avatarUrls3d.get(key) || picked.dataUri
+          : state.style === "pixel"
+            ? avatarUrlsPixel.get(key) || picked.dataUri
+            : picked.dataUri;
       seedImg.src = src;
       seedImg.alt = picked.name;
       seedName.textContent = picked.name;
@@ -562,20 +521,6 @@ const USAGE_UI = `<!-- React -->
           showSiteToast({
             title: "씬 코드를 복사했습니다",
             description: `${title} (${crew}/${state.style}/${kind})`,
-            color: "success",
-          });
-          return;
-        }
-
-        const lineCopy = target?.closest<HTMLButtonElement>("[data-copy-line]");
-        if (lineCopy) {
-          const kind = lineCopy.dataset.copyLine!;
-          const name = lineCopy.dataset.copyName!;
-          const code = `<EmptyState scene="${kind}" title="${name}" />`;
-          if (!(await copyText(code))) return;
-          showSiteToast({
-            title: "라인 필드 코드를 복사했습니다",
-            description: `${name} (${kind})`,
             color: "success",
           });
         }
@@ -1084,53 +1029,6 @@ const USAGE_UI = `<!-- React -->
     color: var(--hkui-sys-color-text-quiet);
   }
 
-  /* 라인 필드 8종 */
-  .line-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.875rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .line-card {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--hkui-sys-color-surface-border);
-    border-radius: 0.875rem;
-    overflow: hidden;
-    background: var(--hkui-sys-color-surface-default);
-  }
-
-  .line-stage {
-    --_canvas-min-height: 9.5rem;
-    --_canvas-top-offset: 1.125rem;
-
-    justify-content: flex-start;
-    border-bottom: 1px solid var(--hkui-sys-color-surface-border);
-    background: var(--hkui-sys-color-surface-lowered);
-    padding-block: 1.125rem 3.5rem;
-    padding-inline: 0.75rem;
-  }
-
-  .line-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.625rem 0.875rem;
-  }
-
-  .line-foot code {
-    font-family: var(--hkui-sys-font-family-code);
-    font-size: 0.71875rem;
-    color: var(--hkui-sys-color-text-quiet);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
   .usage-blocks {
     display: grid;
     gap: 1rem;
@@ -1155,10 +1053,6 @@ const USAGE_UI = `<!-- React -->
 
     .scenes-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .line-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 

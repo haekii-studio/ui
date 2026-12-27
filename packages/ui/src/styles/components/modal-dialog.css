@@ -17,7 +17,7 @@
  * 속성
  *   data-size       s · m(기본) · l · xl   창 폭. xl은 좁은 화면(40rem 아래)에서 화면 전체를 채운다
  *   data-placement  center(기본) · top     창의 세로 위치. top은 위쪽 여백에 고정해 높이가 변해도 상단이 흔들리지 않는다
- *   data-material   solid · frost · glass   면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 반투명 재질을 입힌다
+ *   data-material   solid · frost   면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 반투명 재질을 입힌다
  *   data-depth      flat · raised   면의 입체감. 생략하면 테마 입체감을 따른다
  *
  * 접근성

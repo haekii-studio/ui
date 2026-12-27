@@ -84,7 +84,6 @@ import {
   timePickerRange,
   type TimePickerValues,
   emptyStateArtPath,
-  emptyStateLineScene,
   emptyStateScene2dUri,
   emptyStateScenePixelUri,
   emptyStateText,
@@ -472,7 +471,6 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
   "empty-state"(values, { icons }) {
     const item = values as unknown as EmptyStateValues;
     const text = emptyStateText(item);
-    const lineScene = emptyStateLineScene(item);
     const path = emptyStateArtPath(item);
     const svg2dUri = emptyStateScene2dUri(item);
     const svgPixelUri = emptyStateScenePixelUri(item);
@@ -481,8 +479,6 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
     return (
       <EmptyState
         size={item.size}
-        color={lineScene && item.color !== "brand" ? item.color : undefined}
-        scene={lineScene ?? undefined}
         art={path ? "3d" : svg2dUri ? "2d" : svgPixelUri ? "pixel" : undefined}
         illustration={
           path ? (
@@ -642,6 +638,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         size={item.size}
         material={item.material || undefined}
         depth={item.depth || undefined}
+        presentation={item.presentation !== "auto" ? item.presentation : undefined}
         inline={item.inline}
         invalid={item.invalid}
         disabled={item.disabled}

@@ -31,7 +31,7 @@
  * 속성
  *   data-variant   outlined(기본) · filled   여는 칸의 스타일
  *   data-size      xs · s · m(기본) · l · xl   여는 칸의 크기
- *   data-material  solid · frost · glass   달력 팝업 면의 재질. 생략하면 테마 재질을 따른다
+ *   data-material  solid · frost   달력 팝업 면의 재질. 생략하면 테마 재질을 따른다
  *   data-depth     flat · raised   여는 칸과 팝업 면의 입체감. 생략하면 테마 입체감을 따른다
  *
  * 인라인 달력은 .hkui-date-picker에 data-inline을 붙이고 여는 칸과 팝업 없이 달력(.hkui-date-picker-calendar)을 바로 둔다.

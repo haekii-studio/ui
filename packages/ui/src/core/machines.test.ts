@@ -122,12 +122,12 @@ describe("toast", () => {
       title: "저장하지 못했습니다",
       description: "잠시 뒤 다시 시도해 주세요.",
       color: "danger",
-      material: "glass",
+      material: "frost",
       depth: "raised",
     });
     expect(options.type).toBe("error");
     expect(options.description).toBe("잠시 뒤 다시 시도해 주세요.");
-    expect(options.meta).toEqual({ color: "danger", material: "glass", depth: "raised" });
+    expect(options.meta).toEqual({ color: "danger", material: "frost", depth: "raised" });
     const type = (color: toast.HkuiToastColor) =>
       toast.toZagToastOptions({ title: "a", color }).type;
     expect(type("success")).toBe("success");

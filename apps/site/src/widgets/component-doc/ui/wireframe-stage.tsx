@@ -7,6 +7,7 @@ import type { CutsceneDef, WireframeArchetype } from "../lib/wireframe-scenes";
 interface WireframeStageProps {
   slug: string;
   archetype: WireframeArchetype;
+  radius: string;
   values: Values;
   icons: ExampleIcons;
   link: string;
@@ -31,6 +32,7 @@ const resolveSize = (values: Values): string => {
 export function WireframeStage({
   slug,
   archetype,
+  radius,
   values,
   icons,
   link,
@@ -46,8 +48,20 @@ export function WireframeStage({
 
   const counter = `${String(cutsceneIndex + 1).padStart(2, "0")} / ${String(cutsceneTotal).padStart(2, "0")}`;
 
+  const preventPreviewNavigation = (event: React.MouseEvent<HTMLDivElement>) => {
+    if ((event.target as Element | null)?.closest("a[href]")) {
+      event.preventDefault();
+    }
+  };
+
   return (
-    <div className="wf-stage" data-archetype={archetype} data-live-size={size}>
+    <div
+      className="wf-stage"
+      data-archetype={archetype}
+      data-live-size={size}
+      data-hkui-radius={radius}
+      onClickCapture={preventPreviewNavigation}
+    >
       {cutsceneTotal > 1 && (
         <div className="wf-stage-meta" aria-hidden="true">
           <span>{counter}</span>

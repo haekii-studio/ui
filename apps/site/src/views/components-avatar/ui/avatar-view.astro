@@ -88,7 +88,7 @@ const MARKUP = `<!-- React -->
     <div class="subsection">
       <h3 id="avatar-seed-preview">시드 미리보기</h3>
       <p class="group-note">
-        시드와 표현 스타일(2D SVG · 3D WebP), 모양을 바꿔 보며 고정 결과를 확인하세요.
+        시드와 표현 스타일(클레이 · 일러스트 · 픽셀), 모양을 바꿔 보며 고정 결과를 확인하세요.
       </p>
 
       <div class="seed-panel" data-avatar-seed>
@@ -110,16 +110,16 @@ const MARKUP = `<!-- React -->
             <legend>스타일</legend>
             <div class="hkui-segmented-control" data-size="m">
               <label>
-                <input type="radio" name="avatar-art" value="2d" checked data-seed-option="art" />
-                2D SVG
+                <input type="radio" name="avatar-art" value="3d" checked data-seed-option="art" />
+                클레이
+              </label>
+              <label>
+                <input type="radio" name="avatar-art" value="2d" data-seed-option="art" />
+                일러스트
               </label>
               <label>
                 <input type="radio" name="avatar-art" value="pixel" data-seed-option="art" />
                 픽셀
-              </label>
-              <label>
-                <input type="radio" name="avatar-art" value="3d" data-seed-option="art" />
-                3D WebP
               </label>
             </div>
           </fieldset>
@@ -164,7 +164,7 @@ const MARKUP = `<!-- React -->
             <li class="seed-result" data-seed-crew={item.crew}>
               <div class="seed-avatar-box">
                 <span class="hkui-avatar avatar-surface" data-size="xl" data-seed-avatar>
-                  <img src={item.dataUri} alt={item.name} />
+                  <img src={item.src3d} alt={item.name} />
                 </span>
               </div>
               <div class="seed-meta">
@@ -218,7 +218,7 @@ const MARKUP = `<!-- React -->
                   >
                     <span class="hkui-avatar avatar-surface" data-size="l" data-gallery-avatar>
                       <img
-                        src={preset.src2d}
+                        src={preset.src3d}
                         data-src-2d={preset.src2d}
                         data-src-pixel={preset.srcPixel}
                         data-src-3d={preset.src3d}
@@ -285,7 +285,7 @@ const MARKUP = `<!-- React -->
 
     const input = panel.querySelector<HTMLInputElement>("[data-seed-input]")!;
     const results = [...panel.querySelectorAll<HTMLElement>("[data-seed-crew]")];
-    let artMode: "2d" | "pixel" | "3d" = "2d";
+    let artMode: "2d" | "pixel" | "3d" = "3d";
     const seed = () => input.value.trim() || DEFAULT_SEED;
 
     const render = () => {

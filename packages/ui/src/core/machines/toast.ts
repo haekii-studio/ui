@@ -48,7 +48,7 @@ export const TOAST_GROUP_DEFAULTS = {
 export type HkuiToastColor = "neutral" | "brand" | "info" | "success" | "warning" | "danger";
 
 /** 면의 재질. `@haekii-studio/ui` 계약의 toast.material과 같은 값이다. */
-export type HkuiToastMaterial = "solid" | "frost" | "glass";
+export type HkuiToastMaterial = "solid" | "frost";
 
 /** 면의 입체감. `@haekii-studio/ui` 계약의 toast.depth와 같은 값이다. */
 export type HkuiToastDepth = "flat" | "raised";

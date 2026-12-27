@@ -51,7 +51,7 @@ const PLAIN_SETTINGS = {
 export type PlainKey = keyof typeof PLAIN_SETTINGS;
 
 // 재질 값 목록. 주소에 잘못된 값이 들어 와도 기본값으로 되돌린다.
-const MATERIALS = new Set(["solid", "frost", "glass"]);
+const MATERIALS = new Set(["solid", "frost"]);
 
 /** 스위치로 고르는 설정이면 켬·끔 값을, 아니면 undefined를 준다. */
 export const toggleOf = (key: PlainKey): PlainSetting["toggle"] =>

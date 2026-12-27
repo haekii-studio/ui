@@ -1,8 +1,3 @@
-import {
-  isEmptyStateLineKind,
-  renderEmptyStateLineSvg,
-  type EmptyStateLineKind,
-} from "@haekii-studio/ui/assets/empty-state";
 import type { Contract } from "@haekii-studio/ui/contract";
 import type { HTMLAttributes, ReactNode } from "react";
 
@@ -15,15 +10,8 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "t
    * @default "m"
    */
   size?: EmptyStateContract["size"];
-  /**
-   * 라인 필드 포인트 색. 비우면 현재 테마의 브랜드 색을 자동으로 따른다
-   * @default "brand"
-   */
-  color?: EmptyStateContract["color"];
-  /** 내장 순수 SVG 라인 필드 장면 8종. illustration을 직접 주지 않을 때 화면 끝까지 배경으로 깔린다 */
-  scene?: EmptyStateLineKind;
-  /** 그림 자리의 일러스트 스타일. line-field는 배경 SVG, 3d는 투명 WebP 디오라마, 2d는 순수 SVG 장면, pixel은 픽셀 결을 지킨다 */
-  art?: "line-field" | "3d" | "2d" | "pixel";
+  /** 그림 자리의 일러스트 스타일. 3d는 클레이(투명 WebP), 2d는 일러스트(순수 SVG), pixel은 픽셀 결을 지킨다 */
+  art?: "3d" | "2d" | "pixel";
   /** 그림 자리에 놓을 일러스트(img)나 아이콘(svg). 꾸밈이라 img는 alt=""로 둔다 */
   illustration?: ReactNode;
   /** 제목. 화면 제목 흐름에 맞는 단계가 필요하면 children에 h2·h3를 직접 넣는다 */
@@ -42,8 +30,6 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "t
  */
 export function EmptyState({
   size,
-  color,
-  scene,
   art,
   illustration,
   title,
@@ -53,27 +39,17 @@ export function EmptyState({
   children,
   ...rest
 }: EmptyStateProps) {
-  const hasLineScene =
-    illustration === undefined && scene !== undefined && isEmptyStateLineKind(scene);
   return (
     <div
       {...rest}
       className={className ? `hkui-empty-state ${className}` : "hkui-empty-state"}
       data-size={size}
-      data-color={color}
     >
-      {illustration !== undefined ? (
+      {illustration !== undefined && (
         <div slot="illustration" data-art={art}>
           {illustration}
         </div>
-      ) : hasLineScene ? (
-        <div
-          slot="illustration"
-          data-art="line-field"
-          aria-hidden="true"
-          dangerouslySetInnerHTML={{ __html: renderEmptyStateLineSvg(scene) }}
-        />
-      ) : null}
+      )}
       {title !== undefined && <p className="hkui-empty-state-title">{title}</p>}
       {description !== undefined && <p className="hkui-empty-state-description">{description}</p>}
       {children}

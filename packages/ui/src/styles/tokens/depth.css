@@ -3,7 +3,7 @@
  *
  * 1) 전역·영역 설정 축
  *    data-hkui-depth="flat" | "raised"
- *    data-hkui-material="solid" | "frost" | "glass"
+ *    data-hkui-material="solid" | "frost"
  *    아무 요소에나 두면 그 안쪽의 자동 추종 컴포넌트에 적용된다.
  *
  * 2) 컴포넌트 개별 입체감(23종)
@@ -14,7 +14,7 @@
  *
  * 3) 직교 분리
  *    --_shadow는 불투명 단색 면(solid + raised)의 베벨 림과 그림자 전체를 담고,
- *    --_elevation은 외곽 확산 그림자만 담아 frost·glass 재질의 유리 림 라이트와 이중으로 겹치지 않게 한다.
+ *    --_elevation은 외곽 확산 그림자만 담아 frost 재질의 유리 림 라이트와 이중으로 겹치지 않게 한다.
  */
 @layer theme {
   [data-hkui-depth="flat"] {
@@ -31,10 +31,6 @@
 
   [data-hkui-material="frost"] {
     --hkui-sys-material: frost;
-  }
-
-  [data-hkui-material="glass"] {
-    --hkui-sys-material: glass;
   }
 }
 
@@ -89,7 +85,9 @@
       > .hkui-combobox-positioner:not([data-sheet])
       > .hkui-combobox-content,
     .hkui-date-picker:not([data-depth]) .hkui-date-picker-popup,
-    .hkui-time-picker:not([data-depth]) .hkui-time-picker-popup,
+    .hkui-time-picker:not([data-depth])
+      > .hkui-time-picker-positioner:not([data-sheet])
+      > .hkui-time-picker-popup,
     .hkui-toast:not([data-depth]) {
       --_elevation: var(--hkui-sys-shadow-m);
       --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--hkui-sys-shadow-m);
@@ -173,7 +171,10 @@
     .hkui-dropdown-menu-positioner[data-sheet] > .hkui-dropdown-menu-content:not([data-depth]),
     .hkui-combobox:not([data-depth])
       > .hkui-combobox-positioner[data-sheet]
-      > .hkui-combobox-content {
+      > .hkui-combobox-content,
+    .hkui-time-picker:not([data-depth])
+      > .hkui-time-picker-positioner[data-sheet]
+      > .hkui-time-picker-popup {
       --_elevation:
         0 -1px calc(2px * var(--hkui-sys-scale-shadow))
           color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
@@ -360,7 +361,9 @@
     > .hkui-combobox-positioner:not([data-sheet])
     > .hkui-combobox-content,
   .hkui-date-picker[data-depth="raised"] .hkui-date-picker-popup,
-  .hkui-time-picker[data-depth="raised"] .hkui-time-picker-popup,
+  .hkui-time-picker[data-depth="raised"]
+    > .hkui-time-picker-positioner:not([data-sheet])
+    > .hkui-time-picker-popup,
   .hkui-toast[data-depth="raised"] {
     --_elevation: var(--hkui-sys-shadow-m);
     --_shadow: inset 0 1px 0 var(--hkui-sys-bevel-top), var(--hkui-sys-shadow-m);
@@ -440,7 +443,10 @@
   .hkui-dropdown-menu-positioner[data-sheet] > .hkui-dropdown-menu-content[data-depth="raised"],
   .hkui-combobox[data-depth="raised"]
     > .hkui-combobox-positioner[data-sheet]
-    > .hkui-combobox-content {
+    > .hkui-combobox-content,
+  .hkui-time-picker[data-depth="raised"]
+    > .hkui-time-picker-positioner[data-sheet]
+    > .hkui-time-picker-popup {
     --_elevation:
       0 -1px calc(2px * var(--hkui-sys-scale-shadow))
         color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),

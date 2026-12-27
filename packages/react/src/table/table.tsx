@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode, TableHTMLAttribut
 
 type TableContract = Contract["table"];
 
-/** 표 속성. 이 인터페이스에 직접 적은 속성이 문서 속성 표가 된다. */
+/** 테이블 속성. 이 인터페이스에 직접 적은 속성이 문서 속성 표가 된다. */
 export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   /**
    * 칸 여백과 글자 크기
@@ -20,8 +20,8 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
 }
 
 /**
- * 표. 가로 스크롤 상자(.hkui-table-scroll) 안에 `<table class="hkui-table">`을 그린다.
- * 머리 칸·정렬(aria-sort)·행 선택은 표준 표 마크업(thead·th·tr)으로 children에 적는다.
+ * 테이블. 가로 스크롤 상자(.hkui-table-scroll) 안에 `<table class="hkui-table">`을 그린다.
+ * 머리 칸·정렬(aria-sort)·행 선택은 표준 테이블 마크업(thead·th·tr)으로 children에 적는다.
  */
 export function Table({
   size,
@@ -51,13 +51,13 @@ export function Table({
   );
 }
 
-/** 표 정렬 버튼 속성. */
+/** 테이블 정렬 버튼 속성. */
 export interface TableSortButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: ReactNode;
 }
 
 /**
- * 표 머리 칸의 정렬 버튼(.hkui-table-sort). 정렬 상태는 버튼이 아니라 감싸는 th의 aria-sort로 알리고,
+ * 테이블 머리 칸의 정렬 버튼(.hkui-table-sort). 정렬 상태는 버튼이 아니라 감싸는 th의 aria-sort로 알리고,
  * 그 값이 화살표 방향을 정한다.
  */
 export function TableSortButton({ className, type = "button", ...rest }: TableSortButtonProps) {

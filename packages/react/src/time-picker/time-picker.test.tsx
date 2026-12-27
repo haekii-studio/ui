@@ -136,7 +136,7 @@ describe("TimePicker", () => {
     const { container } = await render(
       <div>
         <button type="button">바깥</button>
-        <TimePicker label="알림 시간" defaultValue="09:00" />
+        <TimePicker label="알림 시간" defaultValue="09:00" presentation="popover" />
       </div>,
     );
     const { trigger, popup } = parts(container);
@@ -237,5 +237,30 @@ describe("TimePicker", () => {
       <TimePicker label="종료" icon={<svg className="my-clock" viewBox="0 0 24 24" />} />,
     );
     expect(custom.container.querySelector(".hkui-time-picker-icon svg.my-clock")).not.toBeNull();
+  });
+
+  it("presentation='sheet'는 가림막·시트 속성으로 열고 바깥(가림막) 누르기로 닫힌다", async () => {
+    const { container } = await render(
+      <main>
+        <TimePicker label="알림 시각" defaultValue="09:30" presentation="sheet" />
+      </main>,
+    );
+    const { trigger, popup } = parts(container);
+    const positioner = container.querySelector<HTMLElement>(".hkui-time-picker-positioner")!;
+    expect(positioner.hasAttribute("data-sheet")).toBe(true);
+    expect(positioner.hasAttribute("data-open")).toBe(false);
+
+    await userEvent.click(trigger());
+    await settle();
+    expect(positioner.hasAttribute("data-open")).toBe(true);
+    expect(positioner.hasAttribute("data-hkui-sheet-open")).toBe(true);
+    expect(popup()!.hidden).toBe(false);
+    expect((await axe.run(container)).violations).toEqual([]);
+
+    positioner.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    positioner.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await settle();
+    expect(positioner.hasAttribute("data-open")).toBe(false);
+    expect(popup()!.hidden).toBe(true);
   });
 });

@@ -11,14 +11,14 @@ describe("Button", () => {
         <Button material="frost" depth="raised">
           저장
         </Button>
-        <Button href="/docs" material="glass" depth="raised">
+        <Button href="/docs" material="frost" depth="raised">
           문서
         </Button>
       </>,
     );
     expect(container.querySelector<HTMLElement>("button")!.dataset.material).toBe("frost");
     expect(container.querySelector<HTMLElement>("button")!.dataset.depth).toBe("raised");
-    expect(container.querySelector<HTMLElement>("a")!.dataset.material).toBe("glass");
+    expect(container.querySelector<HTMLElement>("a")!.dataset.material).toBe("frost");
     expect(container.querySelector<HTMLElement>("a")!.dataset.depth).toBe("raised");
   });
 

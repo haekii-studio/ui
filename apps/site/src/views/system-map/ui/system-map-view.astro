@@ -126,23 +126,17 @@ const GROUPS = CATEGORIES.map((category) => ({
         <span class="bp-meta">flat · raised</span>
       </div>
       <div class="iso-wrap" aria-hidden="true">
-        <svg viewBox="0 0 360 156" class="iso-svg">
+        <svg viewBox="0 0 360 116" class="iso-svg">
           <g class="iso-layer">
-            <polygon points="180,96 284,122 180,148 76,122" class="iso-solid" />
-            <text x="294" y="126" class="iso-label">
+            <polygon points="180,58 284,84 180,110 76,84" class="iso-solid" />
+            <text x="294" y="88" class="iso-label">
               solid · flat
             </text>
           </g>
           <g class="iso-layer">
-            <polygon points="180,56 284,82 180,108 76,82" class="iso-frost" />
-            <text x="294" y="86" class="iso-label">
-              frost
-            </text>
-          </g>
-          <g class="iso-layer">
-            <polygon points="180,16 284,42 180,68 76,42" class="iso-glass" />
-            <text x="294" y="46" class="iso-label">
-              glass · raised
+            <polygon points="180,14 284,40 180,66 76,40" class="iso-frost" />
+            <text x="294" y="44" class="iso-label">
+              frost · raised
             </text>
           </g>
         </svg>
@@ -240,13 +234,13 @@ const GROUPS = CATEGORIES.map((category) => ({
     color: var(--hkui-sys-color-text-quiet);
   }
 
-  /* 2×2 청사진 격자: 외곽 테두리 + 사방 균일 내부 패딩 */
+  /* 2×2 청사진 격자: 좌우 테두리·바깥 모서리 제거, 위·아래 헤어라인만 유지 */
   .bp-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    border: 1px solid var(--hkui-sys-color-surface-border);
-    border-radius: 1rem;
-    overflow: hidden;
+    border-top: 1px solid var(--hkui-sys-color-surface-border);
+    border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: 0;
     background: var(--hkui-sys-color-surface-default);
   }
 
@@ -258,10 +252,6 @@ const GROUPS = CATEGORIES.map((category) => ({
     color: var(--hkui-sys-color-text-normal);
     text-decoration: none;
     transition: background-color 140ms ease;
-  }
-
-  .bp-cell + .bp-cell {
-    border-top: 1px solid var(--hkui-sys-color-surface-border);
   }
 
   .bp-cell:hover {
@@ -433,15 +423,9 @@ const GROUPS = CATEGORIES.map((category) => ({
 
   .iso-frost {
     fill: color-mix(in oklch, var(--hkui-sys-color-surface-default) 76%, transparent);
-    stroke: color-mix(in oklch, var(--hkui-sys-color-text-normal) 32%, transparent);
-    stroke-width: 1.25;
-    stroke-dasharray: 4 3;
-  }
-
-  .iso-glass {
-    fill: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
     stroke: var(--hkui-sys-color-text-normal);
     stroke-width: 1.5;
+    stroke-dasharray: 4 3;
   }
 
   .iso-label {
@@ -627,9 +611,22 @@ const GROUPS = CATEGORIES.map((category) => ({
     min-width: 18rem;
   }
 
+  .dir-preview-inner:has(> :global(.hkui-table-scroll)) {
+    flex: none;
+    width: calc(100% / 0.74);
+    max-width: none;
+  }
+
+  .dir-preview-inner[data-scale="mini"]:has(> :global(.hkui-table-scroll)) {
+    width: calc(100% / 0.62);
+  }
+
+  .dir-preview-inner :global(.hkui-table-scroll) {
+    width: 100%;
+  }
+
   .dir-preview-inner :global(.hkui-table) {
-    width: max-content;
-    max-width: 24rem;
+    width: 100%;
   }
 
   .dir-preview-inner :global(.hkui-sidebar-navigation) {
@@ -718,6 +715,12 @@ const GROUPS = CATEGORIES.map((category) => ({
     flex: none;
   }
 
+  @media (width < 48rem) {
+    .bp-cell:not(:first-child) {
+      border-top: 1px solid var(--hkui-sys-color-surface-border);
+    }
+  }
+
   @media (width >= 48rem) {
     .bp-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -731,8 +734,8 @@ const GROUPS = CATEGORIES.map((category) => ({
       border-inline-end: 1px solid var(--hkui-sys-color-surface-border);
     }
 
-    .bp-cell:nth-child(2) {
-      border-top: 0;
+    .bp-cell:nth-child(n + 3) {
+      border-top: 1px solid var(--hkui-sys-color-surface-border);
     }
   }
 

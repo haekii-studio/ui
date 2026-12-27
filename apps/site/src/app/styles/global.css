@@ -1,5 +1,60 @@
 @import "@haekii-studio/ui/styles.css";
 
+/* 사이트 전역·스튜디오 무대 라운드 프리셋. 파생 시스템 토큰을 같은 선택자에서 함께 계산해 영역 단위(data-hkui-radius) 적용 시 즉시 반영한다. */
+@layer theme {
+  [data-hkui-radius="none"] {
+    --hkui-thm-radius-box: 0px;
+    --hkui-thm-radius-field: 0px;
+    --hkui-thm-radius-selector: 0px;
+    --hkui-sys-radius-box: var(--hkui-thm-radius-box);
+    --hkui-sys-radius-overlay: calc(var(--hkui-thm-radius-box) * 4 / 3);
+    --hkui-sys-radius-field: var(--hkui-thm-radius-field);
+    --hkui-sys-radius-selector: var(--hkui-thm-radius-selector);
+    --hkui-sys-radius-s: calc(var(--hkui-thm-radius-box) / 3);
+    --hkui-sys-radius-m: calc(var(--hkui-thm-radius-box) * 2 / 3);
+    --hkui-sys-radius-l: var(--hkui-thm-radius-box);
+  }
+
+  [data-hkui-radius="s"] {
+    --hkui-thm-radius-box: 0.5rem;
+    --hkui-thm-radius-field: 0.375rem;
+    --hkui-thm-radius-selector: 0.25rem;
+    --hkui-sys-radius-box: var(--hkui-thm-radius-box);
+    --hkui-sys-radius-overlay: calc(var(--hkui-thm-radius-box) * 4 / 3);
+    --hkui-sys-radius-field: var(--hkui-thm-radius-field);
+    --hkui-sys-radius-selector: var(--hkui-thm-radius-selector);
+    --hkui-sys-radius-s: calc(var(--hkui-thm-radius-box) / 3);
+    --hkui-sys-radius-m: calc(var(--hkui-thm-radius-box) * 2 / 3);
+    --hkui-sys-radius-l: var(--hkui-thm-radius-box);
+  }
+
+  [data-hkui-radius="m"] {
+    --hkui-thm-radius-box: 0.75rem;
+    --hkui-thm-radius-field: 0.5rem;
+    --hkui-thm-radius-selector: 0.375rem;
+    --hkui-sys-radius-box: var(--hkui-thm-radius-box);
+    --hkui-sys-radius-overlay: calc(var(--hkui-thm-radius-box) * 4 / 3);
+    --hkui-sys-radius-field: var(--hkui-thm-radius-field);
+    --hkui-sys-radius-selector: var(--hkui-thm-radius-selector);
+    --hkui-sys-radius-s: calc(var(--hkui-thm-radius-box) / 3);
+    --hkui-sys-radius-m: calc(var(--hkui-thm-radius-box) * 2 / 3);
+    --hkui-sys-radius-l: var(--hkui-thm-radius-box);
+  }
+
+  [data-hkui-radius="l"] {
+    --hkui-thm-radius-box: 1.125rem;
+    --hkui-thm-radius-field: 0.75rem;
+    --hkui-thm-radius-selector: 0.5rem;
+    --hkui-sys-radius-box: var(--hkui-thm-radius-box);
+    --hkui-sys-radius-overlay: calc(var(--hkui-thm-radius-box) * 4 / 3);
+    --hkui-sys-radius-field: var(--hkui-thm-radius-field);
+    --hkui-sys-radius-selector: var(--hkui-thm-radius-selector);
+    --hkui-sys-radius-s: calc(var(--hkui-thm-radius-box) / 3);
+    --hkui-sys-radius-m: calc(var(--hkui-thm-radius-box) * 2 / 3);
+    --hkui-sys-radius-l: var(--hkui-thm-radius-box);
+  }
+}
+
 /* 사이트 바탕. 디자인 시스템은 토큰만 주고 문서 바탕은 쓰는 쪽이 정한다. */
 @layer base {
   *,
@@ -128,15 +183,18 @@
   animation: none;
 }
 
-/* 남아 있는 헤더·진행 막대는 앞뒤 그림을 겹치지 않고 새 그림만 그대로 보인다. */
+/* 남아 있는 헤더·외관 필·진행 막대는 앞뒤 그림을 겹치지 않고 새 그림만 그대로 보인다. */
 ::view-transition-group(site-header),
 ::view-transition-new(site-header),
+::view-transition-group(site-appearance),
+::view-transition-new(site-appearance),
 ::view-transition-group(route-pending-bar),
 ::view-transition-new(route-pending-bar) {
   animation: none;
 }
 
 ::view-transition-old(site-header),
+::view-transition-old(site-appearance),
 ::view-transition-old(route-pending-bar) {
   display: none;
 }

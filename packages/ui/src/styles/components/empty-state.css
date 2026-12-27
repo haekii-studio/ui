@@ -14,14 +14,12 @@
  *
  * 속성
  *   data-size    s · m(기본) · l
- *   data-color   brand(기본) · neutral · info · success · warning · danger   라인 필드 포인트 색
  *
- * 그림 자리(slot="illustration")는 고를 수 있다. 일러스트 이미지(img)나 아이콘(svg), 라인 필드(svg), 2D 장면(svg)을 넣고, 넣지 않으면 글만 놓인다.
- * 그림 자리의 data-art는 일러스트 스타일이다.
- *   line-field  화면 끝까지 펼쳐지는 순수 SVG 선 일러스트. 테마 브랜드 색(또는 data-color)과 컬러 스킴을 자동 추종한다
- *   3d          투명 배경 3D 매트 디오라마. 라이트·다크 바탕에 그대로 놓인다
- *   2d          그림자·외곽선 없는 순수 SVG 벡터 장면
- *   pixel       도트 매트릭스 기반 픽셀아트. 키워도 픽셀 결이 뭉개지지 않게 보인다
+ * 그림 자리(slot="illustration")는 고를 수 있다. 일러스트 이미지(img)나 아이콘(svg), 일러스트 장면(svg)을 넣고, 넣지 않으면 글만 놓인다.
+ * 그림 자리의 data-art는 크루 일러스트 스타일이다.
+ *   3d          클레이. 투명 배경 WebP 디오라마로 라이트·다크 바탕에 그대로 놓인다
+ *   2d          일러스트. 그림자·외곽선 없는 순수 SVG 벡터 장면
+ *   pixel       픽셀. 도트 매트릭스 기반 픽셀아트로 키워도 픽셀 결이 뭉개지지 않게 보인다
  * 아이콘은 흐린 바탕을 깐 정사각 배지에 조용한 색으로 놓인다.
  * 제목은 h1~h6·strong·.hkui-empty-state-title, 설명은 p·.hkui-empty-state-description이다.
  * 동작 버튼은 slot="actions" 묶음에 넣으면 가운데에 줄지어 놓이고, 좁으면 다음 줄로 넘어간다.
@@ -43,15 +41,6 @@
     --_padding-inline: var(--hkui-sys-space-l);
     --_title-size: var(--hkui-sys-font-size-l);
     --_text-size: var(--hkui-sys-font-size-s);
-    /* 라인 필드 배경 일러스트의 선·포인트 색과 캔버스 최소 높이. 테마 색과 컬러 스킴을 그대로 따른다. */
-    --_line-strong: color-mix(in oklch, var(--hkui-sys-color-text-normal) 82%, transparent);
-    --_line-mid: color-mix(in oklch, var(--hkui-sys-color-text-normal) 34%, transparent);
-    --_line-soft: color-mix(in oklch, var(--hkui-sys-color-text-normal) 16%, transparent);
-    --_accent: var(--hkui-sys-color-brand-fill-loud);
-    --_accent-soft: color-mix(in oklch, var(--_accent) 16%, transparent);
-    --_surface: var(--hkui-sys-color-surface-default);
-    --_canvas-min-height: 22rem;
-    --_canvas-top-offset: 6.5rem;
 
     display: flex;
     flex-direction: column;
@@ -98,66 +87,8 @@
     image-rendering: pixelated;
   }
 
-  /* data-color를 지정하면 라인 필드 포인트 색을 해당 의미 색 묶음으로 바꾼다. */
-  .hkui-empty-state[data-color] {
-    --_accent: var(--hkui-sys-color-fill-loud);
-  }
-
-  :where(.hkui-card, dialog) .hkui-empty-state {
-    --_surface: var(--hkui-sys-color-surface-raised);
-  }
-
-  /* ---------- 라인 필드(화면 끝까지 펼쳐지는 순수 SVG 배경) ---------- */
-  .hkui-empty-state:has(> [slot="illustration"][data-art="line-field"]) {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    width: 100%;
-    min-height: var(--_canvas-min-height);
-    padding-block: var(--_canvas-top-offset) var(--_padding-block);
-  }
-
-  .hkui-empty-state:has(> [slot="illustration"][data-art="line-field"])
-    > :not([slot="illustration"]) {
-    position: relative;
-    z-index: 1;
-  }
-
-  .hkui-empty-state > [slot="illustration"][data-art="line-field"] {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    display: block;
-    margin: 0;
-    pointer-events: none;
-  }
-
-  .hkui-empty-state > [slot="illustration"][data-art="line-field"] > svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    border-radius: 0;
-    background: none;
-    color: inherit;
-  }
-
-  .hkui-empty-state > [slot="illustration"][data-art="line-field"] .hkui-es-draw {
-    stroke-dasharray: 1600;
-    stroke-dashoffset: 0;
-    animation: hkui-empty-state-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .hkui-empty-state > [slot="illustration"][data-art="line-field"] .hkui-es-accent {
-    animation: hkui-empty-state-fade 0.45s ease 0.25s both;
-  }
-
-  /* 아이콘은 흐린 바탕의 정사각 배지에 놓는다. 라인 필드·2D·픽셀 장면 SVG는 제외한다. */
-  .hkui-empty-state
-    > [slot="illustration"]:not([data-art="line-field"]):not([data-art="2d"]):not(
-      [data-art="pixel"]
-    )
-    > svg,
+  /* 아이콘은 흐린 바탕의 정사각 배지에 놓는다. 일러스트·픽셀 장면 SVG는 제외한다. */
+  .hkui-empty-state > [slot="illustration"]:not([data-art="2d"]):not([data-art="pixel"]) > svg,
   .hkui-empty-state > svg[slot="illustration"] {
     box-sizing: border-box;
     width: var(--_icon);
@@ -203,8 +134,6 @@
     --_padding-inline: var(--hkui-sys-space-m);
     --_title-size: var(--hkui-sys-font-size-m);
     --_text-size: var(--hkui-sys-font-size-xs);
-    --_canvas-min-height: 15.5rem;
-    --_canvas-top-offset: 4.75rem;
   }
 
   .hkui-empty-state[data-size="l"] {
@@ -215,51 +144,11 @@
     --_padding-inline: var(--hkui-sys-space-xl);
     --_title-size: var(--hkui-sys-font-size-xl);
     --_text-size: var(--hkui-sys-font-size-m);
-    --_canvas-min-height: 26rem;
-    --_canvas-top-offset: 7.5rem;
-  }
-
-  @keyframes hkui-empty-state-draw {
-    from {
-      stroke-dashoffset: 1600;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  @keyframes hkui-empty-state-fade {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hkui-empty-state > [slot="illustration"][data-art="line-field"] .hkui-es-draw,
-    .hkui-empty-state > [slot="illustration"][data-art="line-field"] .hkui-es-accent {
-      animation: none;
-    }
   }
 
   /* 강제 색 모드(고대비)에서는 배지 바탕이 사라지므로 테두리로 아이콘 자리를 남긴다. */
   @media (forced-colors: active) {
-    .hkui-empty-state {
-      --_line-strong: CanvasText;
-      --_line-mid: GrayText;
-      --_line-soft: GrayText;
-      --_accent: Highlight;
-      --_accent-soft: transparent;
-      --_surface: Canvas;
-    }
-
-    .hkui-empty-state
-      > [slot="illustration"]:not([data-art="line-field"]):not([data-art="2d"]):not(
-        [data-art="pixel"]
-      )
-      > svg,
+    .hkui-empty-state > [slot="illustration"]:not([data-art="2d"]):not([data-art="pixel"]) > svg,
     .hkui-empty-state > svg[slot="illustration"] {
       border: var(--hkui-sys-border-width-s) solid CanvasText;
       color: CanvasText;

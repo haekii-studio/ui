@@ -266,8 +266,8 @@ export const COMPONENTS = [
   {
     href: "/components/table/",
     category: "layout-and-organization",
-    label: "표",
-    name: "표(Table)",
+    label: "테이블",
+    name: "테이블(Table)",
     description:
       "프로젝트 목록처럼 같은 항목을 여러 기준으로 견주어 읽도록 행과 열로 정리합니다. 정렬·선택 행·머리 줄 고정을 지원합니다.",
   },

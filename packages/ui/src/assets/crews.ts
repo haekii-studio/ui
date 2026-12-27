@@ -22,15 +22,15 @@ export interface CrewArtStyleMeta {
 
 export const CREW_ART_STYLE_META: Readonly<Record<CrewArtStyle, CrewArtStyleMeta>> = {
   "3d": {
-    name: "3D 매트",
-    shortName: "3D",
+    name: "클레이 (WebP)",
+    shortName: "클레이",
     description: "무광 실리콘·세라믹 질감의 투명 배경 WebP 디오라마",
     available: true,
     pixelated: false,
   },
   "2d": {
-    name: "2D 플랫 (SVG)",
-    shortName: "2D",
+    name: "일러스트 (SVG)",
+    shortName: "일러스트",
     description: "그림자와 외곽선 없는 경량 순수 SVG 벡터 그래픽",
     available: true,
     pixelated: false,

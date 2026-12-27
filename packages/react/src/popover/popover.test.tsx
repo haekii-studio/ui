@@ -9,13 +9,13 @@ import { Popover } from "./popover";
 describe("Popover", () => {
   it("배치 방향·재질·입체감을 data 속성으로 단다", async () => {
     const { container } = await render(
-      <Popover id="options" label="보기 옵션" placement="top" material="glass" depth="raised">
+      <Popover id="options" label="보기 옵션" placement="top" material="frost" depth="raised">
         내용
       </Popover>,
     );
     const panel = container.querySelector<HTMLElement>(".hkui-popover")!;
     expect(panel.dataset.placement).toBe("top");
-    expect(panel.dataset.material).toBe("glass");
+    expect(panel.dataset.material).toBe("frost");
     expect(panel.dataset.depth).toBe("raised");
   });
 

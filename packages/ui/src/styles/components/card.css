@@ -14,7 +14,7 @@
  * 속성
  *   data-variant   accent · filled · outlined(기본) · filled-outlined · plain   스타일
  *   data-size      s · m(기본) · l   안쪽 여백 단계
- *   data-material  solid(기본) · frost · glass   면의 재질(plain · accent 제외)
+ *   data-material  solid(기본) · frost   면의 재질(plain · accent 제외)
  *   data-depth     flat(기본) · raised   면의 입체감. 테마 입체감을 자동 추종하지 않으며 지정할 때만 입체감을 입힌다
  *
  * 자리: 안쪽 요소에 slot="media"(미디어, 가장자리까지 채움)·slot="header"(제목)·slot="footer"(푸터)를 준다.
@@ -116,7 +116,7 @@
 
   /*
    * 안에서 띄운 면이 열려 있는 카드는 이웃 카드 위로 올린다.
-   * frost·glass 카드는 backdrop-filter로 쌓임 맥락을 만들어, 띄운 면의 z-index가 카드 안에 갇히고 뒤에 오는 카드가 그 위를 덮는다.
+   * frost 카드는 backdrop-filter로 쌓임 맥락을 만들어, 띄운 면의 z-index가 카드 안에 갇히고 뒤에 오는 카드가 그 위를 덮는다.
    */
   .hkui-card:has(
     [data-state="open"]:is(

@@ -1,26 +1,25 @@
 /*
  * material · 면의 재질.
  *
- * 1) 테마 재질(--hkui-sys-material: solid · frost · glass)
- *    어두운 백드롭 없이 떠 있는 면(팝오버·비모달/투명 백드롭 바텀 시트·드롭다운 메뉴·콤보박스 목록·셀렉트 목록·날짜 선택기 팝업·중립 토스트)만
+ * 1) 테마 재질(--hkui-sys-material: solid · frost)
+ *    어두운 백드롭 없이 떠 있는 면(팝오버·비모달/투명 백드롭 바텀 시트·드롭다운 메뉴·콤보박스 목록·셀렉트 목록·날짜 선택기 팝업·시간 선택기 팝업·중립 토스트)만
  *    조상 스타일 쿼리(@container style)로 자동 추종한다.
  *    어두운 ::backdrop 위에 뜨는 모달(모달·얼럿 다이얼로그·드로어·어두운 바텀 시트)은 라이트 모드에서
  *    반투명 흰 표면이 백드롭과 합성되어 회색으로 탁해지므로 기본 불투명(solid)을 유지하고, 필요할 때만 data-material로 켠다.
  *    반전 단색인 툴팁도 가독성을 위해 제외한다.
  *
- * 2) 컴포넌트 개별 덮어쓰기(data-material="solid | frost | glass")
+ * 2) 컴포넌트 개별 덮어쓰기(data-material="solid | frost")
  *    바닥에 놓인 카드·버튼(plain·accent·비활성 제외)은 기본이 solid이고 data-material을 준 그 한 면만 재질을 입힌다.
  *    떠 있는 면에도 data-material을 주면 테마 재질보다 우선해 그 요소만 덮어쓴다.
  *    background-color·backdrop-filter·box-shadow는 상속되지 않으므로 안쪽 자식 면으로 번지지 않는다.
  *
- * 3) 재질 3단계 사다리
- *    solid  면 (기본). 불투명 100%, 흐림·광택 없음
+ * 3) 재질 2단계 사다리
+ *    solid  면 (기본). 불투명 100%, 흐림 없음
  *    frost  반투명·간유리. 라이트 84% / 다크 78%, blur(14px) saturate(140%) + 윗면 하이라이트
- *    glass  글래스. 라이트 74% / 다크 62%, blur(22px) saturate(190%) + 대각선 광택 + 안쪽 림 라이트
  *
  * 4) 접근성·미지원 환경 폴백
  *    투명도 줄이기·대비 높이기·강제 색 모드에서는 모두 불투명(solid)과 필터 없음으로 되돌린다.
- *    backdrop-filter를 지원하지 않는 브라우저에서는 흐림에 기대는 frost·glass도 불투명으로 되돌린다.
+ *    backdrop-filter를 지원하지 않는 브라우저에서는 흐림에 기대는 frost도 불투명으로 되돌린다.
  */
 @layer components {
   /* ---------- 1. 떠 있는 면의 테마 재질 자동 추종 ---------- */
@@ -31,7 +30,7 @@
       .hkui-dropdown-menu-positioner:not([data-sheet]) > .hkui-dropdown-menu-content,
       .hkui-combobox-content,
       .hkui-date-picker-popup,
-      .hkui-time-picker-popup
+      .hkui-time-picker-positioner:not([data-sheet]) > .hkui-time-picker-popup
     ):not([data-material]),
     .hkui-toast:not([data-material]):not([data-color]:not([data-color="neutral"])) {
       background-color: light-dark(
@@ -47,40 +46,6 @@
         var(--_elevation, var(--_shadow, 0 0 0 0 transparent));
       -webkit-backdrop-filter: blur(14px) saturate(140%);
       backdrop-filter: blur(14px) saturate(140%);
-    }
-  }
-
-  @container style(--hkui-sys-material: glass) {
-    :is(
-      .hkui-popover,
-      .hkui-bottom-sheet:is([data-backdrop="transparent"], :not(:modal)),
-      .hkui-dropdown-menu-positioner:not([data-sheet]) > .hkui-dropdown-menu-content,
-      .hkui-combobox-content,
-      .hkui-date-picker-popup,
-      .hkui-time-picker-popup
-    ):not([data-material]),
-    .hkui-toast:not([data-material]):not([data-color]:not([data-color="neutral"])) {
-      background-color: light-dark(
-        color-mix(in oklch, var(--_bg) var(--hkui-thm-glass-opacity, 74%), transparent),
-        color-mix(in oklch, var(--_bg) calc(var(--hkui-thm-glass-opacity, 74%) - 12%), transparent)
-      );
-      background-image: linear-gradient(
-        155deg,
-        light-dark(oklch(1 0 0 / 42%), oklch(1 0 0 / 14%)) 0%,
-        transparent 52%,
-        light-dark(oklch(1 0 0 / 12%), oklch(1 0 0 / 4%)) 100%
-      );
-      border-color: light-dark(
-        color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent),
-        oklch(1 0 0 / 22%)
-      );
-      box-shadow:
-        inset 0 1px 0 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 34%)),
-        inset 0 -1px 0 0 light-dark(oklch(1 0 0 / 35%), oklch(1 0 0 / 10%)),
-        inset 0 0 0 1px light-dark(oklch(1 0 0 / 45%), oklch(1 0 0 / 10%)),
-        var(--_elevation, var(--_shadow, 0 0 0 0 transparent));
-      -webkit-backdrop-filter: blur(22px) saturate(190%);
-      backdrop-filter: blur(22px) saturate(190%);
     }
   }
 
@@ -120,74 +85,6 @@
         }
       }
     }
-
-    @container style(--hkui-sys-material: glass) {
-      .hkui-select:not([data-material])[data-presentation="popover"]::picker(select) {
-        background-color: light-dark(
-          color-mix(
-            in oklch,
-            var(--hkui-sys-color-surface-raised) var(--hkui-thm-glass-opacity, 74%),
-            transparent
-          ),
-          color-mix(
-            in oklch,
-            var(--hkui-sys-color-surface-raised) calc(var(--hkui-thm-glass-opacity, 74%) - 12%),
-            transparent
-          )
-        );
-        background-image: linear-gradient(
-          155deg,
-          light-dark(oklch(1 0 0 / 42%), oklch(1 0 0 / 14%)) 0%,
-          transparent 52%,
-          light-dark(oklch(1 0 0 / 12%), oklch(1 0 0 / 4%)) 100%
-        );
-        border-color: light-dark(
-          color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent),
-          oklch(1 0 0 / 22%)
-        );
-        box-shadow:
-          inset 0 1px 0 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 34%)),
-          inset 0 -1px 0 0 light-dark(oklch(1 0 0 / 35%), oklch(1 0 0 / 10%)),
-          inset 0 0 0 1px light-dark(oklch(1 0 0 / 45%), oklch(1 0 0 / 10%)),
-          var(--_elevation, 0 0 0 0 transparent);
-        -webkit-backdrop-filter: blur(22px) saturate(190%);
-        backdrop-filter: blur(22px) saturate(190%);
-      }
-
-      @media (min-width: 768px) {
-        .hkui-select:not([data-material]):not([data-presentation="sheet"])::picker(select) {
-          background-color: light-dark(
-            color-mix(
-              in oklch,
-              var(--hkui-sys-color-surface-raised) var(--hkui-thm-glass-opacity, 74%),
-              transparent
-            ),
-            color-mix(
-              in oklch,
-              var(--hkui-sys-color-surface-raised) calc(var(--hkui-thm-glass-opacity, 74%) - 12%),
-              transparent
-            )
-          );
-          background-image: linear-gradient(
-            155deg,
-            light-dark(oklch(1 0 0 / 42%), oklch(1 0 0 / 14%)) 0%,
-            transparent 52%,
-            light-dark(oklch(1 0 0 / 12%), oklch(1 0 0 / 4%)) 100%
-          );
-          border-color: light-dark(
-            color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent),
-            oklch(1 0 0 / 22%)
-          );
-          box-shadow:
-            inset 0 1px 0 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 34%)),
-            inset 0 -1px 0 0 light-dark(oklch(1 0 0 / 35%), oklch(1 0 0 / 10%)),
-            inset 0 0 0 1px light-dark(oklch(1 0 0 / 45%), oklch(1 0 0 / 10%)),
-            var(--_elevation, 0 0 0 0 transparent);
-          -webkit-backdrop-filter: blur(22px) saturate(190%);
-          backdrop-filter: blur(22px) saturate(190%);
-        }
-      }
-    }
   }
 
   /* ---------- 2. 컴포넌트 개별 덮어쓰기(data-material) ---------- */
@@ -216,6 +113,7 @@
     .hkui-dropdown-menu-content,
     .hkui-combobox-content,
     .hkui-date-picker-popup,
+    .hkui-time-picker-popup,
     .hkui-toast,
     .hkui-chat-composer,
     .hkui-card:not([data-variant="plain"]):not([data-variant="accent"]),
@@ -241,6 +139,7 @@
     .hkui-dropdown-menu-content,
     .hkui-combobox-content,
     .hkui-date-picker-popup,
+    .hkui-time-picker-popup,
     .hkui-toast,
     .hkui-chat-composer,
     .hkui-card:not([data-variant="plain"]):not([data-variant="accent"]),
@@ -263,41 +162,6 @@
       var(--_elevation, var(--_shadow, 0 0 0 0 transparent));
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     backdrop-filter: blur(14px) saturate(140%);
-  }
-
-  :is(
-    .hkui-popover,
-    .hkui-modal-dialog,
-    .hkui-alert-dialog,
-    .hkui-drawer,
-    .hkui-bottom-sheet,
-    .hkui-dropdown-menu-content,
-    .hkui-combobox-content,
-    .hkui-date-picker-popup,
-    .hkui-toast,
-    .hkui-chat-composer,
-    .hkui-card:not([data-variant="plain"]):not([data-variant="accent"]),
-    .hkui-button:is(
-        [data-variant="filled"],
-        [data-variant="outlined"],
-        [data-variant="filled-outlined"]
-      ):not(:disabled, [aria-disabled="true"])
-  )[data-material="glass"] {
-    background-color: light-dark(
-      color-mix(in oklch, var(--_bg) var(--hkui-thm-glass-opacity, 74%), transparent),
-      color-mix(in oklch, var(--_bg) calc(var(--hkui-thm-glass-opacity, 74%) - 12%), transparent)
-    );
-    border-color: light-dark(
-      color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent),
-      oklch(1 0 0 / 22%)
-    );
-    box-shadow:
-      inset 0 1px 0 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 34%)),
-      inset 0 -1px 0 0 light-dark(oklch(1 0 0 / 35%), oklch(1 0 0 / 10%)),
-      inset 0 0 0 1px light-dark(oklch(1 0 0 / 45%), oklch(1 0 0 / 10%)),
-      var(--_elevation, var(--_shadow, 0 0 0 0 transparent));
-    -webkit-backdrop-filter: blur(22px) saturate(190%);
-    backdrop-filter: blur(22px) saturate(190%);
   }
 
   /* select 펼친 목록 개별 재질 덮어쓰기 */
@@ -326,85 +190,11 @@
       -webkit-backdrop-filter: blur(14px) saturate(140%);
       backdrop-filter: blur(14px) saturate(140%);
     }
-
-    .hkui-select[data-material="glass"]::picker(select) {
-      background-color: light-dark(
-        color-mix(
-          in oklch,
-          var(--hkui-sys-color-surface-raised) var(--hkui-thm-glass-opacity, 74%),
-          transparent
-        ),
-        color-mix(
-          in oklch,
-          var(--hkui-sys-color-surface-raised) calc(var(--hkui-thm-glass-opacity, 74%) - 12%),
-          transparent
-        )
-      );
-      background-image: linear-gradient(
-        155deg,
-        light-dark(oklch(1 0 0 / 42%), oklch(1 0 0 / 14%)) 0%,
-        transparent 52%,
-        light-dark(oklch(1 0 0 / 12%), oklch(1 0 0 / 4%)) 100%
-      );
-      border-color: light-dark(
-        color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent),
-        oklch(1 0 0 / 22%)
-      );
-      box-shadow:
-        inset 0 1px 0 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 34%)),
-        inset 0 -1px 0 0 light-dark(oklch(1 0 0 / 35%), oklch(1 0 0 / 10%)),
-        inset 0 0 0 1px light-dark(oklch(1 0 0 / 45%), oklch(1 0 0 / 10%)),
-        var(--_elevation, 0 0 0 0 transparent);
-      -webkit-backdrop-filter: blur(22px) saturate(190%);
-      backdrop-filter: blur(22px) saturate(190%);
-    }
-  }
-
-  /* glass 대각선 표면 광택. 버튼은 호버·눌림 덧칠과 노이즈 층을 함께 유지한다. */
-  :is(
-    .hkui-popover,
-    .hkui-modal-dialog,
-    .hkui-alert-dialog,
-    .hkui-drawer,
-    .hkui-bottom-sheet,
-    .hkui-dropdown-menu-content,
-    .hkui-combobox-content,
-    .hkui-date-picker-popup,
-    .hkui-toast,
-    .hkui-chat-composer,
-    .hkui-card:not([data-variant="plain"]):not([data-variant="accent"])
-  )[data-material="glass"] {
-    /* 채움 카드의 노이즈 겹을 광택 아래에 남긴다. 노이즈가 없는 요소에서는 none이라 광택만 남는다. */
-    background-image:
-      linear-gradient(
-        155deg,
-        light-dark(oklch(1 0 0 / 42%), oklch(1 0 0 / 14%)) 0%,
-        transparent 52%,
-        light-dark(oklch(1 0 0 / 12%), oklch(1 0 0 / 4%)) 100%
-      ),
-      var(--hkui-sys-noise-image, none);
-    background-blend-mode: normal, soft-light;
-  }
-
-  .hkui-button:is(
-      [data-variant="filled"],
-      [data-variant="outlined"],
-      [data-variant="filled-outlined"]
-    ):not(:disabled, [aria-disabled="true"])[data-material="glass"] {
-    background-image:
-      linear-gradient(var(--_layer, transparent), var(--_layer, transparent)),
-      linear-gradient(
-        160deg,
-        light-dark(oklch(1 0 0 / 42%), oklch(1 0 0 / 14%)) 0%,
-        transparent 55%
-      ),
-      var(--hkui-sys-noise-image, none);
-    background-blend-mode: normal, normal, soft-light;
   }
 
   /* ---------- 3. 미지원 브라우저 · 접근성 폴백(solid 복귀) ---------- */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .hkui-button[data-variant="outlined"]:is([data-material="frost"], [data-material="glass"]) {
+    .hkui-button[data-variant="outlined"][data-material="frost"] {
       --_bg: transparent;
     }
 
@@ -448,7 +238,7 @@
       .hkui-chat-composer,
       .hkui-card:not([data-variant="plain"]):not([data-variant="accent"])
     ) {
-      /* 광택을 걷고, 채움 카드의 노이즈 겹만 남긴다. */
+      /* 채움 카드의 노이즈 겹만 남긴다. */
       background-image: var(--hkui-sys-noise-image, none);
       background-blend-mode: soft-light;
     }
@@ -521,7 +311,7 @@
       .hkui-chat-composer,
       .hkui-card:not([data-variant="plain"]):not([data-variant="accent"])
     ) {
-      /* 광택을 걷고, 채움 카드의 노이즈 겹만 남긴다. */
+      /* 채움 카드의 노이즈 겹만 남긴다. */
       background-image: var(--hkui-sys-noise-image, none);
       background-blend-mode: soft-light;
     }

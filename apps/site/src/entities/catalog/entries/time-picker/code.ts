@@ -15,13 +15,18 @@ function block(item: TimePickerValues, impl: Impl, spread: string | null) {
   }
   const range = timePickerRange(item);
   if (range.min) attrs.push(`min="${range.min}"`, `max="${range.max}"`);
-  if (item.inline) attrs.push("inline");
+  if (item.inline) {
+    attrs.push("inline");
+    if (spread === "size" || item.size !== "m") attrs.push(`size="${item.size}"`);
+  }
   if (!item.inline) {
     if (spread === "variant" || item.variant !== "outlined")
       attrs.push(`variant="${item.variant}"`);
     if (spread === "size" || item.size !== "m") attrs.push(`size="${item.size}"`);
     if (item.material) attrs.push(`material="${item.material}"`);
     if (item.depth) attrs.push(`depth="${item.depth}"`);
+    if (spread === "presentation" || item.presentation !== "auto")
+      attrs.push(`presentation="${item.presentation}"`);
     if (item.invalid) attrs.push("invalid");
   }
   if (item.disabled) attrs.push("disabled");

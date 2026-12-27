@@ -51,13 +51,13 @@ describe("ToastProvider · useToast", () => {
     const screen = await render(
       <div data-hkui-theme="neutral">
         <ToastProvider>
-          <Trigger options={{ title: "문서를 저장했습니다", material: "glass", depth: "raised" }} />
+          <Trigger options={{ title: "문서를 저장했습니다", material: "frost", depth: "raised" }} />
         </ToastProvider>
       </div>,
     );
     await screen.getByRole("button", { name: "띄우기" }).click();
     const item = await vi.waitFor(() => document.querySelector<HTMLElement>(".hkui-toast")!);
-    expect(item.dataset.material).toBe("glass");
+    expect(item.dataset.material).toBe("frost");
     expect(item.dataset.depth).toBe("raised");
     expect(item.closest("[data-hkui-theme]")).not.toBeNull();
   });

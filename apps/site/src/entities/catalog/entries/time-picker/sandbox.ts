@@ -1,7 +1,13 @@
 // 시간 선택기 작업대. 스타일·크기·재질·입체감은 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 시간 표시 방식·분 간격·상태·인라인 패널·선택 범위·고정 예시 시각을 적는다.
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { DEPTH_LABEL, MATERIAL_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
+import {
+  DEPTH_LABEL,
+  MATERIAL_LABEL,
+  PRESENTATION_LABEL,
+  SIZE_LABEL,
+  VARIANT_LABEL,
+} from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** React·Angular 구현의 예시와 코드가 함께 쓰는 글과 시각. */
@@ -20,6 +26,7 @@ export interface TimePickerValues {
   size: Contract["timePicker"]["size"];
   material: Contract["timePicker"]["material"] | "";
   depth: Contract["timePicker"]["depth"] | "";
+  presentation: Contract["timePicker"]["presentation"];
   hourCycle: "12" | "24";
   step: "1" | "5" | "15" | "30";
   invalid: boolean;
@@ -44,6 +51,7 @@ export const TIME_PICKER_SANDBOX: SandboxSpec = {
       size: SIZE_LABEL,
       material: MATERIAL_LABEL,
       depth: DEPTH_LABEL,
+      presentation: PRESENTATION_LABEL,
     }),
     {
       kind: "enum",

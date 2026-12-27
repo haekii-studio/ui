@@ -2,19 +2,24 @@
 import { ClientRouter } from "astro:transitions";
 import "@/app/styles/global.css";
 import { COLOR_SCHEME } from "@/shared/config/color-scheme";
+import { DEPTH } from "@/shared/config/depth";
 import { FONT_CSS, FONTS } from "@/shared/config/font";
+import { MATERIAL } from "@/shared/config/material";
+import { POINTER } from "@/shared/config/pointer";
+import { RADIUS } from "@/shared/config/radius";
 import { SCALE } from "@/shared/config/scale";
 import { THEME } from "@/shared/config/theme";
-import { POINTER } from "@/shared/config/pointer";
 
 // head 선적용 스크립트에 넘길 보기 설정. 저장된 값이 허용 목록에 있을 때만 루트 속성으로 옮기고,
 // 글꼴처럼 파일이 따로 있는 값은 그 스타일시트도 붙인다.
-const PREFERENCES = [COLOR_SCHEME, THEME, SCALE, POINTER, ...FONTS].map((p) => ({
-  key: p.storageKey,
-  attribute: p.attribute,
-  values: p.options.map((o) => o.value).filter((v) => v !== p.fallback),
-  hrefs: Object.fromEntries(p.options.flatMap((o) => ("href" in o ? [[o.value, o.href]] : []))),
-}));
+const PREFERENCES = [COLOR_SCHEME, THEME, SCALE, POINTER, MATERIAL, DEPTH, RADIUS, ...FONTS].map(
+  (p) => ({
+    key: p.storageKey,
+    attribute: p.attribute,
+    values: p.options.map((o) => o.value).filter((v) => v !== p.fallback),
+    hrefs: Object.fromEntries(p.options.flatMap((o) => ("href" in o ? [[o.value, o.href]] : []))),
+  }),
+);
 
 interface Props {
   title?: string;

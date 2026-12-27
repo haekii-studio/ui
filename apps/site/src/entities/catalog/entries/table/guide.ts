@@ -1,9 +1,9 @@
 import type { ComponentGuide } from "../../model/types";
 
-// 표의 쓰임 안내.
+// 테이블의 쓰임 안내.
 export const TABLE_GUIDE: ComponentGuide = {
   slug: "table",
-  name: "표(Table)",
+  name: "테이블(Table)",
   summary:
     "프로젝트 목록이나 일정처럼 같은 항목을 여러 기준으로 견주어 읽어야 할 때, 행과 열로 정리해 보여 줍니다.",
   whenToUse: [

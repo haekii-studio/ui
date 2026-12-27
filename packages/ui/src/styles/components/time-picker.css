@@ -28,8 +28,9 @@
  * 속성
  *   data-variant   outlined(기본) · filled   여는 칸의 스타일
  *   data-size      xs · s · m(기본) · l · xl   여는 칸의 크기
- *   data-material  solid · frost · glass   시간 팝업 면의 재질. 생략하면 테마 재질을 따른다
- *   data-depth     flat · raised   여는 칸과 팝업 면의 입체감. 생략하면 테마 입체감을 따른다
+ *   data-material      solid · frost   시간 팝업 면의 재질. 생략하면 테마 재질을 따른다
+ *   data-depth         flat · raised   여는 칸과 팝업 면의 입체감. 생략하면 테마 입체감을 따른다
+ *   data-presentation  auto(기본) · popover · sheet   좁은 화면에서 시간 팝업을 하단 시트로 전환
  *
  * 인라인 패널은 .hkui-time-picker에 data-inline을 붙이고 여는 칸과 팝업 없이 패널(.hkui-time-picker-panel)을 바로 둔다.
  *
@@ -53,8 +54,14 @@
     --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
     --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
 
-    /* 항목 한 줄 높이. 터치 기기에서는 입력 방식 배수만큼 커진다. */
+    /* 팝업 내부 크기. m을 기본으로 두고 data-size가 함께 바꾼다. 터치 기기에서는 입력 방식 배수만큼 커진다. */
     --_option: calc(2rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_option-font: var(--hkui-sys-font-size-s);
+    --_col-min-w: calc(3.25rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_meridiem-min-w: calc(3.75rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_confirm-h: calc(2rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_confirm-px: var(--hkui-sys-space-m);
+    --_confirm-font: var(--hkui-sys-font-size-s);
 
     position: relative;
     display: inline-block;
@@ -79,24 +86,52 @@
     --_height: 1.5rem;
     --_padding-x: calc(0.375rem * var(--hkui-sys-scale-space));
     --_font-size: var(--hkui-sys-font-size-xs);
+    --_option: calc(1.5rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_option-font: var(--hkui-sys-font-size-xs);
+    --_col-min-w: calc(2.75rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_meridiem-min-w: calc(3.25rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_confirm-h: calc(1.5rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_confirm-px: var(--hkui-sys-space-s);
+    --_confirm-font: var(--hkui-sys-font-size-xs);
   }
 
   .hkui-time-picker[data-size="s"] {
     --_height: 1.75rem;
     --_padding-x: var(--hkui-sys-space-xs);
     --_font-size: var(--hkui-sys-font-size-xs);
+    --_option: calc(1.75rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_option-font: var(--hkui-sys-font-size-xs);
+    --_col-min-w: calc(3rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_meridiem-min-w: calc(3.5rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_confirm-h: calc(1.75rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_confirm-px: var(--hkui-sys-space-s);
+    --_confirm-font: var(--hkui-sys-font-size-xs);
   }
 
   .hkui-time-picker[data-size="l"] {
     --_height: 2.5rem;
     --_padding-x: var(--hkui-sys-space-s);
     --_font-size: var(--hkui-sys-font-size-s);
+    --_option: calc(2.5rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_option-font: var(--hkui-sys-font-size-s);
+    --_col-min-w: calc(3.75rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_meridiem-min-w: calc(4.25rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_confirm-h: calc(2.5rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_confirm-px: var(--hkui-sys-space-l);
+    --_confirm-font: var(--hkui-sys-font-size-s);
   }
 
   .hkui-time-picker[data-size="xl"] {
     --_height: 3rem;
     --_padding-x: var(--hkui-sys-space-m);
     --_font-size: var(--hkui-sys-font-size-m);
+    --_option: calc(3rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_option-font: var(--hkui-sys-font-size-m);
+    --_col-min-w: calc(4.25rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_meridiem-min-w: calc(4.75rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_confirm-h: calc(3rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_confirm-px: var(--hkui-sys-space-l);
+    --_confirm-font: var(--hkui-sys-font-size-m);
   }
 
   /* ---------- 여는 칸: 텍스트 필드·날짜 선택기와 같은 상자 ---------- */
@@ -248,12 +283,12 @@
   .hkui-time-picker-column {
     display: flex;
     flex-direction: column;
-    min-width: calc(3.25rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    min-width: var(--_col-min-w);
     padding: 0 var(--hkui-sys-space-2xs);
   }
 
   .hkui-time-picker-column[data-part="meridiem"] {
-    min-width: calc(3.75rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    min-width: var(--_meridiem-min-w);
   }
 
   .hkui-time-picker-column + .hkui-time-picker-column {
@@ -278,7 +313,11 @@
     padding: 2px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+  }
+
+  .hkui-time-picker-list::-webkit-scrollbar {
+    display: none;
   }
 
   /* 비활성 인라인 패널에서는 스크롤을 막아 키보드 접근성 검사가 빈 스크롤 영역을 지적하지 않게 한다. */
@@ -301,7 +340,7 @@
     background: transparent;
     background-image: linear-gradient(var(--_layer), var(--_layer));
     color: var(--hkui-sys-color-text-normal);
-    font-size: var(--hkui-sys-font-size-s);
+    font-size: var(--_option-font);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     cursor: pointer;
@@ -357,9 +396,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: calc(2rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    height: var(--_confirm-h);
     margin: 0;
-    padding: 0 var(--hkui-sys-space-m);
+    padding: 0 var(--_confirm-px);
     border: 0;
     border-radius: var(--hkui-sys-radius-s);
     corner-shape: var(--hkui-sys-corner-box);
@@ -367,7 +406,7 @@
     background-image: linear-gradient(var(--_layer), var(--_layer));
     color: var(--hkui-sys-color-brand-on-loud);
     font: inherit;
-    font-size: var(--hkui-sys-font-size-s);
+    font-size: var(--_confirm-font);
     font-weight: 600;
     cursor: pointer;
     transition:
@@ -392,6 +431,94 @@
     background-color: var(--hkui-sys-color-disabled-fill);
     color: var(--hkui-sys-color-disabled-text);
     cursor: not-allowed;
+  }
+
+  /* ---------- 시트 표시(좁은 화면 auto 또는 presentation="sheet") ---------- */
+  .hkui-time-picker-positioner[data-sheet]:not([data-open]) {
+    display: none;
+  }
+
+  .hkui-time-picker-positioner[data-sheet][data-open] {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--hkui-sys-color-overlay-modal);
+    touch-action: none;
+    overscroll-behavior: none;
+    transition: background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+  }
+
+  @starting-style {
+    .hkui-time-picker-positioner[data-sheet][data-open] {
+      background: transparent;
+    }
+  }
+
+  .hkui-time-picker-positioner[data-sheet] > .hkui-time-picker-popup {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, calc(40rem * var(--hkui-sys-scale)));
+    max-height: min(75dvh, calc(100dvh - 3rem));
+    padding: 0 var(--hkui-sys-space-m)
+      calc(var(--hkui-sys-space-m) + env(safe-area-inset-bottom, 0px));
+    border-bottom: 0;
+    border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+    corner-shape: var(--hkui-sys-corner-box);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    box-shadow: var(--_shadow);
+    translate: 0 0;
+    transition: translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing);
+  }
+
+  @starting-style {
+    .hkui-time-picker-positioner[data-sheet][data-open] > .hkui-time-picker-popup {
+      translate: 0 100%;
+    }
+  }
+
+  .hkui-time-picker-positioner[data-sheet] > .hkui-time-picker-popup::before {
+    content: "";
+    flex: none;
+    align-self: center;
+    width: calc(2.25rem * var(--hkui-sys-scale));
+    height: calc(0.25rem * var(--hkui-sys-scale));
+    margin: var(--hkui-sys-space-s) 0 var(--hkui-sys-space-xs);
+    border-radius: var(--hkui-sys-radius-pill);
+    background: var(--hkui-sys-color-surface-border);
+  }
+
+  .hkui-time-picker-positioner[data-sheet] .hkui-time-picker-column {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .hkui-time-picker-positioner[data-sheet] .hkui-time-picker-option {
+    min-height: calc(2.75rem * var(--hkui-sys-scale));
+    font-size: var(--hkui-sys-font-size-m);
+  }
+
+  .hkui-time-picker-positioner[data-sheet] .hkui-time-picker-confirm {
+    width: 100%;
+    height: calc(2.75rem * var(--hkui-sys-scale));
+    font-size: var(--hkui-sys-font-size-m);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-time-picker-positioner[data-sheet] > .hkui-time-picker-popup {
+      transition: opacity var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+    }
+
+    @starting-style {
+      .hkui-time-picker-positioner[data-sheet][data-open] > .hkui-time-picker-popup {
+        translate: 0 0;
+        opacity: 0;
+      }
+    }
   }
 
   @media (forced-colors: active) {

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { SANDBOXES, type Control, type Impl, type Values } from "@/entities/catalog/client";
 import type { ExampleIcons } from "@/entities/catalog/react";
+import { RADIUS } from "@/shared/config/radius";
 import type { ApiTableData } from "../lib/api-data";
 import { tokenizeMarkup } from "../lib/highlight-code";
 import type { CutsceneDef } from "../lib/wireframe-scenes";
@@ -32,6 +33,17 @@ interface ComponentStudioProps {
 
 const IMPL_KEY = "hkui-site-impl";
 const IMPL_EVENT = "hkui:impl-change";
+const APPEARANCE_EVENT = "hkui:appearance-change";
+
+const readGlobalRadius = (): string => {
+  if (typeof document === "undefined") return RADIUS.fallback;
+  return document.documentElement.dataset[RADIUS.attribute] ?? RADIUS.fallback;
+};
+
+const subscribeAppearance = (onChange: () => void) => {
+  document.addEventListener(APPEARANCE_EVENT, onChange);
+  return () => document.removeEventListener(APPEARANCE_EVENT, onChange);
+};
 
 const readStoredImpl = (): Impl => {
   try {
@@ -141,9 +153,22 @@ export function ComponentStudio({
   const [activeTab, setActiveTab] = useState<StudioTab>("options");
   const [mobileSheet, setMobileSheet] = useState<StudioTab | null>(null);
   const impl = useSyncExternalStore(subscribeImpl, readStoredImpl, () => "react" as Impl);
+  const globalRadius = useSyncExternalStore(
+    subscribeAppearance,
+    readGlobalRadius,
+    () => RADIUS.fallback,
+  );
+  const [radiusOverride, setRadiusOverride] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
+  const stageRadius = radiusOverride ?? globalRadius;
   const activeScene = cutscenes[sceneIdx] ?? cutscenes[0];
+
+  useEffect(() => {
+    const clearOverride = () => setRadiusOverride(null);
+    document.addEventListener(APPEARANCE_EVENT, clearOverride);
+    return () => document.removeEventListener(APPEARANCE_EVENT, clearOverride);
+  }, []);
 
   useEffect(() => {
     if (!mobileSheet) return;
@@ -167,11 +192,14 @@ export function ComponentStudio({
 
   const resetValues = () => {
     setValues(activeScene?.values ?? initialValues);
+    setRadiusOverride(null);
   };
 
   const isDirty = useMemo(
-    () => !valuesEqual(values, activeScene?.values ?? initialValues),
-    [values, activeScene, initialValues],
+    () =>
+      !valuesEqual(values, activeScene?.values ?? initialValues) ||
+      (radiusOverride !== null && radiusOverride !== globalRadius),
+    [values, activeScene, initialValues, radiusOverride, globalRadius],
   );
 
   const switchImpl = (next: Impl) => {
@@ -251,15 +279,36 @@ export function ComponentStudio({
 
   const renderPanelContent = (tab: StudioTab) => {
     if (tab === "options") {
-      if (controls.length === 0) {
-        return <p className="cs-empty-opt">조절 가능한 옵션이 없습니다.</p>;
-      }
       const stateFlags = flagControls.filter((c) => CORE_STATE_FLAGS.has(c.name));
       const extraFlags = flagControls.filter((c) => !CORE_STATE_FLAGS.has(c.name));
       const hasMoreDetails = extraFlags.length > 0 || textControls.length > 0;
 
       return (
         <div className="cs-opt-list">
+          <div className="cs-prop-row" role="group" aria-label={RADIUS.label}>
+            <div className="cs-prop-meta">
+              <span className="cs-opt-label">{RADIUS.label}</span>
+              <code className="cs-opt-prop">radius</code>
+            </div>
+            <div className="cs-seg-track">
+              {RADIUS.options.map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  className="cs-seg-btn"
+                  aria-pressed={stageRadius === opt.value}
+                  onClick={() => setRadiusOverride(opt.value)}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {controls.length === 0 && (
+            <p className="cs-empty-opt">조절 가능한 컴포넌트 옵션이 없습니다.</p>
+          )}
+
           {enumControls.map((ctrl) => {
             const currentVal = values[ctrl.name] ?? ctrl.default;
             const isColorSwatches =
@@ -588,6 +637,7 @@ export function ComponentStudio({
         <WireframeStage
           slug={slug}
           archetype={activeScene?.archetype ?? "form-panel"}
+          radius={stageRadius}
           values={values}
           icons={icons}
           link={link}

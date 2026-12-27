@@ -12,7 +12,7 @@
  * 속성
  *   data-variant       outlined(기본) · filled · plain   스타일
  *   data-size          xs · s · m(기본) · l · xl
- *   data-material      solid · frost · glass   펼친 목록의 재질. 생략하면 테마 재질을 따른다
+ *   data-material      solid · frost   펼친 목록의 재질. 생략하면 테마 재질을 따른다
  *   data-depth         flat · raised   선택 칸과 펼친 목록의 입체감. 생략하면 테마 입체감을 따른다
  *   data-presentation  auto(기본) · popover · sheet   좁은 화면에서 펼친 목록을 하단 시트로 전환
  *   :disabled     비활성

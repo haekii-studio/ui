@@ -66,12 +66,12 @@ describe("HkuiToaster · HkuiToastService", () => {
     service.show({
       title: "저장하지 못했습니다",
       color: "danger",
-      material: "glass",
+      material: "frost",
       depth: "raised",
     });
     const item = await vi.waitFor(firstItem);
     expect(item.dataset["color"]).toBe("danger");
-    expect(item.dataset["material"]).toBe("glass");
+    expect(item.dataset["material"]).toBe("frost");
     expect(item.dataset["depth"]).toBe("raised");
     expect(item.getAttribute("role")).toBe("alert");
   });
