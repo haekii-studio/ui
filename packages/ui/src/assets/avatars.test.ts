@@ -91,4 +91,33 @@ describe("크루 아바타 프리셋", () => {
     expect(svg).toBe(renderAvatarPresetSvg("bite", "mochi"));
     expect(avatarPresetDataUri({})).toBe(avatarPresetDataUri({ seed: "  " }));
   });
+
+  it("오니기리 2D SVG는 밝은 배경 구분용 윤곽을 포함한다", () => {
+    const svg = renderAvatarPresetSvg("bite", "onigiri");
+    expect(svg).toContain('stroke="#D4CBB8"');
+    expect(svg).toContain('fill="#F0ECE3"');
+  });
+
+  it("선택형 bg 옵션은 지정했을 때만 배경 사각형을 추가한다", () => {
+    const withBg = renderAvatarPresetSvg("bite", "onigiri", { bg: "#F4F4F5" });
+    expect(withBg).toContain('<rect width="128" height="128" fill="#F4F4F5"/>');
+
+    const picked = pickAvatar("member-17", "bite", { bg: " #EFECE6 " });
+    expect(picked.svg).toContain('<rect width="128" height="128" fill="#EFECE6"/>');
+
+    const uri = avatarPresetDataUri({ crew: "bite", member: "onigiri", bg: "#E9ECF2" });
+    expect(decodeURIComponent(uri.slice(uri.indexOf(",") + 1))).toContain(
+      '<rect width="128" height="128" fill="#E9ECF2"/>',
+    );
+
+    expect(renderAvatarPresetSvg("bite", "mochi", { bg: "   " })).not.toContain(
+      '<rect width="128" height="128"',
+    );
+    expect(renderAvatarPresetSvg("bite", "mochi", { bg: 'red" onclick="alert(1)' })).not.toContain(
+      '<rect width="128" height="128"',
+    );
+    expect(renderAvatarPresetSvg("bite", "mochi", { bg: "<script>" })).not.toContain(
+      '<rect width="128" height="128"',
+    );
+  });
 });

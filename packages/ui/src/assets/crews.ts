@@ -2,7 +2,7 @@
  * Bite Crew · Glyph Crew 공통 메타데이터와 순수 2D 플랫 SVG 조각.
  *
  * 크루당 최대 5인 고정 로스터를 유지한다.
- * 2D 아트는 그림자·그라데이션·외곽선·카드 프레임·순흑(#000000)을 쓰지 않으며,
+ * 2D 아트는 그림자·그라데이션·카드 프레임·순흑(#000000)을 쓰지 않으며(밝은 배경 구분이 필요한 onigiri만 최소 웜-스톤 윤곽 예외),
  * 점 눈은 #181726(다크 차콜 bang '!'만 #FAF9FC)을 사용한다.
  */
 
@@ -235,7 +235,7 @@ export const MEMBER_2D_INNER: Readonly<Record<CrewMemberSlug, string>> = {
 
   // 매트 크림-아이보리 삼각김밥(#F0ECE3) + 차콜-슬레이트 네모 김(#323042)
   onigiri:
-    `<path d="M56 30Q64 21 72 30L98 76Q104 89 90 93Q64 97 38 93Q24 89 30 76Z" fill="#F0ECE3"/>` +
+    `<path d="M56 30Q64 21 72 30L98 76Q104 89 90 93Q64 97 38 93Q24 89 30 76Z" fill="#F0ECE3" stroke="#D4CBB8" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/>` +
     `<rect x="46" y="68" width="36" height="27" rx="5" fill="#323042"/>` +
     `<circle cx="53.5" cy="56" r="3" fill="${EYE_DARK}"/>` +
     `<circle cx="74.5" cy="56" r="3" fill="${EYE_DARK}"/>`,

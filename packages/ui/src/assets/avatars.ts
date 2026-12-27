@@ -95,28 +95,41 @@ export function listAvatarPresets(crew?: AvatarCrew): readonly AvatarPreset[] {
   return PRESETS[crew];
 }
 
+export interface AvatarSvgOptions {
+  /** 선택형 배경색. 생략하거나 비우면 투명 배경을 유지한다. */
+  readonly bg?: string;
+}
+
+function backgroundRect(bg?: string): string {
+  const trimmed = bg?.trim();
+  if (!trimmed || /["'<>]/.test(trimmed)) return "";
+  return `<rect width="128" height="128" fill="${trimmed}"/>`;
+}
+
 /** 멤버 슬러그나 순서로 2D 플랫 순수 SVG 문자열을 만든다. */
 export function renderAvatarPresetSvg(
   crew: AvatarCrew,
   memberOrIndex: CrewMemberSlug | number,
+  options?: AvatarSvgOptions,
 ): string {
   const list = PRESETS[crew];
   const preset =
     typeof memberOrIndex === "number"
       ? list[wrap(memberOrIndex, list.length)]
       : (list.find((item) => item.slug === memberOrIndex) ?? list[0]);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${AVATAR_VIEWBOX}">${MEMBER_2D_INNER[preset.slug]}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${AVATAR_VIEWBOX}">${backgroundRect(options?.bg)}${MEMBER_2D_INNER[preset.slug]}</svg>`;
 }
 
 /** 시드 문자열(사용자 ID·이메일 등)로 결정적 아바타를 고른다. 기본 크루는 `bite`다. */
 export function pickAvatar(
   seed: string,
   crew: AvatarCrew = "bite",
+  options?: AvatarSvgOptions,
 ): AvatarPreset & { readonly svg: string; readonly dataUri: string } {
   const list = PRESETS[crew];
   const index = hashSeed(seed) % list.length;
   const preset = list[index];
-  const svg = renderAvatarPresetSvg(crew, index);
+  const svg = renderAvatarPresetSvg(crew, index, options);
   return {
     ...preset,
     svg,
@@ -131,18 +144,20 @@ export function avatarPresetDataUri(
     seed?: string;
     member?: CrewMemberSlug;
     index?: number;
+    bg?: string;
   } = {},
 ): string {
   const crew = options.crew ?? "bite";
+  const svgOptions = options.bg !== undefined ? { bg: options.bg } : undefined;
   if (typeof options.member === "string") {
-    return svgToDataUri(renderAvatarPresetSvg(crew, options.member));
+    return svgToDataUri(renderAvatarPresetSvg(crew, options.member, svgOptions));
   }
   if (typeof options.index === "number") {
-    return svgToDataUri(renderAvatarPresetSvg(crew, options.index));
+    return svgToDataUri(renderAvatarPresetSvg(crew, options.index, svgOptions));
   }
   const seed = options.seed?.trim();
-  if (seed) return pickAvatar(seed, crew).dataUri;
-  return svgToDataUri(renderAvatarPresetSvg(crew, 0));
+  if (seed) return pickAvatar(seed, crew, svgOptions).dataUri;
+  return svgToDataUri(renderAvatarPresetSvg(crew, 0, svgOptions));
 }
 
 export {

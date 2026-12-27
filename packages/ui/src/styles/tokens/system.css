@@ -478,6 +478,8 @@
       color-mix(in oklch, var(--hkui-pal-neutral-15) 8%, transparent),
       color-mix(in oklch, var(--hkui-pal-neutral-05) 38%, transparent)
     );
+    /* raised 요소 하단 내부선. 라이트 모드에서는 1px 테두리·외곽 그림자와 겹쳐 이중선으로 보이므로 다크 모드에만 둔다. */
+    --hkui-sys-bevel-rim-bottom: light-dark(transparent, var(--hkui-sys-bevel-bottom));
     --hkui-sys-bevel-accent-top: light-dark(
       color-mix(in oklch, var(--hkui-pal-neutral-100) 28%, transparent),
       color-mix(in oklch, var(--hkui-pal-neutral-100) 24%, transparent)
