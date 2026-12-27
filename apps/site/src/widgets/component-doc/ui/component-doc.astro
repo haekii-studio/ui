@@ -40,8 +40,12 @@ const liveControls = spec.controls.filter(
   (control) => !(control.kind === "flag" && control.name === "open" && control.group === "보기"),
 );
 
+const hasOverlayOpen = spec.controls.some(
+  (control) => control.kind === "flag" && control.name === "open" && control.group === "보기",
+);
 const initialValues = defaultValues(spec);
-if ("open" in initialValues) initialValues.open = false;
+if (hasOverlayOpen) initialValues.open = false;
+else if (slug === "work-log") initialValues.open = true;
 
 const cutscenes = buildCutscenes(slug, spec);
 const api = {

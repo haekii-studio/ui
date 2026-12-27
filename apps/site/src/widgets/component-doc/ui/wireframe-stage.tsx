@@ -57,9 +57,11 @@ export function WireframeStage({
       data-live-size={size}
       data-material-patch={materialPatch ? "true" : undefined}
     >
-      <div className="wf-stage-meta" aria-hidden="true">
-        <span>{counter}</span>
-      </div>
+      {cutsceneTotal > 1 && (
+        <div className="wf-stage-meta" aria-hidden="true">
+          <span>{counter}</span>
+        </div>
+      )}
 
       <div className="wf-canvas">
         <div className="wf-frame" data-archetype={archetype}>
