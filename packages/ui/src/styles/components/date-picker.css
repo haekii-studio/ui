@@ -209,6 +209,10 @@
     height: 100%;
   }
 
+  .hkui-date-picker-trigger:hover:not(:disabled) .hkui-date-picker-icon {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
   .hkui-date-picker-trigger:disabled .hkui-date-picker-icon {
     color: var(--hkui-sys-color-disabled-text);
   }
@@ -283,10 +287,15 @@
     text-align: center;
     font-variant-numeric: tabular-nums;
     cursor: pointer;
+    transition: background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   .hkui-date-picker-title:hover:not(:disabled) {
-    background: var(--hkui-sys-color-neutral-fill-quiet);
+    background-color: var(--hkui-sys-color-surface-hover);
+  }
+
+  .hkui-date-picker-title:active:not(:disabled) {
+    background-color: var(--hkui-sys-color-surface-active);
   }
 
   .hkui-date-picker-title:focus-visible {
@@ -332,6 +341,9 @@
     background: transparent;
     color: var(--hkui-sys-color-text-quiet);
     cursor: pointer;
+    transition:
+      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   /* 아이콘을 넣은 버튼은 그 아이콘을 쓴다. RTL 뒤집기는 아이콘의 data-flip-rtl이 맡는다. */
@@ -367,7 +379,12 @@
   }
 
   .hkui-date-picker-nav:hover:not(:disabled) {
-    background: var(--hkui-sys-color-neutral-fill-quiet);
+    background-color: var(--hkui-sys-color-surface-hover);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .hkui-date-picker-nav:active:not(:disabled) {
+    background-color: var(--hkui-sys-color-surface-active);
     color: var(--hkui-sys-color-text-normal);
   }
 
@@ -425,6 +442,9 @@
     font-size: var(--hkui-sys-font-size-s);
     font-variant-numeric: tabular-nums;
     cursor: pointer;
+    transition:
+      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   /* 날짜 버튼의 이름(연·월·일·요일). 화면에서만 숨겨 숫자만 보이고, 스크린 리더는 이 글을 읽는다. */
@@ -513,6 +533,9 @@
     font-size: var(--hkui-sys-font-size-s);
     font-variant-numeric: tabular-nums;
     cursor: pointer;
+    transition:
+      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   .hkui-date-picker-period:hover:not(:disabled) {

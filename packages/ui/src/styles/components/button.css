@@ -40,6 +40,7 @@
     --_bg: var(--hkui-sys-color-fill-loud);
     --_fg: var(--hkui-sys-color-on-loud);
     --_border: transparent;
+    --_layer: transparent;
 
     /* 크기. m을 기본으로 두고 data-size가 바꾼다. 배수는 토큰 쪽에서 곱해 둔 값을 쓴다. */
     --_height: 2.5rem;
@@ -78,6 +79,7 @@
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     transition:
+      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
       background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
       border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
       box-shadow var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
@@ -90,6 +92,30 @@
 
   .hkui-button:active {
     --_layer: color-mix(in oklch, var(--_fg) var(--hkui-sys-color-mix-active), transparent);
+  }
+
+  .hkui-button[data-variant="outlined"]:hover:not(:disabled, [aria-disabled="true"]) {
+    border-color: color-mix(
+      in oklab,
+      var(--_border),
+      var(--_fg) var(--hkui-sys-color-mix-border-hover)
+    );
+  }
+
+  .hkui-button:is([data-variant="outlined"], [data-variant="plain"]):is(
+      :not([data-color]),
+      [data-color="neutral"]
+    ):hover:not(:disabled, [aria-disabled="true"]) {
+    --_layer: var(--hkui-sys-color-surface-hover);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .hkui-button:is([data-variant="outlined"], [data-variant="plain"]):is(
+      :not([data-color]),
+      [data-color="neutral"]
+    ):active:not(:disabled, [aria-disabled="true"]) {
+    --_layer: var(--hkui-sys-color-surface-active);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   .hkui-button:focus-visible {

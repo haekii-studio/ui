@@ -174,7 +174,12 @@
   }
 
   summary.hkui-sidebar-navigation-heading:hover {
-    background-color: var(--hkui-sys-color-fill-quiet);
+    background-color: var(--hkui-sys-color-surface-hover);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  summary.hkui-sidebar-navigation-heading:active {
+    background-color: var(--hkui-sys-color-surface-active);
     color: var(--hkui-sys-color-text-normal);
   }
 
@@ -245,12 +250,23 @@
       :disabled,
       [aria-disabled="true"]
     ) {
-    background-color: var(--hkui-sys-color-fill-quiet);
+    background-color: var(--hkui-sys-color-surface-hover);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .hkui-sidebar-navigation-item:active:not(
+      [aria-current="page"],
+      [aria-current="true"],
+      [data-active],
+      :disabled,
+      [aria-disabled="true"]
+    ) {
+    background-color: var(--hkui-sys-color-surface-active);
     color: var(--hkui-sys-color-text-normal);
   }
 
   .hkui-sidebar-navigation-item:is([aria-current="page"], [aria-current="true"], [data-active]) {
-    background-color: var(--hkui-sys-color-fill-normal);
+    background-color: var(--hkui-sys-color-surface-selected);
     color: var(--hkui-sys-color-text-normal);
     font-weight: 600;
   }

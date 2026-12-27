@@ -188,6 +188,10 @@
     height: 100%;
   }
 
+  .hkui-time-picker-trigger:hover:not(:disabled) .hkui-time-picker-icon {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
   .hkui-time-picker-trigger:disabled .hkui-time-picker-icon {
     color: var(--hkui-sys-color-disabled-text);
   }
@@ -302,6 +306,9 @@
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
+    transition:
+      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   .hkui-time-picker-option:hover:not([aria-disabled="true"]) {
@@ -363,6 +370,9 @@
     font-size: var(--hkui-sys-font-size-s);
     font-weight: 600;
     cursor: pointer;
+    transition:
+      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   .hkui-time-picker-confirm:hover:not(:disabled) {

@@ -68,7 +68,12 @@
   }
 
   .hkui-work-log-summary:hover {
-    background-color: var(--hkui-sys-color-neutral-fill-quiet);
+    background-color: var(--hkui-sys-color-surface-hover);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .hkui-work-log-summary:active {
+    background-color: var(--hkui-sys-color-surface-active);
     color: var(--hkui-sys-color-text-normal);
   }
 

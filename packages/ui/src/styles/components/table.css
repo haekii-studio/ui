@@ -135,7 +135,9 @@
 
   .hkui-table tbody tr > :is(th, td) {
     background-image: linear-gradient(var(--_layer, transparent), var(--_layer, transparent));
-    transition: border-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+    transition:
+      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      border-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   .hkui-table tbody tr > :first-child {
@@ -151,7 +153,11 @@
   }
 
   .hkui-table tbody tr:hover {
-    --_layer: color-mix(in oklch, var(--hkui-sys-color-text-normal) 4.5%, transparent);
+    --_layer: var(--hkui-sys-color-surface-hover);
+  }
+
+  .hkui-table tbody tr[data-interactive]:active {
+    --_layer: var(--hkui-sys-color-surface-active);
   }
 
   /* 호버된 행의 위·아래 가로선을 투명하게 감춰 둥근 면이 끊김 없이 이어지게 한다(선 두께는 유지해 흔들리지 않는다). */

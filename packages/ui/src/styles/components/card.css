@@ -15,7 +15,7 @@
  *   data-variant   accent · filled · outlined(기본) · filled-outlined · plain   스타일
  *   data-size      s · m(기본) · l   안쪽 여백 단계
  *   data-material  solid(기본) · frost · glass   면의 재질(plain · accent 제외)
- *   data-depth     flat · raised   면의 입체감. 생략하면 테마 입체감을 따른다
+ *   data-depth     flat(기본) · raised   면의 입체감. 테마 입체감을 자동 추종하지 않으며 지정할 때만 입체감을 입힌다
  *
  * 자리: 안쪽 요소에 slot="media"(미디어, 가장자리까지 채움)·slot="header"(제목)·slot="footer"(푸터)를 준다.
  * 자리를 주지 않은 요소는 본문이다. 마크업 순서와 상관없이 미디어 → 제목 → 본문 → 푸터 순서로 놓인다.
@@ -38,6 +38,7 @@
     --_bg: var(--hkui-sys-color-surface-raised);
     --_fg: var(--hkui-sys-color-text-normal);
     --_border: var(--hkui-sys-color-surface-border);
+    --_layer: transparent;
 
     position: relative;
     display: flex;
@@ -52,13 +53,16 @@
     border-radius: var(--hkui-sys-radius-box);
     corner-shape: var(--hkui-sys-corner-box);
     background-color: var(--_bg);
-    background-image: var(--hkui-sys-noise-image, none);
-    background-blend-mode: soft-light;
+    background-image:
+      linear-gradient(var(--_layer), var(--_layer)), var(--hkui-sys-noise-image, none);
+    background-blend-mode: normal, soft-light;
     color: var(--_fg);
     /* 본문은 한 단계 작은 글자로 두어 제목(m)이 먼저 읽힌다. */
     font-size: var(--hkui-sys-font-size-s);
     line-height: 1.6;
     transition:
+      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
       border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
       box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
@@ -157,12 +161,17 @@
     --_border: transparent;
   }
 
-  /* ---------- 클릭 가능한 카드: 링크가 카드 전체를 덮고, 상태는 카드 테두리로 보인다 ---------- */
+  /* ---------- 클릭 가능한 카드: 링크가 카드 전체를 덮고, 상태는 카드 테두리와 면 덧칠로 보인다 ---------- */
+  .hkui-card:has(.hkui-card-link) {
+    cursor: pointer;
+  }
+
   .hkui-card-link {
     color: inherit;
     font: inherit;
     text-align: inherit;
     text-decoration: none;
+    cursor: pointer;
   }
 
   /* 버튼으로 쓸 때 브라우저 기본 모양을 지운다. */
@@ -185,11 +194,16 @@
   }
 
   .hkui-card:has(.hkui-card-link):hover {
+    --_layer: var(--hkui-sys-color-surface-hover);
     border-color: color-mix(
       in oklab,
       var(--_border),
       var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
     );
+  }
+
+  .hkui-card:has(.hkui-card-link):active {
+    --_layer: var(--hkui-sys-color-surface-active);
   }
 
   .hkui-card:has(.hkui-card-link:focus-visible) {

@@ -160,7 +160,13 @@
     height: 1em;
   }
 
-  .hkui-tabs-tab:hover {
+  .hkui-tabs-tab:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--hkui-sys-color-surface-hover);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .hkui-tabs-tab:active:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--hkui-sys-color-surface-active);
     color: var(--hkui-sys-color-text-normal);
   }
 
@@ -219,6 +225,15 @@
 
   .hkui-tabs:not([data-variant="filled"])
     > .hkui-tabs-list
+    > .hkui-tabs-tab:hover:not([aria-selected="true"]):not(
+      :disabled,
+      [aria-disabled="true"]
+    )::after {
+    background-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 22%, transparent);
+  }
+
+  .hkui-tabs:not([data-variant="filled"])
+    > .hkui-tabs-list
     > .hkui-tabs-tab[aria-selected="true"]::after {
     background-color: var(--hkui-sys-color-text-normal);
   }
@@ -253,7 +268,13 @@
   .hkui-tabs[data-variant="filled"]
     > .hkui-tabs-list
     > .hkui-tabs-tab:hover:not([aria-selected="true"]):not(:disabled, [aria-disabled="true"]) {
-    background-color: var(--hkui-sys-color-fill-quiet);
+    background-color: var(--hkui-sys-color-surface-hover);
+  }
+
+  .hkui-tabs[data-variant="filled"]
+    > .hkui-tabs-list
+    > .hkui-tabs-tab:active:not([aria-selected="true"]):not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--hkui-sys-color-surface-active);
   }
 
   .hkui-tabs[data-variant="filled"] > .hkui-tabs-list > .hkui-tabs-tab[aria-selected="true"] {

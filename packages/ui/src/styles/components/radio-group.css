@@ -56,6 +56,8 @@
   }
 
   .hkui-radio-group input[type="radio"] {
+    --_layer: transparent;
+
     display: inline-grid;
     place-content: center;
     flex: none;
@@ -67,11 +69,13 @@
       var(--hkui-sys-color-neutral-border-loud);
     border-radius: var(--hkui-sys-radius-pill);
     background-color: var(--hkui-sys-color-surface-default);
-    background-image: var(--hkui-sys-noise-image, none);
-    background-blend-mode: soft-light;
+    background-image:
+      linear-gradient(var(--_layer), var(--_layer)), var(--hkui-sys-noise-image, none);
+    background-blend-mode: normal, soft-light;
     cursor: pointer;
     appearance: none;
     transition:
+      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
       border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
       box-shadow var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
@@ -95,12 +99,23 @@
     scale: 1;
   }
 
-  .hkui-radio-group input[type="radio"]:hover:not(:disabled, :checked) {
+  .hkui-radio-group input[type="radio"]:hover:not(:disabled, :checked),
+  .hkui-radio-group > label:hover > input[type="radio"]:not(:disabled, :checked) {
+    --_layer: var(--hkui-sys-color-surface-hover);
     border-color: color-mix(
       in oklab,
       var(--hkui-sys-color-neutral-border-loud),
       var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
     );
+  }
+
+  .hkui-radio-group input[type="radio"]:checked:hover:not(:disabled),
+  .hkui-radio-group > label:hover > input[type="radio"]:checked:not(:disabled) {
+    --_layer: var(--hkui-sys-color-surface-hover);
+  }
+
+  .hkui-radio-group input[type="radio"]:active:not(:disabled) {
+    --_layer: var(--hkui-sys-color-surface-active);
   }
 
   .hkui-radio-group input[type="radio"]:focus-visible {

@@ -257,23 +257,25 @@
     );
     corner-shape: var(--hkui-sys-corner-box);
     cursor: pointer;
+    transition: background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   /*
-   * 가리킨 항목과 고른 항목의 면은 글자색을 투명하게 섞어 칠한다. 목록 면(surface-raised)이나 반투명 재질 위에서도
-   * 라이트·다크 모두 바탕과 겹치지 않고 드러난다. 고른 항목은 한 단계 진하게 두고, 가리키면 한 단계 더 진해진다.
+   * 가리킨 항목과 고른 항목의 면은 시스템 인터랙션 표면 토큰으로 칠한다. 목록 면(surface-raised)이나 반투명 재질 위에서도
+   * 라이트·다크 모두 바탕과 겹치지 않고 드러난다. 고른 항목은 한 단계 진하게 두고, 가리키거나 누르면 한 단계 더 진해진다.
    */
-  .hkui-combobox-item[data-highlighted]:not([data-disabled]) {
-    background-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 10%, transparent);
+  .hkui-combobox-item:is([data-highlighted], :hover):not([data-disabled]) {
+    background-color: var(--hkui-sys-color-surface-hover);
   }
 
   .hkui-combobox-item[data-state="checked"] {
-    background-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 14%, transparent);
+    background-color: var(--hkui-sys-color-surface-selected);
     font-weight: 600;
   }
 
-  .hkui-combobox-item[data-highlighted][data-state="checked"]:not([data-disabled]) {
-    background-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 18%, transparent);
+  .hkui-combobox-item:is([data-highlighted], :hover)[data-state="checked"]:not([data-disabled]),
+  .hkui-combobox-item:active:not([data-disabled]) {
+    background-color: var(--hkui-sys-color-surface-active);
   }
 
   /* 고른 항목은 줄 끝에 글자색 체크 표시를 둔다. 항목 글자는 체크 유무와 상관없이 같은 자리에서 시작한다. */

@@ -141,7 +141,12 @@
   }
 
   .hkui-select[data-variant="plain"]:is(:hover, :focus):not(:disabled) {
-    background-color: var(--hkui-sys-color-neutral-fill-quiet);
+    background-color: var(--hkui-sys-color-surface-hover);
+    border-color: transparent;
+  }
+
+  .hkui-select[data-variant="plain"]:active:not(:disabled) {
+    background-color: var(--hkui-sys-color-surface-active);
     border-color: transparent;
   }
 
@@ -309,26 +314,28 @@
       );
       corner-shape: var(--hkui-sys-corner-box);
       cursor: pointer;
+      transition: background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
     }
 
     /*
-     * 가리킨 보기와 고른 보기의 면은 글자색을 투명하게 섞어 칠한다. 목록 면(surface-raised)이나 반투명 재질 위에서도
-     * 라이트·다크 모두 바탕과 겹치지 않고 드러난다. 고른 보기는 한 단계 진하게 두고, 가리키면 한 단계 더 진해진다.
+     * 가리킨 보기와 고른 보기의 면은 시스템 인터랙션 표면 토큰으로 칠한다. 목록 면(surface-raised)이나 반투명 재질 위에서도
+     * 라이트·다크 모두 바탕과 겹치지 않고 드러난다. 고른 보기는 한 단계 진하게 두고, 가리키거나 누르면 한 단계 더 진해진다.
      */
     .hkui-select option:hover:not(:disabled),
     .hkui-select option:focus-visible {
       outline: none;
-      background-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 10%, transparent);
+      background-color: var(--hkui-sys-color-surface-hover);
     }
 
     .hkui-select option:checked {
-      background-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 14%, transparent);
+      background-color: var(--hkui-sys-color-surface-selected);
       font-weight: 600;
     }
 
     .hkui-select option:checked:hover:not(:disabled),
-    .hkui-select option:checked:focus-visible {
-      background-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 18%, transparent);
+    .hkui-select option:checked:focus-visible,
+    .hkui-select option:active:not(:disabled) {
+      background-color: var(--hkui-sys-color-surface-active);
     }
 
     /* 고른 보기의 체크 표시는 글자 앞이 아니라 줄 끝에 둔다. 보기 글자가 체크 유무와 상관없이 같은 자리에서 시작한다. */

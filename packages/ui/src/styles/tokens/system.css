@@ -23,6 +23,9 @@
  *   surface-raised     바탕보다 떠 있는 면. 창·메뉴·팝오버·토스트
  *   surface-lowered    바탕보다 들어간 면. 세그먼트 트랙·코드 상자·읽기 전용 칸
  *   surface-border     영역을 나누는 연한 선. 카드·창 가장자리·구분선
+ *   surface-hover      조작 요소·목록 행 위에 마우스를 올렸을 때 덧칠하는 반투명 면
+ *   surface-active     조작 요소·목록 행을 누르고 있을 때 덧칠하는 반투명 면
+ *   surface-selected   목록·사이드바·메뉴에서 고른 항목을 표시하는 반투명 면
  *   text-normal        본문 글자
  *   text-quiet         도움말·캡션처럼 한 단계 흐린 글자
  *   text-link          링크 글자
@@ -71,6 +74,19 @@
     --hkui-sys-color-surface-border: light-dark(
       var(--hkui-pal-neutral-93),
       var(--hkui-pal-neutral-27)
+    );
+    /* 호버·눌림·선택 면. 바탕 명도와 무관하게 전경색을 투명하게 얹어 라이트·다크·중첩 면 어디서나 일관된 대비를 유지한다. */
+    --hkui-sys-color-surface-hover: light-dark(
+      color-mix(in oklch, var(--hkui-pal-neutral-15) 7%, transparent),
+      color-mix(in oklch, var(--hkui-pal-neutral-95) 9%, transparent)
+    );
+    --hkui-sys-color-surface-active: light-dark(
+      color-mix(in oklch, var(--hkui-pal-neutral-15) 12%, transparent),
+      color-mix(in oklch, var(--hkui-pal-neutral-95) 15%, transparent)
+    );
+    --hkui-sys-color-surface-selected: light-dark(
+      color-mix(in oklch, var(--hkui-pal-neutral-15) 10%, transparent),
+      color-mix(in oklch, var(--hkui-pal-neutral-95) 13%, transparent)
     );
 
     /* 본문 글자, 도움말처럼 한 단계 흐린 글자, 링크. */
@@ -630,4 +646,11 @@
 @property --hkui-sys-noise-image {
   syntax: "*";
   inherits: false;
+}
+
+/* 상태 덧칠 층 색. 등록해 두어야 버튼·표·달력 등의 호버·눌림 전환이 부드럽게 보간된다. */
+@property --_layer {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
 }

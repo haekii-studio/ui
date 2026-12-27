@@ -33,6 +33,7 @@
   .hkui-checkbox {
     --_size: 1rem;
     --_border: var(--hkui-sys-color-neutral-border-loud);
+    --_layer: transparent;
 
     display: inline-grid;
     place-content: center;
@@ -46,12 +47,14 @@
     border-radius: var(--hkui-sys-radius-selector);
     corner-shape: var(--hkui-sys-corner-selector);
     background-color: var(--hkui-sys-color-surface-default);
-    background-image: var(--hkui-sys-noise-image, none);
-    background-blend-mode: soft-light;
+    background-image:
+      linear-gradient(var(--_layer), var(--_layer)), var(--hkui-sys-noise-image, none);
+    background-blend-mode: normal, soft-light;
     color: var(--hkui-sys-color-brand-on-loud);
     cursor: pointer;
     appearance: none;
     transition:
+      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
       background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
       border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
       box-shadow var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
@@ -84,11 +87,34 @@
     scale: 1;
   }
 
-  .hkui-checkbox:hover:not(:disabled, :checked, :indeterminate) {
+  .hkui-checkbox:hover:not(:disabled, :checked, :indeterminate),
+  label:hover > .hkui-checkbox:not(:disabled, :checked, :indeterminate) {
+    --_layer: var(--hkui-sys-color-surface-hover);
     border-color: color-mix(
       in oklab,
       var(--_border),
       var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
+    );
+  }
+
+  .hkui-checkbox:is(:checked, :indeterminate):hover:not(:disabled),
+  label:hover > .hkui-checkbox:is(:checked, :indeterminate):not(:disabled) {
+    --_layer: color-mix(
+      in oklch,
+      var(--hkui-sys-color-brand-on-loud) var(--hkui-sys-color-mix-hover),
+      transparent
+    );
+  }
+
+  .hkui-checkbox:active:not(:disabled, :checked, :indeterminate) {
+    --_layer: var(--hkui-sys-color-surface-active);
+  }
+
+  .hkui-checkbox:is(:checked, :indeterminate):active:not(:disabled) {
+    --_layer: color-mix(
+      in oklch,
+      var(--hkui-sys-color-brand-on-loud) var(--hkui-sys-color-mix-active),
+      transparent
     );
   }
 

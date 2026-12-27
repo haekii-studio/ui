@@ -33,6 +33,7 @@
     --_height: 1.25rem;
     --_gap: 0.1875rem;
     --_thumb: calc((var(--_height) - var(--_gap) * 2) * var(--hkui-sys-scale-selector));
+    --_layer: transparent;
 
     position: relative;
     flex: none;
@@ -49,11 +50,14 @@
       var(--hkui-sys-color-text-normal) 22%,
       var(--hkui-sys-color-surface-default)
     );
-    background-image: var(--hkui-sys-noise-image, none);
-    background-blend-mode: soft-light;
+    background-image:
+      linear-gradient(var(--_layer), var(--_layer)), var(--hkui-sys-noise-image, none);
+    background-blend-mode: normal, soft-light;
     cursor: pointer;
     appearance: none;
-    transition: background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+    transition:
+      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
   /* 핸들. 꺼지면 시작 쪽, 켜지면 끝 쪽에 놓인다(글 방향을 따른다). */
@@ -80,6 +84,36 @@
   .hkui-switch:checked::before {
     inset-inline-start: calc(100% - var(--_thumb) - var(--_gap) * var(--hkui-sys-scale-selector));
     background: var(--hkui-sys-color-brand-on-loud);
+  }
+
+  .hkui-switch:hover:not(:disabled, :checked),
+  label:hover > .hkui-switch:not(:disabled, :checked) {
+    background-color: color-mix(
+      in oklch,
+      var(--hkui-sys-color-text-normal) 30%,
+      var(--hkui-sys-color-surface-default)
+    );
+  }
+
+  .hkui-switch:checked:hover:not(:disabled),
+  label:hover > .hkui-switch:checked:not(:disabled) {
+    --_layer: color-mix(
+      in oklch,
+      var(--hkui-sys-color-brand-on-loud) var(--hkui-sys-color-mix-hover),
+      transparent
+    );
+  }
+
+  .hkui-switch:active:not(:disabled) {
+    --_layer: color-mix(
+      in oklch,
+      var(--hkui-sys-color-brand-on-loud) var(--hkui-sys-color-mix-active),
+      transparent
+    );
+  }
+
+  .hkui-switch:active:not(:disabled, :checked) {
+    --_layer: var(--hkui-sys-color-surface-active);
   }
 
   .hkui-switch:focus-visible {

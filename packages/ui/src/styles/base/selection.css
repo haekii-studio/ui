@@ -18,4 +18,17 @@
   :where(input, textarea, [contenteditable]) {
     caret-color: var(--hkui-sys-color-brand-fill-loud);
   }
+
+  /* 조작 가능한 기본 요소는 포인터 커서를 쓰고, 비활성은 금지 커서로 알린다. 컴포넌트·유틸리티 레이어가 자유롭게 덮어쓴다. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  :is([role="button"], [role="menuitem"], [role="option"], [role="tab"])[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }

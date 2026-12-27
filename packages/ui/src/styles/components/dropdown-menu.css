@@ -93,17 +93,34 @@
     );
     corner-shape: var(--hkui-sys-corner-box);
     color: var(--_fg);
-    cursor: default;
+    cursor: pointer;
     user-select: none;
     outline: none;
+    transition:
+      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   .hkui-dropdown-menu-item[data-color="danger"] {
     --_fg: var(--hkui-sys-color-danger-on-quiet);
   }
 
-  .hkui-dropdown-menu-item[data-highlighted] {
-    background: color-mix(in oklch, var(--_fg) 10%, transparent);
+  .hkui-dropdown-menu-item:is([data-highlighted], :hover):not([data-disabled]) {
+    background-color: var(--hkui-sys-color-surface-hover);
+  }
+
+  .hkui-dropdown-menu-item[data-color="danger"]:is([data-highlighted], :hover):not(
+      [data-disabled]
+    ) {
+    background-color: color-mix(in oklch, var(--_fg) 10%, transparent);
+  }
+
+  .hkui-dropdown-menu-item:active:not([data-disabled]) {
+    background-color: var(--hkui-sys-color-surface-active);
+  }
+
+  .hkui-dropdown-menu-item[data-color="danger"]:active:not([data-disabled]) {
+    background-color: color-mix(in oklch, var(--_fg) 15%, transparent);
   }
 
   .hkui-dropdown-menu-item[data-disabled] {

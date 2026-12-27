@@ -185,6 +185,9 @@
     background: none;
     color: var(--_muted);
     cursor: pointer;
+    transition:
+      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   .hkui-toast-close > svg {
@@ -204,7 +207,12 @@
   }
 
   .hkui-toast-close:hover {
-    background: color-mix(in oklch, var(--_fg) 8%, transparent);
+    background-color: var(--hkui-sys-color-surface-hover);
+    color: var(--_fg);
+  }
+
+  .hkui-toast-close:active {
+    background-color: var(--hkui-sys-color-surface-active);
     color: var(--_fg);
   }
 

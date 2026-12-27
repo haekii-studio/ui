@@ -34,6 +34,9 @@
   --background-color-surface: var(--hkui-sys-color-surface-default);
   --background-color-surface-raised: var(--hkui-sys-color-surface-raised);
   --background-color-surface-lowered: var(--hkui-sys-color-surface-lowered);
+  --background-color-surface-hover: var(--hkui-sys-color-surface-hover);
+  --background-color-surface-active: var(--hkui-sys-color-surface-active);
+  --background-color-surface-selected: var(--hkui-sys-color-surface-selected);
   --background-color-disabled: var(--hkui-sys-color-disabled-fill);
 
   --background-color-brand-quiet: var(--hkui-sys-color-brand-fill-quiet);
