@@ -216,4 +216,24 @@ describe("ToastProvider · useToast", () => {
     expect(text.querySelector(".hkui-toast-icon svg.string-icon")).not.toBeNull();
     expect(none.querySelector(".hkui-toast-icon")).toBeNull();
   });
+
+  it("공백 없는 긴 경로·URL 설명도 토스트 박스 밖으로 넘치지 않고 접근성 위반이 없다", async () => {
+    const longPath =
+      "Failed to start Antigravity: C:\\Users\\example\\AppData\\Roaming\\@cowork\\desktop\\providers\\antigravity\\ac0a3dfd6dddb209\\app-data";
+    await show({
+      title: "로컬 프로바이더 실행 오류",
+      description: longPath,
+      color: "danger",
+      duration: 0,
+    });
+    const region = document.querySelector<HTMLElement>(".hkui-toaster")!;
+    const item = await vi.waitFor(() => region.querySelector<HTMLElement>(".hkui-toast")!);
+    const description = item.querySelector<HTMLElement>(".hkui-toast-description")!;
+    await vi.waitFor(() => expect(getComputedStyle(item).opacity).toBe("1"));
+    expect(item.scrollWidth).toBeLessThanOrEqual(item.clientWidth + 1);
+    expect(description.getBoundingClientRect().right).toBeLessThanOrEqual(
+      item.getBoundingClientRect().right + 1,
+    );
+    expect((await axe.run(region)).violations).toEqual([]);
+  });
 });
