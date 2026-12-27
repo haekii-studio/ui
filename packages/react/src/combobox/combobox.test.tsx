@@ -81,4 +81,25 @@ describe("Combobox", () => {
     expect(positioner.hasAttribute("data-sheet")).toBe(true);
     expect(positioner.hasAttribute("data-open")).toBe(true);
   });
+
+  it("긴 항목도 가로로 넘치지 않게 감싸고 입력 칸은 말줄임 처리를 갖춘다", async () => {
+    const longOption = {
+      value: "long",
+      label: "anthropic/claude-3-7-sonnet-20250219-extended-thinking-preview-ultra",
+    };
+    const { container } = await render(
+      <div style={{ width: "220px" }}>
+        <Combobox options={[longOption]} label="모델" presentation="sheet" />
+      </div>,
+    );
+    const input = container.querySelector<HTMLInputElement>(".hkui-combobox-input")!;
+    expect(getComputedStyle(input).textOverflow).toBe("ellipsis");
+    await userEvent.click(container.querySelector(".hkui-combobox-trigger")!);
+    await settle();
+    const content = container.querySelector<HTMLElement>(".hkui-combobox-content")!;
+    const item = container.querySelector<HTMLElement>(".hkui-combobox-item")!;
+    expect(getComputedStyle(content).overflowX).toBe("hidden");
+    expect(getComputedStyle(item).minWidth).toBe("0px");
+    expect(getComputedStyle(item).overflowWrap).toBe("anywhere");
+  });
 });

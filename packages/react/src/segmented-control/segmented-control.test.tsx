@@ -45,6 +45,14 @@ describe("SegmentedControl", () => {
     expect(getComputedStyle(group).gridAutoColumns).toBe("max-content");
   });
 
+  it("트랙과 내부 칸이 테두리 두께까지 차감한 동심 곡률을 갖는다", async () => {
+    const { container } = await render(<SegmentedControl options={OPTIONS} label="보기" />);
+    const group = container.querySelector<HTMLElement>(".hkui-segmented-control")!;
+    const label = group.querySelector("label")!;
+    expect(getComputedStyle(group).borderTopLeftRadius).toBe("10px");
+    expect(getComputedStyle(label).borderTopLeftRadius).toBe("5px");
+  });
+
   it("접근성 규칙을 어기지 않는다", async () => {
     const { container } = await render(<SegmentedControl options={OPTIONS} label="보기" />);
     expect((await axe.run(container)).violations).toEqual([]);

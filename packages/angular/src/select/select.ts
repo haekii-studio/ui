@@ -1,7 +1,12 @@
-import { Directive, input } from "@angular/core";
+import { afterNextRender, Directive, ElementRef, inject, input } from "@angular/core";
 import type { Contract } from "@haekii-studio/ui/contract";
 
 type SelectContract = Contract["select"];
+
+const supportsBaseSelect = () =>
+  typeof CSS !== "undefined" &&
+  typeof CSS.supports === "function" &&
+  CSS.supports("appearance", "base-select");
 
 /**
  * 셀렉트. 원래 select 요소에 붙여 디자인 시스템 CSS(.hkui-select)의 클래스와 data 속성을 단다.
@@ -24,6 +29,8 @@ type SelectContract = Contract["select"];
   },
 })
 export class HkuiSelect {
+  private readonly host = inject<ElementRef<HTMLSelectElement>>(ElementRef);
+
   /**
    * 스타일
    * @default "outlined"
@@ -43,4 +50,17 @@ export class HkuiSelect {
    * @default "auto"
    */
   readonly presentation = input<SelectContract["presentation"]>();
+
+  constructor() {
+    // appearance: base-select 지원 브라우저에서 긴 선택 값이 1줄 말줄임(...)되도록 selectedcontent 슬롯을 자동으로 둔다.
+    afterNextRender(() => {
+      if (!supportsBaseSelect()) return;
+      const el = this.host.nativeElement;
+      if (el.querySelector(":scope > button")) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.append(document.createElement("selectedcontent"));
+      el.prepend(button);
+    });
+  }
 }

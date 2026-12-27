@@ -36,17 +36,20 @@
     --_height: 2rem;
     --_padding-x: var(--hkui-sys-space-s);
     --_font-size: var(--hkui-sys-font-size-s);
+    /* 트랙 반경은 필드 반경의 1.25배로 잡아 안쪽 동심 곡선(트랙 - 패딩 - 테두리)이 날카롭게 깎이지 않게 한다. */
+    --_track-pad: var(--hkui-sys-space-2xs);
+    --_track-radius: calc(var(--hkui-sys-radius-field) * 1.25);
 
     /* 칸을 같은 폭(1fr)으로 둔다. 폭을 주지 않으면 가장 긴 칸에 맞추고, 주면 그 폭을 똑같이 나눈다. */
     display: inline-grid;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
-    gap: var(--hkui-sys-space-2xs);
+    gap: var(--_track-pad);
     box-sizing: border-box;
     max-width: 100%;
     margin: 0;
-    padding: var(--hkui-sys-space-2xs);
-    border-radius: var(--hkui-sys-radius-field);
+    padding: var(--_track-pad);
+    border-radius: var(--_track-radius);
     corner-shape: var(--hkui-sys-corner-field);
     /*
      * 기본은 flat(면) 스타일로 들어간 트랙과 테두리 선으로 구분한다.
@@ -71,8 +74,11 @@
     height: calc(var(--_height) * var(--hkui-sys-scale-field));
     padding: 0 var(--_padding-x);
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) transparent;
-    /* 칸은 트랙 안쪽에 들어가므로 트랙 둥글기에서 트랙 여백만큼 뺀다. */
-    border-radius: max(0px, calc(var(--hkui-sys-radius-field) - var(--hkui-sys-space-2xs)));
+    /* 칸은 트랙 안쪽에 들어가므로 트랙 둥글기에서 안쪽 여백과 테두리 두께를 뺀 동심 곡선으로 맞춘다. */
+    border-radius: max(
+      0px,
+      calc(var(--_track-radius) - var(--_track-pad) - var(--hkui-sys-border-width-s))
+    );
     corner-shape: var(--hkui-sys-corner-field);
     background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;

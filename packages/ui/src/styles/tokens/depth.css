@@ -239,10 +239,19 @@
       box-shadow: var(--hkui-sys-shadow-bevel);
     }
 
-    /* tabs (filled 활성 탭만) */
+    /* tabs (filled 트랙과 활성 탭) */
+    .hkui-tabs:not([data-depth])[data-variant="filled"] > .hkui-tabs-list {
+      background-color: light-dark(
+        color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 18%, transparent),
+        color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 56%, transparent)
+      );
+      box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-surface-border);
+    }
+
     .hkui-tabs:not([data-depth])[data-variant="filled"]
       > .hkui-tabs-list
       > .hkui-tabs-tab[aria-selected="true"]:not(:disabled, [aria-disabled="true"]) {
+      border-color: transparent;
       box-shadow: var(--hkui-sys-shadow-bevel);
     }
 
@@ -502,9 +511,18 @@
     box-shadow: var(--hkui-sys-shadow-bevel);
   }
 
+  .hkui-tabs[data-depth="raised"][data-variant="filled"] > .hkui-tabs-list {
+    background-color: light-dark(
+      color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 18%, transparent),
+      color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 56%, transparent)
+    );
+    box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-surface-border);
+  }
+
   .hkui-tabs[data-depth="raised"][data-variant="filled"]
     > .hkui-tabs-list
     > .hkui-tabs-tab[aria-selected="true"]:not(:disabled, [aria-disabled="true"]) {
+    border-color: transparent;
     box-shadow: var(--hkui-sys-shadow-bevel);
   }
 
@@ -618,6 +636,17 @@
     border-color: var(--hkui-sys-color-neutral-border-loud);
   }
 
+  .hkui-tabs[data-depth="flat"][data-variant="filled"] > .hkui-tabs-list {
+    background-color: var(--hkui-sys-color-surface-lowered);
+    box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-surface-border);
+  }
+
+  .hkui-tabs[data-depth="flat"][data-variant="filled"]
+    > .hkui-tabs-list
+    > .hkui-tabs-tab[aria-selected="true"] {
+    border-color: var(--hkui-sys-color-neutral-border-loud);
+  }
+
   :is(
       .hkui-select,
       .hkui-combobox,
@@ -672,6 +701,7 @@
       .hkui-segmented-control > label,
       .hkui-switch,
       .hkui-switch::before,
+      .hkui-tabs[data-variant="filled"] > .hkui-tabs-list,
       .hkui-tabs-tab,
       .hkui-sidebar-navigation-item,
       .hkui-chat-message-body,

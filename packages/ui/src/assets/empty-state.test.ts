@@ -8,22 +8,25 @@ import {
   isEmptyStateLineKind,
   renderEmptyStateLineSvg,
   renderScene2dSvg,
+  renderScenePixelSvg,
   SCENE_2D_VIEWBOX,
   SCENE_ASSETS,
   SCENE_CREWS,
   SCENE_KIND_META,
   SCENE_KINDS,
+  SCENE_PIXEL_VIEWBOX,
   SCENE_STYLE_META,
   SCENE_STYLES,
   scene2dDataUri,
   scene3dRelativePath,
   scene3dSpecifier,
+  scenePixelDataUri,
 } from "./empty-state";
 
 const CREWS_ROOT = new URL("../../assets/crews/", import.meta.url);
 
 describe("크루 상태 일러스트(Scenes) 및 라인 필드", () => {
-  it("Scenes 목록은 2 크루 × 7 상태 = 14장이고 pixel 슬롯이 예약되어 있다", () => {
+  it("Scenes 목록은 2 크루 × 7 상태 = 14장이고 3d·2d·pixel 스타일이 모두 활성화되어 있다", () => {
     expect(SCENE_CREWS).toEqual(["bite", "glyph"]);
     expect(SCENE_STYLES).toEqual(["3d", "2d", "pixel"]);
     expect(SCENE_KINDS).toEqual([
@@ -40,7 +43,7 @@ describe("크루 상태 일러스트(Scenes) 및 라인 필드", () => {
     expect(Object.keys(SCENE_KIND_META)).toEqual([...SCENE_KINDS]);
     expect(SCENE_STYLE_META["3d"].available).toBe(true);
     expect(SCENE_STYLE_META["2d"].available).toBe(true);
-    expect(SCENE_STYLE_META.pixel.available).toBe(false);
+    expect(SCENE_STYLE_META.pixel.available).toBe(true);
     expect(SCENE_STYLE_META.pixel.pixelated).toBe(true);
     expect(SCENE_KIND_META["not-found"].httpCode).toBe("40x");
     expect(SCENE_KIND_META.error.httpCode).toBe("50x");
@@ -80,6 +83,24 @@ describe("크루 상태 일러스트(Scenes) 및 라인 필드", () => {
     }
     expect(renderScene2dSvg("glyph", "not-found")).toContain("#FAF9FC");
     expect(renderScene2dSvg("glyph", "error")).toContain("#FAF9FC");
+  });
+
+  it("픽셀 씬 SVG 14종은 정수 격자 72×48 crispEdges이고 그라데이션·필터·순흑 없이 투명 바탕으로 그린다", () => {
+    for (const crew of SCENE_CREWS) {
+      for (const kind of SCENE_KINDS) {
+        const svg = renderScenePixelSvg(crew, kind);
+        expect(svg).toContain(`viewBox="${SCENE_PIXEL_VIEWBOX}"`);
+        expect(svg).toContain('shape-rendering="crispEdges"');
+        expect(svg).toContain('aria-hidden="true"');
+        expect(svg).not.toMatch(/gradient|filter|drop-shadow/i);
+        expect(svg).not.toMatch(/#000000|#000\b/i);
+        const uri = scenePixelDataUri(crew, kind);
+        expect(uri.startsWith("data:image/svg+xml;charset=utf-8,")).toBe(true);
+        expect(decodeURIComponent(uri.slice(uri.indexOf(",") + 1))).toBe(svg);
+      }
+    }
+    expect(renderScenePixelSvg("glyph", "not-found")).toContain("#FAF9FC");
+    expect(renderScenePixelSvg("glyph", "error")).toContain("#FAF9FC");
   });
 
   it("라인 필드 8종 SVG는 하드코딩 색 없이 컴포넌트 색 변수(--_line-*, --_accent)만 참조한다", () => {

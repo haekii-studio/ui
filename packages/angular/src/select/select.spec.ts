@@ -29,5 +29,8 @@ describe("HkuiSelect", () => {
     expect(select.dataset["material"]).toBe("frost");
     expect(select.dataset["depth"]).toBe("raised");
     expect(select.dataset["presentation"]).toBe("sheet");
+    if (typeof CSS !== "undefined" && CSS.supports("appearance", "base-select")) {
+      expect(select.querySelector(":scope > button > selectedcontent")).not.toBeNull();
+    }
   });
 });

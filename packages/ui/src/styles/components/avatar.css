@@ -21,6 +21,7 @@
  *   data-shape   circle(기본) · rounded   원형 · 둥근 사각형
  *
  * 사진은 칸을 꽉 채우도록 잘라 보인다. 사진이 없거나 불러오지 못하면 이니셜(.hkui-avatar-fallback)을 대신 둔다.
+ * 픽셀아트 이미지를 넣을 때는 data-art="pixel"을 붙여 확대해도 픽셀 결이 뭉개지지 않게 한다.
  * 묶음(.hkui-avatar-group) 안의 아바타는 조금씩 겹치고, 바탕색 테두리로 서로 떨어져 보인다.
  *
  * 접근성
@@ -78,6 +79,13 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .hkui-avatar[data-art="pixel"] > img,
+  .hkui-avatar[data-art="pixel"] > svg {
+    /* pixelated를 모르는 옛 브라우저는 crisp-edges로 받는다. */
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
   }
 
   .hkui-avatar-fallback {

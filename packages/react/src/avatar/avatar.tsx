@@ -29,6 +29,8 @@ export interface AvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, "colo
    * @default "circle"
    */
   shape?: AvatarContract["shape"];
+  /** 이미지 표현 스타일. pixel을 주면 확대해도 픽셀 결을 유지한다 */
+  art?: "3d" | "2d" | "pixel";
 }
 
 /** 사진 주소를 미리 불러 본 결과. 주소가 바뀌면 새 주소로 다시 불러 본다. */
@@ -61,6 +63,7 @@ export function Avatar({
   color,
   size,
   shape,
+  art,
   className,
   ...rest
 }: AvatarProps) {
@@ -74,6 +77,7 @@ export function Avatar({
       data-color={color}
       data-size={size}
       data-shape={shape}
+      data-art={art}
       role={loaded || decorative ? undefined : "img"}
       aria-label={loaded || decorative || !label ? undefined : label}
       aria-hidden={!loaded && decorative ? "true" : undefined}

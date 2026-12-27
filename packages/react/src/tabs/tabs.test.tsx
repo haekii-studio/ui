@@ -135,6 +135,14 @@ describe("Tabs", () => {
     expect(container.querySelector(".hkui-tabs-panel")).toBeNull();
     await expect.poll(() => selected(container)).toBe("주간");
     expect(tabsOf(container).some((tab) => tab.hasAttribute("aria-controls"))).toBe(false);
+    const list = container.querySelector<HTMLElement>(".hkui-tabs-list")!;
+    const listStyle = getComputedStyle(list);
+    const tabStyle = getComputedStyle(tabsOf(container)[0]);
+    expect(listStyle.boxShadow).not.toBe("none");
+    expect(listStyle.borderTopLeftRadius).toBe("10px");
+    expect(tabStyle.borderTopLeftRadius).toBe("5px");
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    expect(list.getBoundingClientRect().height).toBeCloseTo(2.5 * rem, 1);
     expect((await axe.run(container)).violations).toEqual([]);
   });
 

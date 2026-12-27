@@ -16,7 +16,15 @@ const BROKEN = "data:image/png;base64,AAAA";
   imports: [HkuiAvatar, HkuiAvatarGroup],
   template: `
     <main>
-      <span hkuiAvatar [src]="photo" name="김지현" color="brand" size="l" shape="rounded"></span>
+      <span
+        hkuiAvatar
+        [src]="photo"
+        name="김지현"
+        color="brand"
+        size="l"
+        shape="rounded"
+        art="pixel"
+      ></span>
       <span hkuiAvatar name="Alex Morgan"></span>
       <span hkuiAvatar [src]="broken()" name="박서준"></span>
       <span hkuiAvatar name="디자인 팀" initials="DT" alt=""></span>
@@ -59,6 +67,7 @@ describe("HkuiAvatar", () => {
     expect(avatar.dataset["color"]).toBe("brand");
     expect(avatar.dataset["size"]).toBe("l");
     expect(avatar.dataset["shape"]).toBe("rounded");
+    expect(avatar.dataset["art"]).toBe("pixel");
     expect(avatar.querySelector("img")!.alt).toBe("김지현");
     expect(avatar.hasAttribute("role")).toBe(false);
   });

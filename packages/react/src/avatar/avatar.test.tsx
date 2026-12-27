@@ -86,4 +86,16 @@ describe("Avatar", () => {
     const result = await axe.run(container);
     expect(result.violations.map((violation) => violation.id)).toEqual([]);
   });
+
+  it("art='pixel'을 주면 확대해도 픽셀 결을 유지한다", async () => {
+    const { container } = await render(
+      <main>
+        <Avatar src={PHOTO} name="모찌" art="pixel" />
+      </main>,
+    );
+    const avatar = container.querySelector<HTMLElement>(".hkui-avatar")!;
+    expect(avatar.dataset.art).toBe("pixel");
+    await vi.waitFor(() => expect(avatar.querySelector("img")).not.toBeNull());
+    expect(getComputedStyle(avatar.querySelector("img")!).imageRendering).toBe("pixelated");
+  });
 });

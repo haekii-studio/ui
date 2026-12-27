@@ -3,7 +3,8 @@
  *
  * Bite Crew 5인(`donut` · `cheese` · `onigiri` · `pudding` · `mochi`)과
  * Glyph Crew 5인(`asterisk` · `ampersand` · `plus` · `tilde` · `bang`)을 제공한다.
- * 2D는 외부 요청 없는 경량 순수 SVG(viewBox="0 0 128 128", 중앙 55~62% 안전 여백)이고,
+ * 2D는 외부 요청 없는 경량 순수 SVG(viewBox="0 0 128 128", 중앙 55~62% 안전 여백),
+ * 픽셀은 24×24 도트 매트릭스 순수 SVG(viewBox="0 0 24 24", crispEdges),
  * 3D는 투명 배경 WebP(`@haekii-studio/ui/assets/crews/<crew>/3d/avatars/<slug>.webp`)다.
  */
 import {
@@ -12,9 +13,11 @@ import {
   CREW_ART_STYLES,
   CREW_IDS,
   CREW_MEMBERS,
+  CREW_PIXEL_GRID_SIZE,
   GLYPH_CREW_MEMBERS,
   hashSeed,
   MEMBER_2D_INNER,
+  MEMBER_PIXEL_INNER,
   svgToDataUri,
   type BiteMemberSlug,
   type CrewArtStyle,
@@ -31,6 +34,7 @@ export const AVATAR_ART_STYLES = CREW_ART_STYLES;
 export type AvatarArtStyle = CrewArtStyle;
 
 export const AVATAR_VIEWBOX = "0 0 128 128";
+export const AVATAR_PIXEL_VIEWBOX = `0 0 ${CREW_PIXEL_GRID_SIZE} ${CREW_PIXEL_GRID_SIZE}`;
 
 export interface AvatarPreset {
   readonly id: string;
@@ -98,15 +102,17 @@ export function listAvatarPresets(crew?: AvatarCrew): readonly AvatarPreset[] {
 export interface AvatarSvgOptions {
   /** 선택형 배경색. 생략하거나 비우면 투명 배경을 유지한다. */
   readonly bg?: string;
+  /** 벡터 스타일. 생략하면 2D 플랫("2d")으로 그린다. */
+  readonly style?: "2d" | "pixel";
 }
 
-function backgroundRect(bg?: string): string {
+function backgroundRect(size: number, bg?: string): string {
   const trimmed = bg?.trim();
   if (!trimmed || /["'<>]/.test(trimmed)) return "";
-  return `<rect width="128" height="128" fill="${trimmed}"/>`;
+  return `<rect width="${size}" height="${size}" fill="${trimmed}"/>`;
 }
 
-/** 멤버 슬러그나 순서로 2D 플랫 순수 SVG 문자열을 만든다. */
+/** 멤버 슬러그나 순서로 2D 플랫 또는 픽셀 순수 SVG 문자열을 만든다. */
 export function renderAvatarPresetSvg(
   crew: AvatarCrew,
   memberOrIndex: CrewMemberSlug | number,
@@ -117,7 +123,19 @@ export function renderAvatarPresetSvg(
     typeof memberOrIndex === "number"
       ? list[wrap(memberOrIndex, list.length)]
       : (list.find((item) => item.slug === memberOrIndex) ?? list[0]);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${AVATAR_VIEWBOX}">${backgroundRect(options?.bg)}${MEMBER_2D_INNER[preset.slug]}</svg>`;
+  if (options?.style === "pixel") {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${AVATAR_PIXEL_VIEWBOX}" shape-rendering="crispEdges">${backgroundRect(CREW_PIXEL_GRID_SIZE, options.bg)}${MEMBER_PIXEL_INNER[preset.slug]}</svg>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${AVATAR_VIEWBOX}">${backgroundRect(128, options?.bg)}${MEMBER_2D_INNER[preset.slug]}</svg>`;
+}
+
+/** 멤버 슬러그나 순서로 24×24 픽셀 순수 SVG 문자열을 만든다. */
+export function renderAvatarPixelSvg(
+  crew: AvatarCrew,
+  memberOrIndex: CrewMemberSlug | number,
+  options?: Omit<AvatarSvgOptions, "style">,
+): string {
+  return renderAvatarPresetSvg(crew, memberOrIndex, { ...options, style: "pixel" });
 }
 
 /** 시드 문자열(사용자 ID·이메일 등)로 결정적 아바타를 고른다. 기본 크루는 `bite`다. */
@@ -137,7 +155,7 @@ export function pickAvatar(
   };
 }
 
-/** `<img src>`에 바로 넣을 수 있는 2D SVG data URI. */
+/** `<img src>`에 바로 넣을 수 있는 2D 또는 픽셀 SVG data URI. */
 export function avatarPresetDataUri(
   options: {
     crew?: AvatarCrew;
@@ -145,10 +163,17 @@ export function avatarPresetDataUri(
     member?: CrewMemberSlug;
     index?: number;
     bg?: string;
+    style?: "2d" | "pixel";
   } = {},
 ): string {
   const crew = options.crew ?? "bite";
-  const svgOptions = options.bg !== undefined ? { bg: options.bg } : undefined;
+  const svgOptions: AvatarSvgOptions | undefined =
+    options.bg !== undefined || options.style !== undefined
+      ? {
+          ...(options.bg !== undefined ? { bg: options.bg } : {}),
+          ...(options.style !== undefined ? { style: options.style } : {}),
+        }
+      : undefined;
   if (typeof options.member === "string") {
     return svgToDataUri(renderAvatarPresetSvg(crew, options.member, svgOptions));
   }
@@ -158,6 +183,19 @@ export function avatarPresetDataUri(
   const seed = options.seed?.trim();
   if (seed) return pickAvatar(seed, crew, svgOptions).dataUri;
   return svgToDataUri(renderAvatarPresetSvg(crew, 0, svgOptions));
+}
+
+/** `<img src>`에 바로 넣을 수 있는 24×24 픽셀 SVG data URI. */
+export function avatarPixelDataUri(
+  options: {
+    crew?: AvatarCrew;
+    seed?: string;
+    member?: CrewMemberSlug;
+    index?: number;
+    bg?: string;
+  } = {},
+): string {
+  return avatarPresetDataUri({ ...options, style: "pixel" });
 }
 
 export {

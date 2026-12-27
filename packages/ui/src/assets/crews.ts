@@ -36,10 +36,10 @@ export const CREW_ART_STYLE_META: Readonly<Record<CrewArtStyle, CrewArtStyleMeta
     pixelated: false,
   },
   pixel: {
-    name: "픽셀 (준비 중)",
+    name: "픽셀 (SVG)",
     shortName: "픽셀",
-    description: "추후 확장 슬롯으로 예약됨. 최근접 보간(pixelated)을 지원합니다.",
-    available: false,
+    description: "24×24 도트 매트릭스 기반의 경량 순수 SVG 픽셀 아트",
+    available: true,
     pixelated: true,
   },
 };
@@ -218,20 +218,25 @@ export { fnv1a as hashSeed } from "./hash.js";
  * 그림자·그라데이션·외곽선·순흑(#000000)은 절대 쓰지 않는다.
  */
 export const MEMBER_2D_INNER: Readonly<Record<CrewMemberSlug, string>> = {
-  // 투톤 비스킷(#E6C093) + 물결 보라 시럽(#7B6DF0), fill-rule="evenodd" 투명 구멍
+  // 투톤 비스킷(#E6C093) + 링 전체를 감싸는 물결 보라 시럽(#7B6DF0), fill-rule="evenodd" 투명 구멍
   donut:
-    `<path d="M64 26A38 38 0 1 0 64 102A38 38 0 1 0 64 26ZM64 51A13 13 0 1 1 64 77A13 13 0 1 1 64 51Z" fill="#E6C093" fill-rule="evenodd"/>` +
-    `<path d="M26.5 63.5A38 38 0 0 1 101.5 63.5C101 70 94.5 72.5 90.5 68.5C87 65 82.5 66 79 68.5L76.6 64A13 13 0 1 0 51.4 64L49 68.5C45.5 66 41 65 37.5 68.5C33.5 72.5 27 70 26.5 63.5Z" fill="#7B6DF0"/>` +
-    `<circle cx="52.5" cy="41.5" r="3" fill="${EYE_DARK}"/>` +
-    `<circle cx="75.5" cy="41.5" r="3" fill="${EYE_DARK}"/>`,
+    `<path d="M64 27A38 38 0 1 0 64 103A38 38 0 1 0 64 27ZM64 51.5A12.5 12.5 0 1 1 64 76.5A12.5 12.5 0 1 1 64 51.5Z" fill="#E6C093" fill-rule="evenodd"/>` +
+    `<path d="M64 27.5C68.4 27.5 73.2 28.2 77.3 29.8C81.4 31.5 85.7 34.1 88.7 37.3C91.8 40.4 94.5 44.7 95.9 48.8C97.2 52.9 96.5 58.3 96.8 62C97.1 65.7 98.4 68.4 97.4 71C96.5 73.6 92.7 74.8 91 77.6C89.3 80.4 89.7 85.6 87.1 87.6C84.4 89.6 79 88.3 75.2 89.6C71.3 91 67.7 95.8 64 95.8C60.3 95.8 56.7 91 52.8 89.6C49 88.3 43.6 89.6 40.9 87.6C38.3 85.6 38.7 80.4 37 77.6C35.3 74.8 31.5 73.6 30.6 71C29.6 68.4 30.9 65.7 31.2 62C31.5 58.3 30.8 52.9 32.1 48.8C33.5 44.7 36.2 40.4 39.3 37.3C42.3 34.1 46.6 31.5 50.7 29.8C54.8 28.2 59.6 27.5 64 27.5ZM64 49A14 14 0 1 1 64 77A14 14 0 1 1 64 49Z" fill="#7B6DF0" fill-rule="evenodd"/>` +
+    `<circle cx="52.5" cy="40.5" r="3" fill="${EYE_DARK}"/>` +
+    `<circle cx="75.5" cy="40.5" r="3" fill="${EYE_DARK}"/>`,
 
-  // 둥근 삼각 치즈 웨지(#F6D87B) + 단순 구멍 2개
+  // 3면 구분(밝은 윗면·앞면·오른쪽 측면) 입체 치즈 웨지 + 구멍 + 점 눈
   cheese:
-    `<path d="M58 29Q64 21 70 29L100 84Q104 92 95 94Q64 98 33 94Q24 92 28 84Z" fill="#F6D87B"/>` +
-    `<circle cx="44" cy="74" r="6.5" fill="#E7C257"/>` +
-    `<circle cx="80" cy="80" r="5.5" fill="#E7C257"/>` +
-    `<circle cx="55.5" cy="59" r="3" fill="${EYE_DARK}"/>` +
-    `<circle cx="72.5" cy="59" r="3" fill="${EYE_DARK}"/>`,
+    `<path d="M25 63Q24 56 32 54L96 38Q103 37 103 45L103 70Q103 76 97 80L78 96Q73 100 66 99L32 93Q25 91 25 84Z" fill="#F6D87B"/>` +
+    `<path d="M74 66Q76 64 81 60L100 41Q103 39 103 45L103 70Q103 76 97 80L78 96Q74 99 74 94Z" fill="#EBC660"/>` +
+    `<path d="M28 59Q24 56 32 54L96 38Q103 37 99 42L79 62Q75 66 68 65Z" fill="#FCE59A"/>` +
+    `<ellipse cx="73" cy="51" rx="7" ry="3.8" transform="rotate(-12 73 51)" fill="#E7C257"/>` +
+    `<ellipse cx="52" cy="54.5" rx="3.8" ry="2.1" transform="rotate(-6 52 54.5)" fill="#E7C257"/>` +
+    `<circle cx="36" cy="83.5" r="5" fill="#E7C257"/>` +
+    `<circle cx="65.5" cy="89" r="3.5" fill="#E7C257"/>` +
+    `<ellipse cx="90" cy="71" rx="4.2" ry="5.5" transform="rotate(14 90 71)" fill="#D9B349"/>` +
+    `<circle cx="46.5" cy="75.5" r="3" fill="${EYE_DARK}"/>` +
+    `<circle cx="60.5" cy="78" r="3" fill="${EYE_DARK}"/>`,
 
   // 매트 크림-아이보리 삼각김밥(#F0ECE3) + 차콜-슬레이트 네모 김(#323042)
   onigiri:
@@ -292,7 +297,351 @@ export const MEMBER_2D_INNER: Readonly<Record<CrewMemberSlug, string>> = {
     `<circle cx="70.5" cy="49" r="3" fill="${EYE_LIGHT}"/>`,
 };
 
-/** 2D SVG 문자열을 data URI로 감싼다. */
+/** 픽셀 아트 SVG 도트 매트릭스 한 변 크기. */
+export const CREW_PIXEL_GRID_SIZE = 24;
+
+function pixelRowsToSvgRects(
+  rows: readonly string[],
+  palette: Readonly<Record<string, string>>,
+): string {
+  let out = "";
+  for (let y = 0; y < rows.length; y++) {
+    const row = rows[y];
+    let x = 0;
+    while (x < row.length) {
+      const ch = row[x];
+      if (ch === ".") {
+        x += 1;
+        continue;
+      }
+      const color = palette[ch];
+      let run = 1;
+      while (x + run < row.length && row[x + run] === ch) run += 1;
+      out += `<rect x="${x}" y="${y}" width="${run}" height="1" fill="${color}"/>`;
+      x += run;
+    }
+  }
+  return out;
+}
+
+/**
+ * 24×24 도트 매트릭스 순수 SVG 픽셀 멤버 조각.
+ * 2D와 같은 팔레트를 쓰며 그림자·그라데이션·순흑(#000000)을 쓰지 않는다.
+ * 밝은 배경 구분이 필요한 onigiri만 최소 웜-스톤(#D4CBB8) 외곽 픽셀을 둔다.
+ */
+const MEMBER_PIXEL_MATRICES: Readonly<
+  Record<
+    CrewMemberSlug,
+    { readonly palette: Readonly<Record<string, string>>; readonly rows: readonly string[] }
+  >
+> = {
+  donut: {
+    palette: { P: "#7B6DF0", B: "#E6C093", E: EYE_DARK },
+    rows: [
+      "........................",
+      "........................",
+      "........................",
+      ".........PPPPPP.........",
+      ".......PPPPPPPPPP.......",
+      ".....PPPPPPPPPPPPPP.....",
+      "....PPPPEEPPPPEEPPPP....",
+      "....PPPPEEPPPPEEPPPP....",
+      "...PPPPPPPPPPPPPPPPPP...",
+      "...PPPPPPBBBBBBPPPPPP...",
+      "...PPPPPBB....BBPPPPP...",
+      "...PPPPPB......BPPPPP...",
+      "...PPPPPB......BPPPPP...",
+      "...PPPPPBB....BBPPPPP...",
+      "...PPPPPPBBBBBBPPPPPP...",
+      "...PPPPPPPPPPPPPPPPPP...",
+      "...BPPPPPPBPPBPPPPPPB...",
+      "...BBPPPPBBPPBBPPPPBB...",
+      "....BBBBBBBBBBBBBBBB....",
+      ".....BBBBBBBBBBBBBB.....",
+      ".......BBBBBBBBBB.......",
+      "........................",
+      "........................",
+      "........................",
+    ],
+  },
+  cheese: {
+    palette: {
+      T: "#FCE59A",
+      F: "#F6D87B",
+      S: "#EBC660",
+      H: "#E7C257",
+      D: "#D9B349",
+      E: EYE_DARK,
+    },
+    rows: [
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "...............TTTTTT...",
+      "...........TTTTTTTTTTT..",
+      "........TTTTTTTTHHTTTTS.",
+      ".....TTTTTTTTTTTHHTTTSS.",
+      "...TTTTTTTTTHTTTTSSSSSS.",
+      "...FFFFFFFFTTTTSSSSSSSS.",
+      "...FFFFFFFFFFFFSSSSDDSS.",
+      "...FFFFEFFFFEFFSSSSDDSS.",
+      "...FFFFEFFFFEFFSSSSSSSS.",
+      "...FFHHFFFFFFFFSSSSSSSS.",
+      "...FFHHFFFFHHFFSSSSSS...",
+      "...FFFFFFFFHHFFSSSS.....",
+      "....FFFFFFFFFFFFSS......",
+      ".......FFFFFFFFF........",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+    ],
+  },
+  onigiri: {
+    palette: { O: "#D4CBB8", R: "#F0ECE3", N: "#323042", E: EYE_DARK },
+    rows: [
+      "........................",
+      "........................",
+      "........................",
+      "..........OOOO..........",
+      ".........ORRRRO.........",
+      "........ORRRRRRO........",
+      ".......ORRRRRRRRO.......",
+      "......ORRRRRRRRRRO......",
+      "......ORRRRRRRRRRO......",
+      ".....ORRRRRRRRRRRRO.....",
+      ".....ORRERRRRRERRRO.....",
+      "....ORRRERRRRRERRRRO....",
+      "....ORRRRRRRRRRRRRRO....",
+      "...ORRRRRNNNNNNRRRRRO...",
+      "...ORRRRNNNNNNNNRRRRO...",
+      "...ORRRRNNNNNNNNRRRRO...",
+      "...ORRRRNNNNNNNNRRRRO...",
+      "....ORRRNNNNNNNNRRRO....",
+      ".....OOONNNNNNNNOOO.....",
+      "........OOOOOOOO........",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+    ],
+  },
+  pudding: {
+    palette: { C: "#C87D55", F: "#F6D87B", E: EYE_DARK },
+    rows: [
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      ".......CCCCCCCCCC.......",
+      "......CCCCCCCCCCCC......",
+      ".....CCCCCCCCCCCCCC.....",
+      ".....CCCCCCCCCCCCCC.....",
+      ".....CCCCFFCCCCFFCC.....",
+      ".....CCFFFFCCFFFFCC.....",
+      ".....FFFFFFFFFFFFFF.....",
+      "....FFFFFFFFFFFFFFFF....",
+      "....FFFEEFFFFFFEEFFF....",
+      "....FFFEEFFFFFFEEFFF....",
+      "....FFFFFFFFFFFFFFFF....",
+      "...FFFFFFFFFFFFFFFFFF...",
+      "...FFFFFFFFFFFFFFFFFF...",
+      "...FFFFFFFFFFFFFFFFFF...",
+      "....FFFFFFFFFFFFFFFF....",
+      ".....FFFFFFFFFFFFFF.....",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+    ],
+  },
+  mochi: {
+    palette: { M: "#9BB598", E: EYE_DARK },
+    rows: [
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      ".........MMMMMM.........",
+      ".......MMMMMMMMMM.......",
+      ".....MMMMMMMMMMMMMM.....",
+      "....MMMMMMMMMMMMMMMM....",
+      "....MMMMMMMMMMMMMMMM....",
+      "...MMMMMEEMMMMEEMMMMM...",
+      "...MMMMMEEMMMMEEMMMMM...",
+      "...MMMMMMMMMMMMMMMMMM...",
+      "...MMMMMMMMMMMMMMMMMM...",
+      "....MMMMMMMMMMMMMMMM....",
+      ".....MMMMMMMMMMMMMM.....",
+      ".......MMMMMMMMMM.......",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+    ],
+  },
+  asterisk: {
+    palette: { A: "#7B6DF0", E: EYE_DARK },
+    rows: [
+      "........................",
+      "........................",
+      "........................",
+      "..........AAAA..........",
+      "..........AAAA..........",
+      "....AAA...AAAA...AAA....",
+      "...AAAAA..AAAA..AAAAA...",
+      "...AAAAAA.AAAA.AAAAAA...",
+      "....AAAAAAAAAAAAAAAA....",
+      ".....AAAAAAAAAAAAAA.....",
+      ".......AAAAAAAAAA.......",
+      ".......AAEEAAEEAA.......",
+      ".......AAEEAAEEAA.......",
+      ".......AAAAAAAAAA.......",
+      ".....AAAAAAAAAAAAAA.....",
+      "....AAAAAAAAAAAAAAAA....",
+      "...AAAAAA.AAAA.AAAAAA...",
+      "...AAAAA..AAAA..AAAAA...",
+      "....AAA...AAAA...AAA....",
+      "..........AAAA..........",
+      "..........AAAA..........",
+      "........................",
+      "........................",
+      "........................",
+    ],
+  },
+  ampersand: {
+    palette: { A: "#E59A73", E: EYE_DARK },
+    rows: [
+      "........................",
+      "........................",
+      "........................",
+      "........AAAAAA..........",
+      "......AAAAAAAAAA........",
+      ".....AAA....AAAA........",
+      ".....AAA....AAAA........",
+      ".....AAAA..AAAA.........",
+      "......AAAAAAAA..AAAA....",
+      "......AAAAAAAAA.AAAA....",
+      ".....AAAEEAAEEAAAAAA....",
+      "....AAAAEEAAEEAAAAA.....",
+      "....AAA...AAAAAAAA......",
+      "....AAA..AAAA.AAAA......",
+      "....AAA..AAA..AAAA......",
+      "....AAAA....AAAAAAAA....",
+      ".....AAAAAAAAAAAAAA.....",
+      "......AAAAAA...AAAA.....",
+      "........AAA.....AAA.....",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+    ],
+  },
+  plus: {
+    palette: { A: "#6DD5C5", E: EYE_DARK },
+    rows: [
+      "........................",
+      "........................",
+      "........................",
+      "..........AAAA..........",
+      ".........AAAAAA.........",
+      ".........AAAAAA.........",
+      ".........AAAAAA.........",
+      ".........AAAAAA.........",
+      ".........AAAAAA.........",
+      "....AAAAAAAAAAAAAAAA....",
+      "...AAAAAEEAAAAEEAAAAA...",
+      "...AAAAAEEAAAAEEAAAAA...",
+      "...AAAAAAAAAAAAAAAAAA...",
+      "...AAAAAAAAAAAAAAAAAA...",
+      "....AAAAAAAAAAAAAAAA....",
+      ".........AAAAAA.........",
+      ".........AAAAAA.........",
+      ".........AAAAAA.........",
+      ".........AAAAAA.........",
+      "..........AAAA..........",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+    ],
+  },
+  tilde: {
+    palette: { A: "#F6D87B", E: EYE_DARK },
+    rows: [
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "......AAAA..............",
+      "....AAAAAAAA............",
+      "...AAAAAAAAAA.....AAA...",
+      "...AAAA..AEAAA...AAAA...",
+      "...AAA...AEAAAA.AAAAA...",
+      "...AA.....AAAAAEAAAAA...",
+      "...........AAAAEAAAA....",
+      "............AAAAAAA.....",
+      "..............AAAA......",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+    ],
+  },
+  bang: {
+    palette: { A: "#3B3950", W: EYE_LIGHT },
+    rows: [
+      "........................",
+      "........................",
+      "........................",
+      "..........AAAA..........",
+      ".........AAAAAA.........",
+      ".........AAAAAA.........",
+      ".........AAAAAA.........",
+      ".........AWAAWA.........",
+      ".........AWAAWA.........",
+      ".........AAAAAA.........",
+      ".........AAAAAA.........",
+      ".........AAAAAA.........",
+      ".........AAAAAA.........",
+      "..........AAAA..........",
+      "........................",
+      "........................",
+      "..........AAAA..........",
+      ".........AAAAAA.........",
+      ".........AAAAAA.........",
+      "..........AAAA..........",
+      "........................",
+      "........................",
+      "........................",
+      "........................",
+    ],
+  },
+};
+
+export const MEMBER_PIXEL_INNER: Readonly<Record<CrewMemberSlug, string>> = Object.fromEntries(
+  Object.entries(MEMBER_PIXEL_MATRICES).map(([slug, spec]) => [
+    slug,
+    pixelRowsToSvgRects(spec.rows, spec.palette),
+  ]),
+) as Record<CrewMemberSlug, string>;
+
+/** 2D·픽셀 SVG 문자열을 data URI로 감싼다. */
 export function svgToDataUri(svg: string): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }

@@ -41,4 +41,34 @@ describe("Select", () => {
     expect(select.dataset.presentation).toBe("sheet");
     expect((await axe.run(container)).violations).toEqual([]);
   });
+
+  it("좁은 폭에서 긴 선택 값이 있어도 닫힌 선택 칸은 한 줄 말줄임으로 유지한다", async () => {
+    const longLabel = "anthropic/claude-3-7-sonnet-20250219-extended-thinking-preview-model";
+    const { container } = await render(
+      <div style={{ width: "180px" }}>
+        <Select aria-label="모델" defaultValue="long">
+          <option value="short">짧음</option>
+          <option value="long">{longLabel}</option>
+        </Select>
+      </div>,
+    );
+    const select = container.querySelector("select")!;
+    const style = getComputedStyle(select);
+    expect(style.whiteSpace).toBe("nowrap");
+    expect(style.overflow).toBe("hidden");
+    expect(select.value).toBe("long");
+    const selectedContent = select.querySelector("selectedcontent");
+    if (selectedContent) {
+      const inner = getComputedStyle(selectedContent);
+      expect(inner.whiteSpace).toBe("nowrap");
+      expect(inner.overflow).toBe("hidden");
+      expect(inner.textOverflow).toBe("ellipsis");
+    } else {
+      expect(style.textOverflow).toBe("ellipsis");
+    }
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    expect(select.getBoundingClientRect().height).toBeCloseTo(2.5 * rem, 1);
+    expect(select.getBoundingClientRect().width).toBeCloseTo(180, 1);
+    expect((await axe.run(container)).violations).toEqual([]);
+  });
 });

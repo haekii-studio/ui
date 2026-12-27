@@ -5,12 +5,15 @@ import {
   AVATAR_CREWS,
   avatar3dRelativePath,
   avatar3dSpecifier,
+  AVATAR_PIXEL_VIEWBOX,
+  avatarPixelDataUri,
   avatarPresetDataUri,
   BITE_AVATARS,
   GLYPH_AVATARS,
   hashSeed,
   listAvatarPresets,
   pickAvatar,
+  renderAvatarPixelSvg,
   renderAvatarPresetSvg,
 } from "./avatars";
 
@@ -81,7 +84,42 @@ describe("크루 아바타 프리셋", () => {
       expect(svg).not.toMatch(/#000000|#000\b/i);
     }
     expect(renderAvatarPresetSvg("bite", "donut")).toContain('fill-rule="evenodd"');
+    expect(renderAvatarPresetSvg("bite", "donut").match(/fill-rule="evenodd"/g)).toHaveLength(2);
+    const cheese2d = renderAvatarPresetSvg("bite", "cheese");
+    expect(cheese2d).toContain("#FCE59A");
+    expect(cheese2d).toContain("#F6D87B");
+    expect(cheese2d).toContain("#EBC660");
+    expect(cheese2d).toContain("#D9B349");
     expect(renderAvatarPresetSvg("glyph", "bang")).toContain("#FAF9FC");
+  });
+
+  it("픽셀 SVG 10종은 24×24 crispEdges 도트 매트릭스이고 그라데이션·순흑 없이 투명 바탕으로 그린다", () => {
+    for (const preset of listAvatarPresets()) {
+      const svg = renderAvatarPixelSvg(preset.crew, preset.slug);
+      expect(svg).toBe(renderAvatarPresetSvg(preset.crew, preset.slug, { style: "pixel" }));
+      expect(
+        svg.startsWith(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${AVATAR_PIXEL_VIEWBOX}" shape-rendering="crispEdges">`,
+        ),
+      ).toBe(true);
+      expect(svg).not.toMatch(/gradient|filter|drop-shadow/i);
+      expect(svg).not.toMatch(/#000000|#000\b/i);
+      const uri = avatarPixelDataUri({ crew: preset.crew, member: preset.slug });
+      expect(uri).toBe(
+        avatarPresetDataUri({ crew: preset.crew, member: preset.slug, style: "pixel" }),
+      );
+      expect(decodeURIComponent(uri.slice(uri.indexOf(",") + 1))).toBe(svg);
+    }
+    const onigiri = renderAvatarPixelSvg("bite", "onigiri");
+    expect(onigiri).toContain("#D4CBB8");
+    const cheese = renderAvatarPixelSvg("bite", "cheese");
+    expect(cheese).toContain("#FCE59A");
+    expect(cheese).toContain("#F6D87B");
+    expect(cheese).toContain("#EBC660");
+    expect(renderAvatarPixelSvg("glyph", "bang")).toContain("#FAF9FC");
+    const picked = pickAvatar("member-17", "bite", { style: "pixel", bg: "#F4F4F5" });
+    expect(picked.svg).toContain('<rect width="24" height="24" fill="#F4F4F5"/>');
+    expect(picked.svg).toContain('shape-rendering="crispEdges"');
   });
 
   it("data URI는 인코딩한 2D SVG다", () => {

@@ -4,6 +4,7 @@ import {
   EMPTY_STATE_LINE_META,
   renderEmptyStateLineSvg,
   renderScene2dSvg,
+  renderScenePixelSvg,
   SCENE_ASSETS,
   SCENE_CREWS,
   SCENE_KIND_META,
@@ -23,9 +24,10 @@ const IMPLS = {
 const USAGE = `// 1) 크루 3D Scenes (파일 단위 트리셰이킹)
 import notFoundArt from "@haekii-studio/ui/assets/crews/glyph/3d/scenes/not-found.webp";
 
-// 2) 크루 2D 순수 SVG Scenes (외부 요청 없음)
-import { scene2dDataUri } from "@haekii-studio/ui/assets/empty-state";
+// 2) 크루 2D · 픽셀 순수 SVG Scenes (외부 요청 없음)
+import { scene2dDataUri, scenePixelDataUri } from "@haekii-studio/ui/assets/empty-state";
 const src2d = scene2dDataUri("bite", "empty");
+const srcPixel = scenePixelDataUri("bite", "empty");
 
 // 3) 라인 필드 8종 (테마 브랜드 색·컬러 스킴 자동 추종)
 <EmptyState scene="all-done" color="success" title="모든 알림을 확인했습니다" />`;
@@ -133,6 +135,10 @@ const src2d = scene2dDataUri("bite", "empty");
                 <input type="radio" name="es-style" value="2d" data-es-filter="style" />
                 2D SVG
               </label>
+              <label>
+                <input type="radio" name="es-style" value="pixel" data-es-filter="style" />
+                픽셀 SVG
+              </label>
             </div>
           </fieldset>
           <div class="option">
@@ -196,6 +202,13 @@ const src2d = scene2dDataUri("bite", "empty");
                   data-es-art="2d"
                   hidden
                   set:html={renderScene2dSvg(asset.crew, asset.kind)}
+                />
+                <div
+                  {...{ slot: "illustration" }}
+                  data-art="pixel"
+                  data-es-art="pixel"
+                  hidden
+                  set:html={renderScenePixelSvg(asset.crew, asset.kind)}
                 />
                 <div class="art-badges">
                   <span class="hkui-badge" data-size="xs">
@@ -327,7 +340,9 @@ const src2d = scene2dDataUri("bite", "empty");
         const code =
           state.style === "2d"
             ? `import { scene2dDataUri } from "@haekii-studio/ui/assets/empty-state";\nconst src = scene2dDataUri("${crew}", "${kind}");`
-            : `import art from "${spec}";`;
+            : state.style === "pixel"
+              ? `import { scenePixelDataUri } from "@haekii-studio/ui/assets/empty-state";\nconst src = scenePixelDataUri("${crew}", "${kind}");`
+              : `import art from "${spec}";`;
         if (!(await copy(code))) return;
         showSiteToast({
           title: "코드를 복사했습니다",

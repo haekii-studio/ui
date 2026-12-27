@@ -26,6 +26,11 @@ const ART =
         <h2>알림이 없습니다</h2>
         <p>새 소식이 오면 여기에 모입니다.</p>
       </div>
+      <div hkuiEmptyState>
+        <div slot="illustration" data-art="pixel"><img [src]="art" alt="" /></div>
+        <h2>픽셀 안내</h2>
+        <p>픽셀 장면도 그대로 넣습니다.</p>
+      </div>
     </main>
   `,
 })
@@ -48,6 +53,7 @@ describe("HkuiEmptyState", () => {
       [...first.children].map((child) => child.getAttribute("slot") ?? child.localName),
     ).toEqual(["illustration", "h2", "p", "actions"]);
     expect(second.hasAttribute("data-size")).toBe(false);
+    expect(element.querySelector('[data-art="pixel"] img')).not.toBeNull();
     expect((await axe.run(element)).violations).toEqual([]);
   });
 

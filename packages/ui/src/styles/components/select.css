@@ -25,6 +25,8 @@
  *   - 이름은 연결된 label이나 aria-label로 준다.
  *
  * 펼친 목록까지 꾸밀 수 있는 브라우저(appearance: base-select)에서는 목록 면도 디자인 시스템 모양을 따른다.
+ * 긴 선택 값을 1줄 말줄임(...)으로 보이게 하려면 선택 상자 안에 `<button><selectedcontent></selectedcontent></button>`을 둔다
+ * (React Select·Angular HkuiSelect 어댑터는 지원 브라우저에서 이를 자동으로 채운다).
  * 그렇지 않은 브라우저에서는 상자만 꾸미고 목록은 브라우저 기본 모양으로 열린다. 어느 쪽이든 동작은 같다.
  * 목록 면은 테마의 입체감(--hkui-sys-depth)을 따른다.
  * 생김새·크기·스타일은 텍스트 필드·콤보박스와 같다.
@@ -48,9 +50,13 @@
 
     box-sizing: border-box;
     width: 100%;
+    min-width: 0;
     height: calc(var(--_height) * var(--hkui-sys-scale-field));
     margin: 0;
     padding: 0 var(--_arrow) 0 var(--_padding-x);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
     border-radius: var(--hkui-sys-radius-field);
     corner-shape: var(--hkui-sys-corner-field);
@@ -193,10 +199,39 @@
       display: inline-flex;
       align-items: center;
       gap: var(--hkui-sys-space-xs);
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
       padding-inline-end: var(--_padding-x);
       /* 꺾쇠는 ::picker-icon이 그리므로 바탕 그림에는 노이즈(filled일 때)만 남긴다. */
       background-image: var(--hkui-sys-noise-image, none);
       background-blend-mode: soft-light;
+    }
+
+    /* <button><selectedcontent>를 두면 긴 선택 값이 꺾쇠와 겹치지 않고 정확히 한 줄 말줄임(...)된다. */
+    .hkui-select > button {
+      display: flex;
+      align-items: center;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+      cursor: inherit;
+    }
+
+    .hkui-select selectedcontent {
+      display: block;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
 
     /* 브라우저 기본 채움 삼각형(▼) 대신 둥근 끝 선형 꺾쇠 마스크를 쓰고, 색은 --_icon 토큰으로 채운다. */
@@ -233,6 +268,7 @@
       box-sizing: border-box;
       width: max-content;
       min-width: anchor-size(width);
+      max-width: min(calc(100vw - var(--hkui-sys-space-l)), calc(36rem * var(--hkui-sys-scale)));
       overflow-x: hidden;
       scrollbar-width: none;
       margin-block: var(--hkui-sys-space-2xs);
@@ -260,8 +296,13 @@
       flex-shrink: 0;
       align-items: center;
       gap: var(--hkui-sys-space-xs);
+      box-sizing: border-box;
+      min-width: 0;
+      max-width: 100%;
       padding: var(--hkui-sys-space-xs) var(--hkui-sys-space-s);
       min-height: calc(2.25rem * var(--hkui-sys-scale-field));
+      line-height: 1.4;
+      overflow-wrap: anywhere;
       border-radius: max(
         0px,
         calc(var(--hkui-sys-radius-box) - var(--hkui-sys-border-width-s) - var(--_picker-pad))
@@ -293,6 +334,7 @@
     /* 고른 보기의 체크 표시는 글자 앞이 아니라 줄 끝에 둔다. 보기 글자가 체크 유무와 상관없이 같은 자리에서 시작한다. */
     .hkui-select option::checkmark {
       order: 1;
+      flex: none;
       margin-inline-start: auto;
     }
 

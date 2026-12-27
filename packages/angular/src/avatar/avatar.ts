@@ -25,6 +25,7 @@ type AvatarContract = Contract["avatar"];
     "[attr.data-color]": "color() ?? null",
     "[attr.data-size]": "size() ?? null",
     "[attr.data-shape]": "shape() ?? null",
+    "[attr.data-art]": "art() ?? null",
   },
   template: `
     @if (showImage()) {
@@ -58,6 +59,8 @@ export class HkuiAvatar {
    * @default "circle"
    */
   readonly shape = input<AvatarContract["shape"]>();
+  /** 이미지 표현 스타일. pixel을 주면 확대해도 픽셀 결을 유지한다 */
+  readonly art = input<"3d" | "2d" | "pixel">();
 
   /** 사진을 불러오지 못했는지. 주소가 바뀌면 다시 시도한다. */
   protected readonly failed = linkedSignal({ source: this.src, computation: () => false });

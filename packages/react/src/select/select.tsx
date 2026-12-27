@@ -1,8 +1,13 @@
 import type { Contract } from "@haekii-studio/ui/contract";
-import type { SelectHTMLAttributes } from "react";
+import { Children, createElement, isValidElement, type SelectHTMLAttributes } from "react";
 import { useFieldControl } from "../field/field.js";
 
 type SelectContract = Contract["select"];
+
+const supportsBaseSelect = () =>
+  typeof CSS !== "undefined" &&
+  typeof CSS.supports === "function" &&
+  CSS.supports("appearance", "base-select");
 
 /** 셀렉트 속성. 이 인터페이스에 직접 적은 속성이 문서 속성 표가 된다. 나머지는 기본 select 속성을 그대로 받는다. */
 export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "size"> {
@@ -41,12 +46,18 @@ export function Select({
   depth,
   presentation,
   className,
+  children,
   ...rest
 }: SelectProps) {
   const field = useFieldControl(
     rest,
     rest["aria-invalid"] === true || rest["aria-invalid"] === "true",
   );
+  // appearance: base-select 지원 브라우저에서 긴 선택 값이 1줄 말줄임(...)되도록 selectedcontent 슬롯을 자동으로 둔다.
+  const hasCustomButton = Children.toArray(children).some(
+    (child) => isValidElement(child) && child.type === "button",
+  );
+  const injectSelectedContent = supportsBaseSelect() && !hasCustomButton;
   return (
     <select
       {...rest}
@@ -57,6 +68,9 @@ export function Select({
       data-material={material}
       data-depth={depth}
       data-presentation={presentation}
-    />
+    >
+      {injectSelectedContent && <button type="button">{createElement("selectedcontent")}</button>}
+      {children}
+    </select>
   );
 }

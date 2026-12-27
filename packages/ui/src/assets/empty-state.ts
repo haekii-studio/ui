@@ -3,7 +3,7 @@
  *
  * 1) 크루 상태 일러스트(Scenes): Bite Crew · Glyph Crew 각 7종(`empty`, `search`, `not-found`,
  *    `error`, `unselected`, `welcome`, `done`). 3D는 투명 배경 WebP(640×427, 3:2),
- *    2D는 그림자·외곽선 없는 경량 순수 SVG(480×320), 픽셀은 추후 확장 슬롯으로 예약한다.
+ *    2D는 그림자·외곽선 없는 경량 순수 SVG(480×320), 픽셀은 정수 도트 격자 순수 SVG(72×48)다.
  * 2) 라인 필드(`line-field`): 화면 끝까지 펼쳐지는 순수 SVG 배경 8종.
  */
 import {
@@ -12,6 +12,7 @@ import {
   CREW_IDS,
   CREW_META,
   MEMBER_2D_INNER,
+  MEMBER_PIXEL_INNER,
   svgToDataUri,
   type CrewArtStyle,
   type CrewArtStyleMeta,
@@ -276,6 +277,115 @@ export function renderScene2dSvg(crew: SceneCrew, kind: SceneKind): string {
 /** `<img src>`에 바로 넣을 수 있는 2D 씬 SVG data URI. */
 export function scene2dDataUri(crew: SceneCrew, kind: SceneKind): string {
   return svgToDataUri(renderScene2dSvg(crew, kind));
+}
+
+export const SCENE_PIXEL_VIEWBOX = "0 0 72 48";
+
+interface PixelPlacement {
+  readonly slug: CrewMemberSlug;
+  /** 24×24 멤버 원본 좌표(0, 0)를 놓을 정수 격자 위치 */
+  readonly x: number;
+  readonly y: number;
+}
+
+const placePixel = ({ slug, x, y }: PixelPlacement) =>
+  `<g transform="translate(${x} ${y})">${MEMBER_PIXEL_INNER[slug]}</g>`;
+
+const SCENE_PIXEL_LAYOUTS: Readonly<
+  Record<SceneCrew, Readonly<Record<SceneKind, readonly PixelPlacement[]>>>
+> = {
+  bite: {
+    empty: [
+      { slug: "onigiri", x: 14, y: 13 },
+      { slug: "mochi", x: 36, y: 16 },
+    ],
+    search: [
+      { slug: "cheese", x: 4, y: 16 },
+      { slug: "donut", x: 24, y: 9 },
+      { slug: "mochi", x: 44, y: 17 },
+    ],
+    "not-found": [
+      { slug: "pudding", x: 24, y: 7 },
+      { slug: "donut", x: 6, y: 16 },
+      { slug: "onigiri", x: 42, y: 12 },
+      { slug: "cheese", x: 24, y: 23 },
+    ],
+    error: [
+      { slug: "onigiri", x: 5, y: 14 },
+      { slug: "donut", x: 43, y: 9 },
+      { slug: "pudding", x: 24, y: 15 },
+      { slug: "mochi", x: 38, y: 22 },
+    ],
+    unselected: [
+      { slug: "cheese", x: 4, y: 14 },
+      { slug: "pudding", x: 24, y: 13 },
+      { slug: "onigiri", x: 44, y: 13 },
+    ],
+    welcome: [
+      { slug: "pudding", x: 24, y: 18 },
+      { slug: "mochi", x: 24, y: 6 },
+      { slug: "onigiri", x: 4, y: 18 },
+      { slug: "donut", x: 45, y: 16 },
+      { slug: "cheese", x: 33, y: 24 },
+    ],
+    done: [
+      { slug: "pudding", x: 24, y: 18 },
+      { slug: "mochi", x: 24, y: 6 },
+      { slug: "onigiri", x: 5, y: 19 },
+      { slug: "donut", x: 43, y: 19 },
+    ],
+  },
+  glyph: {
+    empty: [
+      { slug: "plus", x: 14, y: 13 },
+      { slug: "tilde", x: 36, y: 16 },
+    ],
+    search: [
+      { slug: "ampersand", x: 24, y: 7 },
+      { slug: "asterisk", x: 6, y: 16 },
+      { slug: "tilde", x: 42, y: 19 },
+    ],
+    "not-found": [
+      { slug: "plus", x: 24, y: 7 },
+      { slug: "asterisk", x: 4, y: 15 },
+      { slug: "bang", x: 45, y: 12 },
+      { slug: "tilde", x: 23, y: 24 },
+    ],
+    error: [
+      { slug: "asterisk", x: 5, y: 15 },
+      { slug: "ampersand", x: 42, y: 16 },
+      { slug: "bang", x: 24, y: 10 },
+    ],
+    unselected: [
+      { slug: "ampersand", x: 5, y: 13 },
+      { slug: "plus", x: 24, y: 13 },
+      { slug: "tilde", x: 43, y: 15 },
+    ],
+    welcome: [
+      { slug: "plus", x: 5, y: 20 },
+      { slug: "asterisk", x: 10, y: 3 },
+      { slug: "ampersand", x: 27, y: 10 },
+      { slug: "bang", x: 47, y: 11 },
+      { slug: "tilde", x: 25, y: 24 },
+    ],
+    done: [
+      { slug: "plus", x: 24, y: 9 },
+      { slug: "asterisk", x: 6, y: 16 },
+      { slug: "ampersand", x: 42, y: 13 },
+      { slug: "tilde", x: 24, y: 24 },
+    ],
+  },
+};
+
+/** 크루와 상태에 맞는 정수 격자 픽셀 순수 SVG 문자열(`viewBox="0 0 72 48"`). */
+export function renderScenePixelSvg(crew: SceneCrew, kind: SceneKind): string {
+  const body = SCENE_PIXEL_LAYOUTS[crew][kind].map(placePixel).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${SCENE_PIXEL_VIEWBOX}" shape-rendering="crispEdges" fill="none" aria-hidden="true" focusable="false">${body}</svg>`;
+}
+
+/** `<img src>`에 바로 넣을 수 있는 픽셀 씬 SVG data URI. */
+export function scenePixelDataUri(crew: SceneCrew, kind: SceneKind): string {
+  return svgToDataUri(renderScenePixelSvg(crew, kind));
 }
 
 export { CREW_META };

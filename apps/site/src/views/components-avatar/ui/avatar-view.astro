@@ -1,6 +1,7 @@
 ---
 import {
   AVATAR_CREWS,
+  avatarPixelDataUri,
   avatarPresetDataUri,
   listAvatarPresets,
   pickAvatar,
@@ -22,6 +23,7 @@ const GROUPS = AVATAR_CREWS.map((crew) => ({
   presets: listAvatarPresets(crew).map((preset) => ({
     ...preset,
     src2d: avatarPresetDataUri({ crew, member: preset.slug }),
+    srcPixel: avatarPixelDataUri({ crew, member: preset.slug }),
     src3d: crewAvatar3dUrl(crew, preset.slug),
   })),
 }));
@@ -46,11 +48,12 @@ const SIZES = [
   { value: "xl", label: "XL" },
 ] as const;
 
-const USAGE = `import { avatarPresetDataUri, pickAvatar } from "@haekii-studio/ui/assets/avatars";
+const USAGE = `import { avatarPixelDataUri, avatarPresetDataUri, pickAvatar } from "@haekii-studio/ui/assets/avatars";
 import mochiAvatar3d from "@haekii-studio/ui/assets/crews/bite/3d/avatars/mochi.webp";
 
 // 같은 시드(사용자 ID·이메일 등)는 늘 같은 크루 멤버로 고정됩니다.
 const src = avatarPresetDataUri({ crew: "bite", seed: member.id });
+const pixelSrc = avatarPixelDataUri({ crew: "bite", seed: member.id });
 
 // 특정 멤버를 직접 고를 수도 있습니다.
 const bangSrc = avatarPresetDataUri({ crew: "glyph", member: "bang" });
@@ -109,6 +112,10 @@ const MARKUP = `<!-- React -->
               <label>
                 <input type="radio" name="avatar-art" value="2d" checked data-seed-option="art" />
                 2D SVG
+              </label>
+              <label>
+                <input type="radio" name="avatar-art" value="pixel" data-seed-option="art" />
+                픽셀
               </label>
               <label>
                 <input type="radio" name="avatar-art" value="3d" data-seed-option="art" />
@@ -213,6 +220,7 @@ const MARKUP = `<!-- React -->
                       <img
                         src={preset.src2d}
                         data-src-2d={preset.src2d}
+                        data-src-pixel={preset.srcPixel}
                         data-src-3d={preset.src3d}
                         alt=""
                       />
@@ -277,13 +285,18 @@ const MARKUP = `<!-- React -->
 
     const input = panel.querySelector<HTMLInputElement>("[data-seed-input]")!;
     const results = [...panel.querySelectorAll<HTMLElement>("[data-seed-crew]")];
-    let artMode: "2d" | "3d" = "2d";
+    let artMode: "2d" | "pixel" | "3d" = "2d";
     const seed = () => input.value.trim() || DEFAULT_SEED;
 
     const render = () => {
       for (const result of results) {
-        const picked = pickAvatar(seed(), result.dataset.seedCrew as AvatarCrew);
-        const img = result.querySelector<HTMLImageElement>("[data-seed-avatar] img")!;
+        const picked = pickAvatar(seed(), result.dataset.seedCrew as AvatarCrew, {
+          style: artMode === "pixel" ? "pixel" : "2d",
+        });
+        const avatarEl = result.querySelector<HTMLElement>("[data-seed-avatar]")!;
+        if (artMode === "pixel") avatarEl.dataset.art = "pixel";
+        else delete avatarEl.dataset.art;
+        const img = avatarEl.querySelector<HTMLImageElement>("img")!;
         const url3d = URLS_3D[`/node_modules/@haekii-studio/ui/assets/crews/${picked.webpFile}`];
         img.src = artMode === "3d" && url3d ? url3d : picked.dataUri;
         img.alt = picked.name;
@@ -291,9 +304,18 @@ const MARKUP = `<!-- React -->
         result.querySelector("[data-seed-slug]")!.textContent = picked.slug;
       }
 
+      for (const avatarEl of gallery.querySelectorAll<HTMLElement>("[data-gallery-avatar]")) {
+        if (artMode === "pixel") avatarEl.dataset.art = "pixel";
+        else delete avatarEl.dataset.art;
+      }
+
       for (const img of gallery.querySelectorAll<HTMLImageElement>("img[data-src-2d]")) {
         const next =
-          artMode === "3d" ? img.getAttribute("data-src-3d") : img.getAttribute("data-src-2d");
+          artMode === "3d"
+            ? img.getAttribute("data-src-3d")
+            : artMode === "pixel"
+              ? img.getAttribute("data-src-pixel")
+              : img.getAttribute("data-src-2d");
         if (next && img.getAttribute("src") !== next) img.src = next;
       }
     };
@@ -307,7 +329,7 @@ const MARKUP = `<!-- React -->
         if (!(option instanceof HTMLInputElement) || !option.dataset.seedOption) return;
         const kind = option.dataset.seedOption;
         if (kind === "art") {
-          artMode = option.value === "3d" ? "3d" : "2d";
+          artMode = option.value === "3d" ? "3d" : option.value === "pixel" ? "pixel" : "2d";
           render();
           return;
         }
@@ -335,7 +357,9 @@ const MARKUP = `<!-- React -->
           const code =
             artMode === "3d"
               ? `import avatar3d from "${picked.webpSpecifier}";`
-              : `${IMPORT}\n\nconst src = avatarPresetDataUri({ crew: "${crew}", seed: ${JSON.stringify(seed())} });`;
+              : artMode === "pixel"
+                ? `import { avatarPixelDataUri } from "@haekii-studio/ui/assets/avatars";\n\nconst src = avatarPixelDataUri({ crew: "${crew}", seed: ${JSON.stringify(seed())} });`
+                : `${IMPORT}\n\nconst src = avatarPresetDataUri({ crew: "${crew}", seed: ${JSON.stringify(seed())} });`;
           if (!(await copy(code))) return;
           button.dataset.variant = "accent";
           label.textContent = "복사됨";
@@ -364,7 +388,9 @@ const MARKUP = `<!-- React -->
         const code =
           artMode === "3d"
             ? `import ${slug}Avatar from "@haekii-studio/ui/assets/crews/${crew}/3d/avatars/${slug}.webp";`
-            : `${IMPORT}\n\nconst src = avatarPresetDataUri({ crew: "${crew}", member: "${slug}" });`;
+            : artMode === "pixel"
+              ? `import { avatarPixelDataUri } from "@haekii-studio/ui/assets/avatars";\n\nconst src = avatarPixelDataUri({ crew: "${crew}", member: "${slug}" });`
+              : `${IMPORT}\n\nconst src = avatarPresetDataUri({ crew: "${crew}", member: "${slug}" });`;
         if (!(await copy(code))) return;
         showSiteToast({
           title: "코드를 복사했습니다",

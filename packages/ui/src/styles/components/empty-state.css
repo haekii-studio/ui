@@ -21,7 +21,7 @@
  *   line-field  화면 끝까지 펼쳐지는 순수 SVG 선 일러스트. 테마 브랜드 색(또는 data-color)과 컬러 스킴을 자동 추종한다
  *   3d          투명 배경 3D 매트 디오라마. 라이트·다크 바탕에 그대로 놓인다
  *   2d          그림자·외곽선 없는 순수 SVG 벡터 장면
- *   pixel       추후 확장 픽셀아트. 키워도 픽셀 결이 뭉개지지 않게 보인다
+ *   pixel       도트 매트릭스 기반 픽셀아트. 키워도 픽셀 결이 뭉개지지 않게 보인다
  * 아이콘은 흐린 바탕을 깐 정사각 배지에 조용한 색으로 놓인다.
  * 제목은 h1~h6·strong·.hkui-empty-state-title, 설명은 p·.hkui-empty-state-description이다.
  * 동작 버튼은 slot="actions" 묶음에 넣으면 가운데에 줄지어 놓이고, 좁으면 다음 줄로 넘어간다.
@@ -82,7 +82,8 @@
 
   .hkui-empty-state > [slot="illustration"] img,
   .hkui-empty-state > img[slot="illustration"],
-  .hkui-empty-state > [slot="illustration"][data-art="2d"] > svg {
+  .hkui-empty-state > [slot="illustration"][data-art="2d"] > svg,
+  .hkui-empty-state > [slot="illustration"][data-art="pixel"] > svg {
     display: block;
     width: var(--_art-width);
     max-width: 100%;
@@ -90,6 +91,7 @@
   }
 
   .hkui-empty-state > [slot="illustration"][data-art="pixel"] img,
+  .hkui-empty-state > [slot="illustration"][data-art="pixel"] > svg,
   .hkui-empty-state > img[slot="illustration"][data-art="pixel"] {
     /* pixelated를 모르는 옛 브라우저는 crisp-edges로 받는다. */
     image-rendering: crisp-edges;
@@ -150,8 +152,12 @@
     animation: hkui-empty-state-fade 0.45s ease 0.25s both;
   }
 
-  /* 아이콘은 흐린 바탕의 정사각 배지에 놓는다. 라인 필드·2D 장면 SVG는 제외한다. */
-  .hkui-empty-state > [slot="illustration"]:not([data-art="line-field"]):not([data-art="2d"]) > svg,
+  /* 아이콘은 흐린 바탕의 정사각 배지에 놓는다. 라인 필드·2D·픽셀 장면 SVG는 제외한다. */
+  .hkui-empty-state
+    > [slot="illustration"]:not([data-art="line-field"]):not([data-art="2d"]):not(
+      [data-art="pixel"]
+    )
+    > svg,
   .hkui-empty-state > svg[slot="illustration"] {
     box-sizing: border-box;
     width: var(--_icon);
@@ -250,7 +256,9 @@
     }
 
     .hkui-empty-state
-      > [slot="illustration"]:not([data-art="line-field"]):not([data-art="2d"])
+      > [slot="illustration"]:not([data-art="line-field"]):not([data-art="2d"]):not(
+        [data-art="pixel"]
+      )
       > svg,
     .hkui-empty-state > svg[slot="illustration"] {
       border: var(--hkui-sys-border-width-s) solid CanvasText;

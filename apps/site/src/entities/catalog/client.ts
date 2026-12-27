@@ -144,6 +144,7 @@ export {
   emptyStateArtPath,
   emptyStateLineScene,
   emptyStateScene2dUri,
+  emptyStateScenePixelUri,
   emptyStateText,
   type EmptyStateIcon,
   type EmptyStateValues,

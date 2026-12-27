@@ -86,6 +86,7 @@ import {
   emptyStateArtPath,
   emptyStateLineScene,
   emptyStateScene2dUri,
+  emptyStateScenePixelUri,
   emptyStateText,
   type EmptyStateValues,
   MENU_ITEMS,
@@ -474,6 +475,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
     const lineScene = emptyStateLineScene(item);
     const path = emptyStateArtPath(item);
     const svg2dUri = emptyStateScene2dUri(item);
+    const svgPixelUri = emptyStateScenePixelUri(item);
     const primary = item.withoutAction ? null : <Button color="brand">{text.action}</Button>;
     const secondary = item.secondary ? <Button variant="outlined">{text.secondary}</Button> : null;
     return (
@@ -481,12 +483,14 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         size={item.size}
         color={lineScene && item.color !== "brand" ? item.color : undefined}
         scene={lineScene ?? undefined}
-        art={path ? "3d" : svg2dUri ? "2d" : undefined}
+        art={path ? "3d" : svg2dUri ? "2d" : svgPixelUri ? "pixel" : undefined}
         illustration={
           path ? (
             <img src={crewAssetUrl(path)} alt="" />
           ) : svg2dUri ? (
             <img src={svg2dUri} alt="" />
+          ) : svgPixelUri ? (
+            <img src={svgPixelUri} alt="" />
           ) : item.icon ? (
             <Svg icon={icons.inbox} />
           ) : undefined

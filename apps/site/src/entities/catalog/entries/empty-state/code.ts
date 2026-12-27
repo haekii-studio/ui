@@ -48,6 +48,8 @@ function angular(item: EmptyStateValues, spread: string | null) {
     );
   } else if (item.art === "2d" && !item.icon) {
     lines.push(`  <div slot="illustration" data-art="2d"><img [src]="sceneSrc" alt="" /></div>`);
+  } else if (item.art === "pixel" && !item.icon) {
+    lines.push(`  <div slot="illustration" data-art="pixel"><img [src]="sceneSrc" alt="" /></div>`);
   } else if (item.icon) {
     lines.push(`  ${ICON}`);
   }
@@ -82,6 +84,12 @@ function react(item: EmptyStateValues, spread: string | null) {
       `art="2d"`,
       `illustration={<img src={scene2dDataUri("${item.crew}", "${kind}")} alt="" />}`,
     );
+  } else if (item.art === "pixel" && !item.icon) {
+    const kind = emptyStateCrewScene(item);
+    props.push(
+      `art="pixel"`,
+      `illustration={<img src={scenePixelDataUri("${item.crew}", "${kind}")} alt="" />}`,
+    );
   } else if (item.icon) {
     props.push(`illustration={<svg aria-hidden="true">…</svg>}`);
   }
@@ -101,11 +109,23 @@ export function emptyStateCode(items: Values[], impl: Impl, spread: string | nul
   const values = items.map((item) => item as unknown as EmptyStateValues);
   if (impl !== "react") {
     const has2d = values.some((item) => item.art === "2d" && !item.icon);
+    const hasPixel = values.some((item) => item.art === "pixel" && !item.icon);
     const body = values.map((item) => angular(item, spread)).join("\n\n");
-    if (!has2d) return body;
-    const first = values.find((item) => item.art === "2d" && !item.icon)!;
-    const kind = emptyStateCrewScene(first);
-    return `import { scene2dDataUri } from "@haekii-studio/ui/assets/empty-state";\n// sceneSrc = scene2dDataUri("${first.crew}", "${kind}")\n\n${body}`;
+    if (!has2d && !hasPixel) return body;
+    const notes: string[] = [];
+    if (has2d) {
+      const first = values.find((item) => item.art === "2d" && !item.icon)!;
+      notes.push(
+        `import { scene2dDataUri } from "@haekii-studio/ui/assets/empty-state";\n// sceneSrc = scene2dDataUri("${first.crew}", "${emptyStateCrewScene(first)}")`,
+      );
+    }
+    if (hasPixel) {
+      const first = values.find((item) => item.art === "pixel" && !item.icon)!;
+      notes.push(
+        `import { scenePixelDataUri } from "@haekii-studio/ui/assets/empty-state";\n// sceneSrc = scenePixelDataUri("${first.crew}", "${emptyStateCrewScene(first)}")`,
+      );
+    }
+    return `${notes.join("\n")}\n\n${body}`;
   }
   const paths = [
     ...new Set(values.map(emptyStateArtPath).filter((path): path is string => path !== null)),
@@ -113,8 +133,11 @@ export function emptyStateCode(items: Values[], impl: Impl, spread: string | nul
   const imports = paths.map(
     (path) => `import ${artName(path)} from "@haekii-studio/ui/assets/crews/${path}";`,
   );
-  if (values.some((item) => item.art === "2d" && !item.icon)) {
-    imports.push(`import { scene2dDataUri } from "@haekii-studio/ui/assets/empty-state";`);
+  const helpers: string[] = [];
+  if (values.some((item) => item.art === "2d" && !item.icon)) helpers.push("scene2dDataUri");
+  if (values.some((item) => item.art === "pixel" && !item.icon)) helpers.push("scenePixelDataUri");
+  if (helpers.length > 0) {
+    imports.push(`import { ${helpers.join(", ")} } from "@haekii-studio/ui/assets/empty-state";`);
   }
   const body = values.map((item) => react(item, spread)).join("\n\n");
   return imports.length > 0 ? `${imports.join("\n")}\n\n${body}` : body;

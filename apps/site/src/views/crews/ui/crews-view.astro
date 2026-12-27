@@ -1,6 +1,7 @@
 ---
 import {
   avatar3dRelativePath,
+  avatarPixelDataUri,
   avatarPresetDataUri,
   listAvatarPresets,
   pickAvatar,
@@ -13,6 +14,7 @@ import {
 } from "@haekii-studio/ui/assets/crews";
 import {
   renderScene2dSvg,
+  renderScenePixelSvg,
   SCENE_KIND_META,
   SCENE_KINDS,
   scene3dRelativePath,
@@ -29,6 +31,7 @@ const ROSTERS = CREW_IDS.map((crew) => ({
     ...preset,
     url3d: crewAvatar3dUrl(crew, preset.slug),
     svg2d: avatarPresetDataUri({ crew, member: preset.slug }),
+    svgPixel: avatarPixelDataUri({ crew, member: preset.slug }),
     file3d: avatar3dRelativePath(crew, preset.slug),
   })),
   seeded: pickAvatar(DEFAULT_SEED, crew),
@@ -43,24 +46,27 @@ const SCENES_BY_CREW = CREW_IDS.map((crew) => ({
       meta,
       url3d: crewScene3dUrl(crew, kind),
       svg2d: renderScene2dSvg(crew, kind),
+      svgPixel: renderScenePixelSvg(crew, kind),
       file3d: scene3dRelativePath(crew, kind),
       spec3d: scene3dSpecifier(crew, kind),
     };
   }),
 }));
 
-const USAGE_TS = `// 1) 아바타: 2D 경량 순수 SVG(시드 고정) 또는 3D 투명 WebP
-import { avatarPresetDataUri, pickAvatar } from "@haekii-studio/ui/assets/avatars";
+const USAGE_TS = `// 1) 아바타: 2D 경량 순수 SVG · 픽셀(24×24 SVG) · 3D 투명 WebP
+import { avatarPixelDataUri, avatarPresetDataUri, pickAvatar } from "@haekii-studio/ui/assets/avatars";
 import donutAvatar3d from "@haekii-studio/ui/assets/crews/bite/3d/avatars/donut.webp";
 
 const src = avatarPresetDataUri({ crew: "bite", seed: member.id });
+const pixelSrc = avatarPixelDataUri({ crew: "bite", seed: member.id });
 const { name, slug, webpSpecifier } = pickAvatar(member.id, "glyph");
 
-// 2) 상태 일러스트(Scenes): 3D 투명 WebP(파일 단위 트리셰이킹) 또는 2D 순수 SVG
+// 2) 상태 일러스트(Scenes): 3D 투명 WebP · 2D 순수 SVG · 픽셀(72×48 SVG)
 import notFoundArt from "@haekii-studio/ui/assets/crews/glyph/3d/scenes/not-found.webp";
-import { scene2dDataUri } from "@haekii-studio/ui/assets/empty-state";
+import { scene2dDataUri, scenePixelDataUri } from "@haekii-studio/ui/assets/empty-state";
 
-const fallback2d = scene2dDataUri("glyph", "not-found");`;
+const fallback2d = scene2dDataUri("glyph", "not-found");
+const fallbackPixel = scenePixelDataUri("glyph", "not-found");`;
 
 const USAGE_UI = `<!-- React -->
 <Avatar src={donutAvatar3d} name="김지현" size="l" shape="circle" />
@@ -88,7 +94,7 @@ const USAGE_UI = `<!-- React -->
       <p class="lead">
         무채색 UI 위에 따뜻한 매트 파스텔 온기와 표정을 더하는 두 개의 5인 캐릭터 세트입니다.
         아바타(<code>1:1</code>)와 상태 일러스트 <strong>Scenes</strong>(<code>3:2</code>,{" "}
-        <code>40x · 50x</code> 포함)를 3D 투명 WebP와 2D 순수 SVG로 함께 제공합니다.
+        <code>40x · 50x</code> 포함)를 3D 투명 WebP, 2D 순수 SVG, 픽셀 순수 SVG로 함께 제공합니다.
       </p>
     </div>
     <div class="hero-links">
@@ -166,14 +172,6 @@ const USAGE_UI = `<!-- React -->
   </div>
 
   <div class="stage-shell" data-crew-surface>
-    <div class="pixel-notice" data-pixel-notice hidden>
-      <strong>픽셀 스타일은 추후 확장 슬롯으로 예약되어 있습니다.</strong>
-      <p>
-        현재 <code>data-art="pixel"</code>은 최근접 보간(<code>image-rendering: pixelated</code>)
-        규칙을 갖추고 있으며, 실제 3D·2D 자산만 제공 중입니다.
-      </p>
-    </div>
-
     <section class="section" aria-labelledby="crews-roster">
       <div class="section-head">
         <h2 id="crews-roster">5인 로스터 & 아바타</h2>
@@ -192,6 +190,7 @@ const USAGE_UI = `<!-- React -->
                     src={member.url3d}
                     data-src-3d={member.url3d}
                     data-src-2d={member.svg2d}
+                    data-src-pixel={member.svgPixel}
                     alt={`${member.name} (${member.label})`}
                     width="512"
                     height="512"
@@ -305,6 +304,13 @@ const USAGE_UI = `<!-- React -->
                   hidden
                   set:html={item.svg2d}
                 />
+                <div
+                  slot="illustration"
+                  data-art="pixel"
+                  data-scene-art="pixel"
+                  hidden
+                  set:html={item.svgPixel}
+                />
                 {item.meta.httpCode && (
                   <span class="http-code">{item.meta.httpCode === "40x" ? "404" : "500"}</span>
                 )}
@@ -383,7 +389,6 @@ const USAGE_UI = `<!-- React -->
 
     const surface = root.querySelector<HTMLElement>("[data-crew-surface]")!;
     const desc = root.querySelector<HTMLElement>("[data-crew-desc]")!;
-    const pixelNotice = root.querySelector<HTMLElement>("[data-pixel-notice]")!;
     const seedInput = root.querySelector<HTMLInputElement>("[data-seed-input]")!;
 
     const state: { crew: CrewId; style: CrewArtStyle; surface: string; shape: string } = {
@@ -395,8 +400,6 @@ const USAGE_UI = `<!-- React -->
 
     const render = () => {
       desc.textContent = CREW_META[state.crew].description;
-      pixelNotice.hidden = state.style !== "pixel";
-      const displayStyle = state.style === "pixel" ? "3d" : state.style;
 
       for (const panel of root.querySelectorAll<HTMLElement>("[data-crew-panel]")) {
         panel.hidden = panel.dataset.crewPanel !== state.crew;
@@ -407,22 +410,29 @@ const USAGE_UI = `<!-- React -->
 
       for (const avatar of root.querySelectorAll<HTMLElement>("[data-crew-avatar]")) {
         avatar.dataset.shape = state.shape;
+        if (state.style === "pixel") avatar.dataset.art = "pixel";
+        else delete avatar.dataset.art;
       }
 
       for (const img of root.querySelectorAll<HTMLImageElement>("img[data-src-3d]")) {
         const next =
-          displayStyle === "2d" ? img.getAttribute("data-src-2d") : img.getAttribute("data-src-3d");
+          state.style === "2d"
+            ? img.getAttribute("data-src-2d")
+            : state.style === "pixel"
+              ? img.getAttribute("data-src-pixel")
+              : img.getAttribute("data-src-3d");
         if (next && img.getAttribute("src") !== next) img.src = next;
       }
 
       for (const slot of root.querySelectorAll<HTMLElement>("[data-scene-art]")) {
-        slot.hidden = slot.dataset.sceneArt !== displayStyle;
+        slot.hidden = slot.dataset.sceneArt !== state.style;
       }
 
       const seed = seedInput.value.trim() || "member-01";
+      const seedStyle = state.style === "pixel" ? "pixel" : "2d";
       for (const out of root.querySelectorAll<HTMLElement>("[data-seed-out]")) {
         const crew = out.dataset.seedOut as AvatarCrew;
-        const picked = pickAvatar(seed, crew);
+        const picked = pickAvatar(seed, crew, { style: seedStyle });
         const img = out.querySelector<HTMLImageElement>("img")!;
         img.src = picked.dataUri;
         img.alt = picked.name;
@@ -460,11 +470,13 @@ const USAGE_UI = `<!-- React -->
           const code =
             state.style === "2d"
               ? `import { avatarPresetDataUri } from "@haekii-studio/ui/assets/avatars";\n\nconst src = avatarPresetDataUri({ crew: "${crew}", member: "${slug}" });`
-              : `import ${slug}Avatar from "@haekii-studio/ui/assets/crews/${crew}/3d/avatars/${slug}.webp";`;
+              : state.style === "pixel"
+                ? `import { avatarPixelDataUri } from "@haekii-studio/ui/assets/avatars";\n\nconst src = avatarPixelDataUri({ crew: "${crew}", member: "${slug}" });`
+                : `import ${slug}Avatar from "@haekii-studio/ui/assets/crews/${crew}/3d/avatars/${slug}.webp";`;
           if (!(await copy(code))) return;
           showSiteToast({
             title: "아바타 코드를 복사했습니다",
-            description: `${name} (${crew}/${state.style === "2d" ? "2d" : "3d"}/${slug})`,
+            description: `${name} (${crew}/${state.style}/${slug})`,
             color: "success",
           });
           return;
@@ -480,11 +492,13 @@ const USAGE_UI = `<!-- React -->
           const code =
             state.style === "2d"
               ? `import { scene2dDataUri } from "@haekii-studio/ui/assets/empty-state";\n\nconst src = scene2dDataUri("${crew}", "${kind}");`
-              : `import sceneArt from "@haekii-studio/ui/assets/crews/${crew}/3d/scenes/${kind}.webp";`;
+              : state.style === "pixel"
+                ? `import { scenePixelDataUri } from "@haekii-studio/ui/assets/empty-state";\n\nconst src = scenePixelDataUri("${crew}", "${kind}");`
+                : `import sceneArt from "@haekii-studio/ui/assets/crews/${crew}/3d/scenes/${kind}.webp";`;
           if (!(await copy(code))) return;
           showSiteToast({
             title: "씬 코드를 복사했습니다",
-            description: `${title} (${crew}/${state.style === "2d" ? "2d" : "3d"}/${kind})`,
+            description: `${title} (${crew}/${state.style}/${kind})`,
             color: "success",
           });
         }
@@ -587,19 +601,6 @@ const USAGE_UI = `<!-- React -->
     border-radius: var(--hkui-sys-radius-box);
     background: var(--hkui-sys-color-surface-default);
     color: var(--hkui-sys-color-text-normal);
-  }
-
-  .pixel-notice {
-    padding: 0.875rem 1rem;
-    border: var(--hkui-sys-border-width-s) dashed var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-field);
-    background: var(--hkui-sys-color-surface-raised);
-    font-size: 0.875rem;
-  }
-
-  .pixel-notice p {
-    margin: 0.25rem 0 0;
-    color: var(--hkui-sys-color-text-quiet);
   }
 
   .section,

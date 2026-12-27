@@ -67,7 +67,7 @@ describe("EmptyState", () => {
     expect(await violations(container)).toEqual([]);
   });
 
-  it("픽셀아트 그림은 픽셀 결을 지킨다", async () => {
+  it("픽셀아트 그림과 인라인 SVG는 픽셀 결을 지키고 일러스트 폭을 유지한다", async () => {
     const { container } = await render(
       <main>
         <EmptyState
@@ -75,9 +75,22 @@ describe("EmptyState", () => {
           illustration={<img src={ART} alt="" />}
           title="페이지를 찾을 수 없습니다"
         />
+        <EmptyState
+          art="pixel"
+          illustration={
+            <svg viewBox="0 0 72 48" shapeRendering="crispEdges" aria-hidden="true">
+              <rect width="72" height="48" fill="#7B6DF0" />
+            </svg>
+          }
+          title="픽셀 장면"
+        />
       </main>,
     );
     expect(getComputedStyle(container.querySelector("img")!).imageRendering).toBe("pixelated");
+    const svg = container.querySelector<SVGElement>('[data-art="pixel"] > svg')!;
+    expect(getComputedStyle(svg).imageRendering).toBe("pixelated");
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    expect(svg.getBoundingClientRect().width).toBeCloseTo(12.5 * rem, 0);
     expect(await violations(container)).toEqual([]);
   });
 

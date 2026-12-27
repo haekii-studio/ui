@@ -5,6 +5,7 @@ import {
   SCENE_KINDS,
   scene2dDataUri,
   scene3dRelativePath,
+  scenePixelDataUri,
   type EmptyStateLineKind,
   type SceneCrew,
   type SceneKind,
@@ -24,8 +25,8 @@ type EmptyStateSandboxKind = SceneKind | "no-access" | "offline";
 export interface EmptyStateValues {
   size: Contract["emptyState"]["size"];
   color: Contract["emptyState"]["color"];
-  /** 그림 자리의 일러스트 스타일. 3d는 투명 WebP, 2d는 순수 SVG 장면, line-field는 배경 SVG, none이면 그림 없음 */
-  art: "3d" | "2d" | "line-field" | "none";
+  /** 그림 자리의 일러스트 스타일. 3d는 투명 WebP, 2d·pixel은 순수 SVG 장면, line-field는 배경 SVG, none이면 그림 없음 */
+  art: "3d" | "2d" | "pixel" | "line-field" | "none";
   /** 크루(Bite · Glyph). 3d·2d 스타일에서 쓰인다 */
   crew: SceneCrew;
   /** 무엇이 비었는지(상태). 그림과 문구가 함께 바뀐다 */
@@ -158,6 +159,12 @@ export function emptyStateScene2dUri(values: EmptyStateValues): string | null {
   return scene2dDataUri(values.crew, emptyStateCrewScene(values));
 }
 
+/** 예시가 픽셀 순수 SVG 장면을 둘 때 data URI. pixel이 아니거나 아이콘 모드면 null이다. */
+export function emptyStateScenePixelUri(values: EmptyStateValues): string | null {
+  if (values.art !== "pixel" || values.icon) return null;
+  return scenePixelDataUri(values.crew, emptyStateCrewScene(values));
+}
+
 /** 예시 문구. 아이콘 예시는 아이콘 문구를, 나머지는 상태 문구를 쓴다. */
 export function emptyStateText(values: EmptyStateValues) {
   const text = EMPTY_STATE_TEXT[values.kind];
@@ -177,6 +184,7 @@ export const EMPTY_STATE_SANDBOX: SandboxSpec = {
       options: [
         { value: "3d", label: "3D 매트" },
         { value: "2d", label: "2D 플랫 (SVG)" },
+        { value: "pixel", label: "픽셀 (SVG)" },
         { value: "line-field", label: "라인 필드 (SVG)" },
         { value: "none", label: "없음" },
       ],

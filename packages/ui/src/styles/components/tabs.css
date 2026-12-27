@@ -224,23 +224,42 @@
   }
 
   /* ---------- 스타일: filled(연한 채움 칸) ---------- */
+  /* 트랙 반경은 필드 반경의 1.25배로 잡아 안쪽 동심 곡선(트랙 - 패딩 - 테두리)이 날카롭게 깎이지 않게 한다. */
+  .hkui-tabs[data-variant="filled"] {
+    --_track-pad: var(--hkui-sys-space-2xs);
+    --_track-radius: calc(var(--hkui-sys-radius-field) * 1.25);
+    --_height: 2rem;
+  }
+
   .hkui-tabs[data-variant="filled"] > .hkui-tabs-list {
     gap: var(--hkui-sys-space-2xs);
+    width: fit-content;
+    max-width: 100%;
+    padding: var(--_track-pad);
+    border-radius: var(--_track-radius);
+    corner-shape: var(--hkui-sys-corner-field);
+    background-color: var(--hkui-sys-color-surface-lowered);
+    box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-surface-border);
   }
 
   .hkui-tabs[data-variant="filled"] > .hkui-tabs-list > .hkui-tabs-tab {
-    border-radius: var(--hkui-sys-radius-field);
+    border-radius: max(
+      0px,
+      calc(var(--_track-radius) - var(--_track-pad) - var(--hkui-sys-border-width-s))
+    );
     corner-shape: var(--hkui-sys-corner-field);
   }
 
-  .hkui-tabs[data-variant="filled"] > .hkui-tabs-list > .hkui-tabs-tab:hover {
+  .hkui-tabs[data-variant="filled"]
+    > .hkui-tabs-list
+    > .hkui-tabs-tab:hover:not([aria-selected="true"]):not(:disabled, [aria-disabled="true"]) {
     background-color: var(--hkui-sys-color-fill-quiet);
   }
 
   .hkui-tabs[data-variant="filled"] > .hkui-tabs-list > .hkui-tabs-tab[aria-selected="true"] {
-    background-color: var(--hkui-sys-color-fill-normal);
-    /* 같은 세기의 면 위 글자색을 짝으로 쓴다. 조상에 색을 걸어 면 색이 바뀌어도 대비가 남는다. */
-    color: var(--hkui-sys-color-on-normal);
+    background-color: var(--hkui-sys-color-surface-raised);
+    border-color: var(--hkui-sys-color-neutral-border-loud);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   /* ---------- 크기 ---------- */
@@ -256,6 +275,15 @@
     --_padding-x: var(--hkui-sys-space-l);
     --_font-size: var(--hkui-sys-font-size-m);
     --_gap: var(--hkui-sys-space-s);
+  }
+
+  /* filled는 트랙 위아래 패딩이 더해지므로 전체 높이를 plain 탭·같은 크기의 버튼과 맞춘다. */
+  .hkui-tabs[data-variant="filled"][data-size="s"] {
+    --_height: 1.5rem;
+  }
+
+  .hkui-tabs[data-variant="filled"][data-size="l"] {
+    --_height: 2.5rem;
   }
 
   /* ---------- 방향: vertical ---------- */
@@ -307,6 +335,7 @@
   .hkui-tabs[data-variant="filled"] > .hkui-tabs-list > .hkui-tabs-tab:disabled:hover,
   .hkui-tabs[data-variant="filled"] > .hkui-tabs-list > .hkui-tabs-tab[aria-disabled="true"]:hover {
     background-color: transparent;
+    border-color: transparent;
     color: var(--hkui-sys-color-disabled-text);
     cursor: not-allowed;
   }
@@ -319,6 +348,11 @@
     }
     .hkui-tabs:not([data-variant="filled"]) > .hkui-tabs-list {
       border-block-end: 1px solid CanvasText;
+    }
+
+    .hkui-tabs[data-variant="filled"] > .hkui-tabs-list {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
     }
 
     .hkui-tabs[data-orientation="vertical"]:not([data-variant="filled"]) > .hkui-tabs-list {
