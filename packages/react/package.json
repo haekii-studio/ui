@@ -54,18 +54,18 @@
   },
   "dependencies": {
     "@haekii-studio/ui": "workspace:*",
-    "@zag-js/react": "1.49.0"
+    "@zag-js/react": "1.49.5"
   },
   "devDependencies": {
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitest/browser-playwright": "5.1.1",
+    "@vitest/browser-playwright": "5.1.2",
     "axe-core": "4.14.1",
     "playwright": "1.65.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "catalog:",
-    "vitest": "5.1.1",
+    "vitest": "5.1.2",
     "vitest-browser-react": "2.3.0"
   }
 }
