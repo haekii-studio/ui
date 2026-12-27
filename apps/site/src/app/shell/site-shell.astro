@@ -33,14 +33,15 @@ const sectionNav = section?.nav ?? [];
       본문으로 건너뛰기
     </a>
 
-    <!-- 상단 중앙 플로팅 frost + raised 필 내비게이션 (transition:persist). -->
-    <header
-      class="site-header"
-      transition:persist="site-header"
-      transition:name="site-header"
-      transition:animate="none"
-    >
-      <div class="floating-pill" role="presentation">
+    <!-- 상단 중앙 플로팅 frost + raised 필 내비게이션 (.floating-pill에 transition:persist를 두어 부모 Backdrop Root 방지). -->
+    <header class="site-header" data-has-nav={nav ? "" : undefined}>
+      <div
+        class="floating-pill"
+        role="presentation"
+        transition:persist="site-header"
+        transition:name="site-header"
+        transition:animate="none"
+      >
         <button
           type="button"
           class="pill-icon-btn menu-button"
@@ -435,14 +436,33 @@ const sectionNav = section?.nav ?? [];
     border-radius: 9999px;
     pointer-events: auto;
     border: 1px solid color-mix(in oklch, var(--hkui-sys-color-surface-border) 88%, transparent);
-    background: color-mix(in oklch, var(--hkui-sys-color-surface-lowered) 82%, transparent);
-    backdrop-filter: blur(16px) saturate(145%);
-    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    background-color: light-dark(
+      color-mix(in oklch, var(--hkui-sys-color-surface-lowered) 84%, transparent),
+      color-mix(in oklch, var(--hkui-sys-color-surface-lowered) 78%, transparent)
+    );
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
     box-shadow:
       inset 0 1px 0 light-dark(oklch(1 0 0 / 68%), oklch(1 0 0 / 12%)),
       inset 0 -1px 0 light-dark(transparent, oklch(0 0 0 / 28%)),
       0 6px 20px -6px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 42%)),
       0 1px 3px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 24%));
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .floating-pill {
+      background-color: var(--hkui-sys-color-surface-lowered);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    .floating-pill {
+      background-color: var(--hkui-sys-color-surface-lowered);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 
   .pill-brand {
