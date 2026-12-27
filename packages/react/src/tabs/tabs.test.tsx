@@ -138,11 +138,12 @@ describe("Tabs", () => {
     const list = container.querySelector<HTMLElement>(".hkui-tabs-list")!;
     const listStyle = getComputedStyle(list);
     const tabStyle = getComputedStyle(tabsOf(container)[0]);
-    expect(listStyle.boxShadow).not.toBe("none");
-    expect(listStyle.borderTopLeftRadius).toBe("10px");
-    expect(tabStyle.borderTopLeftRadius).toBe("5px");
+    expect(listStyle.boxShadow).toBe("none");
+    expect(listStyle.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    expect(listStyle.paddingTop).toBe("0px");
+    expect(tabStyle.borderTopLeftRadius).toBe("8px");
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    expect(list.getBoundingClientRect().height).toBeCloseTo(2.5 * rem, 1);
+    expect(list.getBoundingClientRect().height).toBeCloseTo(2 * rem, 1);
     expect((await axe.run(container)).violations).toEqual([]);
   });
 

@@ -32,13 +32,15 @@
  */
 @layer components {
   .hkui-segmented-control {
-    /* 크기. m을 기본으로 두고 data-size가 바꾼다. 칸 높이에 트랙 여백(위아래 space-2xs)을 더한 것이 전체 높이다. */
-    --_height: 2rem;
-    --_padding-x: var(--hkui-sys-space-s);
-    --_font-size: var(--hkui-sys-font-size-s);
-    /* 트랙 반경은 필드 반경의 1.25배로 잡아 안쪽 동심 곡선(트랙 - 패딩 - 테두리)이 날카롭게 깎이지 않게 한다. */
+    /* 크기. m(전체 2rem / 32px)을 기본으로 두고 data-size가 바꾼다. 칸 높이에 트랙 여백(위아래)을 더한 것이 전체 높이다. */
+    --_height: 1.5rem;
+    --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
+    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
+    /* 동심 곡률: 트랙 반경 = 필드 반경 + min(필드 반경, 패딩), 내부 칸 반경 = 트랙 반경 - 패딩 (오차 0px). */
     --_track-pad: var(--hkui-sys-space-2xs);
-    --_track-radius: calc(var(--hkui-sys-radius-field) * 1.25);
+    --_track-radius: calc(
+      var(--hkui-sys-radius-field) + min(var(--hkui-sys-radius-field), var(--_track-pad))
+    );
 
     /* 칸을 같은 폭(1fr)으로 둔다. 폭을 주지 않으면 가장 긴 칸에 맞추고, 주면 그 폭을 똑같이 나눈다. */
     display: inline-grid;
@@ -74,11 +76,8 @@
     height: calc(var(--_height) * var(--hkui-sys-scale-field));
     padding: 0 var(--_padding-x);
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) transparent;
-    /* 칸은 트랙 안쪽에 들어가므로 트랙 둥글기에서 안쪽 여백과 테두리 두께를 뺀 동심 곡선으로 맞춘다. */
-    border-radius: max(
-      0px,
-      calc(var(--_track-radius) - var(--_track-pad) - var(--hkui-sys-border-width-s))
-    );
+    /* 칸은 트랙 안쪽에 들어가므로 트랙 둥글기에서 안쪽 여백을 뺀 정확한 동심 곡선으로 맞춘다. */
+    border-radius: max(0px, calc(var(--_track-radius) - var(--_track-pad)));
     corner-shape: var(--hkui-sys-corner-field);
     background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;
@@ -130,27 +129,28 @@
 
   /* ---------- 크기 ---------- */
   .hkui-segmented-control[data-size="xs"] {
+    --_track-pad: var(--hkui-sys-space-3xs);
+    --_height: 1.25rem;
+    --_padding-x: calc(0.375rem * var(--hkui-sys-scale-space));
+    --_font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  .hkui-segmented-control[data-size="s"] {
     --_height: 1.25rem;
     --_padding-x: var(--hkui-sys-space-xs);
     --_font-size: var(--hkui-sys-font-size-xs);
   }
 
-  .hkui-segmented-control[data-size="s"] {
-    --_height: 1.5rem;
-    --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
-    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
-  }
-
   .hkui-segmented-control[data-size="l"] {
-    --_height: 2.5rem;
-    --_padding-x: var(--hkui-sys-space-m);
-    --_font-size: var(--hkui-sys-font-size-m);
+    --_height: 2rem;
+    --_padding-x: var(--hkui-sys-space-s);
+    --_font-size: var(--hkui-sys-font-size-s);
   }
 
   .hkui-segmented-control[data-size="xl"] {
-    --_height: 3rem;
-    --_padding-x: calc(1.25rem * var(--hkui-sys-scale-space));
-    --_font-size: var(--hkui-sys-font-size-l);
+    --_height: 2.5rem;
+    --_padding-x: var(--hkui-sys-space-m);
+    --_font-size: var(--hkui-sys-font-size-m);
   }
 
   /* ---------- 비활성 ---------- */

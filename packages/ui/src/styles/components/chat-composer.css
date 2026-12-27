@@ -128,7 +128,7 @@
     display: block;
     width: 100%;
     min-width: 0;
-    min-height: calc(2.5rem * var(--hkui-sys-scale-field));
+    min-height: calc(2rem * var(--hkui-sys-scale-field));
     max-height: 13rem;
     margin: 0;
     padding: var(--hkui-sys-space-3xs) 0;

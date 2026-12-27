@@ -37,11 +37,11 @@
  */
 @layer components {
   .hkui-tabs {
-    /* 크기가 채우는 자리. 탭 높이는 입력 방식 배수를 곱해 터치 기기에서 커진다. */
-    --_height: 2.5rem;
-    --_padding-x: var(--hkui-sys-space-m);
-    --_font-size: var(--hkui-sys-font-size-s);
-    --_gap: var(--hkui-sys-space-xs);
+    /* 크기가 채우는 자리. m(2rem / 32px) 기본, 탭 높이는 입력 방식 배수를 곱해 터치 기기에서 커진다. */
+    --_height: 2rem;
+    --_padding-x: var(--hkui-sys-space-s);
+    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
+    --_gap: calc(0.375rem * var(--hkui-sys-scale-space));
     --_line: var(--hkui-sys-border-width-s);
     --_bar: var(--hkui-sys-border-width-m);
 
@@ -238,30 +238,19 @@
     background-color: var(--hkui-sys-color-text-normal);
   }
 
-  /* ---------- 스타일: filled(연한 채움 칸) ---------- */
-  /* 트랙 반경은 필드 반경의 1.25배로 잡아 안쪽 동심 곡선(트랙 - 패딩 - 테두리)이 날카롭게 깎이지 않게 한다. */
-  .hkui-tabs[data-variant="filled"] {
-    --_track-pad: var(--hkui-sys-space-2xs);
-    --_track-radius: calc(var(--hkui-sys-radius-field) * 1.25);
-    --_height: 2rem;
-  }
-
+  /* ---------- 스타일: filled(트랙 없는 소프트 필 탭) ---------- */
+  /* 바깥 회색 트랙 없이 활성 탭에만 연한 면을 채워 세그먼트 컨트롤과 시각적 역할을 분리한다. */
   .hkui-tabs[data-variant="filled"] > .hkui-tabs-list {
     gap: var(--hkui-sys-space-2xs);
     width: fit-content;
     max-width: 100%;
-    padding: var(--_track-pad);
-    border-radius: var(--_track-radius);
-    corner-shape: var(--hkui-sys-corner-field);
-    background-color: var(--hkui-sys-color-surface-lowered);
-    box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-surface-border);
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   .hkui-tabs[data-variant="filled"] > .hkui-tabs-list > .hkui-tabs-tab {
-    border-radius: max(
-      0px,
-      calc(var(--_track-radius) - var(--_track-pad) - var(--hkui-sys-border-width-s))
-    );
+    border-radius: var(--hkui-sys-radius-field);
     corner-shape: var(--hkui-sys-corner-field);
   }
 
@@ -278,33 +267,24 @@
   }
 
   .hkui-tabs[data-variant="filled"] > .hkui-tabs-list > .hkui-tabs-tab[aria-selected="true"] {
-    background-color: var(--hkui-sys-color-surface-raised);
-    border-color: var(--hkui-sys-color-neutral-border-loud);
+    background-color: var(--hkui-sys-color-neutral-fill-normal);
+    border-color: transparent;
     color: var(--hkui-sys-color-text-normal);
   }
 
   /* ---------- 크기 ---------- */
   .hkui-tabs[data-size="s"] {
-    --_height: 2rem;
-    --_padding-x: var(--hkui-sys-space-s);
-    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
-    --_gap: calc(0.375rem * var(--hkui-sys-scale-space));
+    --_height: 1.75rem;
+    --_padding-x: var(--hkui-sys-space-xs);
+    --_font-size: var(--hkui-sys-font-size-xs);
+    --_gap: var(--hkui-sys-space-2xs);
   }
 
   .hkui-tabs[data-size="l"] {
-    --_height: 3rem;
-    --_padding-x: var(--hkui-sys-space-l);
-    --_font-size: var(--hkui-sys-font-size-m);
-    --_gap: var(--hkui-sys-space-s);
-  }
-
-  /* filled는 트랙 위아래 패딩이 더해지므로 전체 높이를 plain 탭·같은 크기의 버튼과 맞춘다. */
-  .hkui-tabs[data-variant="filled"][data-size="s"] {
-    --_height: 1.5rem;
-  }
-
-  .hkui-tabs[data-variant="filled"][data-size="l"] {
     --_height: 2.5rem;
+    --_padding-x: var(--hkui-sys-space-m);
+    --_font-size: var(--hkui-sys-font-size-s);
+    --_gap: var(--hkui-sys-space-xs);
   }
 
   /* ---------- 방향: vertical ---------- */
@@ -372,8 +352,7 @@
     }
 
     .hkui-tabs[data-variant="filled"] > .hkui-tabs-list {
-      outline: 1px solid CanvasText;
-      outline-offset: -1px;
+      box-shadow: none;
     }
 
     .hkui-tabs[data-orientation="vertical"]:not([data-variant="filled"]) > .hkui-tabs-list {

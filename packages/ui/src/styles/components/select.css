@@ -42,11 +42,11 @@
     --_border: var(--hkui-sys-color-neutral-border-loud);
     --_icon: var(--hkui-sys-color-text-quiet);
 
-    /* 크기. m을 기본으로 두고 data-size가 바꾼다. */
-    --_height: 2.5rem;
-    --_padding-x: var(--hkui-sys-space-s);
-    --_font-size: var(--hkui-sys-font-size-s);
-    --_arrow: calc(2.25rem * var(--hkui-sys-scale-field));
+    /* 크기. m(2rem / 32px)을 기본으로 두고 data-size가 바꾼다. */
+    --_height: 2rem;
+    --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
+    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
+    --_arrow: calc(2rem * var(--hkui-sys-scale-field));
 
     box-sizing: border-box;
     width: 100%;
@@ -168,27 +168,27 @@
 
   /* ---------- 크기 ---------- */
   .hkui-select[data-size="xs"] {
+    --_height: 1.5rem;
+    --_padding-x: calc(0.375rem * var(--hkui-sys-scale-space));
+    --_font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  .hkui-select[data-size="s"] {
     --_height: 1.75rem;
     --_padding-x: var(--hkui-sys-space-xs);
     --_font-size: var(--hkui-sys-font-size-xs);
   }
 
-  .hkui-select[data-size="s"] {
-    --_height: 2rem;
-    --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
-    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
-  }
-
   .hkui-select[data-size="l"] {
-    --_height: 3rem;
-    --_padding-x: var(--hkui-sys-space-m);
-    --_font-size: var(--hkui-sys-font-size-m);
+    --_height: 2.5rem;
+    --_padding-x: var(--hkui-sys-space-s);
+    --_font-size: var(--hkui-sys-font-size-s);
   }
 
   .hkui-select[data-size="xl"] {
-    --_height: 3.5rem;
-    --_padding-x: calc(1.25rem * var(--hkui-sys-scale-space));
-    --_font-size: var(--hkui-sys-font-size-l);
+    --_height: 3rem;
+    --_padding-x: var(--hkui-sys-space-m);
+    --_font-size: var(--hkui-sys-font-size-m);
   }
 
   /* ---------- 펼친 목록까지 꾸밀 수 있는 브라우저 ---------- */

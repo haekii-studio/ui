@@ -63,32 +63,39 @@ const ARCHETYPE_BY_SLUG: Record<string, WireframeArchetype> = {
 // 구조·맥락이 확연히 다른 컴포넌트만 명시적 컷신 목록을 둔다.
 // 여기에 없는 단일 역할 컴포넌트(18종)는 고유 아키타입 1개만 반환해 하단 컷신 바를 숨긴다.
 const CURATED_CUTSCENES: Partial<Record<string, CutsceneSpec[]>> = {
-  // 4개 맥락 장면 (1종)
+  // 5개 실전 상태·맥락 장면 (1종 — 기존 토글 스위치 벽 대체)
   button: [
     {
       id: "modal",
-      label: "모달",
+      label: "모달 저장",
       archetype: "modal-footer",
       thumb: "modal",
       overrides: { color: "neutral", variant: "accent", text: "저장" },
     },
     {
-      id: "form",
-      label: "폼",
-      archetype: "form-panel",
+      id: "loading",
+      label: "로딩 중",
+      archetype: "modal-footer",
       thumb: "form",
-      overrides: { color: "brand", variant: "accent", text: "변경 적용" },
+      overrides: { color: "neutral", variant: "accent", loading: true, text: "저장" },
     },
     {
-      id: "toolbar",
-      label: "툴바",
+      id: "icon",
+      label: "아이콘 버튼",
       archetype: "toolbar-header",
       thumb: "toolbar",
-      overrides: { color: "neutral", variant: "outlined", icon: true, text: "새 문서" },
+      overrides: { color: "neutral", variant: "outlined", iconOnly: true },
+    },
+    {
+      id: "caret",
+      label: "메뉴 화살표",
+      archetype: "toolbar-header",
+      thumb: "list",
+      overrides: { color: "neutral", variant: "outlined", withCaret: true, text: "작업" },
     },
     {
       id: "danger",
-      label: "삭제",
+      label: "삭제 위험",
       archetype: "modal-footer",
       thumb: "danger",
       overrides: { color: "danger", variant: "accent", text: "삭제" },

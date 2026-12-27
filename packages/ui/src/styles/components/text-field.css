@@ -48,10 +48,10 @@
     );
     --_border: var(--hkui-sys-color-neutral-border-loud);
 
-    /* 크기. m을 기본으로 두고 data-size가 바꾼다. */
-    --_height: 2.5rem;
-    --_padding-x: var(--hkui-sys-space-s);
-    --_font-size: var(--hkui-sys-font-size-s);
+    /* 크기. m(2rem / 32px)을 기본으로 두고 data-size가 바꾼다. */
+    --_height: 2rem;
+    --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
+    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
 
     box-sizing: border-box;
     width: 100%;
@@ -171,27 +171,27 @@
 
   /* ---------- 크기 ---------- */
   :is(.hkui-text-field, .hkui-text-field-control)[data-size="xs"] {
+    --_height: 1.5rem;
+    --_padding-x: calc(0.375rem * var(--hkui-sys-scale-space));
+    --_font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  :is(.hkui-text-field, .hkui-text-field-control)[data-size="s"] {
     --_height: 1.75rem;
     --_padding-x: var(--hkui-sys-space-xs);
     --_font-size: var(--hkui-sys-font-size-xs);
   }
 
-  :is(.hkui-text-field, .hkui-text-field-control)[data-size="s"] {
-    --_height: 2rem;
-    --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
-    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
-  }
-
   :is(.hkui-text-field, .hkui-text-field-control)[data-size="l"] {
-    --_height: 3rem;
-    --_padding-x: var(--hkui-sys-space-m);
-    --_font-size: var(--hkui-sys-font-size-m);
+    --_height: 2.5rem;
+    --_padding-x: var(--hkui-sys-space-s);
+    --_font-size: var(--hkui-sys-font-size-s);
   }
 
   :is(.hkui-text-field, .hkui-text-field-control)[data-size="xl"] {
-    --_height: 3.5rem;
-    --_padding-x: calc(1.25rem * var(--hkui-sys-scale-space));
-    --_font-size: var(--hkui-sys-font-size-l);
+    --_height: 3rem;
+    --_padding-x: var(--hkui-sys-space-m);
+    --_font-size: var(--hkui-sys-font-size-m);
   }
 
   /* ---------- 앞뒤 아이콘을 담는 감싼 칸 ---------- */

@@ -520,12 +520,16 @@ const sectionNav = section?.nav ?? [];
   }
 
   .pill-tab[aria-current="true"] {
-    background: var(--hkui-sys-color-surface-default);
+    background: light-dark(
+      var(--hkui-sys-color-surface-default),
+      var(--hkui-sys-color-surface-raised)
+    );
+    border: 1px solid light-dark(transparent, oklch(1 0 0 / 14%));
     color: var(--hkui-sys-color-text-normal);
     font-weight: 600;
     box-shadow:
-      inset 0 1px 0 light-dark(oklch(1 0 0 / 80%), oklch(1 0 0 / 10%)),
-      0 1px 3px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 35%));
+      inset 0 1px 0 light-dark(oklch(1 0 0 / 80%), oklch(1 0 0 / 12%)),
+      0 1px 3px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 40%));
   }
 
   .pill-tab-icon {

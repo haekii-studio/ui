@@ -42,12 +42,12 @@
     --_border: transparent;
     --_layer: transparent;
 
-    /* 크기. m을 기본으로 두고 data-size가 바꾼다. 배수는 토큰 쪽에서 곱해 둔 값을 쓴다. */
-    --_height: 2.5rem;
-    --_padding-x: var(--hkui-sys-space-m);
-    --_font-size: var(--hkui-sys-font-size-s);
-    --_gap: var(--hkui-sys-space-xs);
-    --_icon: 1.125rem;
+    /* 크기. m(2rem / 32px)을 기본으로 두고 data-size가 바꾼다. 배수는 토큰 쪽에서 곱해 둔 값을 쓴다. */
+    --_height: 2rem;
+    --_padding-x: var(--hkui-sys-space-s);
+    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
+    --_gap: calc(0.375rem * var(--hkui-sys-scale-space));
+    --_icon: 1rem;
 
     position: relative;
     display: inline-flex;
@@ -167,6 +167,14 @@
 
   /* ---------- 크기 ---------- */
   .hkui-button[data-size="xs"] {
+    --_height: 1.5rem;
+    --_padding-x: calc(0.375rem * var(--hkui-sys-scale-space));
+    --_font-size: var(--hkui-sys-font-size-xs);
+    --_gap: var(--hkui-sys-space-2xs);
+    --_icon: 0.75rem;
+  }
+
+  .hkui-button[data-size="s"] {
     --_height: 1.75rem;
     --_padding-x: var(--hkui-sys-space-xs);
     --_font-size: var(--hkui-sys-font-size-xs);
@@ -174,27 +182,20 @@
     --_icon: 0.875rem;
   }
 
-  .hkui-button[data-size="s"] {
-    --_height: 2rem;
-    --_padding-x: var(--hkui-sys-space-s);
-    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
-    --_gap: calc(0.375rem * var(--hkui-sys-scale-space));
-    --_icon: 1rem;
-  }
-
   .hkui-button[data-size="l"] {
-    --_height: 3rem;
-    --_padding-x: calc(1.25rem * var(--hkui-sys-scale-space));
-    --_font-size: var(--hkui-sys-font-size-m);
-    --_icon: 1.25rem;
+    --_height: 2.5rem;
+    --_padding-x: var(--hkui-sys-space-m);
+    --_font-size: var(--hkui-sys-font-size-s);
+    --_gap: var(--hkui-sys-space-xs);
+    --_icon: 1.125rem;
   }
 
   .hkui-button[data-size="xl"] {
-    --_height: 3.5rem;
-    --_padding-x: var(--hkui-sys-space-l);
-    --_font-size: var(--hkui-sys-font-size-l);
-    --_gap: calc(0.625rem * var(--hkui-sys-scale-space));
-    --_icon: 1.5rem;
+    --_height: 3rem;
+    --_padding-x: calc(1.25rem * var(--hkui-sys-scale-space));
+    --_font-size: var(--hkui-sys-font-size-m);
+    --_gap: var(--hkui-sys-space-xs);
+    --_icon: 1.25rem;
   }
 
   /* ---------- 아이콘 전용: 높이와 같은 정사각형 ---------- */

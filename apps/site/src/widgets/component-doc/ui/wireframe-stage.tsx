@@ -21,9 +21,6 @@ const resolveSize = (values: Values): string => {
   return typeof s === "string" && SIZE_HEIGHTS.has(s) ? s : "m";
 };
 
-const isTranslucentMaterial = (values: Values): boolean =>
-  values.material === "frost" || values.material === "glass";
-
 /**
  * 와이어프레임 맥락 스포트라이트 무대.
  * 핵심 불변 규칙:
@@ -46,17 +43,11 @@ export function WireframeStage({
     : null;
   const liveNode = slug === "toast" ? <ToastProvider>{rawNode}</ToastProvider> : rawNode;
   const size = resolveSize(values);
-  const materialPatch = isTranslucentMaterial(values);
 
   const counter = `${String(cutsceneIndex + 1).padStart(2, "0")} / ${String(cutsceneTotal).padStart(2, "0")}`;
 
   return (
-    <div
-      className="wf-stage"
-      data-archetype={archetype}
-      data-live-size={size}
-      data-material-patch={materialPatch ? "true" : undefined}
-    >
+    <div className="wf-stage" data-archetype={archetype} data-live-size={size}>
       {cutsceneTotal > 1 && (
         <div className="wf-stage-meta" aria-hidden="true">
           <span>{counter}</span>

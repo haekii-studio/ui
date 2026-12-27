@@ -44,10 +44,10 @@
     );
     --_border: var(--hkui-sys-color-neutral-border-loud);
 
-    /* 크기. m을 기본으로 두고 data-size가 바꾼다. */
-    --_height: 2.5rem;
-    --_padding-x: var(--hkui-sys-space-s);
-    --_font-size: var(--hkui-sys-font-size-s);
+    /* 크기. m(2rem / 32px)을 기본으로 두고 data-size가 바꾼다. */
+    --_height: 2rem;
+    --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
+    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
 
     display: grid;
     /* 열이 0까지 줄어들게 해, 입력 칸의 기본 폭(글자 수)이 좁은 담는 칸 밖으로 밀고 나가지 않게 한다. */
@@ -73,27 +73,27 @@
 
   /* ---------- 크기 ---------- */
   .hkui-combobox[data-size="xs"] {
+    --_height: 1.5rem;
+    --_padding-x: calc(0.375rem * var(--hkui-sys-scale-space));
+    --_font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  .hkui-combobox[data-size="s"] {
     --_height: 1.75rem;
     --_padding-x: var(--hkui-sys-space-xs);
     --_font-size: var(--hkui-sys-font-size-xs);
   }
 
-  .hkui-combobox[data-size="s"] {
-    --_height: 2rem;
-    --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
-    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
-  }
-
   .hkui-combobox[data-size="l"] {
-    --_height: 3rem;
-    --_padding-x: var(--hkui-sys-space-m);
-    --_font-size: var(--hkui-sys-font-size-m);
+    --_height: 2.5rem;
+    --_padding-x: var(--hkui-sys-space-s);
+    --_font-size: var(--hkui-sys-font-size-s);
   }
 
   .hkui-combobox[data-size="xl"] {
-    --_height: 3.5rem;
-    --_padding-x: calc(1.25rem * var(--hkui-sys-scale-space));
-    --_font-size: var(--hkui-sys-font-size-l);
+    --_height: 3rem;
+    --_padding-x: var(--hkui-sys-space-m);
+    --_font-size: var(--hkui-sys-font-size-m);
   }
 
   /* 입력과 여는 버튼을 한 상자로 묶는다. 생김새는 셀렉트 상자와 같게 둔다. */

@@ -221,81 +221,191 @@ export function ComponentStudio({
 
   const currentApi = api[impl];
 
+  const COLOR_SWATCH_TOKENS: Record<string, string> = {
+    neutral: "var(--hkui-sys-color-neutral-fill-loud)",
+    brand: "var(--hkui-sys-color-brand-fill-loud)",
+    info: "var(--hkui-sys-color-info-fill-loud)",
+    success: "var(--hkui-sys-color-success-fill-loud)",
+    warning: "var(--hkui-sys-color-warning-fill-loud)",
+    danger: "var(--hkui-sys-color-danger-fill-loud)",
+  };
+
+  const CORE_STATE_FLAGS = new Set([
+    "loading",
+    "disabled",
+    "invalid",
+    "readOnly",
+    "checked",
+    "indeterminate",
+    "open",
+    "streaming",
+  ]);
+
+  const canRenderSegment = (ctrl: Extract<Control, { kind: "enum" }>) => {
+    if (ctrl.options.length < 2 || ctrl.options.length > 5) return false;
+    return ctrl.options.every((opt) => {
+      const short = opt.label === "테마 기본" ? "기본" : opt.label;
+      return short.length <= 5;
+    });
+  };
+
   const renderPanelContent = (tab: StudioTab) => {
     if (tab === "options") {
       if (controls.length === 0) {
         return <p className="cs-empty-opt">조절 가능한 옵션이 없습니다.</p>;
       }
+      const stateFlags = flagControls.filter((c) => CORE_STATE_FLAGS.has(c.name));
+      const extraFlags = flagControls.filter((c) => !CORE_STATE_FLAGS.has(c.name));
+      const hasMoreDetails = extraFlags.length > 0 || textControls.length > 0;
+
       return (
         <div className="cs-opt-list">
-          {enumControls.map((ctrl) => (
-            <div className="cs-opt-group" key={ctrl.name} role="group" aria-label={ctrl.label}>
-              <div className="cs-opt-head">
-                <span className="cs-opt-label">{ctrl.label}</span>
-                {ctrl.prop && <code className="cs-opt-prop">{ctrl.prop}</code>}
+          {enumControls.map((ctrl) => {
+            const currentVal = values[ctrl.name] ?? ctrl.default;
+            const isColorSwatches =
+              ctrl.name === "color" &&
+              ctrl.options.length > 0 &&
+              ctrl.options.every((o) => o.value in COLOR_SWATCH_TOKENS);
+            const useSegment = !isColorSwatches && canRenderSegment(ctrl);
+
+            return (
+              <div className="cs-prop-row" key={ctrl.name} role="group" aria-label={ctrl.label}>
+                <div className="cs-prop-meta">
+                  <span className="cs-opt-label">{ctrl.label}</span>
+                  {ctrl.prop && <code className="cs-opt-prop">{ctrl.prop}</code>}
+                </div>
+
+                {isColorSwatches ? (
+                  <div className="cs-color-swatches">
+                    {ctrl.options.map((opt) => {
+                      const active = currentVal === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          className="cs-swatch-btn"
+                          style={{ background: COLOR_SWATCH_TOKENS[opt.value] }}
+                          aria-label={opt.label}
+                          title={opt.label}
+                          aria-pressed={active}
+                          onClick={() => updateValue(ctrl.name, opt.value)}
+                        />
+                      );
+                    })}
+                  </div>
+                ) : useSegment ? (
+                  <div className="cs-seg-track">
+                    {ctrl.options.map((opt) => {
+                      const active = currentVal === opt.value;
+                      const label = opt.label === "테마 기본" ? "기본" : opt.label;
+                      return (
+                        <button
+                          key={opt.value || "__default__"}
+                          type="button"
+                          className="cs-seg-btn"
+                          aria-pressed={active}
+                          onClick={() => updateValue(ctrl.name, opt.value)}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="cs-opt-pills">
+                    {ctrl.options.map((opt) => {
+                      const active = currentVal === opt.value;
+                      return (
+                        <button
+                          key={opt.value || "__default__"}
+                          type="button"
+                          className="cs-pill-btn"
+                          aria-pressed={active}
+                          onClick={() => updateValue(ctrl.name, opt.value)}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
-              <div className="cs-opt-pills">
-                {ctrl.options.map((opt) => {
-                  const active = (values[ctrl.name] ?? ctrl.default) === opt.value;
+            );
+          })}
+
+          {(stateFlags.length > 0 || isDirty) && (
+            <div className="cs-state-bar">
+              <div className="cs-state-chips">
+                {stateFlags.map((ctrl) => {
+                  const active = Boolean(values[ctrl.name]);
                   return (
                     <button
-                      key={opt.value || "__default__"}
+                      key={ctrl.name}
                       type="button"
-                      className="cs-pill-btn"
+                      className="cs-state-chip"
                       aria-pressed={active}
-                      onClick={() => updateValue(ctrl.name, opt.value)}
+                      onClick={() => updateValue(ctrl.name, !active)}
                     >
-                      {opt.label}
+                      {ctrl.label}
                     </button>
                   );
                 })}
               </div>
-            </div>
-          ))}
-
-          {flagControls.length > 0 && (
-            <div className="cs-flag-list">
-              {flagControls.map((ctrl) => (
-                <label className="cs-flag-row" key={ctrl.name}>
-                  <span className="cs-flag-meta">
-                    <span className="cs-opt-label">{ctrl.label}</span>
-                    {ctrl.prop && <code className="cs-opt-prop">{ctrl.prop}</code>}
-                  </span>
-                  <input
-                    type="checkbox"
-                    role="switch"
-                    className="hkui-switch"
-                    data-size="xs"
-                    checked={Boolean(values[ctrl.name])}
-                    onChange={(e) => updateValue(ctrl.name, e.target.checked)}
-                  />
-                </label>
-              ))}
+              {isDirty && (
+                <button type="button" className="cs-reset-mini" onClick={resetValues}>
+                  초기화
+                </button>
+              )}
             </div>
           )}
 
-          {textControls.length > 0 && (
-            <div className="cs-text-list">
-              {textControls.map((ctrl) => (
-                <label className="cs-text-row" key={ctrl.name}>
-                  <span className="cs-opt-label">{ctrl.label}</span>
-                  <input
-                    type="text"
-                    className="hkui-text-field cs-text-input"
-                    data-size="xs"
-                    value={String(values[ctrl.name] ?? "")}
-                    autoComplete="off"
-                    onChange={(e) => updateValue(ctrl.name, e.target.value)}
-                  />
-                </label>
-              ))}
-            </div>
-          )}
+          {hasMoreDetails && (
+            <details className="cs-more-details">
+              <summary className="cs-more-summary">
+                <span>세부 옵션</span>
+                <span className="cs-more-count">{extraFlags.length + textControls.length}</span>
+              </summary>
+              <div className="cs-more-body">
+                {extraFlags.length > 0 && (
+                  <div className="cs-flag-list">
+                    {extraFlags.map((ctrl) => (
+                      <label className="cs-flag-row" key={ctrl.name}>
+                        <span className="cs-flag-meta">
+                          <span className="cs-opt-label">{ctrl.label}</span>
+                          {ctrl.prop && <code className="cs-opt-prop">{ctrl.prop}</code>}
+                        </span>
+                        <input
+                          type="checkbox"
+                          role="switch"
+                          className="hkui-switch"
+                          data-size="xs"
+                          checked={Boolean(values[ctrl.name])}
+                          onChange={(e) => updateValue(ctrl.name, e.target.checked)}
+                        />
+                      </label>
+                    ))}
+                  </div>
+                )}
 
-          {isDirty && (
-            <button type="button" className="cs-reset-full" onClick={resetValues}>
-              장면 기본값으로 초기화
-            </button>
+                {textControls.length > 0 && (
+                  <div className="cs-text-list">
+                    {textControls.map((ctrl) => (
+                      <label className="cs-text-row" key={ctrl.name}>
+                        <span className="cs-opt-label">{ctrl.label}</span>
+                        <input
+                          type="text"
+                          className="hkui-text-field cs-text-input"
+                          data-size="xs"
+                          value={String(values[ctrl.name] ?? "")}
+                          autoComplete="off"
+                          onChange={(e) => updateValue(ctrl.name, e.target.value)}
+                        />
+                      </label>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </details>
           )}
         </div>
       );

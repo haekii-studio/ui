@@ -228,18 +228,11 @@
       box-shadow: var(--hkui-sys-shadow-bevel);
     }
 
-    /* tabs (filled 트랙과 활성 탭) */
-    .hkui-tabs:not([data-depth])[data-variant="filled"] > .hkui-tabs-list {
-      background-color: light-dark(
-        color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 18%, transparent),
-        color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 56%, transparent)
-      );
-      box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-surface-border);
-    }
-
+    /* tabs (filled는 트랙 없는 소프트 필 탭이므로 활성 탭에만 입체감을 입힌다) */
     .hkui-tabs:not([data-depth])[data-variant="filled"]
       > .hkui-tabs-list
       > .hkui-tabs-tab[aria-selected="true"]:not(:disabled, [aria-disabled="true"]) {
+      background-color: var(--hkui-sys-color-surface-raised);
       border-color: transparent;
       box-shadow: var(--hkui-sys-shadow-bevel);
     }
@@ -500,17 +493,10 @@
     box-shadow: var(--hkui-sys-shadow-bevel);
   }
 
-  .hkui-tabs[data-depth="raised"][data-variant="filled"] > .hkui-tabs-list {
-    background-color: light-dark(
-      color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 18%, transparent),
-      color-mix(in oklch, var(--hkui-sys-color-overlay-modal) 56%, transparent)
-    );
-    box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-surface-border);
-  }
-
   .hkui-tabs[data-depth="raised"][data-variant="filled"]
     > .hkui-tabs-list
     > .hkui-tabs-tab[aria-selected="true"]:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--hkui-sys-color-surface-raised);
     border-color: transparent;
     box-shadow: var(--hkui-sys-shadow-bevel);
   }
@@ -625,15 +611,11 @@
     border-color: var(--hkui-sys-color-neutral-border-loud);
   }
 
-  .hkui-tabs[data-depth="flat"][data-variant="filled"] > .hkui-tabs-list {
-    background-color: var(--hkui-sys-color-surface-lowered);
-    box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-surface-border);
-  }
-
   .hkui-tabs[data-depth="flat"][data-variant="filled"]
     > .hkui-tabs-list
     > .hkui-tabs-tab[aria-selected="true"] {
-    border-color: var(--hkui-sys-color-neutral-border-loud);
+    background-color: var(--hkui-sys-color-neutral-fill-normal);
+    border-color: transparent;
   }
 
   :is(

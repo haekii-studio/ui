@@ -70,10 +70,10 @@
 
   .hkui-table {
     /* 크기가 채우는 자리. 기본(m)도 여유 있는 행 높이를 확보해 캔버스에 바로 올려도 답답하지 않게 둔다. */
-    --_font-size: var(--hkui-sys-font-size-s);
+    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
     --_head-font-size: var(--hkui-sys-font-size-xs);
-    --_padding-y: var(--hkui-sys-space-s);
-    --_padding-x: var(--hkui-sys-space-m);
+    --_padding-y: var(--hkui-sys-space-xs);
+    --_padding-x: var(--hkui-sys-space-s);
     --_head-padding-y: var(--hkui-sys-space-xs);
     --_head-line: var(--hkui-sys-color-surface-border);
     --_line: color-mix(in oklch, var(--hkui-sys-color-surface-border) 72%, transparent);
@@ -277,8 +277,8 @@
   }
 
   .hkui-table[data-size="l"] {
-    --_font-size: var(--hkui-sys-font-size-m);
-    --_padding-y: var(--hkui-sys-space-m);
+    --_font-size: var(--hkui-sys-font-size-s);
+    --_padding-y: var(--hkui-sys-space-s);
     --_padding-x: var(--hkui-sys-space-m);
     --_head-padding-y: var(--hkui-sys-space-s);
   }

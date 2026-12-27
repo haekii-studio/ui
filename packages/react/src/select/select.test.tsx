@@ -67,7 +67,7 @@ describe("Select", () => {
       expect(style.textOverflow).toBe("ellipsis");
     }
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    expect(select.getBoundingClientRect().height).toBeCloseTo(2.5 * rem, 1);
+    expect(select.getBoundingClientRect().height).toBeCloseTo(2 * rem, 1);
     expect(select.getBoundingClientRect().width).toBeCloseTo(180, 1);
     expect((await axe.run(container)).violations).toEqual([]);
   });
