@@ -1,0 +1,630 @@
+---
+// 시스템 맵 (/map/). 바깥 프레임 없이 전면 바탕 위에 1px 헤어라인만으로
+// 색·타이포그래피·곡률/여백·재질/입체감·전체 컴포넌트(38종)를 조망한다.
+import { CATEGORIES } from "@/shared/config/categories";
+import { COMPONENTS } from "@/shared/config/components";
+import { Icon } from "@/shared/ui";
+
+const NEUTRAL_SWATCHES = [
+  { label: "bg", varName: "var(--hkui-sys-color-surface-default)" },
+  { label: "lower", varName: "var(--hkui-sys-color-surface-lowered)" },
+  { label: "border", varName: "var(--hkui-sys-color-surface-border)" },
+  { label: "quiet", varName: "var(--hkui-sys-color-neutral-border-loud)" },
+  { label: "muted", varName: "var(--hkui-sys-color-text-quiet)" },
+  { label: "ink", varName: "var(--hkui-sys-color-text-normal)" },
+  { label: "loud", varName: "var(--hkui-sys-color-neutral-fill-loud)" },
+] as const;
+
+const SEMANTIC_DOTS = [
+  { label: "성공", varName: "var(--hkui-sys-color-success-fill-loud)" },
+  { label: "경고", varName: "var(--hkui-sys-color-warning-fill-loud)" },
+  { label: "위험", varName: "var(--hkui-sys-color-danger-fill-loud)" },
+  { label: "안내", varName: "var(--hkui-sys-color-info-fill-loud)" },
+] as const;
+
+const RADII = [6, 8, 12, 16] as const;
+const SPACINGS = [4, 8, 16, 24, 32] as const;
+
+const GROUPS = CATEGORIES.map((category) => ({
+  category,
+  components: COMPONENTS.filter((component) => component.category === category.id).map(
+    (component) => ({
+      ...component,
+      slug: component.href.split("/").filter(Boolean).pop() ?? "",
+    }),
+  ),
+})).filter((group) => group.components.length > 0);
+---
+
+<div class="map-page">
+  <header class="map-header">
+    <span class="map-eyebrow">SYSTEM MAP</span>
+    <h1>시스템 맵</h1>
+    <p class="map-lead">순수 CSS 토큰 · 재질 · 입체감 · 컴포넌트 {COMPONENTS.length}종</p>
+  </header>
+
+  <!-- 2×2 헤어라인 청사진 격자 -->
+  <section class="bp-grid" aria-label="디자인 토큰 요약">
+    <a class="bp-cell" href="/tokens/color/">
+      <div class="bp-head">
+        <h2>색상</h2>
+        <span class="bp-meta">tokens/color</span>
+      </div>
+      <div class="swatch-strip" aria-hidden="true">
+        {NEUTRAL_SWATCHES.map((sw) => (
+          <div class="swatch-item">
+            <span class="swatch-chip" style={`background: ${sw.varName}`}></span>
+            <span class="swatch-label">{sw.label}</span>
+          </div>
+        ))}
+      </div>
+      <div class="semantic-row">
+        {SEMANTIC_DOTS.map((dot) => (
+          <span class="semantic-chip">
+            <i style={`background: ${dot.varName}`} aria-hidden="true"></i>
+            {dot.label}
+          </span>
+        ))}
+      </div>
+    </a>
+
+    <a class="bp-cell" href="/tokens/font/">
+      <div class="bp-head">
+        <h2>타이포그래피</h2>
+        <span class="bp-meta">tokens/font</span>
+      </div>
+      <div class="type-stack">
+        <div class="type-row">
+          <span class="type-sample type-brand">Fredoka</span>
+          <span class="type-note">워드마크</span>
+        </div>
+        <div class="type-row">
+          <span class="type-sample type-body">Pretendard</span>
+          <span class="type-note">제목 · 본문</span>
+        </div>
+        <div class="type-row">
+          <code class="type-sample type-mono">0123 · --hkui-sys</code>
+          <span class="type-note">코드 · 수치</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="bp-cell" href="/tokens/shape/">
+      <div class="bp-head">
+        <h2>곡률 · 여백</h2>
+        <span class="bp-meta">tokens/shape</span>
+      </div>
+      <div class="shape-row" aria-hidden="true">
+        {RADII.map((r) => (
+          <div class="radius-item">
+            <span class="radius-box" style={`border-radius: ${r}px`}></span>
+            <span class="swatch-label">{r}px</span>
+          </div>
+        ))}
+      </div>
+      <div class="spacing-bars" aria-hidden="true">
+        {SPACINGS.map((s) => (
+          <div class="spacing-item">
+            <span class="spacing-bar" style={`width: ${s * 2.5}px`}></span>
+            <span class="swatch-label">{s}px</span>
+          </div>
+        ))}
+      </div>
+    </a>
+
+    <a class="bp-cell" href="/tokens/materials/">
+      <div class="bp-head">
+        <h2>재질 · 입체감</h2>
+        <span class="bp-meta">flat · raised</span>
+      </div>
+      <div class="iso-wrap" aria-hidden="true">
+        <svg viewBox="0 0 360 156" class="iso-svg">
+          <g class="iso-layer">
+            <polygon points="180,96 284,122 180,148 76,122" class="iso-solid" />
+            <text x="294" y="126" class="iso-label">
+              solid · flat
+            </text>
+          </g>
+          <g class="iso-layer">
+            <polygon points="180,56 284,82 180,108 76,82" class="iso-frost" />
+            <text x="294" y="86" class="iso-label">
+              frost
+            </text>
+          </g>
+          <g class="iso-layer">
+            <polygon points="180,16 284,42 180,68 76,42" class="iso-glass" />
+            <text x="294" y="46" class="iso-label">
+              glass · raised
+            </text>
+          </g>
+        </svg>
+      </div>
+    </a>
+  </section>
+
+  <!-- 컴포넌트 디렉토리 (반드시 plain "컴포넌트" 라벨 사용) -->
+  <section class="comp-directory" aria-labelledby="map-components-heading">
+    <div class="dir-head">
+      <div class="dir-title-wrap">
+        <h2 id="map-components-heading">컴포넌트</h2>
+        <span class="dir-count">{COMPONENTS.length}</span>
+      </div>
+      <div class="dir-actions">
+        <button type="button" class="dir-btn" data-launcher-open>
+          <Icon name="search" size={14} />
+          <span>검색</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <a class="dir-link" href="/crews/">
+          크루 자산 →
+        </a>
+      </div>
+    </div>
+
+    <div class="dir-groups">
+      {GROUPS.map(({ category, components }) => (
+        <div class="dir-group">
+          <div class="dir-group-head">
+            <h3>{category.labelKo}</h3>
+            <span>{components.length}</span>
+          </div>
+          <ul class="dir-grid">
+            {components.map((component) => (
+              <li>
+                <a class="dir-cell" href={component.href}>
+                  <div class="dir-cell-top">
+                    <strong>{component.label}</strong>
+                    <code>{component.slug}</code>
+                  </div>
+                  <p>{component.description}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</div>
+
+<style>
+  .map-page {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 1.5rem 0 4.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .map-header {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .map-eyebrow {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.71875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .map-header h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.45rem + 1vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .map-lead {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  /* 바깥 회색 프레임 없는 1px 헤어라인 청사진 격자 */
+  .bp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 1px solid var(--hkui-sys-color-surface-border);
+    border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .bp-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem 0;
+    color: var(--hkui-sys-color-text-normal);
+    text-decoration: none;
+    transition: background-color 140ms ease;
+  }
+
+  .bp-cell + .bp-cell {
+    border-top: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .bp-cell:hover {
+    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 2.5%, transparent);
+  }
+
+  .bp-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .bp-head h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .bp-meta {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.71875rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .swatch-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .swatch-item {
+    display: grid;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+
+  .swatch-chip {
+    display: block;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .swatch-label {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    color: var(--hkui-sys-color-text-quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .semantic-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .semantic-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.78125rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .semantic-chip i {
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+  }
+
+  .type-stack {
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .type-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .type-brand {
+    font-family: var(--site-font-brand);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .type-body {
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .type-mono {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.875rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .type-note {
+    font-size: 0.75rem;
+    color: var(--hkui-sys-color-text-quiet);
+    white-space: nowrap;
+  }
+
+  .shape-row {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .radius-item {
+    display: grid;
+    justify-items: center;
+    gap: 0.375rem;
+  }
+
+  .radius-box {
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--hkui-sys-color-neutral-border-loud);
+    background: var(--hkui-sys-color-surface-lowered);
+  }
+
+  .spacing-bars {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .spacing-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .spacing-bar {
+    display: block;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 72%, transparent);
+  }
+
+  .iso-wrap {
+    display: flex;
+    align-items: center;
+  }
+
+  .iso-svg {
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+    overflow: visible;
+  }
+
+  .iso-solid {
+    fill: var(--hkui-sys-color-surface-lowered);
+    stroke: var(--hkui-sys-color-neutral-border-loud);
+    stroke-width: 1.25;
+  }
+
+  .iso-frost {
+    fill: color-mix(in oklch, var(--hkui-sys-color-surface-default) 76%, transparent);
+    stroke: color-mix(in oklch, var(--hkui-sys-color-text-normal) 32%, transparent);
+    stroke-width: 1.25;
+    stroke-dasharray: 4 3;
+  }
+
+  .iso-glass {
+    fill: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
+    stroke: var(--hkui-sys-color-text-normal);
+    stroke-width: 1.5;
+  }
+
+  .iso-label {
+    fill: var(--hkui-sys-color-text-quiet);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 11px;
+  }
+
+  /* 컴포넌트 디렉토리 */
+  .comp-directory {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .dir-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .dir-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+  }
+
+  .dir-title-wrap h2 {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .dir-count {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.875rem;
+    color: var(--hkui-sys-color-text-quiet);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dir-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .dir-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 2rem;
+    padding: 0 0.625rem;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: 9999px;
+    background: var(--hkui-sys-color-surface-lowered);
+    color: var(--hkui-sys-color-text-quiet);
+    font: inherit;
+    font-size: 0.78125rem;
+    cursor: pointer;
+  }
+
+  .dir-btn:hover {
+    color: var(--hkui-sys-color-text-normal);
+    border-color: var(--hkui-sys-color-neutral-border-loud);
+  }
+
+  .dir-btn kbd {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    opacity: 0.8;
+  }
+
+  .dir-link {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--hkui-sys-color-text-quiet);
+    text-decoration: none;
+  }
+
+  .dir-link:hover {
+    color: var(--hkui-sys-color-text-normal);
+    text-decoration: underline;
+  }
+
+  .dir-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .dir-group {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .dir-group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .dir-group-head h3 {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .dir-group-head span {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.75rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .dir-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dir-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    height: 100%;
+    padding: 0.875rem 0.75rem;
+    border-radius: 0.625rem;
+    color: var(--hkui-sys-color-text-normal);
+    text-decoration: none;
+    transition: background-color 120ms ease;
+  }
+
+  .dir-cell:hover {
+    background: var(--hkui-sys-color-surface-lowered);
+  }
+
+  .dir-cell-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .dir-cell-top strong {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .dir-cell-top code {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    color: var(--hkui-sys-color-text-quiet);
+    white-space: nowrap;
+  }
+
+  .dir-cell p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    font-size: 0.78125rem;
+    line-height: 1.45;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  @media (width >= 48rem) {
+    .bp-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bp-cell {
+      padding: 2rem;
+    }
+
+    .bp-cell:nth-child(odd) {
+      padding-inline-start: 0;
+      border-inline-end: 1px solid var(--hkui-sys-color-surface-border);
+    }
+
+    .bp-cell:nth-child(even) {
+      padding-inline-end: 0;
+    }
+
+    .bp-cell:nth-child(2) {
+      border-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bp-cell,
+    .dir-cell {
+      transition: none;
+    }
+  }
+</style>

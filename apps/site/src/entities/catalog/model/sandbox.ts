@@ -1,6 +1,5 @@
-// 샌드박스: 옵션을 조합해 무대에 견본을 그리는 컴포넌트 문서의 첫 절.
-// 조작판·장면은 데이터로 두고, 무대는 구현마다 iframe 하나가 같은 견본 목록(StageItem)을 받아 그린다.
-// 이 파일은 사이트와 Angular 견본 앱이 함께 읽으므로 브라우저·Node 어디서나 도는 순수 코드만 둔다.
+// 샌드박스: 옵션을 조합해 무대에 견본을 그리는 컴포넌트 문서의 데이터 모델.
+// 조작판·장면은 데이터로 두고, 브라우저·Node 어디서나 도는 순수 코드만 둔다.
 
 import type { ContractAttribute } from "@haekii-studio/ui/contract";
 
@@ -48,28 +47,6 @@ export interface StageItem {
   caption?: { text: string; code: string };
   values: Values;
 }
-
-/**
- * 한 장면의 견본 사이에 긋는 구분선(.hkui-divider). horizontal은 견본을 한 열로 쌓고 사이에 가로선을,
- * vertical은 견본을 나란히 두고 사이에 세로선을 긋는다. 배치·방향처럼 견본끼리 비교하는 장면에 쓴다.
- */
-export type StageDivided = "horizontal" | "vertical";
-
-/**
- * 부모 문서와 무대 iframe이 주고받는 메시지. 같은 출처끼리만 받는다.
- * scene은 단일 샌드박스의 장면 id다. 무대가 그 장면을 다 그리면 hkui:rendered로 같은 id를 돌려준다.
- */
-export type StageMessage =
-  | {
-      type: "hkui:stage";
-      component: string;
-      items: StageItem[];
-      scene?: string;
-      divided?: StageDivided;
-    }
-  | { type: "hkui:ready" }
-  | { type: "hkui:rendered"; scene?: string }
-  | { type: "hkui:height"; height: number };
 
 /**
  * 디자인 시스템 계약(CSS 머리말)의 속성을 조작으로 바꾼다. 값 목록·기본값은 계약을 그대로 쓰고,

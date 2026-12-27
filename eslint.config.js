@@ -14,7 +14,6 @@ export default tseslint.config(
       "**/.astro/**",
       "tmp/**",
       "**/.angular/**",
-      "apps/site/public/preview/**",
       ".agents/**",
       ".claude/skills/**",
     ],

@@ -11,12 +11,6 @@
       "options": {
         "parser": "astro"
       }
-    },
-    {
-      "files": "apps/preview-angular/src/**/*.html",
-      "options": {
-        "parser": "angular"
-      }
     }
   ]
 }

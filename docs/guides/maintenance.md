@@ -9,13 +9,13 @@
 | 워크플로                 | 주기(서울)     | 하는 일                                                                       | 결과                                |
 | ------------------------ | -------------- | ----------------------------------------------------------------------------- | ----------------------------------- |
 | `check.yml`              | main 푸시·PR   | `pnpm check` 전체(브라우저 테스트 포함)                                       | 실행 결과                           |
-| `deploy-pages.yml`       | main 푸시      | 전체 빌드(`apps/preview-angular` 포함) 후 GitHub Pages 배포                   | `https://ui.haekii.org` 반영        |
+| `deploy-pages.yml`       | main 푸시      | 전체 빌드(`apps/site` 정적 산출물) 후 GitHub Pages 배포                       | `https://ui.haekii.org` 반영        |
 | `publish.yml`            | `v*` 태그·수동 | `pnpm check` 통과 후 `@haekii-studio/ui` 외 2종 OIDC + Provenance npm 배포    | npmjs.com 반영                      |
 | `weekly-audit.yml`       | 매주 월 09:30  | 보안 취약점·의존성 새 버전·프레임워크 지원 범위·정적 검사·민감 정보 노출 점검 | `inbox:audit` 이슈 하나를 갱신·닫음 |
 | `weekly-maintenance.yml` | 매주 일 11:00  | patch·보안 갱신, `agent:weekly` 이슈 처리(Gemini CLI)                         | Draft PR                            |
 | `monthly-standards.yml`  | 매월 1일 10:30 | 새 웹 표준 기능·폐기·의존성 major 조사(Gemini CLI)                            | `inbox:upgrade` 이슈 최대 3건       |
 
-- 주간 점검은 AI 없이 `scripts/audit.mjs`가 합니다. React·Angular 어댑터와 Angular 견본 앱도 워크스페이스에 있어 취약점·새 버전 점검에 함께 들어가고, 어댑터가 받는 범위(React·Angular는 `peerDependencies`, Zag.js는 `dependencies`)가 최신 major를 받는지도 따로 봅니다.
+- 주간 점검은 AI 없이 `scripts/audit.mjs`가 합니다. React·Angular 어댑터도 워크스페이스에 있어 취약점·새 버전 점검에 함께 들어가고, 어댑터가 받는 범위(React·Angular는 `peerDependencies`, Zag.js는 `dependencies`)가 최신 major를 받는지도 따로 봅니다.
 - AI가 하는 일은 [docs/agents/maintenance/](../agents/maintenance/README.md)의 문서가 정합니다. 할 일을 바꾸려면 워크플로가 아니라 그 문서를 고칩니다.
 - 주간 정비에서 AI는 저장소 쓰기 권한 없이 파일만 고치고, 보호 경로 확인과 검사를 통과한 뒤에 워크플로 단계가 푸시·PR을 만듭니다.
 - 모든 워크플로는 GitHub 저장소의 Actions 탭에서 손으로 다시 돌릴 수 있습니다(`workflow_dispatch`).

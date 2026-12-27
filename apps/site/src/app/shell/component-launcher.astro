@@ -1,0 +1,501 @@
+---
+// 전역 ⌘K 비주얼 컴포넌트 런처 모달.
+// 헤더 검색 버튼, ⌘K / Ctrl+K 단축키, 컴포넌트 스위처([data-launcher-open])에서 열린다.
+import { CATEGORIES } from "@/shared/config/categories";
+import { COMPONENTS } from "@/shared/config/components";
+import { Icon } from "@/shared/ui";
+
+const CATEGORY_MAP = new Map<string, string>(CATEGORIES.map((cat) => [cat.id, cat.labelKo]));
+
+const ITEMS = COMPONENTS.map((component) => {
+  const slug = component.href.split("/").filter(Boolean).pop() ?? "";
+  const categoryLabel = CATEGORY_MAP.get(component.category) ?? "컴포넌트";
+  return {
+    ...component,
+    slug,
+    categoryLabel,
+    searchText:
+      `${component.label} ${component.name} ${slug} ${categoryLabel} ${component.description}`.toLowerCase(),
+  };
+});
+---
+
+<dialog
+  id="site-component-launcher"
+  class="launcher-dialog"
+  closedby="any"
+  aria-label="컴포넌트 검색"
+  transition:persist="component-launcher"
+>
+  <div class="launcher-surface">
+    <div class="launcher-search-row">
+      <span class="launcher-search-icon" aria-hidden="true">
+        <Icon name="search" size={18} />
+      </span>
+      <input
+        type="search"
+        class="launcher-input"
+        placeholder="컴포넌트 검색 (한글 · 영문 · 용도)..."
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="컴포넌트 검색어"
+        data-launcher-input
+      />
+      <span class="launcher-count" data-launcher-count>
+        {ITEMS.length}
+      </span>
+      <button type="button" class="launcher-esc" data-launcher-close aria-label="닫기">
+        Esc
+      </button>
+    </div>
+
+    <div class="launcher-cats" role="tablist" aria-label="컴포넌트 분류 필터">
+      <button
+        type="button"
+        role="tab"
+        class="launcher-chip"
+        data-launcher-cat=""
+        aria-selected="true"
+      >
+        전체 {ITEMS.length}
+      </button>
+      {CATEGORIES.map((cat) => (
+        <button
+          type="button"
+          role="tab"
+          class="launcher-chip"
+          data-launcher-cat={cat.id}
+          aria-selected="false"
+        >
+          {cat.labelKo}
+        </button>
+      ))}
+    </div>
+
+    <div class="launcher-body">
+      <ul class="launcher-grid" role="listbox" aria-label="컴포넌트 목록" data-launcher-list>
+        {ITEMS.map((item) => (
+          <li
+            data-launcher-item
+            data-cat={item.category}
+            data-search={item.searchText}
+            data-href={item.href}
+          >
+            <a href={item.href} class="launcher-tile" data-launcher-link>
+              <div class="launcher-tile-head">
+                <strong class="launcher-tile-name">{item.label}</strong>
+                <span class="launcher-tile-cat">{item.categoryLabel}</span>
+              </div>
+              <code class="launcher-tile-slug">{item.slug}</code>
+              <p class="launcher-tile-desc">{item.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="launcher-empty" data-launcher-empty hidden>
+        일치하는 컴포넌트가 없습니다.
+      </p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const win = window as unknown as { __hkuiLauncherBound?: boolean };
+
+  const getDialog = () =>
+    document.getElementById("site-component-launcher") as HTMLDialogElement | null;
+
+  const syncCurrentTile = () => {
+    const dialog = getDialog();
+    if (!dialog) return;
+    const path = location.pathname;
+    for (const link of dialog.querySelectorAll<HTMLAnchorElement>("[data-launcher-link]")) {
+      if (link.getAttribute("href") === path) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+  };
+
+  if (!win.__hkuiLauncherBound) {
+    win.__hkuiLauncherBound = true;
+
+    let activeCat = "";
+    let activeIndex = 0;
+
+    const visibleItems = (dialog: HTMLDialogElement) =>
+      [...dialog.querySelectorAll<HTMLElement>("[data-launcher-item]")].filter((el) => !el.hidden);
+
+    const updateHighlight = (dialog: HTMLDialogElement) => {
+      const items = visibleItems(dialog);
+      if (items.length === 0) {
+        activeIndex = -1;
+        return;
+      }
+      if (activeIndex < 0) activeIndex = 0;
+      if (activeIndex >= items.length) activeIndex = items.length - 1;
+      items.forEach((el, idx) => {
+        el.toggleAttribute("data-active", idx === activeIndex);
+      });
+      items[activeIndex]?.scrollIntoView({ block: "nearest" });
+    };
+
+    const filterList = (dialog: HTMLDialogElement) => {
+      const input = dialog.querySelector<HTMLInputElement>("[data-launcher-input]");
+      const countEl = dialog.querySelector<HTMLElement>("[data-launcher-count]");
+      const emptyEl = dialog.querySelector<HTMLElement>("[data-launcher-empty]");
+      const query = (input?.value ?? "").trim().toLowerCase();
+      let count = 0;
+
+      for (const el of dialog.querySelectorAll<HTMLElement>("[data-launcher-item]")) {
+        const matchCat = !activeCat || el.dataset.cat === activeCat;
+        const matchText = !query || (el.dataset.search ?? "").includes(query);
+        const show = matchCat && matchText;
+        el.hidden = !show;
+        if (show) count += 1;
+      }
+
+      if (countEl) countEl.textContent = String(count);
+      if (emptyEl) emptyEl.hidden = count > 0;
+      activeIndex = 0;
+      updateHighlight(dialog);
+    };
+
+    const openLauncher = () => {
+      const dialog = getDialog();
+      if (!dialog) return;
+      syncCurrentTile();
+      if (!dialog.open) {
+        dialog.showModal();
+        const input = dialog.querySelector<HTMLInputElement>("[data-launcher-input]");
+        if (input) {
+          input.value = "";
+          filterList(dialog);
+          requestAnimationFrame(() => input.focus());
+        }
+      }
+    };
+
+    document.addEventListener("click", (event) => {
+      const target = event.target as Element | null;
+      if (!target) return;
+
+      if (target.closest("[data-launcher-open]")) {
+        event.preventDefault();
+        openLauncher();
+        return;
+      }
+
+      const dialog = getDialog();
+      if (!dialog?.open) return;
+
+      if (target.closest("[data-launcher-close]")) {
+        dialog.close();
+        return;
+      }
+
+      const chip = target.closest<HTMLButtonElement>("[data-launcher-cat]");
+      if (chip) {
+        activeCat = chip.dataset.launcherCat ?? "";
+        for (const other of dialog.querySelectorAll<HTMLButtonElement>("[data-launcher-cat]")) {
+          other.setAttribute("aria-selected", String(other === chip));
+        }
+        filterList(dialog);
+        dialog.querySelector<HTMLInputElement>("[data-launcher-input]")?.focus();
+        return;
+      }
+
+      if (target.closest("[data-launcher-link]")) {
+        dialog.close();
+        return;
+      }
+
+      if (target === dialog) {
+        dialog.close();
+      }
+    });
+
+    document.addEventListener("input", (event) => {
+      const input = event.target as Element | null;
+      if (!input?.matches("[data-launcher-input]")) return;
+      const dialog = getDialog();
+      if (dialog) filterList(dialog);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        const dialog = getDialog();
+        if (dialog?.open) dialog.close();
+        else openLauncher();
+        return;
+      }
+
+      const dialog = getDialog();
+      if (!dialog?.open) return;
+
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        const items = visibleItems(dialog);
+        if (items.length === 0) return;
+        event.preventDefault();
+        const cols = Math.max(
+          1,
+          Math.round(
+            (dialog.querySelector("[data-launcher-list]")?.clientWidth ?? 300) /
+              (items[0]?.getBoundingClientRect().width || 220),
+          ),
+        );
+        const step = event.shiftKey ? 1 : event.key === "ArrowDown" ? cols : -cols;
+        activeIndex = (activeIndex + step + items.length) % items.length;
+        updateHighlight(dialog);
+        return;
+      }
+
+      if (event.key === "Enter") {
+        const target = event.target as Element | null;
+        if (target?.matches("[data-launcher-input]")) {
+          const items = visibleItems(dialog);
+          const link = items[activeIndex]?.querySelector<HTMLAnchorElement>("[data-launcher-link]");
+          if (link) {
+            event.preventDefault();
+            dialog.close();
+            link.click();
+          }
+        }
+      }
+    });
+
+    document.addEventListener("astro:before-preparation", () => {
+      const dialog = getDialog();
+      if (dialog?.open) dialog.close();
+    });
+
+    document.addEventListener("astro:page-load", syncCurrentTile);
+    syncCurrentTile();
+  }
+</script>
+
+<style>
+  .launcher-dialog {
+    width: min(46rem, calc(100vw - 1.5rem));
+    max-width: none;
+    max-height: min(38rem, 84dvh);
+    margin: clamp(3rem, 9vh, 6rem) auto auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--hkui-sys-color-text-normal);
+    overflow: visible;
+  }
+
+  .launcher-dialog::backdrop {
+    background: light-dark(oklch(0 0 0 / 28%), oklch(0 0 0 / 56%));
+    backdrop-filter: blur(4px);
+  }
+
+  .launcher-surface {
+    display: flex;
+    flex-direction: column;
+    max-height: min(38rem, 84dvh);
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid color-mix(in oklch, var(--hkui-sys-color-surface-border) 90%, transparent);
+    background: color-mix(in oklch, var(--hkui-sys-color-surface-default) 88%, transparent);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 light-dark(oklch(1 0 0 / 70%), oklch(1 0 0 / 12%)),
+      0 24px 60px -12px light-dark(oklch(0 0 0 / 20%), oklch(0 0 0 / 55%)),
+      0 4px 12px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 30%));
+  }
+
+  .launcher-search-row {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .launcher-search-icon {
+    display: inline-flex;
+    color: var(--hkui-sys-color-text-quiet);
+    flex: none;
+  }
+
+  .launcher-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--hkui-sys-color-text-normal);
+    font: inherit;
+    font-size: 0.9375rem;
+    outline: none;
+  }
+
+  .launcher-input::placeholder {
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 72%, transparent);
+  }
+
+  .launcher-count {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.75rem;
+    color: var(--hkui-sys-color-text-quiet);
+    font-variant-numeric: tabular-nums;
+    flex: none;
+  }
+
+  .launcher-esc {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: 0.375rem;
+    background: var(--hkui-sys-color-surface-lowered);
+    color: var(--hkui-sys-color-text-quiet);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .launcher-esc:hover {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .launcher-cats {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.625rem 1rem;
+    border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .launcher-cats::-webkit-scrollbar {
+    display: none;
+  }
+
+  .launcher-chip {
+    flex: none;
+    padding: 0.3125rem 0.6875rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--hkui-sys-color-text-quiet);
+    font: inherit;
+    font-size: 0.78125rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease,
+      border-color 120ms ease;
+  }
+
+  .launcher-chip:hover {
+    color: var(--hkui-sys-color-text-normal);
+    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
+  }
+
+  .launcher-chip[aria-selected="true"] {
+    background: var(--hkui-sys-color-neutral-fill-loud);
+    color: var(--hkui-sys-color-neutral-on-loud);
+  }
+
+  .launcher-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 0.875rem 1rem 1rem;
+  }
+
+  .launcher-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .launcher-grid > li[hidden] {
+    display: none;
+  }
+
+  .launcher-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: 0.75rem;
+    background: color-mix(in oklch, var(--hkui-sys-color-surface-default) 82%, transparent);
+    color: var(--hkui-sys-color-text-normal);
+    text-decoration: none;
+    transition:
+      border-color 120ms ease,
+      background-color 120ms ease;
+  }
+
+  .launcher-tile:hover,
+  .launcher-grid > li[data-active] .launcher-tile {
+    border-color: var(--hkui-sys-color-neutral-border-loud);
+    background: var(--hkui-sys-color-surface-lowered);
+  }
+
+  .launcher-tile[aria-current="page"] {
+    border-color: var(--hkui-sys-color-neutral-fill-loud);
+    background: color-mix(in oklch, var(--hkui-sys-color-neutral-fill-loud) 6%, transparent);
+  }
+
+  .launcher-tile-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .launcher-tile-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .launcher-tile-cat {
+    font-size: 0.6875rem;
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 76%, transparent);
+    white-space: nowrap;
+  }
+
+  .launcher-tile-slug {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.71875rem;
+    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 82%, transparent);
+  }
+
+  .launcher-tile-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0.125rem 0 0;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .launcher-empty {
+    margin: 2.5rem 0;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .launcher-chip,
+    .launcher-tile {
+      transition: none;
+    }
+  }
+</style>

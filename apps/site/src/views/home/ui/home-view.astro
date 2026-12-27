@@ -1,43 +1,11 @@
 ---
-// 공식 사이트 첫 화면. 절제된 에디토리얼 위계와 최소 텍스트, 3단 아이소메트릭 LayersArt(React·Angular·확장 슬롯),
-// 실시간 기본/다크/커스텀 브랜드 무대, Tailwind v4 브리지, 적응형 바텀 시트, React/Angular 동일 계약,
-// 조용한 운영 신뢰 문구와 단일 행 푸터를 담는다.
+// 공식 사이트 첫 화면. 기존 공식 철학·카피와 3단 아이소메트릭 LayersArt를 그대로 유지하고,
+// 플로팅 필 헤더 아래 경계선 없는 열린 바탕과 조용한 1행 푸터로 간결하게 구성한다.
 import { COMPONENTS } from "@/shared/config/components";
-import { brandSvg } from "@/shared/lib/icon-svg";
-import { CodeBlock, Icon, LayersArt } from "@/shared/ui";
-
-const REACT_LOGO = brandSvg("react");
-const ANGULAR_LOGO = brandSvg("angular");
-
-const STAGE_MODES = [
-  { value: "light", label: "기본" },
-  { value: "dark", label: "다크" },
-  { value: "brand", label: "커스텀 브랜드" },
-] as const;
-
-const TW_SNIPPET = `@import "tailwindcss";
-@import "@haekii-studio/ui/styles.css";
-@import "@haekii-studio/ui/tailwind.css";`;
-
-const PURE_SNIPPET = `@import "@haekii-studio/ui/styles.css";
-
-/* 유채색 브랜드 강조가 필요할 때만 */
-:root {
-  --hkui-thm-brand-hue: 263;
-  --hkui-thm-brand-chroma: 0.16;
-}`;
-
-const REACT_SNIPPET = `import { Button } from "@haekii-studio/ui-react";
-
-<Button color="brand">저장</Button>`;
-
-const ANGULAR_SNIPPET = `import { HkuiButton } from "@haekii-studio/ui-angular";
-
-<button hkuiButton color="brand">저장</button>`;
+import { LayersArt } from "@/shared/ui";
 ---
 
 <div class="home-page">
-  <!-- 히어로: 2열 비대칭(1.05fr / 0.95fr), 제목 위 라벨·배지 없음 -->
   <section class="home-hero">
     <div class="hero-copy">
       <h1>
@@ -50,7 +18,7 @@ const ANGULAR_SNIPPET = `import { HkuiButton } from "@haekii-studio/ui-angular";
         <a class="hero-cta" href="/guide/installation/">
           시작하기
         </a>
-        <a class="hero-link" href="/components/overview/">
+        <a class="hero-link" href="/components/button/">
           컴포넌트 {COMPONENTS.length}종 →
         </a>
       </div>
@@ -61,189 +29,13 @@ const ANGULAR_SNIPPET = `import { HkuiButton } from "@haekii-studio/ui-angular";
     </div>
   </section>
 
-  <!-- 섹션 2: 기본(잉크 블랙) / 다크 / 커스텀 브랜드 실시간 비교 무대 -->
-  <section class="home-section home-section-tight" aria-labelledby="home-themes">
-    <h2 id="home-themes" class="center-heading">
-      기본은 무채색으로, 강조는 자유롭게
-    </h2>
-
-    <div class="tonal-well theme-well" data-home-theme-well>
-      <div class="theme-switcher" role="group" aria-label="미리보기 모드 전환">
-        {STAGE_MODES.map((tab, idx) => (
-          <button
-            type="button"
-            class="theme-tab"
-            data-home-mode={tab.value}
-            aria-pressed={idx === 0 ? "true" : "false"}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      <div class="theme-stage" data-hkui-theme="neutral" data-home-stage>
-        <div class="stage-head">
-          <div class="stage-title-row">
-            <span class="stage-title">주간 일정 정리</span>
-            <span class="hkui-badge" data-color="info" data-size="s">
-              안내 1
-            </span>
-            <span class="hkui-badge" data-color="success" data-size="s">
-              완료 2
-            </span>
-          </div>
-          <button type="button" class="hkui-button" data-color="brand" data-size="s">
-            새 일정
-          </button>
-        </div>
-
-        <ul class="stage-list">
-          <li>
-            <span class="stage-item-lead">
-              <span class="stage-check done" aria-hidden="true">
-                <Icon name="check" size={14} />
-              </span>
-              <span>토큰 계약 문서 검수</span>
-            </span>
-            <span class="stage-date">오늘</span>
-          </li>
-          <li>
-            <span class="stage-item-lead">
-              <span class="stage-check" aria-hidden="true"></span>
-              <span>바텀 시트 터치 영역 확인</span>
-            </span>
-            <span class="stage-date">내일</span>
-          </li>
-          <li>
-            <span class="stage-item-lead">
-              <span class="stage-check" aria-hidden="true"></span>
-              <span>다크 모드 대비율 점검</span>
-            </span>
-            <span class="stage-date">금요일</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 섹션 3: 순수 CSS + Tailwind v4 브리지 -->
-  <section class="home-section split-section" aria-labelledby="home-bridge">
-    <div class="split-copy">
-      <h2 id="home-bridge">Tailwind 없이도, 함께도</h2>
-      <p class="section-lead">순수 CSS 토큰 위에 한 줄 브리지만 얹습니다.</p>
-    </div>
-
-    <div class="bridge-code" data-home-bridge>
-      <div class="underline-tabs" role="group" aria-label="스타일 불러오기 방식">
-        <button type="button" class="util-tab" data-home-bridge-tab="pure" aria-pressed="false">
-          순수 CSS
-        </button>
-        <button type="button" class="util-tab" data-home-bridge-tab="tw" aria-pressed="true">
-          Tailwind v4
-        </button>
-      </div>
-      <div data-home-bridge-panel="tw">
-        <CodeBlock code={TW_SNIPPET} lang="css" />
-      </div>
-      <div data-home-bridge-panel="pure" hidden>
-        <CodeBlock code={PURE_SNIPPET} lang="css" />
-      </div>
-    </div>
-  </section>
-
-  <!-- 섹션 4: 웹 앱 적응형 바텀 시트 -->
-  <section class="home-section" aria-labelledby="home-adaptive">
-    <div class="stack-copy">
-      <h2 id="home-adaptive">모바일에서는 앱처럼</h2>
-      <p class="section-lead">좁은 화면에서 팝오버가 바텀 시트로 바뀝니다.</p>
-    </div>
-
-    <div class="tonal-well adaptive-well">
-      <div class="adaptive-col">
-        <span class="mono-caption">&gt;= 768px · Popover</span>
-        <div class="adaptive-demo">
-          <div class="mock-trigger">
-            <span>정렬: 최신순</span>
-            <Icon name="chevron-down" size={14} />
-          </div>
-          <div class="mock-popover">
-            <div class="mock-option active">
-              <span>최신순</span>
-              <Icon name="check" size={14} />
-            </div>
-            <div class="mock-option">마감일 임박순</div>
-            <div class="mock-option">담당자 이름순</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="adaptive-col adaptive-col-mobile">
-        <span class="mono-caption">data-presentation="auto"</span>
-        <div class="mock-phone">
-          <div class="mock-sheet">
-            <span class="mock-handle" aria-hidden="true"></span>
-            <div class="mock-sheet-row active">
-              <span>최신순</span>
-              <Icon name="check" size={16} />
-            </div>
-            <div class="mock-sheet-row">마감일 임박순</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 섹션 5: React · Angular 동일 계약 + 커스텀 어댑터 -->
-  <section class="home-section" aria-labelledby="home-parity">
-    <div class="parity-head">
-      <h2 id="home-parity">React와 Angular, 같은 계약</h2>
-      <a class="quiet-link" href="/guide/installation/#other">
-        커스텀 어댑터 규약 →
-      </a>
-    </div>
-
-    <div class="parity-grid">
-      <div class="parity-item">
-        <span class="mono-caption parity-label">
-          <svg
-            class="parity-logo"
-            viewBox={REACT_LOGO.viewBox}
-            aria-hidden="true"
-            set:html={REACT_LOGO.body}
-          />
-          React
-        </span>
-        <CodeBlock code={REACT_SNIPPET} lang="tsx" />
-      </div>
-      <div class="parity-item">
-        <span class="mono-caption parity-label">
-          <svg
-            class="parity-logo"
-            viewBox={ANGULAR_LOGO.viewBox}
-            aria-hidden="true"
-            set:html={ANGULAR_LOGO.body}
-          />
-          Angular
-        </span>
-        <CodeBlock code={ANGULAR_SNIPPET} lang="html" />
-      </div>
-    </div>
-  </section>
-
-  <!-- 섹션 6: 조용한 운영 신뢰 문구 -->
-  <section class="home-closing">
-    <span class="closing-note">주간 보안 감사 · 월간 웹 표준 추적 · llms.txt</span>
-    <a class="hero-link" href="/guide/installation/">
-      문서 시작하기 →
-    </a>
-  </section>
-
-  <!-- 최소 1행 푸터 -->
   <footer class="home-footer">
     <span class="footer-brand">Haekii UI</span>
     <nav class="footer-links" aria-label="푸터">
-      <a href="/guide/introduction/">Docs</a>
-      <a href="/components/overview/">Components</a>
+      <a href="/map/">맵</a>
+      <a href="/components/button/">컴포넌트</a>
+      <a href="/guide/introduction/">문서</a>
+      <a href="/crews/">Crews</a>
       <a class="mono" href="/guide/llms/">
         llms.txt
       </a>
@@ -252,74 +44,21 @@ const ANGULAR_SNIPPET = `import { HkuiButton } from "@haekii-studio/ui-angular";
   </footer>
 </div>
 
-<script>
-  const bindHome = () => {
-    const themeWell = document.querySelector<HTMLElement>(
-      "[data-home-theme-well]:not([data-bound])",
-    );
-    if (themeWell) {
-      themeWell.dataset.bound = "1";
-      const stage = themeWell.querySelector<HTMLElement>("[data-home-stage]");
-      const tabs = [...themeWell.querySelectorAll<HTMLButtonElement>("[data-home-mode]")];
-      for (const tab of tabs) {
-        tab.addEventListener("click", () => {
-          const mode = tab.dataset.homeMode ?? "light";
-          if (stage) {
-            if (mode === "dark") {
-              stage.dataset.hkuiColorScheme = "dark";
-              delete stage.dataset.homeBrand;
-            } else if (mode === "brand") {
-              stage.dataset.hkuiColorScheme = "light";
-              stage.dataset.homeBrand = "on";
-            } else {
-              stage.dataset.hkuiColorScheme = "light";
-              delete stage.dataset.homeBrand;
-            }
-          }
-          for (const other of tabs) {
-            other.setAttribute("aria-pressed", String(other === tab));
-          }
-        });
-      }
-    }
-
-    const bridge = document.querySelector<HTMLElement>("[data-home-bridge]:not([data-bound])");
-    if (bridge) {
-      bridge.dataset.bound = "1";
-      const tabs = [...bridge.querySelectorAll<HTMLButtonElement>("[data-home-bridge-tab]")];
-      const panels = [...bridge.querySelectorAll<HTMLElement>("[data-home-bridge-panel]")];
-      for (const tab of tabs) {
-        tab.addEventListener("click", () => {
-          const target = tab.dataset.homeBridgeTab ?? "tw";
-          for (const other of tabs) {
-            other.setAttribute("aria-pressed", String(other === tab));
-          }
-          for (const panel of panels) {
-            panel.hidden = panel.dataset.homeBridgePanel !== target;
-          }
-        });
-      }
-    }
-  };
-
-  bindHome();
-  document.addEventListener("astro:page-load", bindHome);
-</script>
-
 <style>
   .home-page {
     display: flex;
     flex-direction: column;
+    min-height: calc(100dvh - 4.75rem);
     min-width: 0;
   }
 
-  /* 히어로 */
   .home-hero {
+    flex: 1 1 auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     align-items: center;
-    padding: 2.5rem 0 3rem;
+    padding: 2rem 0 3rem;
   }
 
   .hero-copy {
@@ -387,415 +126,13 @@ const ANGULAR_SNIPPET = `import { HkuiButton } from "@haekii-studio/ui-angular";
     min-width: 0;
   }
 
-  /* 공통 섹션 */
-  .home-section {
-    display: flex;
-    flex-direction: column;
-    gap: 2.25rem;
-    padding-block: 4.5rem;
-    border-top: 1px solid var(--hkui-sys-color-surface-border);
-  }
-
-  .home-section-tight {
-    border-top: 0;
-    padding-top: 3rem;
-  }
-
-  .home-section h2 {
-    margin: 0;
-    font-size: clamp(1.5rem, 1.3rem + 0.65vw, 1.875rem);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.025em;
-  }
-
-  .center-heading {
-    text-align: center;
-  }
-
-  .section-lead {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--hkui-sys-color-text-quiet);
-  }
-
-  .stack-copy,
-  .split-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-  }
-
-  /* 단일 톤 무대 */
-  .tonal-well {
-    padding: 2rem 1.5rem;
-    border: 1px solid var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-box);
-    background: var(--hkui-sys-color-surface-lowered);
-  }
-
-  .theme-well {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-  }
-
-  .theme-switcher {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-  }
-
-  .theme-tab {
-    padding: 0 0 0.25rem;
-    border: 0;
-    border-bottom: 1.5px solid transparent;
-    background: transparent;
-    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 75%, transparent);
-    font: inherit;
-    font-size: 0.875rem;
-    font-weight: 500;
-    cursor: pointer;
-  }
-
-  .theme-tab:hover {
-    color: var(--hkui-sys-color-text-normal);
-  }
-
-  .theme-tab[aria-pressed="true"] {
-    border-bottom-color: var(--hkui-sys-color-text-normal);
-    color: var(--hkui-sys-color-text-normal);
-  }
-
-  .theme-stage {
-    width: 100%;
-    max-width: 48.75rem;
-    padding: 1.75rem;
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-box);
-    corner-shape: var(--hkui-sys-corner-box);
-    background: var(--hkui-sys-color-surface-raised);
-    color: var(--hkui-sys-color-text-normal);
-    box-shadow: var(--hkui-sys-shadow-s);
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    font-family: var(--hkui-sys-font-family-body);
-  }
-
-  .theme-stage[data-hkui-theme="neutral"] {
-    box-shadow: none;
-  }
-
-  .theme-stage[data-home-brand="on"] {
-    --hkui-thm-brand-hue: 263;
-    --hkui-thm-brand-chroma: 0.16;
-  }
-
-  .stage-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .stage-title-row {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .stage-title {
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  .stage-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-field);
-    corner-shape: var(--hkui-sys-corner-field);
-    background: var(--hkui-sys-color-surface-default);
-    overflow: hidden;
-  }
-
-  .stage-list li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.8125rem 1rem;
-    font-size: 0.875rem;
-  }
-
-  .stage-list li + li {
-    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-  }
-
-  .stage-item-lead {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    min-width: 0;
-  }
-
-  .stage-check {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 50%;
-    border: 1px solid var(--hkui-sys-color-neutral-border-normal);
-    flex: none;
-  }
-
-  .stage-check.done {
-    border-color: var(--hkui-sys-color-brand-fill-loud);
-    background: var(--hkui-sys-color-brand-fill-loud);
-    color: var(--hkui-sys-color-brand-on-loud);
-  }
-
-  .stage-date {
-    font-family: var(--hkui-sys-font-family-code);
-    font-size: 0.75rem;
-    color: var(--hkui-sys-color-text-quiet);
-    white-space: nowrap;
-  }
-
-  /* 브리지 코드 영역 */
-  .bridge-code {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    min-width: 0;
-  }
-
-  .underline-tabs {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    border-bottom: 1px solid var(--hkui-sys-color-surface-border);
-  }
-
-  .util-tab {
-    padding: 0 0 0.625rem;
-    margin-bottom: -1px;
-    border: 0;
-    border-bottom: 1.5px solid transparent;
-    background: transparent;
-    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 75%, transparent);
-    font: inherit;
-    font-size: 0.875rem;
-    font-weight: 500;
-    cursor: pointer;
-  }
-
-  .util-tab:hover {
-    color: var(--hkui-sys-color-text-normal);
-  }
-
-  .util-tab[aria-pressed="true"] {
-    border-bottom-color: var(--hkui-sys-color-text-normal);
-    color: var(--hkui-sys-color-text-normal);
-  }
-
-  .parity-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-    min-width: 0;
-  }
-
-  .bridge-code [hidden] {
-    display: none;
-  }
-
-  .mono-caption {
-    font-family: var(--hkui-sys-font-family-code);
-    font-size: 0.75rem;
-    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 80%, transparent);
-  }
-
-  .parity-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-  }
-
-  .parity-logo {
-    width: 0.875rem;
-    height: 0.875rem;
-    fill: currentColor;
-    flex: none;
-  }
-
-  /* 적응형 바텀 시트 비교 */
-  .adaptive-well {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
-  }
-
-  .adaptive-col {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .adaptive-demo {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-    min-height: 13.75rem;
-  }
-
-  .mock-trigger {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 0.875rem;
-    border: 1px solid var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-field);
-    background: var(--hkui-sys-color-surface-raised);
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-
-  .mock-popover {
-    width: 14rem;
-    padding: 0.375rem;
-    border: 1px solid var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-box);
-    background: var(--hkui-sys-color-surface-raised);
-    box-shadow: var(--hkui-sys-shadow-m);
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
-  }
-
-  .mock-option {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.5rem 0.75rem;
-    border-radius: var(--hkui-sys-radius-selector);
-    font-size: 0.8125rem;
-    color: var(--hkui-sys-color-text-quiet);
-  }
-
-  .mock-option.active {
-    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
-    color: var(--hkui-sys-color-text-normal);
-    font-weight: 500;
-  }
-
-  .mock-phone {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    width: 100%;
-    max-width: 24.375rem;
-    min-height: 13.75rem;
-    border-radius: var(--hkui-sys-radius-box);
-    background: var(--hkui-sys-color-overlay-modal);
-    overflow: hidden;
-  }
-
-  .mock-sheet {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 0.75rem 1rem 1.25rem;
-    border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
-    background: var(--hkui-sys-color-surface-raised);
-    box-shadow: var(--hkui-sys-shadow-m);
-  }
-
-  .mock-handle {
-    width: 2.25rem;
-    height: 0.25rem;
-    margin: 0 auto 0.5rem;
-    border-radius: var(--hkui-sys-radius-pill);
-    background: var(--hkui-sys-color-surface-border);
-  }
-
-  .mock-sheet-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 3rem;
-    padding-inline: 0.75rem;
-    border-radius: var(--hkui-sys-radius-selector);
-    font-size: 0.875rem;
-    color: var(--hkui-sys-color-text-quiet);
-  }
-
-  .mock-sheet-row.active {
-    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
-    color: var(--hkui-sys-color-text-normal);
-    font-weight: 500;
-  }
-
-  /* React/Angular 동일 계약 */
-  .parity-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .quiet-link {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--hkui-sys-color-text-normal);
-    text-decoration: none;
-  }
-
-  .quiet-link:hover {
-    text-decoration: underline;
-  }
-
-  .parity-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-  }
-
-  /* 마감 신뢰 문구 + 푸터 */
-  .home-closing {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 3rem;
-    border-top: 1px solid var(--hkui-sys-color-surface-border);
-  }
-
-  .closing-note {
-    font-size: 0.84375rem;
-    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 80%, transparent);
-  }
-
   .home-footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-block: 2rem 2.5rem;
+    padding: 1.5rem 0 2rem;
     border-top: 1px solid var(--hkui-sys-color-surface-border);
   }
 
@@ -803,71 +140,42 @@ const ANGULAR_SNIPPET = `import { HkuiButton } from "@haekii-studio/ui-angular";
     font-family: var(--site-font-brand);
     font-size: 0.9375rem;
     font-weight: 600;
+    color: var(--hkui-sys-color-text-normal);
   }
 
   .footer-links {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1.5rem;
-    font-size: 0.78125rem;
-    color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 80%, transparent);
+    gap: 1.25rem;
   }
 
   .footer-links a {
-    color: inherit;
+    font-size: 0.8125rem;
+    color: var(--hkui-sys-color-text-quiet);
     text-decoration: none;
+    transition: color 120ms ease;
   }
 
   .footer-links a:hover {
     color: var(--hkui-sys-color-text-normal);
   }
 
-  .footer-links .mono {
+  .footer-links a.mono {
     font-family: var(--hkui-sys-font-family-code);
   }
 
-  @media (width >= 48rem) {
-    .tonal-well {
-      padding: 2.5rem 3rem;
-    }
-
-    .parity-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (width >= 64rem) {
+  @media (width >= 60rem) {
     .home-hero {
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      min-height: 41rem;
-      gap: 3rem;
-      padding-block: 3.5rem 4rem;
-    }
-
-    .split-section {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .adaptive-well {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0;
-    }
-
-    .adaptive-col:first-child {
-      padding-inline-end: 2.5rem;
-    }
-
-    .adaptive-col-mobile {
-      padding-inline-start: 2.5rem;
-      border-inline-start: 1px solid var(--hkui-sys-color-surface-border);
+      gap: 3.5rem;
+      padding: 2.5rem 0 3.5rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-cta {
+    .hero-cta,
+    .footer-links a {
       transition: none;
     }
   }

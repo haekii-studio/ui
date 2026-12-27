@@ -24,14 +24,26 @@ interface SiteSection {
   nav: readonly NavGroup[];
 }
 
-// 사이트의 큰 갈래와 갈래마다의 사이드바 목록. 만든 페이지만 넣는다.
-// 문서는 사용법·토큰·화면 설계 규율을, 템플릿은 실제 컴포넌트로 조합한 화면 패턴을, 컴포넌트는 개별 부품 사전을 다룬다.
-// 아이콘은 메뉴 항목에 둔다. 컴포넌트 항목은 이름에 맞는 아이콘이 없는 경우가 많아 글자만 둔다.
+// 사이트의 큰 갈래와 갈래마다의 사이드바 목록. 상단 플로팅 필 바는 맵 · 컴포넌트 · 문서 세 갈래만 노출한다.
 const SITE_SECTIONS: readonly SiteSection[] = [
   {
-    label: "Docs",
+    label: "맵",
+    href: "/map/",
+    icon: "layers",
+    match: ["/map"],
+    nav: [],
+  },
+  {
+    label: "컴포넌트",
+    href: COMPONENTS[0].href,
+    icon: "grid",
+    match: ["/components/"],
+    nav: [],
+  },
+  {
+    label: "문서",
     href: "/guide/introduction/",
-    icon: "document",
+    icon: "book",
     match: ["/guide/", "/tokens/"],
     nav: [
       {
@@ -79,23 +91,14 @@ const SITE_SECTIONS: readonly SiteSection[] = [
     icon: "layout",
     hidden: true,
     match: ["/templates/"],
-    // 플레이그라운드 전용 화면이라 사이트 셸 사이드바 목록이 없다(ADR 0058 · 0060).
-    nav: [],
-  },
-  {
-    label: "Components",
-    href: COMPONENTS[0].href,
-    icon: "grid",
-    match: ["/components/"],
-    // 2단 사이드바 + 우측 플레이그라운드 전용 화면이라 사이트 셸 사이드바 목록을 쓰지 않는다.
     nav: [],
   },
   {
     label: "Crews",
     href: "/crews/",
     icon: "sparkles",
+    hidden: true,
     match: ["/crews/"],
-    // 두 크루 로스터·아바타·Scenes 전용 화면이라 사이트 셸 사이드바 목록을 쓰지 않는다.
     nav: [],
   },
   {
@@ -104,12 +107,11 @@ const SITE_SECTIONS: readonly SiteSection[] = [
     icon: "wand",
     hidden: true,
     match: ["/customize/"],
-    // 작업대와 미리보기만 있는 한 화면이라 사이드바 목록이 없다.
     nav: [],
   },
 ];
 
-/** 헤더 탐색과 문서 이동에 노출하는 갈래 목록. */
+/** 상단 플로팅 필 바에 노출하는 갈래 목록. */
 export const VISIBLE_SITE_SECTIONS: readonly SiteSection[] = SITE_SECTIONS.filter(
   (section) => !section.hidden,
 );

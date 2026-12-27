@@ -14,7 +14,7 @@
    - 지금 직접 구현하거나 라이브러리(Zag.js 등)에 맡긴 동작을 브라우저 기본 기능으로 바꿀 수 있게 되었는가
    - 지금 쓰는 CSS·HTML·JS 기능이 폐기되었거나 동작이 바뀌었는가
    - 핵심 의존성의 새 major가 우리 구조에 영향을 주는가
-   - React·Angular의 새 major나 지원 종료 일정이 어댑터(`packages/react`, `packages/angular`)가 받는 범위나 견본 앱(`apps/preview-angular`)에 영향을 주는가
+   - React·Angular의 새 major나 지원 종료 일정이 어댑터(`packages/react`, `packages/angular`)가 받는 범위에 영향을 주는가
 5. 실제로 바꿀 가치가 분명한 것만 **최대 3건** 만듭니다. 없으면 만들지 않고 끝냅니다.
 
    ```sh

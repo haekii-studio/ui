@@ -60,52 +60,6 @@ importers:
         specifier: ^8.73.0
         version: 8.74.0(eslint@10.16.0(jiti@2.7.0))(typescript@6.0.3)
 
-  apps/preview-angular:
-    dependencies:
-      '@angular/common':
-        specifier: 22.3.2
-        version: 22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/compiler':
-        specifier: 22.3.2
-        version: 22.3.2
-      '@angular/core':
-        specifier: 22.3.2
-        version: 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)
-      '@angular/platform-browser':
-        specifier: 22.3.2
-        version: 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
-      '@haekii-studio/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
-      '@haekii-studio/ui-angular':
-        specifier: workspace:*
-        version: link:../../packages/angular/dist/package
-      rxjs:
-        specifier: 7.8.2
-        version: 7.8.2
-      tslib:
-        specifier: 2.9.1
-        version: 2.9.1
-    devDependencies:
-      '@angular/build':
-        specifier: 22.3.0
-        version: 22.3.0(@angular/compiler-cli@22.3.2(@angular/compiler@22.3.2)(typescript@6.0.3))(@angular/compiler@22.3.2)(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(@types/node@22.20.7)(@volar/typescript@2.4.31(typescript@6.0.3))(jiti@2.7.0)(less@4.9.1)(ng-packagr@22.3.0(@angular/compiler-cli@22.3.2(@angular/compiler@22.3.2)(typescript@6.0.3))(@volar/typescript@2.4.31(typescript@6.0.3))(oxc-resolver@11.24.2)(tslib@2.9.1)(typescript@6.0.3))(oxc-resolver@11.24.2)(postcss@8.5.34)(tslib@2.9.1)(typescript@6.0.3)(vitest@5.1.1)(yaml@2.9.1)
-      '@angular/cli':
-        specifier: 22.3.0
-        version: 22.3.0(@types/node@22.20.7)(chokidar@6.0.0)
-      '@angular/compiler-cli':
-        specifier: 22.3.2
-        version: 22.3.2(@angular/compiler@22.3.2)(typescript@6.0.3)
-      '@iconify-json/solar':
-        specifier: 1.2.18
-        version: 1.2.18
-      '@iconify/utils':
-        specifier: 3.1.7
-        version: 3.1.7
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-
   apps/site:
     dependencies:
       '@astrojs/react':
@@ -120,9 +74,6 @@ importers:
       '@haekii-studio/ui-react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@iconify-json/simple-icons':
-        specifier: 1.2.106
-        version: 1.2.106
       '@iconify-json/solar':
         specifier: 1.2.18
         version: 1.2.18
@@ -145,9 +96,6 @@ importers:
       '@astrojs/check':
         specifier: 'catalog:'
         version: 0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.1))(prettier@3.10.1)(typescript@6.0.3)
-      '@haekii/app-preview-angular':
-        specifier: workspace:*
-        version: link:../preview-angular
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -1053,9 +1001,6 @@ packages:
   '@humanwhocodes/retry@0.4.3':
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
-
-  '@iconify-json/simple-icons@1.2.106':
-    resolution: {integrity: sha512-vN9TaRtJC/tF+reZQplrgRjHn3M88End8R0+vX6Oe+eY9j+MkM+PZoLKOe/F3azT3F4mMeYZUCcMzIC66uSrSA==}
 
   '@iconify-json/solar@1.2.18':
     resolution: {integrity: sha512-eF1s/laFsO8l/5a//vrfaCUfiDsuKPpZ1/rWhO0th2EOu9UvxOlRyMw4Ivik6EJgguz6+/NJuepSbPVOm666rg==}
@@ -5802,10 +5747,6 @@ snapshots:
   '@humanwhocodes/module-importer@1.0.1': {}
 
   '@humanwhocodes/retry@0.4.3': {}
-
-  '@iconify-json/simple-icons@1.2.106':
-    dependencies:
-      '@iconify/types': 2.0.0
 
   '@iconify-json/solar@1.2.18':
     dependencies:

@@ -7,15 +7,14 @@
 
 ## 구성
 
-| 경로                   | npm 패키지                  | 역할                                                                                        |
-| ---------------------- | --------------------------- | ------------------------------------------------------------------------------------------- |
-| `packages/ui`          | `@haekii-studio/ui`         | 공통 기반(일반 CSS·테마·Zag.js 코어·일러스트·아바타 자산·계약 메타데이터)                   |
-| `packages/react`       | `@haekii-studio/ui-react`   | React 어댑터. `@haekii-studio/ui` CSS·코어·Zag.js로 표준 마크업을 직접 만듦                 |
-| `packages/angular`     | `@haekii-studio/ui-angular` | Angular 어댑터. 원래 요소에 붙는 디렉티브로 `@haekii-studio/ui` CSS·코어·Zag.js 동작을 붙임 |
-| `apps/site`            | —                           | 만든 것을 보여 주는 Astro SSG 확인 사이트 (`https://ui.haekii.org`)                         |
-| `apps/preview-angular` | —                           | 확인 사이트가 iframe으로 띄우는 Angular 견본 앱                                             |
+| 경로               | npm 패키지                  | 역할                                                                                        |
+| ------------------ | --------------------------- | ------------------------------------------------------------------------------------------- |
+| `packages/ui`      | `@haekii-studio/ui`         | 공통 기반(일반 CSS·테마·Zag.js 코어·일러스트·아바타 자산·계약 메타데이터)                   |
+| `packages/react`   | `@haekii-studio/ui-react`   | React 어댑터. `@haekii-studio/ui` CSS·코어·Zag.js로 표준 마크업을 직접 만듦                 |
+| `packages/angular` | `@haekii-studio/ui-angular` | Angular 어댑터. 원래 요소에 붙는 디렉티브로 `@haekii-studio/ui` CSS·코어·Zag.js 동작을 붙임 |
+| `apps/site`        | —                           | 만든 것을 보여 주는 Astro SSG 확인 사이트 (`https://ui.haekii.org`)                         |
 
-React·Angular 두 구현은 같은 `.hkui-*` 클래스와 data/ARIA 속성을 만들고(ADR 0024 · 0068), 상호작용 상태는 `@haekii-studio/ui` 코어의 Zag.js 상태 기계 하나를 함께 씁니다(ADR 0043 · 0054). 범용 아이콘 팩은 패키지에 싣지 않고 각 앱의 아이콘 라이브러리와 함께 쓰며, 빈 상태 일러스트·아바타 프리셋은 `@haekii-studio/ui/assets/{empty-state,avatars}` 서브패스에서 필요한 것만 골라 불러옵니다(ADR 0042 · 0054 · 0057).
+React·Angular 두 구현은 같은 `.hkui-*` 클래스와 data/ARIA 속성을 만들고(ADR 0024 · 0068 · 0074), 상호작용 상태는 `@haekii-studio/ui` 코어의 Zag.js 상태 기계 하나를 함께 씁니다(ADR 0043 · 0054). 범용 아이콘 팩은 패키지에 싣지 않고 각 앱의 아이콘 라이브러리와 함께 쓰며, 빈 상태 일러스트·아바타 프리셋은 `@haekii-studio/ui/assets/{empty-state,avatars}` 서브패스에서 필요한 것만 골라 불러옵니다(ADR 0042 · 0054 · 0057).
 
 ## 실행
 

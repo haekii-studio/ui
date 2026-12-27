@@ -1,0 +1,1311 @@
+/*
+ * 컴포넌트 와이어프레임 스포트라이트 스튜디오 스타일.
+ * 순수 CSS + --hkui-sys-* 토큰 기반, 라이트/다크 자동 대응.
+ */
+
+.cs-studio {
+  max-width: 66rem;
+  margin-inline: auto;
+  padding: 1.25rem 0 6.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* ---------- 좌측 스테이지 열 ---------- */
+.cs-stage-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.cs-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cs-title-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.cs-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0.25rem 0.5rem 0.25rem 0.125rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--hkui-sys-color-text-normal);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.cs-switcher:hover {
+  background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 5%, transparent);
+}
+
+.cs-switcher h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.cs-switcher svg {
+  color: var(--hkui-sys-color-text-quiet);
+  flex: none;
+}
+
+.cs-category {
+  font-size: 0.78125rem;
+  color: var(--hkui-sys-color-text-quiet);
+}
+
+.cs-reset-inline {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--hkui-sys-color-surface-border);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--hkui-sys-color-text-quiet);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cs-reset-inline:hover {
+  color: var(--hkui-sys-color-text-normal);
+  border-color: var(--hkui-sys-color-neutral-border-loud);
+}
+
+/* ---------- 와이어프레임 무대 ---------- */
+.wf-stage {
+  --wf-line: color-mix(in oklch, var(--hkui-sys-color-text-normal) 14%, transparent);
+  --wf-fill: color-mix(in oklch, var(--hkui-sys-color-text-normal) 7%, transparent);
+  --wf-control-h: calc(2.5rem * var(--hkui-sys-scale-field, 1));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 22rem;
+  padding: 1rem 0 1.25rem;
+  border-radius: 1rem;
+  background: var(--hkui-sys-color-surface-default);
+}
+
+.wf-stage[data-live-size="xs"] {
+  --wf-control-h: calc(1.75rem * var(--hkui-sys-scale-field, 1));
+}
+
+.wf-stage[data-live-size="s"] {
+  --wf-control-h: calc(2rem * var(--hkui-sys-scale-field, 1));
+}
+
+.wf-stage[data-live-size="m"] {
+  --wf-control-h: calc(2.5rem * var(--hkui-sys-scale-field, 1));
+}
+
+.wf-stage[data-live-size="l"] {
+  --wf-control-h: calc(3rem * var(--hkui-sys-scale-field, 1));
+}
+
+.wf-stage[data-live-size="xl"] {
+  --wf-control-h: calc(3.5rem * var(--hkui-sys-scale-field, 1));
+}
+
+.wf-stage[data-material-patch="true"] .wf-canvas {
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--hkui-sys-color-text-normal) 16%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+.wf-stage-meta {
+  display: flex;
+  justify-content: flex-end;
+  padding-inline: 0.25rem;
+  font-family: var(--hkui-sys-font-family-code);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 72%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.wf-canvas {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0.5rem 2.25rem;
+  min-width: 0;
+}
+
+.wf-frame {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  min-width: 0;
+  padding: 1.5rem;
+  border: 2px solid var(--wf-line);
+  border-radius: 1.25rem;
+  background: var(--hkui-sys-color-surface-default);
+}
+
+.wf-frame[data-archetype="toolbar-header"],
+.wf-frame[data-archetype="list-card"],
+.wf-frame[data-archetype="app-frame"],
+.wf-frame[data-archetype="chat-workspace"] {
+  max-width: 34rem;
+}
+
+/* 방사형 페이드 베일: 주변 와이어프레임만 배경으로 서서히 사라지게 한다. */
+.wf-fade-veil {
+  position: absolute;
+  inset: -4px;
+  z-index: 10;
+  pointer-events: none;
+  border-radius: 1.25rem;
+  background: radial-gradient(
+    ellipse 72% 68% at var(--wf-fx, 50%) var(--wf-fy, 54%),
+    transparent 28%,
+    color-mix(in oklch, var(--hkui-sys-color-surface-default) 78%, transparent) 68%,
+    var(--hkui-sys-color-surface-default) 96%
+  );
+}
+
+.wf-frame[data-archetype="modal-footer"] {
+  --wf-fx: 74%;
+  --wf-fy: 78%;
+}
+
+.wf-frame[data-archetype="toolbar-header"] {
+  --wf-fx: 66%;
+  --wf-fy: 28%;
+}
+
+/* 라이브 컴포넌트 슬롯: 페이드 베일 위로 또렷하게 올리되, 위치는 항상 in-flow */
+.wf-live-slot {
+  position: relative;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.wf-live-fluid {
+  display: flex;
+  width: 100%;
+}
+
+.wf-live-fluid > * {
+  max-width: 100%;
+}
+
+/* 굵은 중립선 와이어프레임 요소들 */
+.wf-bar {
+  display: block;
+  height: 0.625rem;
+  border-radius: 9999px;
+  background: var(--wf-fill);
+}
+
+.wf-bar-title {
+  width: 48%;
+  height: 0.875rem;
+}
+
+.wf-bar-label {
+  width: 32%;
+  height: 0.5625rem;
+}
+
+.wf-bar-sub {
+  width: 60%;
+  height: 0.5rem;
+}
+
+.wf-w-25 {
+  width: 25%;
+}
+.wf-w-30 {
+  width: 30%;
+}
+.wf-w-35 {
+  width: 35%;
+}
+.wf-w-45 {
+  width: 45%;
+}
+.wf-w-50 {
+  width: 50%;
+}
+.wf-w-55 {
+  width: 55%;
+}
+.wf-w-65 {
+  width: 65%;
+}
+.wf-w-70 {
+  width: 70%;
+}
+.wf-w-75 {
+  width: 75%;
+}
+.wf-w-80 {
+  width: 80%;
+}
+
+.wf-circle {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  border: 2px solid var(--wf-line);
+  flex: none;
+}
+
+.wf-circle-sm {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.wf-divider {
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--wf-line);
+}
+
+.wf-input-ghost {
+  display: block;
+  width: 100%;
+  height: 2.5rem;
+  border: 2px solid var(--wf-line);
+  border-radius: 0.625rem;
+}
+
+.wf-btn-ghost {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 4.25rem;
+  height: var(--wf-control-h);
+  border: 2px solid var(--wf-line);
+  border-radius: var(--hkui-sys-radius-field, 0.625rem);
+}
+
+.wf-btn-ghost-sm {
+  width: 3.5rem;
+  height: var(--wf-control-h);
+}
+
+.wf-btn-ghost-wide {
+  width: 5.5rem;
+  height: 2.25rem;
+}
+
+.wf-pill-ghost {
+  display: block;
+  width: 3.25rem;
+  height: 1.5rem;
+  border: 2px solid var(--wf-line);
+  border-radius: 9999px;
+  flex: none;
+}
+
+/* 아키타입 1: modal-footer (취소 고스트 버튼과 라이브 컴포넌트 1px 정렬) */
+.wf-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.wf-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wf-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.wf-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.wf-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.625rem;
+  padding-top: 0.375rem;
+}
+
+/* 아키타입 2: form-panel */
+.wf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wf-form-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+}
+
+.wf-form-live-row {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.wf-form-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+/* 아키타입 3: toolbar-header */
+.wf-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.wf-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.wf-content-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.wf-block-row {
+  display: block;
+  width: 100%;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  background: var(--wf-fill);
+}
+
+/* 아키타입 4: list-card */
+.wf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.wf-list-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.wf-list-row-live {
+  padding-block: 0.25rem;
+}
+
+.wf-list-lines {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+/* 아키타입 5: app-frame */
+.wf-app {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+  min-height: 11.5rem;
+}
+
+.wf-app-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding-inline-end: 0.875rem;
+  border-inline-end: 2px solid var(--wf-line);
+}
+
+.wf-app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.wf-app-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 2px solid var(--wf-line);
+}
+
+.wf-app-body {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* 아키타입 6: chat-workspace */
+.wf-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wf-chat-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.wf-chat-lines {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding-top: 0.25rem;
+}
+
+.wf-chat-live {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.wf-chat-composer-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.5rem;
+  padding-inline: 0.875rem;
+  border: 2px solid var(--wf-line);
+  border-radius: 0.875rem;
+}
+
+/* ---------- 하단 컷신 썸네일 바 ---------- */
+.cs-cutscenes {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.cs-cutscene-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--hkui-sys-color-text-quiet);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cs-cutscene-btn:hover {
+  color: var(--hkui-sys-color-text-normal);
+}
+
+.wf-thumb-art {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 4.5rem;
+  height: 2.875rem;
+  padding: 0.375rem;
+  border: 1.5px solid var(--hkui-sys-color-surface-border);
+  border-radius: 0.5rem;
+  background: var(--hkui-sys-color-surface-default);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.cs-cutscene-btn[aria-pressed="true"] {
+  color: var(--hkui-sys-color-text-normal);
+  font-weight: 600;
+}
+
+.cs-cutscene-btn[aria-pressed="true"] .wf-thumb-art {
+  border-color: var(--hkui-sys-color-text-normal);
+  box-shadow: 0 2px 8px -2px light-dark(oklch(0 0 0 / 12%), oklch(0 0 0 / 45%));
+}
+
+.cs-cutscene-label {
+  font-size: 0.71875rem;
+  line-height: 1.2;
+}
+
+.wf-thumb-art .t-line {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 14%, transparent);
+}
+
+.wf-thumb-art .t-top {
+  width: 65%;
+}
+
+.wf-thumb-art .t-short {
+  width: 50%;
+}
+
+.wf-thumb-art .t-box {
+  display: block;
+  width: 100%;
+  height: 10px;
+  border: 1.25px solid color-mix(in oklch, var(--hkui-sys-color-text-normal) 16%, transparent);
+  border-radius: 3px;
+}
+
+.wf-thumb-art .t-field {
+  display: block;
+  width: 100%;
+  height: 9px;
+  border-radius: 3px;
+  border: 1.5px solid color-mix(in oklch, var(--hkui-sys-color-text-normal) 72%, transparent);
+}
+
+.wf-thumb-art .t-btn {
+  display: block;
+  align-self: flex-end;
+  width: 16px;
+  height: 6px;
+  border-radius: 2px;
+  background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 18%, transparent);
+}
+
+.wf-thumb-art .t-dot-pair {
+  display: flex;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.wf-thumb-art .t-dot-pair b {
+  display: block;
+  width: 12px;
+  height: 6px;
+  border-radius: 2px;
+  border: 1px solid color-mix(in oklch, var(--hkui-sys-color-text-normal) 20%, transparent);
+}
+
+.wf-thumb-art .t-dot-pair b.solid {
+  border-color: var(--hkui-sys-color-text-normal);
+  background: var(--hkui-sys-color-text-normal);
+}
+
+.wf-thumb-art .t-dot-pair b.danger {
+  border-color: var(--hkui-sys-color-danger-fill-loud);
+  background: var(--hkui-sys-color-danger-fill-loud);
+}
+
+.wf-thumb-art .t-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.wf-thumb-art .t-bar .line {
+  display: block;
+  width: 40%;
+  height: 3px;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 16%, transparent);
+}
+
+.wf-thumb-art .t-bar .solid {
+  display: block;
+  width: 18px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--hkui-sys-color-text-normal);
+}
+
+.wf-thumb-art .t-split {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 4px;
+  height: 100%;
+}
+
+.wf-thumb-art .t-split .rail {
+  display: block;
+  border-radius: 2px;
+  background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 12%, transparent);
+}
+
+.wf-thumb-art .t-split .solid-card {
+  display: block;
+  border-radius: 3px;
+  border: 1.5px solid color-mix(in oklch, var(--hkui-sys-color-text-normal) 65%, transparent);
+}
+
+/* ---------- 우측 둥근 인스펙터 (데스크톱) ---------- */
+.cs-inspector {
+  display: none;
+}
+
+.cs-inspector-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 5%, transparent);
+}
+
+.cs-inspector-tab {
+  height: 2rem;
+  border: 0;
+  border-radius: 0.5625rem;
+  background: transparent;
+  color: var(--hkui-sys-color-text-quiet);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.cs-inspector-tab:hover {
+  color: var(--hkui-sys-color-text-normal);
+}
+
+.cs-inspector-tab[aria-selected="true"] {
+  background: var(--hkui-sys-color-surface-default);
+  color: var(--hkui-sys-color-text-normal);
+  font-weight: 600;
+  box-shadow: 0 1px 2px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 32%));
+}
+
+.cs-inspector-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0.25rem 0.125rem;
+}
+
+/* 옵션 패널 */
+.cs-empty-opt {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--hkui-sys-color-text-quiet);
+}
+
+.cs-opt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.cs-opt-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+}
+
+.cs-opt-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cs-opt-label {
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: var(--hkui-sys-color-text-normal);
+}
+
+.cs-opt-prop {
+  font-family: var(--hkui-sys-font-family-code);
+  font-size: 0.6875rem;
+  color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 78%, transparent);
+}
+
+.cs-opt-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3125rem;
+}
+
+.cs-pill-btn {
+  padding: 0.28125rem 0.5625rem;
+  border: 1px solid var(--hkui-sys-color-surface-border);
+  border-radius: 0.5rem;
+  background: var(--hkui-sys-color-surface-default);
+  color: var(--hkui-sys-color-text-quiet);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.cs-pill-btn:hover {
+  color: var(--hkui-sys-color-text-normal);
+  border-color: var(--hkui-sys-color-neutral-border-loud);
+}
+
+.cs-pill-btn[aria-pressed="true"] {
+  border-color: var(--hkui-sys-color-neutral-fill-loud);
+  background: var(--hkui-sys-color-neutral-fill-loud);
+  color: var(--hkui-sys-color-neutral-on-loud);
+}
+
+.cs-flag-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--hkui-sys-color-surface-border);
+}
+
+.cs-flag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.cs-flag-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+}
+
+.cs-text-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--hkui-sys-color-surface-border);
+}
+
+.cs-text-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+
+.cs-text-input {
+  width: 100%;
+}
+
+.cs-reset-full {
+  width: 100%;
+  height: 2rem;
+  border: 1px solid var(--hkui-sys-color-surface-border);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--hkui-sys-color-text-quiet);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cs-reset-full:hover {
+  color: var(--hkui-sys-color-text-normal);
+  background: var(--hkui-sys-color-surface-default);
+}
+
+/* 쓰임 패널 */
+.cs-usage-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.cs-usage-summary {
+  margin: 0;
+  color: var(--hkui-sys-color-text-normal);
+}
+
+.cs-usage-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.cs-usage-block h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--hkui-sys-color-text-normal);
+}
+
+.cs-dot {
+  display: inline-block;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 9999px;
+}
+
+.cs-dot-ok {
+  background: var(--hkui-sys-color-success-fill-loud);
+}
+
+.cs-dot-no {
+  background: var(--hkui-sys-color-danger-fill-loud);
+}
+
+.cs-usage-block ul {
+  margin: 0;
+  padding-inline-start: 1.125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--hkui-sys-color-text-quiet);
+}
+
+.cs-alt-list,
+.cs-kbd-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.cs-alt-item {
+  display: grid;
+  gap: 0.125rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+}
+
+.cs-alt-item dt {
+  font-weight: 600;
+  color: var(--hkui-sys-color-text-normal);
+}
+
+.cs-alt-item dd {
+  margin: 0;
+  font-size: 0.78125rem;
+  color: var(--hkui-sys-color-text-quiet);
+}
+
+.cs-kbd-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.3125rem;
+  border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+}
+
+.cs-kbd-row dt {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.cs-kbd-row kbd {
+  padding: 0.0625rem 0.375rem;
+  border: 1px solid var(--hkui-sys-color-surface-border);
+  border-radius: 0.25rem;
+  background: var(--hkui-sys-color-surface-default);
+  font-family: var(--hkui-sys-font-family-code);
+  font-size: 0.6875rem;
+  color: var(--hkui-sys-color-text-normal);
+}
+
+.cs-kbd-row dd {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--hkui-sys-color-text-quiet);
+  text-align: right;
+}
+
+/* 코드 패널 */
+.cs-code-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.cs-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cs-impl-seg {
+  display: inline-flex;
+  padding: 0.1875rem;
+  border-radius: 0.5rem;
+  background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
+}
+
+.cs-impl-btn {
+  height: 1.625rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--hkui-sys-color-text-quiet);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cs-impl-btn[aria-pressed="true"] {
+  background: var(--hkui-sys-color-surface-default);
+  color: var(--hkui-sys-color-text-normal);
+  font-weight: 600;
+  box-shadow: 0 1px 2px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 32%));
+}
+
+.cs-copy-btn {
+  height: 1.75rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--hkui-sys-color-surface-border);
+  border-radius: 0.4375rem;
+  background: var(--hkui-sys-color-surface-default);
+  color: var(--hkui-sys-color-text-normal);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cs-copy-btn:hover {
+  border-color: var(--hkui-sys-color-neutral-border-loud);
+}
+
+.cs-code-pre {
+  margin: 0;
+  padding: 0.875rem;
+  overflow-x: auto;
+  border: 1px solid var(--hkui-sys-color-surface-border);
+  border-radius: 0.75rem;
+  background: var(--hkui-sys-color-surface-default);
+  font-family: var(--hkui-sys-font-family-code);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--hkui-sys-color-text-normal);
+}
+
+.cs-code-pre .tok-comment {
+  color: light-dark(#6a737d, #8b949e);
+}
+.cs-code-pre .tok-string {
+  color: light-dark(#032f62, #a5d6ff);
+}
+.cs-code-pre .tok-tag {
+  color: light-dark(#22863a, #7ee787);
+}
+.cs-code-pre .tok-keyword {
+  color: light-dark(#d73a49, #ff7b72);
+}
+.cs-code-pre .tok-attr {
+  color: light-dark(#6f42c1, #d2a8ff);
+}
+.cs-code-pre .tok-punct {
+  color: light-dark(#57606a, #8b949e);
+}
+
+.cs-api-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--hkui-sys-color-surface-border);
+}
+
+.cs-api-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cs-api-head code {
+  font-family: var(--hkui-sys-font-family-code);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: var(--hkui-sys-color-text-normal);
+}
+
+.cs-api-head span {
+  font-size: 0.71875rem;
+  color: var(--hkui-sys-color-text-quiet);
+}
+
+.cs-api-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-api-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+}
+
+.cs-api-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cs-api-name {
+  font-family: var(--hkui-sys-font-family-code);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--hkui-sys-color-text-normal);
+}
+
+.cs-api-default {
+  font-family: var(--hkui-sys-font-family-code);
+  font-size: 0.6875rem;
+  color: var(--hkui-sys-color-text-quiet);
+}
+
+.cs-api-type {
+  font-family: var(--hkui-sys-font-family-code);
+  font-size: 0.6875rem;
+  color: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 88%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.cs-api-desc {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--hkui-sys-color-text-quiet);
+}
+
+/* ---------- 모바일 하단 frost + raised 3탭 필 도크 ---------- */
+.cs-mobile-dock {
+  position: fixed;
+  inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1875rem;
+  height: 3.5rem;
+  padding: 0.25rem 0.375rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklch, var(--hkui-sys-color-surface-border) 88%, transparent);
+  background: color-mix(in oklch, var(--hkui-sys-color-surface-lowered) 82%, transparent);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 68%), oklch(1 0 0 / 12%)),
+    inset 0 -1px 0 light-dark(transparent, oklch(0 0 0 / 28%)),
+    0 8px 24px -6px light-dark(oklch(0 0 0 / 14%), oklch(0 0 0 / 50%));
+}
+
+.cs-dock-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-width: 4.75rem;
+  height: 2.875rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--hkui-sys-color-text-quiet);
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cs-dock-tab[aria-pressed="true"] {
+  background: var(--hkui-sys-color-surface-default);
+  color: var(--hkui-sys-color-text-normal);
+  font-weight: 600;
+  box-shadow: 0 1px 3px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 35%));
+}
+
+.cs-dock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 모바일 바텀 시트 */
+.cs-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: light-dark(oklch(0 0 0 / 20%), oklch(0 0 0 / 48%));
+}
+
+.cs-sheet {
+  width: min(32rem, 100%);
+  max-height: 68dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 1.125rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  border-radius: 1.25rem 1.25rem 0 0;
+  border-top: 1px solid var(--hkui-sys-color-surface-border);
+  background: var(--hkui-sys-color-surface-lowered);
+  box-shadow: 0 -10px 36px -8px light-dark(oklch(0 0 0 / 16%), oklch(0 0 0 / 55%));
+}
+
+.cs-sheet-handle {
+  width: 2.25rem;
+  height: 0.25rem;
+  margin: 0 auto 0.625rem;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 16%, transparent);
+}
+
+.cs-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.625rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--hkui-sys-color-surface-border);
+}
+
+.cs-sheet-head strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.cs-sheet-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--hkui-sys-color-text-quiet);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cs-sheet-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+/* ---------- 추가 갤러리 슬롯 (avatar · empty-state) ---------- */
+.cs-extra-wrap {
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 2.5rem 0 5rem;
+  border-top: 1px solid var(--hkui-sys-color-surface-border);
+}
+
+/* ---------- 데스크톱 상단 정렬 중앙 집중 클러스터 ---------- */
+@media (width >= 64rem) {
+  .cs-studio {
+    grid-template-columns: minmax(0, 1fr) 19.75rem;
+    gap: 2rem;
+    padding: 1.5rem 0 4rem;
+  }
+
+  .wf-stage {
+    min-height: 25rem;
+  }
+
+  .cs-inspector {
+    position: sticky;
+    top: 5.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    max-height: calc(100dvh - 6.5rem);
+    padding: 0.875rem;
+    border-radius: 1rem;
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-lowered);
+  }
+
+  .cs-mobile-dock,
+  .cs-sheet-backdrop {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-switcher,
+  .wf-thumb-art,
+  .cs-inspector-tab,
+  .cs-pill-btn {
+    transition: none;
+  }
+}

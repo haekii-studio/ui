@@ -77,7 +77,7 @@ import { workLogCode } from "./entries/work-log/code";
 import { WORK_LOG_SANDBOX } from "./entries/work-log/sandbox";
 
 export type { Impl } from "./model/types";
-export type { StageDivided, StageItem, StageMessage, Values } from "./model/sandbox";
+export { defaultValues, type Control, type SandboxSpec, type Values } from "./model/sandbox";
 export type { ButtonValues } from "./entries/button/sandbox";
 export { COMBOBOX_OPTIONS, type ComboboxValues } from "./entries/combobox/sandbox";
 export type { DrawerValues } from "./entries/drawer/sandbox";

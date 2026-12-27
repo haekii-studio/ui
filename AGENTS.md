@@ -2,13 +2,12 @@
 
 프레임워크에 묶이지 않는 디자인 시스템(일반 CSS 토큰·컴포넌트 스타일 위에 React·Angular 두 구현을 기본 제공, ADR 0024 · 0068)과 적응형 UI/UX 패턴을 관리합니다. [Haekii Studio](https://github.com/haekii-studio) 공개 저장소(`haekii-studio/ui`)이며, 지침과 문서는 한국어로 씁니다. Claude Code는 `CLAUDE.md`(`@AGENTS.md` 한 줄)를 거쳐 이 파일을 읽습니다.
 
-| 경로                   | 역할                                                                                                        |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `packages/ui`          | 공통 기반(`@haekii-studio/ui`, 일반 CSS·토큰·테마·Zag.js 코어·그림 자산·계약 메타데이터)                    |
-| `packages/react`       | React 어댑터(`@haekii-studio/ui-react`, `@haekii-studio/ui` CSS·코어·Zag.js). 표준 마크업을 직접 만듦       |
-| `packages/angular`     | Angular 어댑터(`@haekii-studio/ui-angular`, `@haekii-studio/ui` CSS·코어·Zag.js). 원래 요소에 붙는 디렉티브 |
-| `apps/site`            | 만든 것만 보여 주는 Astro SSG 확인 사이트 (`pnpm dev`, 포트 5176, GitHub Pages `ui.haekii.org`)             |
-| `apps/preview-angular` | 사이트 컴포넌트 문서가 iframe으로 띄우는 Angular 견본 앱. 빌드 결과는 사이트 public                         |
+| 경로               | 역할                                                                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `packages/ui`      | 공통 기반(`@haekii-studio/ui`, 일반 CSS·토큰·테마·Zag.js 코어·그림 자산·계약 메타데이터)                    |
+| `packages/react`   | React 어댑터(`@haekii-studio/ui-react`, `@haekii-studio/ui` CSS·코어·Zag.js). 표준 마크업을 직접 만듦       |
+| `packages/angular` | Angular 어댑터(`@haekii-studio/ui-angular`, `@haekii-studio/ui` CSS·코어·Zag.js). 원래 요소에 붙는 디렉티브 |
+| `apps/site`        | 만든 것만 보여 주는 Astro SSG 확인 사이트 (`pnpm dev`, 포트 5176, GitHub Pages `ui.haekii.org`)             |
 
 <!-- managed:context:start -->
 

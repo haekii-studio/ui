@@ -1,4 +1,3 @@
-import brands from "@iconify-json/simple-icons/icons.json";
 import solar from "@iconify-json/solar/icons.json";
 import { getIconData, iconToSVG } from "@iconify/utils";
 import { SITE_ICONS, type IconName } from "../config/site-icons";
@@ -11,14 +10,6 @@ export function iconSvg(name: IconName) {
   const solarName = `${SITE_ICONS[name]}-linear`;
   const data = getIconData(solar, solarName);
   if (!data) throw new Error(`Solar 아이콘에 없는 이름입니다: ${solarName}`);
-  const { attributes, body } = iconToSVG(data);
-  return { viewBox: attributes.viewBox, body };
-}
-
-/** 브랜드 로고(Simple Icons, CC0). Solar에는 브랜드 로고가 없어 구현 로고에만 쓴다. */
-export function brandSvg(name: string) {
-  const data = getIconData(brands, name);
-  if (!data) throw new Error(`Simple Icons에 없는 로고입니다: ${name}`);
   const { attributes, body } = iconToSVG(data);
   return { viewBox: attributes.viewBox, body };
 }

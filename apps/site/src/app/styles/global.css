@@ -49,9 +49,9 @@
     text-wrap: pretty;
   }
 
-  /* 목차 링크로 이동했을 때 제목이 고정 헤더 밑에 가리지 않게 한다. */
+  /* 목차 링크로 이동했을 때 제목이 플로팅 헤더 밑에 가리지 않게 한다. */
   h2[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 5.5rem;
   }
 
   :focus-visible {
@@ -128,18 +128,15 @@
   animation: none;
 }
 
-/* 남아 있는 헤더·컴포넌트 목록·진행 막대는 앞뒤 그림을 겹치지 않고 새 그림만 그대로 보인다. */
+/* 남아 있는 헤더·진행 막대는 앞뒤 그림을 겹치지 않고 새 그림만 그대로 보인다. */
 ::view-transition-group(site-header),
 ::view-transition-new(site-header),
-::view-transition-group(cp-menu),
-::view-transition-new(cp-menu),
 ::view-transition-group(route-pending-bar),
 ::view-transition-new(route-pending-bar) {
   animation: none;
 }
 
 ::view-transition-old(site-header),
-::view-transition-old(cp-menu),
 ::view-transition-old(route-pending-bar) {
   display: none;
 }

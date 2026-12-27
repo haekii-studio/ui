@@ -5,11 +5,7 @@
       "entry": ["scripts/*.mjs"]
     },
     "apps/site": {
-      "entry": ["src/pages/**/*.astro"],
-      "ignoreDependencies": ["@haekii/app-preview-angular"]
-    },
-    "apps/preview-angular": {
-      "entry": ["scripts/*.mjs"]
+      "entry": ["src/pages/**/*.astro"]
     },
     "packages/ui": {
       "entry": ["scripts/*.mjs", "src/**/*.test.ts"]
