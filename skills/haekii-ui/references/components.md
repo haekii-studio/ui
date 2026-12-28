@@ -1,4 +1,4 @@
-# 컴포넌트 37종 카탈로그
+# 컴포넌트 38종 카탈로그
 
 모든 컴포넌트는 **React(`@haekii-studio/ui-react`) · Angular(`@haekii-studio/ui-angular`)** 두 구현을 동시 제공하며, 동일한 `.hkui-<slug>` 클래스와 `data-*` 속성을 공유합니다.
 
@@ -7,7 +7,7 @@
 - **color**: `neutral`(기본) \| `brand` \| `info` \| `success` \| `warning` \| `danger`
 - **variant** (버튼·카드·콜아웃·배지): `accent` \| `filled` \| `outlined` \| `filled-outlined` \| `plain` (배지는 `plain` 제외)
 - **size**: 조작 요소 `xs` \| `s` \| `m`(기본) \| `l` \| `xl`, 구조/표시 요소는 주로 `s` \| `m` \| `l`
-- **material**: `solid` \| `frost` \| `glass` (지원 면에 한해 개별 덮어쓰기)
+- **material**: `solid` \| `frost` (지원 면에 한해 개별 덮어쓰기)
 
 ## 1. 동작 · 선택 (8종)
 
@@ -22,7 +22,7 @@
 | `combobox`          | `Combobox`         | `HkuiCombobox`         | Zag.js 자동완성. `variant`, `size`, `value`, `onValueChange`, `presentation="auto\|popover\|sheet"`                                       |
 | `dropdown-menu`     | `DropdownMenu`     | `HkuiDropdownMenu`     | Zag.js 메뉴. `items`(`shortcut`, `color`, `icon`), `onSelect`, `presentation="auto\|popover\|sheet"`                                      |
 
-## 2. 입력 · 폼 (7종)
+## 2. 입력 · 폼 (8종)
 
 | slug          | React                 | Angular                                 | 핵심 속성 · 비고                                                                                                   |
 | ------------- | --------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -32,7 +32,8 @@
 | `checkbox`    | `Checkbox`            | `HkuiCheckbox`                          | 네이티브 `<input type="checkbox">` (void 요소, 라벨은 바깥 `<label>`로 감쌈). `size`, `indeterminate`, `invalid`   |
 | `switch`      | `Switch`              | `HkuiSwitch`                            | 즉시 반영 설정용 `role="switch"` (void 요소, 라벨은 바깥 `<label>`로 감쌈). `size`                                 |
 | `radio-group` | `RadioGroup`          | `HkuiRadioGroup`                        | `orientation="vertical\|horizontal"`, `size`, `value`, `onValueChange`                                             |
-| `date-picker` | `DatePicker`          | `HkuiDatePicker`                        | `value`/`min`/`max`(`YYYY-MM-DD`), `locale`(기본 `ko-KR`), `inline`, `variant`, `material`, `icon`                 |
+| `date-picker` | `DatePicker`          | `HkuiDatePicker`                        | `value`/`min`/`max`(`YYYY-MM-DD`), `locale`(기본 `ko-KR`), `presentation="auto\|popover\|sheet"`, `inline`, `variant`, `material`, `icon` |
+| `time-picker` | `TimePicker`          | `HkuiTimePicker`                        | `value`/`min`/`max`(`HH:mm`), `hourCycle="12\|24"`, `step`, `presentation="auto\|popover\|sheet"`, `inline`, `variant`, `material`, `icon` |
 
 ## 3. 대화상자 · 피드백 (10종)
 

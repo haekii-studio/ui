@@ -1,6 +1,6 @@
 ---
 name: haekii-ui
-description: "앱에서 @haekii-studio/ui-* 디자인 시스템(CSS 토큰·테마·재질, React·Angular 37종, SPA 전환·부트 스플래시 기본기, 빈 상태 일러스트·아바타 프리셋)을 도입·조합하거나 커스텀 테마를 설계할 때 사용한다."
+description: "앱에서 @haekii-studio/ui-* 디자인 시스템(CSS 토큰·테마·재질, React·Angular 38종, SPA 전환·부트 스플래시 기본기, 빈 상태 일러스트·아바타 프리셋)을 도입·조합하거나 커스텀 테마를 설계할 때 사용한다."
 audience: dev
 autonomy: advisory
 tier: product
@@ -34,11 +34,11 @@ activation:
 2. **Tailwind v4 호환**: `@haekii-studio/ui`는 `theme`, `base`, `components`, `utilities` 캐스케이드 레이어를 사용하므로 Tailwind v4 유틸리티 레이어와 안전하게 공존합니다. 선택 브리지 `@haekii-studio/ui/tailwind.css`(또는 `-react`/`-angular`)를 함께 불러오면 시스템 토큰 유틸리티(`bg-surface`, `text-quiet`, `rounded-field` 등)와 `data-hkui-color-scheme="dark"` 기반 `dark:` 변형이 자동 연결됩니다.
 3. **두 구현의 동일 DOM 계약**: React·Angular 모두 동일한 `.hkui-<slug>` 클래스, `data-variant`, `data-color`, `data-size`, `data-material` 속성을 사용합니다. 순수 HTML/CSS만 쓰는 화면에서도 같은 클래스·속성 규약을 그대로 적용할 수 있습니다.
 4. **외부 아이콘 라이브러리 선택 · 컴포넌트 전용 자산 서브패스**: 범용 UI 아이콘 묶음은 패키지에 포함하지 않습니다. 앱 환경에 맞는 검증된 외부 아이콘 라이브러리(**Lucide**, **Solar(Iconify)**, **Phosphor**, **Tabler** 등)를 하나 골라 쓰고, 컴포넌트가 자체적으로 그리는 기본 아이콘 10종(달력·닫기·상태·화살표)만 필요할 때 `@haekii-studio/ui/core/icons`의 `configureIcons()`로 맞춥니다. 빈 상태 일러스트와 아바타 프리셋은 해당 컴포넌트와 함께 `@haekii-studio/ui/assets/{empty-state,avatars}` 서브패스로만 불러옵니다.
-5. **컴포넌트 조합 우선**: 새 UI가 필요할 때는 먼저 37종 기본 컴포넌트 조합으로 해결하고, 시스템 공통 부품이 부족하거나 시각 결함이 보이면 앱 임시 패치로 굳히기 전에 `Haekii UI`에 피드백·개선으로 환류합니다.
+5. **컴포넌트 조합 우선**: 새 UI가 필요할 때는 먼저 38종 기본 컴포넌트 조합으로 해결하고, 시스템 공통 부품이 부족하거나 시각 결함이 보이면 앱 임시 패치로 굳히기 전에 `Haekii UI`에 피드백·개선으로 환류합니다.
 
 ## 3. 빠른 도입 체크리스트
 
-1. 앱 엔트리에 `@haekii-studio/ui/styles.css`를 1회 임포트합니다(단일 기본 테마 `neutral` 포함: 무채색 잉크 블랙 프라이머리 · 4대 독립 상태색 · `solid` 기본 면 재질). 유채색 브랜드 강조가 필요하면 `--hkui-thm-brand-hue`와 `--hkui-thm-brand-chroma`(0.02 이상)를 덮어쓰고, 반투명·유리는 필요한 자리에만 `data-material="frost" | "glass"`로 적용합니다.
+1. 앱 엔트리에 `@haekii-studio/ui/styles.css`를 1회 임포트합니다(단일 기본 테마 `neutral` 포함: 무채색 잉크 블랙 프라이머리 · 4대 독립 상태색 · `solid` 기본 면 재질). 유채색 브랜드 강조가 필요하면 `--hkui-thm-brand-hue`와 `--hkui-thm-brand-chroma`(0.02 이상)를 덮어쓰고, 반투명·간유리는 필요한 자리에만 `data-material="frost"`로 적용합니다.
 2. 프레임워크에 맞는 어댑터 패키지(`@haekii-studio/ui-react` | `@haekii-studio/ui-angular`)를 설치합니다. 순수 CSS·코어·자산만 쓸 때는 `@haekii-studio/ui`만 설치합니다.
 3. 앱에서 쓸 외부 아이콘 라이브러리(기본 추천: **Lucide**, 부드러운 톤: **Solar(Iconify)**, 다양한 웨이트: **Phosphor**, 대시보드 다량 아이콘: **Tabler**)를 정해 일관되게 사용하고, 컴포넌트 자체 기본 아이콘 10종을 바꾸려면 진입점에서 `configureIcons()`를 1회 호출합니다.
 4. 아이콘 권장 기준, `EmptyState` 일러스트, `Avatar` 프리셋 사용법은 [references/assets.md](references/assets.md)를 확인합니다.
@@ -48,7 +48,7 @@ activation:
 
 | 문서                                                                | 언제 읽는가                                                                                                                                                         |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [tokens-and-themes.md](references/tokens-and-themes.md)             | OKLCH 테마 변수(`--hkui-thm-*`), 시스템 토큰(`--hkui-sys-*`), 단일 기본 테마 `neutral`(잉크 블랙·4대 상태색), `frost`/`glass` 재질·`noise`, `data-hkui-*` 속성 제어 |
-| [components.md](references/components.md)                           | 37종 컴포넌트 전체 카탈로그, React / Angular 매핑, 공통 `variant`·`color`·`size`·슬롯 규약                                                                          |
+| [tokens-and-themes.md](references/tokens-and-themes.md)             | OKLCH 테마 변수(`--hkui-thm-*`), 시스템 토큰(`--hkui-sys-*`), 단일 기본 테마 `neutral`(잉크 블랙·4대 상태색), `frost` 재질·`noise`, `data-hkui-*` 속성 제어         |
+| [components.md](references/components.md)                           | 38종 컴포넌트 전체 카탈로그, React / Angular 매핑, 공통 `variant`·`color`·`size`·슬롯 규약                                                                          |
 | [assets.md](references/assets.md)                                   | 추천 외부 아이콘 라이브러리(Lucide·Solar·Phosphor·Tabler), `configureIcons()` 전역 교체, `EmptyState` 일러스트, `Avatar` 프리셋                                     |
 | [dogfooding-and-patterns.md](references/dogfooding-and-patterns.md) | 커스텀 앱 테마 작성법, 로컬 `Haekii UI` 연결 도그푸딩, 앱 전용 래퍼 경계, 누락 컴포넌트 대응 패턴                                                                   |

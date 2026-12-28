@@ -35,8 +35,7 @@
 | `border-width` / `border-strength`                        | `1px` / `0%`                                        | 테두리 두께·진하기(`0%`로 박스 경계 통일)                               |
 | `shadow-strength`                                         | `32%`                                               | 떠 있는 크롬·오버레이 그림자 강도                                       |
 | `depth`                                                   | `raised`                                            | `raised`(그림자) \| `flat`(선 구분)                                     |
-| `material`                                                | `solid`                                             | 기본 단색 면 (`data-material="frost" \| "glass"`로 단계 적용)           |
-| `glass-opacity`                                           | `74%`                                               | `glass` 불투명도 (다크 자동 `-12%`, `frost`는 `84%` / `78%`)            |
+| `material`                                                | `solid`                                             | 기본 단색 면 (`data-material="frost"`로 간유리 적용)                    |
 | `noise`                                                   | `off`                                               | `on` 설정 시 채움 요소에 `soft-light` 미세 입자 질감                    |
 | `font-sans` / `font-mono` / `font-heading` / `font-latin` | Pretendard Variable + system-ui                     | 글꼴 스택 (`latin` 지정 시 영문·숫자 우선 적용)                         |
 
@@ -44,11 +43,10 @@
 
 ## 3. 재질(`material`)과 노이즈(`noise`)
 
-- **전역 테마 재질**: `--hkui-thm-material: frost | glass`를 주면 어두운 백드롭 없이 떠 있는 면(팝오버·드롭다운·콤보박스 목록·셀렉트 목록·날짜 팝업·중립 토스트·투명/비모달 바텀 시트)만 `@container style()`로 자동 추종합니다. 어두운 `::backdrop` 위에 뜨는 모달·얼럿 다이얼로그·드로어·어두운 바텀 시트는 라이트 모드 탁해짐을 막기 위해 기본 `solid`를 유지합니다.
-- **개별 덮어쓰기 (3단계 재질 사다리)**: 카드(`plain`·`accent` 제외)·버튼(`filled`·`outlined`·`filled-outlined`)·떠 있는 면(모달·드로어 포함)에 `data-material="solid | frost | glass"`를 주면 해당 면만 재질을 입힙니다.
-  - `solid` (면, 기본): 불투명 `100%`, 흐림·광택 없음
+- **전역 테마 재질**: `--hkui-thm-material: frost`를 주면 어두운 백드롭 없이 떠 있는 면(팝오버·드롭다운·콤보박스 목록·셀렉트 목록·날짜·시간 팝업·중립 토스트·투명/비모달 바텀 시트)만 `@container style()`로 자동 추종합니다. 어두운 `::backdrop` 위에 뜨는 모달·얼럿 다이얼로그·드로어·어두운 바텀 시트는 라이트 모드 탁해짐을 막기 위해 기본 `solid`를 유지합니다.
+- **개별 덮어쓰기 (2단계 재질 사다리)**: 카드(`plain`·`accent` 제외)·버튼(`filled`·`outlined`·`filled-outlined`)·떠 있는 면(모달·드로어 포함)에 `data-material="solid | frost"`를 주면 해당 면만 재질을 입힙니다.
+  - `solid` (면, 기본): 불투명 `100%`, 흐림 없음
   - `frost` (반투명·간유리): 라이트 `84%` / 다크 `78%`, `blur(14px) saturate(140%)` + 윗면 1px 하이라이트
-  - `glass` (글래스·맑은 유리): 라이트 `74%` / 다크 `62%`, `blur(22px) saturate(190%)` + 대각선 광택 + 안쪽 림 라이트
 - **접근성 폴백**: `prefers-reduced-transparency: reduce`, `prefers-contrast: more`, `forced-colors: active` 및 `backdrop-filter` 미지원 환경에서는 자동으로 `solid`로 복귀합니다.
 
 ## 4. 자주 쓰는 시스템 토큰 (`--hkui-sys-*`)
