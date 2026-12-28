@@ -77,6 +77,7 @@ const settle = async (fixture: { detectChanges(): void; whenStable(): Promise<un
   await new Promise((resolve) => setTimeout(resolve, 30));
   fixture.detectChanges();
   await fixture.whenStable();
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 };
 
 async function setup<T>(type: new () => T) {
