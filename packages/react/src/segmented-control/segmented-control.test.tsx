@@ -58,6 +58,19 @@ describe("SegmentedControl", () => {
     expect((await axe.run(container)).violations).toEqual([]);
   });
 
+  it("coarse 포인터에서도 같은 크기 버튼과 전체 높이가 일치한다", async () => {
+    document.documentElement.setAttribute("data-hkui-pointer", "coarse");
+    try {
+      const { container } = await render(
+        <SegmentedControl options={OPTIONS} label="보기" size="m" />,
+      );
+      const group = container.querySelector<HTMLElement>(".hkui-segmented-control")!;
+      expect(Math.round(group.getBoundingClientRect().height * 10) / 10).toBe(36.8);
+    } finally {
+      document.documentElement.removeAttribute("data-hkui-pointer");
+    }
+  });
+
   it("icon이 있는 선택지는 꾸밈 아이콘 슬롯을 그리고 접근성 규칙을 통과한다", async () => {
     const iconOptions = [
       { value: "month", label: "월", icon: <svg viewBox="0 0 16 16" data-testid="ic-month" /> },

@@ -38,7 +38,7 @@
     --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
     --_gap: var(--hkui-sys-space-2xs);
     /* 동심 곡률: 트랙 반경 = 선택 요소 반경 + min(선택 요소 반경, 패딩), 내부 칸 반경 = 트랙 반경 - 패딩 (오차 0px). */
-    --_track-pad: var(--hkui-sys-space-2xs);
+    --_track-pad: calc(var(--hkui-sys-space-2xs) * var(--hkui-sys-scale-pointer));
     --_track-radius: calc(
       var(--hkui-sys-radius-selector) + min(var(--hkui-sys-radius-selector), var(--_track-pad))
     );
@@ -144,7 +144,7 @@
 
   /* ---------- 크기 ---------- */
   .hkui-segmented-control[data-size="xs"] {
-    --_track-pad: var(--hkui-sys-space-3xs);
+    --_track-pad: calc(var(--hkui-sys-space-3xs) * var(--hkui-sys-scale-pointer));
     --_height: 1.25rem;
     --_padding-x: calc(0.375rem * var(--hkui-sys-scale-space));
     --_font-size: var(--hkui-sys-font-size-xs);
