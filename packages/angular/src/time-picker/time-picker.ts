@@ -44,6 +44,7 @@ import {
   toTimeIso,
 } from "@haekii-studio/ui/core/time";
 import { connect, machine, TIME_PICKER_POPOVER_DEFAULTS } from "@haekii-studio/ui/core/popover";
+import { syncManualPopover } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 import { injectIcons } from "../shared/icons";
 import { createZagMachine, HkuiSpread, omitAttrs } from "../shared/zag";
@@ -199,7 +200,11 @@ const PANEL = `
         </span>
         <span class="hkui-time-picker-icon" aria-hidden="true" [innerHTML]="clockIcon()"></span>
       </button>
-      <div class="hkui-time-picker-positioner" [hkuiSpread]="parts()?.positioner">
+      <div
+        class="hkui-time-picker-positioner"
+        [attr.popover]="isSheet() ? null : 'manual'"
+        [hkuiSpread]="parts()?.positioner"
+      >
         <div
           class="hkui-time-picker-popup"
           [attr.aria-label]="label() ? label() + ' 선택' : '시간 선택'"
@@ -413,6 +418,13 @@ export class HkuiTimePicker {
 
   constructor() {
     inject(DestroyRef).onDestroy(subscribeNarrowViewport((value) => this.narrow.set(value)));
+
+    effect((onCleanup) => {
+      const open = this.open() && !this.inline() && !this.isSheet();
+      const el = this.host.querySelector<HTMLElement>(".hkui-time-picker-positioner");
+      syncManualPopover(el, open);
+      onCleanup(() => syncManualPopover(el, false));
+    });
 
     effect((onCleanup) => {
       if (!this.open() || !this.isSheet()) return;

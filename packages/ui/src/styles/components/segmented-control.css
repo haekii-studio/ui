@@ -36,6 +36,7 @@
     --_height: 1.5rem;
     --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
     --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
+    --_gap: var(--hkui-sys-space-2xs);
     /* 동심 곡률: 트랙 반경 = 선택 요소 반경 + min(선택 요소 반경, 패딩), 내부 칸 반경 = 트랙 반경 - 패딩 (오차 0px). */
     --_track-pad: var(--hkui-sys-space-2xs);
     --_track-radius: calc(
@@ -71,6 +72,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: var(--_gap);
     box-sizing: border-box;
     min-width: 0;
     height: calc(var(--_height) * var(--hkui-sys-scale-field));
@@ -94,6 +96,19 @@
       border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
       box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
       color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+  }
+
+  .hkui-segmented-control-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  .hkui-segmented-control > label svg {
+    flex: none;
+    width: 1em;
+    height: 1em;
   }
 
   .hkui-segmented-control > label:hover:not(:has(:checked)):not(:has(:disabled)) {
@@ -145,12 +160,14 @@
     --_height: 2rem;
     --_padding-x: var(--hkui-sys-space-s);
     --_font-size: var(--hkui-sys-font-size-s);
+    --_gap: var(--hkui-sys-space-xs);
   }
 
   .hkui-segmented-control[data-size="xl"] {
     --_height: 2.5rem;
     --_padding-x: var(--hkui-sys-space-m);
     --_font-size: var(--hkui-sys-font-size-m);
+    --_gap: var(--hkui-sys-space-xs);
   }
 
   /* ---------- 비활성 ---------- */

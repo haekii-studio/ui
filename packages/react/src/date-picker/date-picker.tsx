@@ -25,11 +25,13 @@ import {
   yearsInBlock,
 } from "@haekii-studio/ui/core/date";
 import { connect, DATE_PICKER_POPOVER_DEFAULTS, machine } from "@haekii-studio/ui/core/popover";
+import { syncManualPopover } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent,
@@ -497,6 +499,7 @@ export function DatePicker({
 
   const rootRef = useRef<HTMLDivElement>(null);
   const calendarRef = useRef<HTMLDivElement>(null);
+  const positionerRef = useRef<HTMLDivElement>(null);
   const pendingFocus = useRef(false);
   /** 닫을 때 여는 칸으로 초점을 돌릴지. 팝업 안에 초점이 있었을 때만 돌린다. */
   const returnFocus = useRef(false);
@@ -552,6 +555,12 @@ export function DatePicker({
         : (document.activeElement as HTMLElement | null),
   });
   const api = connect(service, normalizeProps);
+
+  useLayoutEffect(() => {
+    const el = positionerRef.current;
+    syncManualPopover(el, !inline && api.open);
+    return () => syncManualPopover(el, false);
+  }, [inline, api.open]);
 
   useEffect(() => {
     if (!pendingFocus.current || (!inline && !api.open)) return;
@@ -765,7 +774,12 @@ export function DatePicker({
         <CalendarIcon icon={icon} />
       </button>
       {hidden}
-      <div {...api.getPositionerProps()} className="hkui-date-picker-positioner">
+      <div
+        {...api.getPositionerProps()}
+        ref={positionerRef}
+        popover="manual"
+        className="hkui-date-picker-positioner"
+      >
         <div
           {...api.getContentProps()}
           className="hkui-date-picker-popup"

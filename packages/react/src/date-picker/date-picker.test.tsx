@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { Field } from "../field/field";
+import { ModalDialog } from "../modal-dialog/modal-dialog";
 import { formatter, parseIso, toIso, today } from "@haekii-studio/ui/core/date";
 import { configureIcons, resetIcons } from "@haekii-studio/ui/core/icons";
 import { DatePicker } from "./date-picker";
@@ -374,5 +375,40 @@ describe("DatePicker", () => {
     await userEvent.keyboard("{Escape}");
     await settle();
     expect(popup()!.hidden).toBe(true);
+  });
+
+  it("overflow: hidden인 열린 ModalDialog 안에서 팝업이 Top-Layer로 잘리지 않고 클릭 가능하다", async () => {
+    const onValueChange = vi.fn();
+    const { container } = await render(
+      <ModalDialog
+        id="clipped-host"
+        size="s"
+        label="좁은 모달"
+        style={{ height: 140, overflow: "hidden" }}
+      >
+        <DatePicker label="반복 종료일" defaultValue="2026-12-15" onValueChange={onValueChange} />
+      </ModalDialog>,
+    );
+    const dialog = container.querySelector("dialog")!;
+    dialog.showModal();
+    await settle();
+    await userEvent.click(parts(container).trigger());
+    await settle();
+
+    const positioner = container.querySelector<HTMLElement>(".hkui-date-picker-positioner")!;
+    const popupEl = parts(container).popup()!;
+    const day31 = parts(container).day("2026-12-31");
+    expect(positioner.matches(":popover-open")).toBe(true);
+    expect(popupEl.getBoundingClientRect().bottom).toBeGreaterThan(
+      dialog.getBoundingClientRect().bottom,
+    );
+    const r = day31.getBoundingClientRect();
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    expect(day31.contains(hit)).toBe(true);
+
+    await userEvent.click(day31);
+    await settle();
+    expect(onValueChange).toHaveBeenCalledWith("2026-12-31");
+    dialog.close();
   });
 });

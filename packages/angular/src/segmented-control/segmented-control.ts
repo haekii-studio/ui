@@ -1,5 +1,6 @@
 import { booleanAttribute, Component, input, model } from "@angular/core";
 import type { Contract } from "@haekii-studio/ui/contract";
+import { injectIcons } from "../shared/icons";
 
 type SegmentedControlContract = Contract["segmentedControl"];
 
@@ -7,6 +8,8 @@ type SegmentedControlContract = Contract["segmentedControl"];
 export interface SegmentedControlOption {
   value: string;
   label: string;
+  /** 글자 앞 아이콘 SVG 문자열. 믿을 수 있는 값만 넘긴다 */
+  icon?: string;
   disabled?: boolean;
 }
 
@@ -44,7 +47,15 @@ let nextId = 0;
             [checked]="option.value === current()"
             [disabled]="disabled() || option.disabled"
             (change)="value.set(option.value)"
-          />{{ option.label }}
+          />
+          @if (option.icon) {
+            <span
+              class="hkui-segmented-control-icon"
+              aria-hidden="true"
+              [innerHTML]="trustIcon(option.icon)"
+            ></span>
+          }
+          {{ option.label }}
         </label>
       }
     </div>
@@ -73,6 +84,12 @@ export class HkuiSegmentedControl {
   readonly depth = input<SegmentedControlContract["depth"]>();
   /** 묶음 전체 비활성 */
   readonly disabled = input(false, { transform: booleanAttribute });
+
+  private readonly icons = injectIcons();
+
+  protected trustIcon(svg: string) {
+    return this.icons.trust(svg);
+  }
 
   protected current() {
     return this.value() ?? this.options()[0]?.value;

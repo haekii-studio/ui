@@ -16,7 +16,7 @@ import { HkuiSegmentedControl } from "./segmented-control";
 })
 class Host {
   readonly options = [
-    { value: "list", label: "목록" },
+    { value: "list", label: "목록", icon: '<svg viewBox="0 0 16 16"></svg>' },
     { value: "card", label: "카드" },
     { value: "table", label: "표", disabled: true },
   ];
@@ -36,6 +36,10 @@ describe("HkuiSegmentedControl", () => {
     const radios = [...element.querySelectorAll<HTMLInputElement>("input")];
     expect(radios.map((radio) => radio.checked)).toEqual([true, false, false]);
     expect(radios[2].disabled).toBe(true);
+    const icon = element.querySelector<HTMLElement>(".hkui-segmented-control-icon");
+    expect(icon).not.toBeNull();
+    expect(icon?.getAttribute("aria-hidden")).toBe("true");
+    expect(icon?.querySelector("svg")).not.toBeNull();
     radios[1].click();
     await fixture.whenStable();
     expect(fixture.componentInstance.value()).toBe("card");

@@ -1,4 +1,7 @@
-import { attachDialogDismiss } from "@haekii-studio/ui/core/overlay-dismiss";
+import {
+  attachDialogDismiss,
+  attachDialogHeightTransition,
+} from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 import { useCallback, type DialogHTMLAttributes, type ReactNode, type Ref } from "react";
 
@@ -55,9 +58,11 @@ export function ModalDialog({
     (element: HTMLDialogElement | null) => {
       assignRef(ref, element);
       if (!element) return;
-      const detach = attachDialogDismiss(element);
+      const detachDismiss = attachDialogDismiss(element);
+      const detachHeight = attachDialogHeightTransition(element);
       return () => {
-        detach();
+        detachHeight();
+        detachDismiss();
         assignRef(ref, null);
       };
     },

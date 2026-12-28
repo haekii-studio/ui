@@ -1,4 +1,5 @@
 import "@haekii-studio/ui/styles.css";
+import { useState } from "react";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
@@ -22,6 +23,31 @@ describe("ModalDialog", () => {
     expect(dialog.matches(":modal")).toBe(true);
     await userEvent.keyboard("{Escape}");
     expect(dialog.open).toBe(false);
+  });
+
+  it("열린 상태에서 내부 콘텐츠 높이가 바뀌면 오류 없이 자연 높이로 갱신된다", async () => {
+    function DynamicModal() {
+      const [expanded, setExpanded] = useState(false);
+      return (
+        <ModalDialog id="dynamic-height" size="s" placement="top" label="높이 전환">
+          <h2>단계 폼</h2>
+          <div style={{ height: expanded ? 220 : 60 }} data-testid="body" />
+          <button type="button" onClick={() => setExpanded((prev) => !prev)}>
+            전환
+          </button>
+        </ModalDialog>
+      );
+    }
+    const { container } = await render(<DynamicModal />);
+    const dialog = container.querySelector("dialog")!;
+    dialog.showModal();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const initialHeight = dialog.getBoundingClientRect().height;
+    await userEvent.click(dialog.querySelector("button")!);
+    await new Promise((r) => setTimeout(r, 320));
+    const expandedHeight = dialog.getBoundingClientRect().height;
+    expect(expandedHeight).toBeGreaterThan(initialHeight + 100);
+    dialog.close();
   });
 });
 

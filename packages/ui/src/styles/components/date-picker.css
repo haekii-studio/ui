@@ -222,6 +222,16 @@
     z-index: 50;
   }
 
+  .hkui-date-picker-positioner[popover] {
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+  }
+
   .hkui-date-picker-popup {
     --_bg: var(--hkui-sys-color-surface-raised);
     --_border: var(--hkui-sys-color-surface-border);

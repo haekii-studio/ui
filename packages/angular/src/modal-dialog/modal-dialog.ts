@@ -1,5 +1,8 @@
 import { DestroyRef, Directive, ElementRef, inject, input } from "@angular/core";
-import { attachDialogDismiss } from "@haekii-studio/ui/core/overlay-dismiss";
+import {
+  attachDialogDismiss,
+  attachDialogHeightTransition,
+} from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 
 type ModalDialogContract = Contract["modalDialog"];
@@ -47,6 +50,8 @@ export class HkuiModalDialog {
 
   constructor() {
     const element = inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement;
-    inject(DestroyRef).onDestroy(attachDialogDismiss(element));
+    const destroyRef = inject(DestroyRef);
+    destroyRef.onDestroy(attachDialogDismiss(element));
+    destroyRef.onDestroy(attachDialogHeightTransition(element));
   }
 }

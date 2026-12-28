@@ -39,6 +39,7 @@ import {
   yearsInBlock,
 } from "@haekii-studio/ui/core/date";
 import { connect, DATE_PICKER_POPOVER_DEFAULTS, machine } from "@haekii-studio/ui/core/popover";
+import { syncManualPopover } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 import { injectIcons } from "../shared/icons";
 import { createZagMachine, omitAttrs, HkuiSpread } from "../shared/zag";
@@ -237,7 +238,7 @@ const CALENDAR = `
         </span>
         <span class="hkui-date-picker-icon" aria-hidden="true" [innerHTML]="calendarIcon()"></span>
       </button>
-      <div class="hkui-date-picker-positioner" [hkuiSpread]="parts()?.positioner">
+      <div class="hkui-date-picker-positioner" popover="manual" [hkuiSpread]="parts()?.positioner">
         <div
           class="hkui-date-picker-popup"
           [attr.aria-label]="label() ? label() + ' 선택' : '날짜 선택'"
@@ -433,6 +434,12 @@ export class HkuiDatePicker {
         if (this.open()) return;
         this.showMonth(selected ?? today());
       });
+    });
+    effect((onCleanup) => {
+      const open = this.open() && !this.inline();
+      const el = this.host.querySelector<HTMLElement>(".hkui-date-picker-positioner");
+      syncManualPopover(el, open);
+      onCleanup(() => syncManualPopover(el, false));
     });
     effect(() => {
       if (this.open() && (this.disabled() || this.inline())) untracked(() => this.close(false));

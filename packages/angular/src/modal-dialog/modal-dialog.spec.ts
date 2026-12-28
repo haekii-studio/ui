@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { HkuiAlertDialog } from "../alert-dialog/alert-dialog";
 import { HkuiModalDialog } from "./modal-dialog";
@@ -7,7 +7,7 @@ import { HkuiModalDialog } from "./modal-dialog";
   imports: [HkuiModalDialog, HkuiAlertDialog],
   template: `
     <dialog hkuiModalDialog id="rename" size="s" placement="top" depth="raised" label="이름 바꾸기">
-      내용
+      <div [style.height.px]="expanded() ? 220 : 60">내용</div>
     </dialog>
     <dialog
       hkuiAlertDialog
@@ -20,7 +20,9 @@ import { HkuiModalDialog } from "./modal-dialog";
     </dialog>
   `,
 })
-class Host {}
+class Host {
+  readonly expanded = signal(false);
+}
 
 describe("HkuiModalDialog · HkuiAlertDialog", () => {
   it("원래 dialog를 창으로 만들고 모달로 연다", async () => {
@@ -41,6 +43,8 @@ describe("HkuiModalDialog · HkuiAlertDialog", () => {
     expect(alert.getAttribute("aria-describedby")).toBe("delete-body");
     modal.showModal();
     expect(modal.matches(":modal")).toBe(true);
+    fixture.componentInstance.expanded.set(true);
+    await fixture.whenStable();
     modal.close();
   });
 });

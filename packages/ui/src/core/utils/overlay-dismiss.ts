@@ -134,3 +134,149 @@ export function attachPopoverScrollDismiss(popover: HTMLElement): () => void {
     stop();
   };
 }
+
+/**
+ * 수동 Top-Layer 팝오버(popover="manual")의 열림 상태를 DOM과 맞춘다.
+ * 모달 dialog의 transform/scale 컨테이닝 블록과 조상 overflow: hidden을 모두 벗어나도록 사용한다.
+ */
+export function syncManualPopover(element: HTMLElement | null, open: boolean): void {
+  if (!element || typeof element.showPopover !== "function") return;
+  const isOpen = element.matches(":popover-open");
+  if (open && !isOpen) {
+    try {
+      element.showPopover();
+    } catch {
+      // 분리된 노드나 미지원 환경은 조용히 무시한다.
+    }
+  } else if (!open && isOpen) {
+    try {
+      element.hidePopover();
+    } catch {
+      // 이미 닫혀 있거나 분리된 노드는 조용히 무시한다.
+    }
+  }
+}
+
+/**
+ * 열린 모달 dialog 내부 콘텐츠 높이가 변할 때 부드럽게 커지고 줄어들도록 WAAPI 높이 전환을 건다.
+ * 래퍼 DOM을 추가하지 않으므로 > h2 · > p · > footer 직계 선택자를 그대로 유지한다.
+ */
+export function attachDialogHeightTransition(dialog: HTMLDialogElement): () => void {
+  if (typeof ResizeObserver === "undefined" || typeof dialog.animate !== "function") {
+    return () => {};
+  }
+
+  const prefersReducedMotion = () =>
+    typeof window !== "undefined" &&
+    Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+
+  let ready = false;
+  let lastHeight = 0;
+  let lastWidth = 0;
+  let animating = false;
+  let activeAnim: Animation | null = null;
+  let rafId = 0;
+
+  const reset = () => {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    activeAnim?.cancel();
+    activeAnim = null;
+    animating = false;
+    ready = false;
+    lastHeight = 0;
+    lastWidth = 0;
+  };
+
+  const captureBaseline = () => {
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      if (!dialog.open) return;
+      const rect = dialog.getBoundingClientRect();
+      lastHeight = rect.height;
+      lastWidth = rect.width;
+      ready = true;
+    });
+  };
+
+  const animateHeight = (from: number, to: number) => {
+    if (prefersReducedMotion() || Math.abs(to - from) < 2) {
+      lastHeight = to;
+      return;
+    }
+    animating = true;
+    const anim = dialog.animate(
+      [
+        { height: `${from}px`, overflow: "hidden" },
+        { height: `${to}px`, overflow: "hidden" },
+      ],
+      { duration: 220, easing: "cubic-bezier(0.2, 0, 0, 1)" },
+    );
+    activeAnim = anim;
+    const finish = () => {
+      if (activeAnim !== anim) return;
+      activeAnim = null;
+      animating = false;
+      if (dialog.open) {
+        const rect = dialog.getBoundingClientRect();
+        lastHeight = rect.height;
+        lastWidth = rect.width;
+      }
+    };
+    anim.onfinish = finish;
+    anim.oncancel = finish;
+  };
+
+  if (dialog.open) captureBaseline();
+
+  const moOpen = new MutationObserver(() => {
+    if (!dialog.open) {
+      reset();
+      return;
+    }
+    if (!ready && rafId === 0) captureBaseline();
+  });
+  moOpen.observe(dialog, { attributes: true, attributeFilter: ["open"] });
+
+  const ro = new ResizeObserver(() => {
+    if (!dialog.open || !ready || animating) return;
+    const rect = dialog.getBoundingClientRect();
+    if (Math.abs(rect.width - lastWidth) >= 2) {
+      lastHeight = rect.height;
+      lastWidth = rect.width;
+      return;
+    }
+    if (Math.abs(rect.height - lastHeight) >= 2) {
+      const prev = lastHeight;
+      lastHeight = rect.height;
+      animateHeight(prev, rect.height);
+    }
+  });
+  ro.observe(dialog);
+
+  const moContent = new MutationObserver(() => {
+    if (!animating || !activeAnim || !dialog.open) return;
+    const currentH = dialog.getBoundingClientRect().height;
+    activeAnim.cancel();
+    activeAnim = null;
+    animating = false;
+    const nextH = dialog.getBoundingClientRect().height;
+    lastHeight = nextH;
+    animateHeight(currentH, nextH);
+  });
+  moContent.observe(dialog, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ["hidden", "open", "style", "class"],
+  });
+
+  return () => {
+    reset();
+    ro.disconnect();
+    moOpen.disconnect();
+    moContent.disconnect();
+  };
+}

@@ -29,11 +29,13 @@ import {
   toTimeIso,
 } from "@haekii-studio/ui/core/time";
 import { connect, machine, TIME_PICKER_POPOVER_DEFAULTS } from "@haekii-studio/ui/core/popover";
+import { syncManualPopover } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -559,6 +561,12 @@ export function TimePicker({
   });
   const api = connect(service, normalizeProps);
 
+  useLayoutEffect(() => {
+    const el = positionerRef.current;
+    syncManualPopover(el, !inline && !isSheet && api.open);
+    return () => syncManualPopover(el, false);
+  }, [inline, isSheet, api.open]);
+
   useEffect(() => {
     if (!api.open || !isSheet) return;
     const positioner = positionerRef.current;
@@ -704,7 +712,12 @@ export function TimePicker({
         <ClockIcon icon={icon} />
       </button>
       {hidden}
-      <div {...positionerProps} ref={positionerRef} className="hkui-time-picker-positioner">
+      <div
+        {...positionerProps}
+        ref={positionerRef}
+        popover={isSheet ? undefined : "manual"}
+        className="hkui-time-picker-positioner"
+      >
         <div
           {...api.getContentProps()}
           ref={popupRef}

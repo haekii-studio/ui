@@ -57,4 +57,19 @@ describe("SegmentedControl", () => {
     const { container } = await render(<SegmentedControl options={OPTIONS} label="보기" />);
     expect((await axe.run(container)).violations).toEqual([]);
   });
+
+  it("icon이 있는 선택지는 꾸밈 아이콘 슬롯을 그리고 접근성 규칙을 통과한다", async () => {
+    const iconOptions = [
+      { value: "month", label: "월", icon: <svg viewBox="0 0 16 16" data-testid="ic-month" /> },
+      { value: "list", label: "목록", icon: <svg viewBox="0 0 16 16" data-testid="ic-list" /> },
+    ];
+    const { container } = await render(
+      <SegmentedControl options={iconOptions} label="캘린더 보기" />,
+    );
+    const icons = [...container.querySelectorAll<HTMLElement>(".hkui-segmented-control-icon")];
+    expect(icons).toHaveLength(2);
+    expect(icons.every((el) => el.getAttribute("aria-hidden") === "true")).toBe(true);
+    expect(container.querySelectorAll("label svg")).toHaveLength(2);
+    expect((await axe.run(container)).violations).toEqual([]);
+  });
 });

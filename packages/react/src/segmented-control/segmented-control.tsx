@@ -1,5 +1,5 @@
 import type { Contract } from "@haekii-studio/ui/contract";
-import { useId, useState, type CSSProperties } from "react";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
 
 type SegmentedControlContract = Contract["segmentedControl"];
 
@@ -7,6 +7,8 @@ type SegmentedControlContract = Contract["segmentedControl"];
 export interface SegmentedControlOption {
   value: string;
   label: string;
+  /** 글자 앞 아이콘. 꾸밈이라 aria-hidden으로 둔다 */
+  icon?: ReactNode;
   disabled?: boolean;
 }
 
@@ -90,6 +92,11 @@ export function SegmentedControl({
               onValueChange?.(option.value);
             }}
           />
+          {option.icon !== undefined && (
+            <span className="hkui-segmented-control-icon" aria-hidden="true">
+              {option.icon}
+            </span>
+          )}
           {option.label}
         </label>
       ))}
