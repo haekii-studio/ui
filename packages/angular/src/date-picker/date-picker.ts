@@ -3,6 +3,7 @@ import {
   booleanAttribute,
   Component,
   computed,
+  DestroyRef,
   effect,
   ElementRef,
   inject,
@@ -39,6 +40,13 @@ import {
   yearsInBlock,
 } from "@haekii-studio/ui/core/date";
 import { connect, DATE_PICKER_POPOVER_DEFAULTS, machine } from "@haekii-studio/ui/core/popover";
+import {
+  applySheetPositionerProps,
+  attachPopupSheetGestures,
+  isNarrowViewport,
+  resolvePresentation,
+  subscribeNarrowViewport,
+} from "@haekii-studio/ui/core/adaptive-presentation";
 import { syncManualPopover } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 import { injectIcons } from "../shared/icons";
@@ -238,7 +246,11 @@ const CALENDAR = `
         </span>
         <span class="hkui-date-picker-icon" aria-hidden="true" [innerHTML]="calendarIcon()"></span>
       </button>
-      <div class="hkui-date-picker-positioner" popover="manual" [hkuiSpread]="parts()?.positioner">
+      <div
+        class="hkui-date-picker-positioner"
+        [attr.popover]="isSheet() ? null : 'manual'"
+        [hkuiSpread]="parts()?.positioner"
+      >
         <div
           class="hkui-date-picker-popup"
           [attr.aria-label]="label() ? label() + ' 선택' : '날짜 선택'"
@@ -296,6 +308,11 @@ export class HkuiDatePicker {
   readonly material = input<DatePickerContract["material"]>();
   /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
   readonly depth = input<DatePickerContract["depth"]>();
+  /**
+   * 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
+   * @default "auto"
+   */
+  readonly presentation = input<DatePickerContract["presentation"]>();
   /** 여는 칸 없이 달력을 바로 그린다 */
   readonly inline = input(false, { transform: booleanAttribute });
   /** 비활성 */
@@ -310,6 +327,10 @@ export class HkuiDatePicker {
   protected readonly baseId = `hkui-date-picker-${++nextId}`;
   /** 팝업이 열려 있는지. */
   readonly open = signal(false);
+  private readonly narrow = signal(isNarrowViewport());
+  protected readonly isSheet = computed(
+    () => !this.inline() && resolvePresentation(this.presentation(), this.narrow()) === "sheet",
+  );
   protected readonly view = signal<CalendarView>("day");
   protected readonly month = signal<CalendarDate>(firstOfMonth(today()));
   protected readonly focused = signal<CalendarDate>(today());
@@ -398,6 +419,9 @@ export class HkuiDatePicker {
     (service, normalize) => connect(service, normalize),
     () => ({
       ...DATE_PICKER_POPOVER_DEFAULTS,
+      positioning: this.isSheet()
+        ? { ...DATE_PICKER_POPOVER_DEFAULTS.positioning, applyStyles: false, listeners: false }
+        : DATE_PICKER_POPOVER_DEFAULTS.positioning,
       id: this.baseId,
       ids: {
         trigger: `${this.baseId}-trigger`,
@@ -420,14 +444,19 @@ export class HkuiDatePicker {
   protected readonly parts = computed(() => {
     const api = this.api();
     if (!api) return undefined;
+    const isSheet = this.isSheet();
     return {
       trigger: api.getTriggerProps(),
-      positioner: api.getPositionerProps(),
+      positioner: applySheetPositionerProps(api.getPositionerProps(), isSheet, api.open, {
+        lockScroll: true,
+      }),
       content: omitAttrs(api.getContentProps(), ["aria-labelledby", "aria-describedby"]),
     };
   });
 
   constructor() {
+    inject(DestroyRef).onDestroy(subscribeNarrowViewport((value) => this.narrow.set(value)));
+
     effect(() => {
       const selected = this.selected();
       untracked(() => {
@@ -436,10 +465,17 @@ export class HkuiDatePicker {
       });
     });
     effect((onCleanup) => {
-      const open = this.open() && !this.inline();
+      const open = this.open() && !this.inline() && !this.isSheet();
       const el = this.host.querySelector<HTMLElement>(".hkui-date-picker-positioner");
       syncManualPopover(el, open);
       onCleanup(() => syncManualPopover(el, false));
+    });
+    effect((onCleanup) => {
+      if (!this.open() || !this.isSheet()) return;
+      const positioner = this.host.querySelector<HTMLElement>(".hkui-date-picker-positioner");
+      const popup = this.host.querySelector<HTMLElement>(".hkui-date-picker-popup");
+      if (!positioner || !popup) return;
+      onCleanup(attachPopupSheetGestures(positioner, popup, () => this.close(true)));
     });
     effect(() => {
       if (this.open() && (this.disabled() || this.inline())) untracked(() => this.close(false));

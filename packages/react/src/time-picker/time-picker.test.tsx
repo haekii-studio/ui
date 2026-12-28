@@ -263,4 +263,70 @@ describe("TimePicker", () => {
     expect(positioner.hasAttribute("data-open")).toBe(false);
     expect(popup()!.hidden).toBe(true);
   });
+
+  it("시트 안에서 스크롤 가능한 시간 목록을 터치로 끌 때는 시트가 내려가지 않고 헤더를 끌 때만 내려간다", async () => {
+    const { container } = await render(
+      <main>
+        <TimePicker label="알림 시각" hourCycle="24" defaultValue="00:00" presentation="sheet" />
+      </main>,
+    );
+    await userEvent.click(parts(container).trigger());
+    await settle();
+    const popupEl = parts(container).popup()!;
+    const hourList = container.querySelector<HTMLElement>(
+      '.hkui-time-picker-list[data-part="hour"]',
+    )!;
+    const hourOption = parts(container).option("hour", "0");
+    expect(hourList.scrollHeight).toBeGreaterThan(hourList.clientHeight + 1);
+
+    const makeTouch = (target: Element, y: number) =>
+      new Touch({ identifier: 1, target, clientX: 100, clientY: y });
+
+    hourOption.dispatchEvent(
+      new TouchEvent("touchstart", {
+        bubbles: true,
+        cancelable: true,
+        touches: [makeTouch(hourOption, 200)],
+      }),
+    );
+    const listMove = new TouchEvent("touchmove", {
+      bubbles: true,
+      cancelable: true,
+      touches: [makeTouch(hourOption, 260)],
+    });
+    hourOption.dispatchEvent(listMove);
+    expect(listMove.defaultPrevented).toBe(false);
+    expect(popupEl.style.translate).toBe("");
+    hourOption.dispatchEvent(
+      new TouchEvent("touchend", {
+        bubbles: true,
+        cancelable: true,
+        changedTouches: [makeTouch(hourOption, 260)],
+      }),
+    );
+
+    const header = container.querySelector<HTMLElement>(".hkui-time-picker-header") ?? popupEl;
+    header.dispatchEvent(
+      new TouchEvent("touchstart", {
+        bubbles: true,
+        cancelable: true,
+        touches: [makeTouch(header, 100)],
+      }),
+    );
+    const headerMove = new TouchEvent("touchmove", {
+      bubbles: true,
+      cancelable: true,
+      touches: [makeTouch(header, 150)],
+    });
+    header.dispatchEvent(headerMove);
+    expect(headerMove.defaultPrevented).toBe(true);
+    expect(popupEl.style.translate).toBe("0px 50px");
+    header.dispatchEvent(
+      new TouchEvent("touchend", {
+        bubbles: true,
+        cancelable: true,
+        changedTouches: [makeTouch(header, 150)],
+      }),
+    );
+  });
 });

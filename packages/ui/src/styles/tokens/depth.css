@@ -84,7 +84,9 @@
     .hkui-combobox:not([data-depth])
       > .hkui-combobox-positioner:not([data-sheet])
       > .hkui-combobox-content,
-    .hkui-date-picker:not([data-depth]) .hkui-date-picker-popup,
+    .hkui-date-picker:not([data-depth])
+      > .hkui-date-picker-positioner:not([data-sheet])
+      > .hkui-date-picker-popup,
     .hkui-time-picker:not([data-depth])
       > .hkui-time-picker-positioner:not([data-sheet])
       > .hkui-time-picker-popup,
@@ -172,6 +174,9 @@
     .hkui-combobox:not([data-depth])
       > .hkui-combobox-positioner[data-sheet]
       > .hkui-combobox-content,
+    .hkui-date-picker:not([data-depth])
+      > .hkui-date-picker-positioner[data-sheet]
+      > .hkui-date-picker-popup,
     .hkui-time-picker:not([data-depth])
       > .hkui-time-picker-positioner[data-sheet]
       > .hkui-time-picker-popup {
@@ -360,7 +365,9 @@
   .hkui-combobox[data-depth="raised"]
     > .hkui-combobox-positioner:not([data-sheet])
     > .hkui-combobox-content,
-  .hkui-date-picker[data-depth="raised"] .hkui-date-picker-popup,
+  .hkui-date-picker[data-depth="raised"]
+    > .hkui-date-picker-positioner:not([data-sheet])
+    > .hkui-date-picker-popup,
   .hkui-time-picker[data-depth="raised"]
     > .hkui-time-picker-positioner:not([data-sheet])
     > .hkui-time-picker-popup,
@@ -444,6 +451,9 @@
   .hkui-combobox[data-depth="raised"]
     > .hkui-combobox-positioner[data-sheet]
     > .hkui-combobox-content,
+  .hkui-date-picker[data-depth="raised"]
+    > .hkui-date-picker-positioner[data-sheet]
+    > .hkui-date-picker-popup,
   .hkui-time-picker[data-depth="raised"]
     > .hkui-time-picker-positioner[data-sheet]
     > .hkui-time-picker-popup {

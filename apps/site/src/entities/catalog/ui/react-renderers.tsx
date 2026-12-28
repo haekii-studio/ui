@@ -615,6 +615,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         size={item.size}
         material={item.material || undefined}
         depth={item.depth || undefined}
+        presentation={item.presentation !== "auto" ? item.presentation : undefined}
         inline={item.inline}
         invalid={item.invalid}
         disabled={item.disabled}

@@ -2,7 +2,13 @@
 // 여기서는 이름표, 상태(오류 상태·비활성), 인라인 달력과 선택 범위, 고정 예시 날짜만 적는다.
 // 예시 날짜는 오늘에 따라 문서가 달라지지 않도록 고정한다.
 import contract, { type Contract } from "@haekii-studio/ui/contract";
-import { DEPTH_LABEL, MATERIAL_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
+import {
+  DEPTH_LABEL,
+  MATERIAL_LABEL,
+  PRESENTATION_LABEL,
+  SIZE_LABEL,
+  VARIANT_LABEL,
+} from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** React·Angular 구현의 예시와 코드가 함께 쓰는 글과 날짜. */
@@ -23,6 +29,7 @@ export interface DatePickerValues {
   size: Contract["datePicker"]["size"];
   material: Contract["datePicker"]["material"] | "";
   depth: Contract["datePicker"]["depth"] | "";
+  presentation: Contract["datePicker"]["presentation"];
   invalid: boolean;
   disabled: boolean;
   inline: boolean;
@@ -46,6 +53,7 @@ export const DATE_PICKER_SANDBOX: SandboxSpec = {
       size: SIZE_LABEL,
       material: MATERIAL_LABEL,
       depth: DEPTH_LABEL,
+      presentation: PRESENTATION_LABEL,
     }),
     { kind: "flag", name: "invalid", label: "오류 상태", prop: "invalid", group: "상태" },
     { kind: "flag", name: "disabled", label: "비활성", prop: "disabled", group: "상태" },

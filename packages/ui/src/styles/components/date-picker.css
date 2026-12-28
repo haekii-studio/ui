@@ -31,8 +31,9 @@
  * 속성
  *   data-variant   outlined(기본) · filled   여는 칸의 스타일
  *   data-size      xs · s · m(기본) · l · xl   여는 칸의 크기
- *   data-material  solid · frost   달력 팝업 면의 재질. 생략하면 테마 재질을 따른다
- *   data-depth     flat · raised   여는 칸과 팝업 면의 입체감. 생략하면 테마 입체감을 따른다
+ *   data-material      solid · frost   달력 팝업 면의 재질. 생략하면 테마 재질을 따른다
+ *   data-depth         flat · raised   여는 칸과 팝업 면의 입체감. 생략하면 테마 입체감을 따른다
+ *   data-presentation  auto(기본) · popover · sheet   좁은 화면에서 달력 팝업을 하단 시트로 전환
  *
  * 인라인 달력은 .hkui-date-picker에 data-inline을 붙이고 여는 칸과 팝업 없이 달력(.hkui-date-picker-calendar)을 바로 둔다.
  * 바텀 시트·팝오버·폼 본문에 그대로 끼워 넣을 때 쓴다.
@@ -582,6 +583,100 @@
     --_layer: transparent;
     color: var(--hkui-sys-color-disabled-text);
     cursor: not-allowed;
+  }
+
+  /* ---------- 시트 표시(좁은 화면 auto 또는 presentation="sheet") ---------- */
+  .hkui-date-picker-positioner[data-sheet]:not([data-open]) {
+    display: none;
+  }
+
+  .hkui-date-picker-positioner[data-sheet][data-open] {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--hkui-sys-color-overlay-modal);
+    touch-action: none;
+    overscroll-behavior: none;
+    transition: background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+  }
+
+  @starting-style {
+    .hkui-date-picker-positioner[data-sheet][data-open] {
+      background: transparent;
+    }
+  }
+
+  .hkui-date-picker-positioner[data-sheet] > .hkui-date-picker-popup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100%, calc(40rem * var(--hkui-sys-scale)));
+    max-height: min(85dvh, calc(100dvh - 3rem));
+    padding: 0 var(--hkui-sys-space-m)
+      calc(var(--hkui-sys-space-m) + env(safe-area-inset-bottom, 0px));
+    border-bottom: 0;
+    border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+    corner-shape: var(--hkui-sys-corner-box);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    box-shadow: var(--_shadow);
+    translate: 0 0;
+    transition: translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing);
+  }
+
+  @starting-style {
+    .hkui-date-picker-positioner[data-sheet][data-open] > .hkui-date-picker-popup {
+      translate: 0 100%;
+    }
+  }
+
+  .hkui-date-picker-positioner[data-sheet] > .hkui-date-picker-popup::before {
+    content: "";
+    flex: none;
+    align-self: center;
+    width: calc(2.25rem * var(--hkui-sys-scale));
+    height: calc(0.25rem * var(--hkui-sys-scale));
+    margin: var(--hkui-sys-space-s) 0 var(--hkui-sys-space-xs);
+    border-radius: var(--hkui-sys-radius-pill);
+    background: var(--hkui-sys-color-surface-border);
+  }
+
+  .hkui-date-picker-positioner[data-sheet] .hkui-date-picker-calendar {
+    width: 100%;
+    max-width: calc(26rem * var(--hkui-sys-scale));
+  }
+
+  .hkui-date-picker-positioner[data-sheet] .hkui-date-picker-grid {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .hkui-date-picker-positioner[data-sheet] .hkui-date-picker-day {
+    width: 100%;
+    height: calc(2.75rem * var(--hkui-sys-scale));
+    font-size: var(--hkui-sys-font-size-m);
+  }
+
+  .hkui-date-picker-positioner[data-sheet] .hkui-date-picker-period {
+    height: calc(3.25rem * var(--hkui-sys-scale));
+    font-size: var(--hkui-sys-font-size-m);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-date-picker-positioner[data-sheet] > .hkui-date-picker-popup {
+      transition: opacity var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+    }
+
+    @starting-style {
+      .hkui-date-picker-positioner[data-sheet][data-open] > .hkui-date-picker-popup {
+        translate: 0 0;
+        opacity: 0;
+      }
+    }
   }
 
   @media (forced-colors: active) {

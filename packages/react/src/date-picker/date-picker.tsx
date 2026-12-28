@@ -25,6 +25,13 @@ import {
   yearsInBlock,
 } from "@haekii-studio/ui/core/date";
 import { connect, DATE_PICKER_POPOVER_DEFAULTS, machine } from "@haekii-studio/ui/core/popover";
+import {
+  applySheetPositionerProps,
+  attachPopupSheetGestures,
+  isNarrowViewport,
+  resolvePresentation,
+  subscribeNarrowViewport,
+} from "@haekii-studio/ui/core/adaptive-presentation";
 import { syncManualPopover } from "@haekii-studio/ui/core/overlay-dismiss";
 import type { Contract } from "@haekii-studio/ui/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
@@ -34,6 +41,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type KeyboardEvent,
   type ReactNode,
   type RefObject,
@@ -93,6 +101,11 @@ export interface DatePickerProps {
   material?: DatePickerContract["material"];
   /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
   depth?: DatePickerContract["depth"];
+  /**
+   * 표시 방식. auto는 좁은 화면(<= 767px)에서 하단 시트로 바뀐다
+   * @default "auto"
+   */
+  presentation?: DatePickerContract["presentation"];
   /** 여는 칸 없이 달력을 바로 그린다 */
   inline?: boolean;
   /** 비활성 */
@@ -467,6 +480,7 @@ export function DatePicker({
   size,
   material,
   depth,
+  presentation,
   inline = false,
   disabled,
   invalid,
@@ -500,9 +514,12 @@ export function DatePicker({
   const rootRef = useRef<HTMLDivElement>(null);
   const calendarRef = useRef<HTMLDivElement>(null);
   const positionerRef = useRef<HTMLDivElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
   const pendingFocus = useRef(false);
   /** 닫을 때 여는 칸으로 초점을 돌릴지. 팝업 안에 초점이 있었을 때만 돌린다. */
   const returnFocus = useRef(false);
+  const narrow = useSyncExternalStore(subscribeNarrowViewport, isNarrowViewport, () => false);
+  const isSheet = !inline && resolvePresentation(presentation, narrow) === "sheet";
 
   // 바깥에서 값을 바꾸면 닫혀 있는 동안 그 달을 보인다.
   const [seen, setSeen] = useState(current);
@@ -537,6 +554,9 @@ export function DatePicker({
 
   const service = useMachine(machine, {
     ...DATE_PICKER_POPOVER_DEFAULTS,
+    positioning: isSheet
+      ? { ...DATE_PICKER_POPOVER_DEFAULTS.positioning, applyStyles: false, listeners: false }
+      : DATE_PICKER_POPOVER_DEFAULTS.positioning,
     id: baseId,
     ids: {
       trigger: field.id ?? `${baseId}trigger`,
@@ -558,9 +578,21 @@ export function DatePicker({
 
   useLayoutEffect(() => {
     const el = positionerRef.current;
-    syncManualPopover(el, !inline && api.open);
+    syncManualPopover(el, !inline && !isSheet && api.open);
     return () => syncManualPopover(el, false);
-  }, [inline, api.open]);
+  }, [inline, isSheet, api.open]);
+
+  useEffect(() => {
+    if (!api.open || !isSheet) return;
+    const positioner = positionerRef.current;
+    const popup = popupRef.current;
+    if (!positioner || !popup) return;
+    return attachPopupSheetGestures(positioner, popup, () => {
+      returnFocus.current = true;
+      setView("day");
+      setOpen(false);
+    });
+  }, [api.open, isSheet]);
 
   useEffect(() => {
     if (!pendingFocus.current || (!inline && !api.open)) return;
@@ -740,6 +772,12 @@ export function DatePicker({
     ? field["aria-describedby"]
     : [valueId, field["aria-describedby"]].filter(Boolean).join(" ");
   const triggerProps = api.getTriggerProps();
+  const positionerProps = applySheetPositionerProps(
+    api.getPositionerProps() as Record<string, unknown>,
+    isSheet,
+    api.open,
+    { lockScroll: true },
+  );
 
   return (
     <div
@@ -775,13 +813,14 @@ export function DatePicker({
       </button>
       {hidden}
       <div
-        {...api.getPositionerProps()}
+        {...positionerProps}
         ref={positionerRef}
-        popover="manual"
+        popover={isSheet ? undefined : "manual"}
         className="hkui-date-picker-positioner"
       >
         <div
           {...api.getContentProps()}
+          ref={popupRef}
           className="hkui-date-picker-popup"
           aria-label={label ? `${label} 선택` : "날짜 선택"}
           aria-labelledby={undefined}

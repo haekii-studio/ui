@@ -26,6 +26,7 @@ import { HkuiDatePicker } from "./date-picker";
         variant="filled"
         material="frost"
         depth="raised"
+        presentation="popover"
         [min]="min()"
         [max]="max()"
         [invalid]="invalid()"
@@ -52,6 +53,18 @@ class Host {
   `,
 })
 class InlineHost {
+  readonly value = signal<string | undefined>("2026-06-15");
+}
+
+@Component({
+  imports: [HkuiDatePicker],
+  template: `
+    <main>
+      <div hkuiDatePicker label="마감일" presentation="sheet" [(value)]="value"></div>
+    </main>
+  `,
+})
+class SheetHost {
   readonly value = signal<string | undefined>("2026-06-15");
 }
 
@@ -369,6 +382,26 @@ describe("HkuiDatePicker", () => {
 
     await userEvent.keyboard("{Escape}");
     await settle(fixture);
+    expect(popup().hidden).toBe(true);
+  });
+
+  it("presentation='sheet'는 가림막·시트 속성으로 열고 바깥(가림막) 누르기로 닫힌다", async () => {
+    const { fixture, element, trigger, popup } = await setup(SheetHost);
+    const positioner = element.querySelector<HTMLElement>(".hkui-date-picker-positioner")!;
+    expect(positioner.hasAttribute("data-sheet")).toBe(true);
+    expect(positioner.hasAttribute("data-open")).toBe(false);
+
+    await userEvent.click(trigger());
+    await settle(fixture);
+    expect(positioner.hasAttribute("data-open")).toBe(true);
+    expect(positioner.hasAttribute("data-hkui-sheet-open")).toBe(true);
+    expect(popup().hidden).toBe(false);
+    expect((await axe.run(element)).violations).toEqual([]);
+
+    positioner.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    positioner.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await settle(fixture);
+    expect(positioner.hasAttribute("data-open")).toBe(false);
     expect(popup().hidden).toBe(true);
   });
 });

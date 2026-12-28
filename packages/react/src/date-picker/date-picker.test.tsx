@@ -144,7 +144,7 @@ describe("DatePicker", () => {
     const { container } = await render(
       <div>
         <button type="button">바깥</button>
-        <DatePicker label="마감일" />
+        <DatePicker label="마감일" presentation="popover" />
       </div>,
     );
     await userEvent.click(parts(container).trigger());
@@ -386,7 +386,12 @@ describe("DatePicker", () => {
         label="좁은 모달"
         style={{ height: 140, overflow: "hidden" }}
       >
-        <DatePicker label="반복 종료일" defaultValue="2026-12-15" onValueChange={onValueChange} />
+        <DatePicker
+          label="반복 종료일"
+          defaultValue="2026-12-15"
+          presentation="popover"
+          onValueChange={onValueChange}
+        />
       </ModalDialog>,
     );
     const dialog = container.querySelector("dialog")!;
@@ -410,5 +415,30 @@ describe("DatePicker", () => {
     await settle();
     expect(onValueChange).toHaveBeenCalledWith("2026-12-31");
     dialog.close();
+  });
+
+  it("presentation='sheet'는 가림막·시트 속성으로 열고 바깥(가림막) 누르기로 닫힌다", async () => {
+    const { container } = await render(
+      <main>
+        <DatePicker label="마감일" defaultValue="2026-06-15" presentation="sheet" />
+      </main>,
+    );
+    const { trigger, popup } = parts(container);
+    const positioner = container.querySelector<HTMLElement>(".hkui-date-picker-positioner")!;
+    expect(positioner.hasAttribute("data-sheet")).toBe(true);
+    expect(positioner.hasAttribute("data-open")).toBe(false);
+
+    await userEvent.click(trigger());
+    await settle();
+    expect(positioner.hasAttribute("data-open")).toBe(true);
+    expect(positioner.hasAttribute("data-hkui-sheet-open")).toBe(true);
+    expect(popup()!.hidden).toBe(false);
+    expect((await axe.run(container)).violations).toEqual([]);
+
+    positioner.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    positioner.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await settle();
+    expect(positioner.hasAttribute("data-open")).toBe(false);
+    expect(popup()!.hidden).toBe(true);
   });
 });

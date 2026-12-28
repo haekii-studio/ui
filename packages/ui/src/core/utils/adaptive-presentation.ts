@@ -10,6 +10,24 @@ export const ADAPTIVE_SHEET_MEDIA = "(max-width: 767px)";
 const INTERACTIVE = "input, select, textarea, button, a, label, [contenteditable]";
 const DISMISS_DISTANCE = 80;
 
+/** 터치 대상에서 content 사이에 독립 세로 스크롤 컨테이너(시간 휠 열 등)가 있으면 시트 끌기를 양보한다. */
+function isInsideNestedScrollable(target: Element, content: HTMLElement): boolean {
+  let node: Element | null = target;
+  while (node && node !== content) {
+    if (node instanceof HTMLElement) {
+      const overflowY = getComputedStyle(node).overflowY;
+      if (
+        (overflowY === "auto" || overflowY === "scroll") &&
+        node.scrollHeight > node.clientHeight + 1
+      ) {
+        return true;
+      }
+    }
+    node = node.parentElement;
+  }
+  return false;
+}
+
 /** 현재 뷰포트가 좁은 화면(<= 767px)인지 돌려준다. SSR·Node 테스트 환경에서도 안전하다. */
 export function isNarrowViewport(): boolean {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
@@ -113,6 +131,7 @@ export function attachPopupSheetGestures(
     const target = event.target as Element | null;
     if (!target || !content.contains(target)) return;
     if (target.closest(INTERACTIVE)) return;
+    if (isInsideNestedScrollable(target, content)) return;
     if (content.scrollTop > 0) return;
     startX = event.touches[0].clientX;
     startY = event.touches[0].clientY;
