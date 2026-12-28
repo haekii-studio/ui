@@ -66,7 +66,7 @@
   .hkui-field[data-orientation="horizontal"] > .hkui-field-label {
     grid-column: 1;
     /* 라벨 한 줄(1.4em)을 기본 크기(m) 입력 칸 높이의 가운데에 맞춘다. */
-    padding-block-start: calc((2.5rem * var(--hkui-sys-scale-field) - 1.4em) / 2);
+    padding-block-start: calc((2rem * var(--hkui-sys-scale-field) - 1.4em) / 2);
   }
 
   .hkui-field[data-orientation="horizontal"] > :not(.hkui-field-label) {
@@ -76,7 +76,7 @@
   /* ---------- 글자 ---------- */
   .hkui-field-label {
     color: var(--hkui-sys-color-text-normal);
-    font-size: var(--hkui-sys-font-size-s);
+    font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
     font-weight: 500;
     line-height: 1.4;
   }

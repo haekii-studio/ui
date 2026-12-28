@@ -71,4 +71,22 @@ describe("Select", () => {
     expect(select.getBoundingClientRect().width).toBeCloseTo(180, 1);
     expect((await axe.run(container)).violations).toEqual([]);
   });
+
+  it("비-iOS 터치(data-hkui-pointer=coarse)에서 높이는 1.15배로 커지고 글자 크기는 16px로 강제되지 않는다", async () => {
+    const { container } = await render(
+      <div data-hkui-pointer="coarse">
+        <Select size="m" aria-label="기본 선택" defaultValue="a">
+          <option value="a">옵션 A</option>
+        </Select>
+        <Select size="s" aria-label="작은 선택" defaultValue="a">
+          <option value="a">옵션 A</option>
+        </Select>
+      </div>,
+    );
+    const [medium, small] = [...container.querySelectorAll("select")];
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    expect(parseFloat(getComputedStyle(medium).fontSize)).toBeCloseTo(0.8125 * rem, 1);
+    expect(parseFloat(getComputedStyle(small).fontSize)).toBeCloseTo(0.75 * rem, 1);
+    expect(medium.getBoundingClientRect().height).toBeCloseTo(2 * 1.15 * rem, 1);
+  });
 });

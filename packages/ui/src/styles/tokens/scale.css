@@ -11,7 +11,7 @@
  *
  * 입력 방식(포인터)도 보는 사람의 환경이라 조작 요소(field · selector)의 크기에만 한 번 더 곱한다.
  * 터치처럼 손가락으로만 누르는 기기(pointer: coarse이며 정밀 포인터가 없을 때)에서는 자동으로 조금 커지고, 속성으로 고정할 수도 있다.
- * 입력 칸 글자는 터치에서 16px 아래로 내려가지 않게 해, 브라우저가 입력 때 화면을 확대하지 않게 한다.
+ * 입력 칸 글자는 iOS/iPadOS WebKit 터치 기기에서만 16px 아래로 내려가지 않게 해, 입력 때 화면이 자동 확대되지 않게 한다.
  *
  *   (속성 없음)                  기기의 입력 방식을 따름
  *   data-hkui-pointer="fine"     마우스 크기로 고정
@@ -27,10 +27,12 @@
     --hkui-sys-font-size-input-min: 0px;
   }
 
-  @media (pointer: coarse) {
-    :root {
-      /* 아이패드(펜슬·트랙패드 병행) 포함 터치 우선 기기 전반에서 iOS/iPadOS Safari 입력 자동 확대를 막는다. */
-      --hkui-sys-font-size-input-min: 1rem;
+  /* iOS/iPadOS WebKit 터치 기기에서만 포커스 시 입력 자동 확대를 막기 위해 최소 글자 크기를 1rem으로 올린다. */
+  @supports (-webkit-touch-callout: none) {
+    @media (pointer: coarse) {
+      :root {
+        --hkui-sys-font-size-input-min: 1rem;
+      }
     }
   }
 
@@ -47,7 +49,12 @@
 
   [data-hkui-pointer="coarse"] {
     --hkui-sys-scale-pointer: 1.15;
-    --hkui-sys-font-size-input-min: 1rem;
+  }
+
+  @supports (-webkit-touch-callout: none) {
+    [data-hkui-pointer="coarse"] {
+      --hkui-sys-font-size-input-min: 1rem;
+    }
   }
 
   [data-hkui-scale="90"] {
