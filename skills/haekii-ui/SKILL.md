@@ -22,7 +22,7 @@ activation:
 
 1. **매핑 먼저**: 아래 1절 표에서 사용할 컴포넌트를 먼저 고릅니다. Props·슬롯이 불확실하면 추측하지 말고 `node_modules/@haekii-studio/ui-react/api.json`(Angular는 `ui-angular/api.json`)이나 `@haekii-studio/ui/llms.txt`를 확인합니다.
 2. **컴포넌트 · 토큰 조립**: 38종 컴포넌트와 `--hkui-sys-*` 토큰(또는 `@haekii-studio/ui/tailwind.css` 유틸리티)으로 작성합니다. **같은 앱의 기존 레거시 페이지에 원시 HTML이 남아 있어도 절대 본뜨지 않습니다.**
-3. **완료 전 자가 점검**: 3절 5개 항목이 수정·생성한 모든 파일에서 통과하는지 확인한 뒤 마칩니다.
+3. **완료 전 자가 점검**: 3절 5개 항목이 수정·생성한 모든 파일에서 통과하는지 확인한 뒤 마칩니다. 앱 최초 도입 시에는 ESLint 원시 HTML 자동 차단 규칙을 함께 설정합니다([dogfooding-and-patterns.md](references/dogfooding-and-patterns.md) 1절 5단계·6절).
 
 ## 1. 원시 HTML → Haekii UI 1:1 대체 표
 
@@ -64,9 +64,9 @@ activation:
 
 필요한 분기만 골라 읽습니다.
 
-| 문서                                                                | 언제 읽는가                                                                                                                        |
-| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [components.md](references/components.md)                           | 38종 전체 카탈로그, React/Angular 매핑, 공통 속성 규약, **자주 틀리는 API 함정**                                                   |
-| [tokens-and-themes.md](references/tokens-and-themes.md)             | `--hkui-thm-*`/`--hkui-sys-*`, `data-hkui-*` 속성, 단일 기본 테마 `neutral`, `frost` 재질, Tailwind v4 브리지                      |
-| [assets.md](references/assets.md)                                   | 외부 아이콘 라이브러리(Lucide·Solar·Phosphor·Tabler), `configureIcons()`, Bite/Glyph Crew 아바타·`EmptyState` Scenes               |
-| [dogfooding-and-patterns.md](references/dogfooding-and-patterns.md) | **최초 패키지 도입·CSS 임포트**, 커스텀 테마 작성, SPA 전환·부트 스플래시, **ESLint 원시 HTML 자동 차단 설정**, 도그푸딩·환류 절차 |
+| 문서                                                                | 언제 읽는가                                                                                                             |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| [components.md](references/components.md)                           | 38종 전체 카탈로그, React/Angular 매핑, 공통 속성 규약, **자주 틀리는 API 함정**                                        |
+| [tokens-and-themes.md](references/tokens-and-themes.md)             | `--hkui-thm-*`/`--hkui-sys-*`, `data-hkui-*` 속성, 단일 기본 테마 `neutral`, `frost` 재질, Tailwind v4 브리지           |
+| [assets.md](references/assets.md)                                   | 외부 아이콘 라이브러리(Lucide·Solar·Phosphor·Tabler), `configureIcons()`, Bite/Glyph Crew 아바타·`EmptyState` Scenes    |
+| [dogfooding-and-patterns.md](references/dogfooding-and-patterns.md) | **최초 도입(CSS 임포트·ESLint 원시 HTML 자동 차단 설정)**, 커스텀 테마 작성, SPA 전환·부트 스플래시, 도그푸딩·환류 절차 |

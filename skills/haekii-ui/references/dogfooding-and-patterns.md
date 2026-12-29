@@ -12,6 +12,7 @@
 2. 유채색 브랜드 강조가 필요하면 `--hkui-thm-brand-hue`와 `--hkui-thm-brand-chroma`(0.02 이상)를 덮어쓰고, 반투명·간유리는 필요한 면에만 `data-material="frost"`를 얹습니다.
 3. Tailwind v4 앱에서는 `@haekii-studio/ui/tailwind.css` 브리지를 함께 불러와 시스템 토큰 유틸리티(`bg-surface`, `text-quiet`, `rounded-field` 등)와 `dark:` 변형을 연결합니다.
 4. 프레임워크에 맞는 어댑터 패키지(`@haekii-studio/ui-react` | `@haekii-studio/ui-angular`)를 설치하고, 앱에서 쓸 외부 아이콘 라이브러리(Lucide·Solar·Phosphor·Tabler)를 고릅니다. 컴포넌트 자체 기본 아이콘 10종을 바꾸려면 진입점에서 `configureIcons()`를 1회 호출합니다([assets.md](assets.md)).
+5. 원시 HTML 컨트롤 회귀를 막기 위해 ESLint 자동 차단 규칙을 정식 도입 단계로 함께 설정합니다(6절 참조). React/JSX 앱은 앱 전체에 기본 적용하고 레거시 파일만 `ignores`로 점진 축소하며, Angular 앱은 `@angular-eslint/template-parser` 기반 템플릿 검사 방식을 함께 구성합니다.
 
 ## 2. 앱 전용 커스텀 테마 만들기
 
@@ -173,3 +174,12 @@
   },
 }
 ```
+
+### Angular 템플릿 (`@angular-eslint/template`)
+
+`@angular-eslint/eslint-plugin-template`은 ESLint 코어 `no-restricted-syntax`에 대응하는 범용 HTML 태그 차단 규칙을 기본 제공하지 않습니다. 최신 공식 규칙 목록은 설치된 `@angular-eslint/eslint-plugin-template` 패키지 또는 `angular-eslint/angular-eslint` 저장소의 `packages/eslint-plugin-template/src/rules`에서 확인하세요.
+
+Angular 템플릿(`*.html` 등)에서 원시 컨트롤을 자동 차단할 때는 아래 방식 중 하나를 선택합니다.
+
+- **`@angular-eslint/template-parser` 기반 로컬 커스텀 규칙(권장)**: 파서가 생성하는 템플릿 AST의 요소 노드를 검사합니다(실제 노드 타입 이름은 사용 중인 파서 버전 출력으로 확인). `@haekii-studio/ui-angular`는 네이티브 요소에 붙는 디렉티브 어댑터이므로 `hkui*` 디렉티브가 없는 `<select>`·`<textarea>`·`<input>`·`<table>` 등만 선별 차단합니다.
+- **범용 AST 선택자 또는 HTML 전용 린터 조합**: 프로젝트 환경에서 검증된 `no-restricted-syntax` 템플릿 AST 선택자나 HTML 전용 플러그인(`@html-eslint/eslint-plugin` 등)을 별도 `files` 블록에 연결하고, 레거시 템플릿 파일은 `ignores`로 점진 축소합니다.
