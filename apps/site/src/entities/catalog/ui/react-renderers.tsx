@@ -807,6 +807,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
     return (
       <Table
         size={item.size}
+        layout={item.layout}
         striped={item.striped}
         stickyHeader={item.stickyHeader}
         scrollProps={

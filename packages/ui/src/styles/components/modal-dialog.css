@@ -58,6 +58,8 @@
     background-color: var(--_bg);
     color: var(--hkui-sys-color-text-normal);
     font: inherit;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-x: clip;
     overflow-y: auto;
     overscroll-behavior: contain;
     box-shadow: var(--_shadow);
@@ -69,6 +71,10 @@
       scale var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
       overlay var(--hkui-sys-transition-normal) allow-discrete,
       display var(--hkui-sys-transition-normal) allow-discrete;
+  }
+
+  :is(.hkui-modal-dialog, .hkui-alert-dialog) > * {
+    min-width: 0;
   }
 
   :is(.hkui-modal-dialog, .hkui-alert-dialog):focus {

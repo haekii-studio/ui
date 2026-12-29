@@ -12,6 +12,13 @@ import { HkuiModalDialog } from "./modal-dialog";
   template: `
     <dialog hkuiModalDialog id="rename" size="s" placement="top" depth="raised" label="이름 바꾸기">
       <div [style.height.px]="expanded() ? 220 : 60">내용</div>
+      <div style="width: 100%;">전체 폭 요소</div>
+      <div style="display: flex;">
+        <span
+          style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+          >긴한글설명과식별자가줄바꿈없이이어지는실제데이터시드테스트긴한글설명과식별자가줄바꿈없이이어지는실제데이터시드테스트</span
+        >
+      </div>
     </dialog>
     <dialog
       hkuiAlertDialog
@@ -48,6 +55,7 @@ describe("HkuiModalDialog · HkuiAlertDialog", () => {
     modal.showModal();
     expect(modal.matches(":modal")).toBe(true);
     expect(getComputedStyle(modal, "::backdrop").backdropFilter).toBe("blur(4px)");
+    expect(modal.scrollWidth).toBeLessThanOrEqual(modal.clientWidth);
     fixture.componentInstance.expanded.set(true);
     await fixture.whenStable();
     modal.close();

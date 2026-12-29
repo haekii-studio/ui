@@ -59,6 +59,7 @@ activation:
 3. 하드코딩 HEX/RGB 색과 컴포넌트 내부 강제 인라인 `style`이 없는가?
 4. 빈 상태(`EmptyState`), 로딩(`Spinner`/`Skeleton`), 파괴적 확인(`AlertDialog`)을 빠뜨리지 않았는가?
 5. 대상 앱의 린트·타입체크를 통과했는가?
+6. `Table`에서 셀 말줄임(`truncate`)·열 비율(`w-[...]`)을 쓸 때 `layout="fixed"`(`table-fixed`)와 짧은 열 `whitespace-nowrap`을 짝지었고, `ModalDialog`·`overflow-y-auto` 목록에 음수 가로 마진(`-mx-*`)과 `min-w-0` 누락이 없는가?
 
 ## 4. 상황별 상세 레퍼런스
 

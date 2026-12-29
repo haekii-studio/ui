@@ -10,6 +10,11 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
    * @default "m"
    */
   size?: TableContract["size"];
+  /**
+   * 열 폭 계산 방식. fixed는 머리 칸에 지정한 비율을 지키고 셀 안 말줄임이 표를 늘리지 않게 한다
+   * @default "auto"
+   */
+  layout?: TableContract["layout"];
   /** 짝수 행에 연한 줄무늬 */
   striped?: boolean;
   /** 스크롤할 때 머리 줄을 위에 고정. 감싸는 상자에 maxHeight를 주면 상자 안에서 고정된다 */
@@ -25,6 +30,7 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
  */
 export function Table({
   size,
+  layout,
   striped,
   stickyHeader,
   scrollProps,
@@ -42,6 +48,7 @@ export function Table({
         {...rest}
         className={className ? `hkui-table ${className}` : "hkui-table"}
         data-size={size}
+        data-layout={layout}
         data-striped={striped ? "" : undefined}
         data-sticky-header={stickyHeader ? "" : undefined}
       >

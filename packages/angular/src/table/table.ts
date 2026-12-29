@@ -24,6 +24,7 @@ type TableContract = Contract["table"];
   host: {
     class: "hkui-table",
     "[attr.data-size]": "size() ?? null",
+    "[attr.data-layout]": "layout() ?? null",
     "[attr.data-striped]": "striped() ? '' : null",
     "[attr.data-sticky-header]": "stickyHeader() ? '' : null",
   },
@@ -34,6 +35,11 @@ export class HkuiTable {
    * @default "m"
    */
   readonly size = input<TableContract["size"]>();
+  /**
+   * 열 폭 계산 방식. fixed는 머리 칸에 지정한 비율을 지키고 셀 안 말줄임이 표를 늘리지 않게 한다
+   * @default "auto"
+   */
+  readonly layout = input<TableContract["layout"]>();
   /** 짝수 행에 연한 줄무늬 */
   readonly striped = input(false, { transform: booleanAttribute });
   /** 스크롤할 때 머리 줄을 위에 고정. 감싸는 상자에 max-height를 주면 상자 안에서 고정된다 */

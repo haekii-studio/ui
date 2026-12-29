@@ -8,7 +8,7 @@ import { HkuiTable } from "./table";
   template: `
     <main>
       <div class="hkui-table-scroll">
-        <table hkuiTable size="l" striped stickyHeader>
+        <table hkuiTable size="l" layout="fixed" striped stickyHeader>
           <caption>
             프로젝트 목록
           </caption>
@@ -55,10 +55,12 @@ describe("HkuiTable", () => {
     const [table, plain] = (await render()).querySelectorAll<HTMLElement>("table[hkuiTable]");
     expect(table.className).toBe("hkui-table");
     expect(table.dataset["size"]).toBe("l");
+    expect(table.dataset["layout"]).toBe("fixed");
     expect(table.hasAttribute("data-striped")).toBe(true);
     expect(table.hasAttribute("data-sticky-header")).toBe(true);
     expect(table.querySelector("th")!.getAttribute("aria-sort")).toBe("ascending");
     expect(plain.hasAttribute("data-size")).toBe(false);
+    expect(plain.hasAttribute("data-layout")).toBe(false);
     expect(plain.hasAttribute("data-striped")).toBe(false);
     expect(plain.hasAttribute("data-sticky-header")).toBe(false);
   });

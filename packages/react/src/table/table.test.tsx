@@ -66,5 +66,47 @@ describe("Table", () => {
     expect(table.hasAttribute("data-size")).toBe(false);
     expect(table.hasAttribute("data-striped")).toBe(false);
     expect(table.hasAttribute("data-sticky-header")).toBe(false);
+    expect(table.hasAttribute("data-layout")).toBe(false);
+  });
+
+  it("layout=fixed이면 긴 한 줄 말줄임 셀이 표를 늘리지 않는다", async () => {
+    const longText = "긴한글설명과식별자가줄바꿈없이이어지는실제데이터시드테스트".repeat(3);
+    const { container } = await render(
+      <div style={{ width: "420px" }}>
+        <Table layout="fixed" aria-label="고정 레이아웃 표">
+          <thead>
+            <tr>
+              <th scope="col" style={{ width: "70%" }}>
+                항목
+              </th>
+              <th scope="col" style={{ width: "30%" }}>
+                상태
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div
+                  style={{
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {longText}
+                </div>
+              </td>
+              <td style={{ whiteSpace: "nowrap" }}>승인됨</td>
+            </tr>
+          </tbody>
+        </Table>
+      </div>,
+    );
+    const scroll = container.querySelector<HTMLElement>(".hkui-table-scroll")!;
+    const table = scroll.querySelector<HTMLElement>(":scope > table.hkui-table")!;
+    expect(table.dataset.layout).toBe("fixed");
+    expect(getComputedStyle(table).tableLayout).toBe("fixed");
+    expect(scroll.scrollWidth).toBeLessThanOrEqual(scroll.clientWidth);
   });
 });

@@ -50,6 +50,35 @@ describe("ModalDialog", () => {
     expect(expandedHeight).toBeGreaterThan(initialHeight + 100);
     dialog.close();
   });
+
+  it("긴 한 줄 말줄임 텍스트가 있어도 가로 스크롤이 생기지 않는다", async () => {
+    const longText = "긴한글설명과식별자가줄바꿈없이이어지는실제데이터시드테스트".repeat(3);
+    const { container } = await render(
+      <ModalDialog id="no-overflow" size="m" label="가로 넘침 방지 테스트">
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+          <div style={{ width: "100%", border: "1px solid currentColor" }}>전체 폭 요소</div>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <span
+              style={{
+                flex: 1,
+                minWidth: 0,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {longText}
+            </span>
+          </div>
+        </div>
+      </ModalDialog>,
+    );
+    const dialog = container.querySelector("dialog")!;
+    dialog.showModal();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    expect(dialog.scrollWidth).toBeLessThanOrEqual(dialog.clientWidth);
+    dialog.close();
+  });
 });
 
 describe("AlertDialog", () => {
