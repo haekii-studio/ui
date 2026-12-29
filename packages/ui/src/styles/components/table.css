@@ -158,6 +158,7 @@
   }
 
   .hkui-table :is(th, td) {
+    box-sizing: border-box;
     padding: var(--_padding-y) var(--_padding-x);
     border-block-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_line);
     text-align: start;
