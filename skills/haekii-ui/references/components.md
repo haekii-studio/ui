@@ -24,15 +24,15 @@
 
 ## 2. 입력 · 폼 (8종)
 
-| slug          | React                 | Angular                                 | 핵심 속성 · 비고                                                                                                   |
-| ------------- | --------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `text-field`  | `TextField`           | `HkuiTextField`, `HkuiTextFieldControl` | 네이티브 `<input>` 기반. `start`/`end` 슬롯, `variant="outlined\|filled"`, `size`, `invalid`                       |
-| `textarea`    | `Textarea`            | `HkuiTextarea`                          | 네이티브 `<textarea>`. `resize="vertical\|none\|auto"`, `variant`, `size`, `invalid`                               |
-| `field`       | `Field`, `FieldGroup` | `HkuiField`, `HkuiFieldGroup`           | 라벨·도움말·오류 자동 ARIA 연결. `label`, `description`, `error`, `required`, `orientation="vertical\|horizontal"` |
-| `checkbox`    | `Checkbox`            | `HkuiCheckbox`                          | 네이티브 `<input type="checkbox">` (void 요소, 라벨은 바깥 `<label>`로 감쌈). `size`, `indeterminate`, `invalid`   |
-| `switch`      | `Switch`              | `HkuiSwitch`                            | 즉시 반영 설정용 `role="switch"` (void 요소, 라벨은 바깥 `<label>`로 감쌈). `size`                                 |
-| `radio-group` | `RadioGroup`          | `HkuiRadioGroup`                        | `orientation="vertical\|horizontal"`, `size`, `value`, `onValueChange`                                             |
-| `date-picker` | `DatePicker`          | `HkuiDatePicker`                        | `value`/`min`/`max`(`YYYY-MM-DD`), `locale`(기본 `ko-KR`), `presentation="auto\|popover\|sheet"`, `inline`, `variant`, `material`, `icon` |
+| slug          | React                 | Angular                                 | 핵심 속성 · 비고                                                                                                                           |
+| ------------- | --------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `text-field`  | `TextField`           | `HkuiTextField`, `HkuiTextFieldControl` | 네이티브 `<input>` 기반. `start`/`end` 슬롯, `variant="outlined\|filled"`, `size`, `invalid`                                               |
+| `textarea`    | `Textarea`            | `HkuiTextarea`                          | 네이티브 `<textarea>`. `resize="vertical\|none\|auto"`, `variant`, `size`, `invalid`                                                       |
+| `field`       | `Field`, `FieldGroup` | `HkuiField`, `HkuiFieldGroup`           | 라벨·도움말·오류 자동 ARIA 연결. `label`, `description`, `error`, `required`, `orientation="vertical\|horizontal"`                         |
+| `checkbox`    | `Checkbox`            | `HkuiCheckbox`                          | 네이티브 `<input type="checkbox">` (void 요소, 라벨은 바깥 `<label>`로 감쌈). `size`, `indeterminate`, `invalid`                           |
+| `switch`      | `Switch`              | `HkuiSwitch`                            | 즉시 반영 설정용 `role="switch"` (void 요소, 라벨은 바깥 `<label>`로 감쌈). `size`                                                         |
+| `radio-group` | `RadioGroup`          | `HkuiRadioGroup`                        | `orientation="vertical\|horizontal"`, `size`, `value`, `onValueChange`                                                                     |
+| `date-picker` | `DatePicker`          | `HkuiDatePicker`                        | `value`/`min`/`max`(`YYYY-MM-DD`), `locale`(기본 `ko-KR`), `presentation="auto\|popover\|sheet"`, `inline`, `variant`, `material`, `icon`  |
 | `time-picker` | `TimePicker`          | `HkuiTimePicker`                        | `value`/`min`/`max`(`HH:mm`), `hourCycle="12\|24"`, `step`, `presentation="auto\|popover\|sheet"`, `inline`, `variant`, `material`, `icon` |
 
 ## 3. 대화상자 · 피드백 (10종)

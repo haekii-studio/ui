@@ -46,9 +46,9 @@ activation:
 
 ## 4. 상세 레퍼런스
 
-| 문서                                                                | 언제 읽는가                                                                                                                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [tokens-and-themes.md](references/tokens-and-themes.md)             | OKLCH 테마 변수(`--hkui-thm-*`), 시스템 토큰(`--hkui-sys-*`), 단일 기본 테마 `neutral`(잉크 블랙·4대 상태색), `frost` 재질·`noise`, `data-hkui-*` 속성 제어         |
-| [components.md](references/components.md)                           | 38종 컴포넌트 전체 카탈로그, React / Angular 매핑, 공통 `variant`·`color`·`size`·슬롯 규약                                                                          |
-| [assets.md](references/assets.md)                                   | 추천 외부 아이콘 라이브러리(Lucide·Solar·Phosphor·Tabler), `configureIcons()` 전역 교체, `EmptyState` 일러스트, `Avatar` 프리셋                                     |
-| [dogfooding-and-patterns.md](references/dogfooding-and-patterns.md) | 커스텀 앱 테마 작성법, 로컬 `Haekii UI` 연결 도그푸딩, 앱 전용 래퍼 경계, 누락 컴포넌트 대응 패턴                                                                   |
+| 문서                                                                | 언제 읽는가                                                                                                                                                 |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [tokens-and-themes.md](references/tokens-and-themes.md)             | OKLCH 테마 변수(`--hkui-thm-*`), 시스템 토큰(`--hkui-sys-*`), 단일 기본 테마 `neutral`(잉크 블랙·4대 상태색), `frost` 재질·`noise`, `data-hkui-*` 속성 제어 |
+| [components.md](references/components.md)                           | 38종 컴포넌트 전체 카탈로그, React / Angular 매핑, 공통 `variant`·`color`·`size`·슬롯 규약                                                                  |
+| [assets.md](references/assets.md)                                   | 추천 외부 아이콘 라이브러리(Lucide·Solar·Phosphor·Tabler), `configureIcons()` 전역 교체, `EmptyState` 일러스트, `Avatar` 프리셋                             |
+| [dogfooding-and-patterns.md](references/dogfooding-and-patterns.md) | 커스텀 앱 테마 작성법, 로컬 `Haekii UI` 연결 도그푸딩, 앱 전용 래퍼 경계, 누락 컴포넌트 대응 패턴                                                           |
