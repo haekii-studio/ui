@@ -31,5 +31,7 @@ export const TABLE_GUIDE: ComponentGuide = {
     { keys: "Tab", action: "정렬 버튼과 표 안의 조작으로 초점을 옮깁니다" },
     { keys: "Enter / Space", action: "초점이 간 정렬 버튼으로 순서를 바꿉니다" },
     { keys: "← / →", action: "초점이 간 스크롤 상자를 가로로 스크롤합니다" },
+    { keys: "← / → (열 경계)", action: "초점이 간 열 경계에서 열 폭을 조절합니다" },
+    { keys: "Home / 더블클릭", action: "조절한 열 폭을 기본 비율로 되돌립니다" },
   ],
 };

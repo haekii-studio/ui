@@ -52,16 +52,16 @@
 
 ## 4. 탐색 · 표시 (8종)
 
-| slug                 | React                                      | Angular                                                    | 핵심 속성 · 비고                                                                                                                        |
-| -------------------- | ------------------------------------------ | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `sidebar-navigation` | `SidebarNavigation`, `...Group`, `...Item` | `HkuiSidebarNavigation`                                    | `.hkui-sidebar-navigation-{body,group,heading,list,item,icon,label,badge,end}`, `end` 슬롯, `aria-current="page"`, `collapsed`, `size`  |
-| `breadcrumb`         | `Breadcrumb`                               | `HkuiBreadcrumb`                                           | 마지막 항목 자동 `aria-current="page"`, `size="s\|m\|l"`                                                                                |
-| `tabs`               | `Tabs`, `TabsList`, `TabsTab`, `TabsPanel` | `HkuiTabs`, `HkuiTabsList`, `HkuiTabsTab`, `HkuiTabsPanel` | `variant="plain\|filled"`, `size`, `orientation="horizontal\|vertical"`                                                                 |
-| `card`               | `Card`                                     | `HkuiCard`                                                 | `variant`(기본 `outlined`), `size="s\|m\|l"`, `material`, `media`/`header`/`footer`, `.hkui-card-link`                                  |
-| `table`              | `Table`, `TableSortButton`                 | `HkuiTable`                                                | 네이티브 `<table>` + 가로 스크롤 래퍼. `size`, `layout="auto\|fixed"`, `striped`, `stickyHeader`, `data-align="end"`                    |
-| `badge`              | `Badge`                                    | `HkuiBadge`                                                | `color`, `variant`(기본 `filled`), `size="xs\|s\|m\|l"`, `shape="pill\|rounded"`, `start`/`end`                                         |
-| `divider`            | `Divider`                                  | `HkuiDivider`                                              | `orientation="horizontal\|vertical"`, `variant="solid\|dashed\|dotted\|wavy"`, `decorative`                                             |
-| `avatar`             | `Avatar`, `AvatarGroup`                    | `HkuiAvatar`, `HkuiAvatarGroup`                            | `src`(`@haekii-studio/ui/assets/avatars` 프리셋 지원), `name`, `initials`, `color`, `size="xs\|s\|m\|l\|xl"`, `shape="circle\|rounded"` |
+| slug                 | React                                      | Angular                                                    | 핵심 속성 · 비고                                                                                                                                                     |
+| -------------------- | ------------------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sidebar-navigation` | `SidebarNavigation`, `...Group`, `...Item` | `HkuiSidebarNavigation`                                    | `.hkui-sidebar-navigation-{body,group,heading,list,item,icon,label,badge,end}`, `end` 슬롯, `aria-current="page"`, `collapsed`, `size`                               |
+| `breadcrumb`         | `Breadcrumb`                               | `HkuiBreadcrumb`                                           | 마지막 항목 자동 `aria-current="page"`, `size="s\|m\|l"`                                                                                                             |
+| `tabs`               | `Tabs`, `TabsList`, `TabsTab`, `TabsPanel` | `HkuiTabs`, `HkuiTabsList`, `HkuiTabsTab`, `HkuiTabsPanel` | `variant="plain\|filled"`, `size`, `orientation="horizontal\|vertical"`                                                                                              |
+| `card`               | `Card`                                     | `HkuiCard`                                                 | `variant`(기본 `outlined`), `size="s\|m\|l"`, `material`, `media`/`header`/`footer`, `.hkui-card-link`                                                               |
+| `table`              | `Table`, `TableSortButton`                 | `HkuiTable`                                                | 네이티브 `<table>` + 가로 스크롤 래퍼. `size`, `layout="auto\|fixed"`, `resizable`(무소음 열 폭 조절·가로 스크롤 0px), `striped`, `stickyHeader`, `data-align="end"` |
+| `badge`              | `Badge`                                    | `HkuiBadge`                                                | `color`, `variant`(기본 `filled`), `size="xs\|s\|m\|l"`, `shape="pill\|rounded"`, `start`/`end`                                                                      |
+| `divider`            | `Divider`                                  | `HkuiDivider`                                              | `orientation="horizontal\|vertical"`, `variant="solid\|dashed\|dotted\|wavy"`, `decorative`                                                                          |
+| `avatar`             | `Avatar`, `AvatarGroup`                    | `HkuiAvatar`, `HkuiAvatarGroup`                            | `src`(`@haekii-studio/ui/assets/avatars` 프리셋 지원), `name`, `initials`, `color`, `size="xs\|s\|m\|l\|xl"`, `shape="circle\|rounded"`                              |
 
 ## 5. 대화 · AI 에이전트 (4종)
 
@@ -78,7 +78,7 @@
 - **`Select`**: 네이티브 `<select>` 기반이므로 `<option>` 자식을 그대로 넣습니다.
 - **`Checkbox` / `Switch`**: void 요소라 자식을 받지 않으므로 바깥 `<label>`로 감쌉니다.
 - **`DatePicker` / `TimePicker`**: `onChange`가 아니라 `value`(`YYYY-MM-DD` / `HH:mm`) + `onValueChange`를 사용합니다.
-- **`Table`**: 자체 가로 스크롤 래퍼(`.hkui-table-scroll`)를 포함하므로 패딩 있는 `Card`로 중복 감싸지 않습니다. 정렬은 감싸는 `<th>`의 `aria-sort` + `TableSortButton`으로 연결합니다. 셀 안에 `truncate`를 쓰면 기본 `table-layout: auto`가 긴 텍스트 폭만큼 표를 늘리므로 반드시 `layout="fixed"`(`table-fixed`)와 열 비율을 짝짓고 짧은 메타 열에 `whitespace-nowrap`을 줍니다.
+- **`Table`**: 자체 가로 스크롤 래퍼(`.hkui-table-scroll`)를 포함하므로 패딩 있는 `Card`로 중복 감싸지 않습니다. 정렬은 감싸는 `<th>`의 `aria-sort` + `TableSortButton`으로 연결합니다. 좁은 화면에서 가로 스크롤 없이 모든 열을 보여 줄 때는 `layout="fixed"` + `resizable`을 켜고, 유형·상태·날짜·작업 열은 짧은 고정 `px` 폭(`whitespace-nowrap`)으로, 제목·요약 열만 유동 폭 + 말줄임(`truncate` + `title` 툴팁)으로 둡니다.
 - **`ModalDialog` · 스크롤 목록**: `overflow-y-auto` 목록 안쪽 행에 음수 가로 마진(`-mx-*`)을 쓰지 말고, flex/grid 직계 자식에 `min-w-0`을 유지해 긴 한 줄 텍스트가 창 밖으로 팽창하거나 이중 가로 스크롤이 생기지 않게 합니다.
 - **`Button`**: 아이콘 전용 버튼에는 `aria-label`을 반드시 넣습니다. 모달 닫기·행 액션도 원시 `<button>` 대신 `Button`(`variant="plain"`)을 사용합니다.
 

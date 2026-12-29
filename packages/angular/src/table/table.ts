@@ -1,5 +1,6 @@
-import { booleanAttribute, Directive, input } from "@angular/core";
+import { booleanAttribute, Directive, effect, ElementRef, inject, input } from "@angular/core";
 import type { Contract } from "@haekii-studio/ui/contract";
+import { attachTableColumnResize } from "@haekii-studio/ui/core/table-resize";
 
 type TableContract = Contract["table"];
 
@@ -25,11 +26,14 @@ type TableContract = Contract["table"];
     class: "hkui-table",
     "[attr.data-size]": "size() ?? null",
     "[attr.data-layout]": "layout() ?? null",
+    "[attr.data-resizable]": "resizable() ? '' : null",
     "[attr.data-striped]": "striped() ? '' : null",
     "[attr.data-sticky-header]": "stickyHeader() ? '' : null",
   },
 })
 export class HkuiTable {
+  private readonly elementRef = inject<ElementRef<HTMLTableElement>>(ElementRef);
+
   /**
    * 칸 여백과 글자 크기
    * @default "m"
@@ -40,8 +44,18 @@ export class HkuiTable {
    * @default "auto"
    */
   readonly layout = input<TableContract["layout"]>();
+  /** 열 머리 경계를 끌어 열 폭을 늘리거나 줄인다. 인접 열 합을 100%로 유지해 가로 스크롤을 막는다 */
+  readonly resizable = input(false, { transform: booleanAttribute });
   /** 짝수 행에 연한 줄무늬 */
   readonly striped = input(false, { transform: booleanAttribute });
   /** 스크롤할 때 머리 줄을 위에 고정. 감싸는 상자에 max-height를 주면 상자 안에서 고정된다 */
   readonly stickyHeader = input(false, { transform: booleanAttribute });
+
+  constructor() {
+    effect((onCleanup) => {
+      if (!this.resizable()) return;
+      const cleanup = attachTableColumnResize(this.elementRef.nativeElement);
+      onCleanup(cleanup);
+    });
+  }
 }

@@ -808,6 +808,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
       <Table
         size={item.size}
         layout={item.layout}
+        resizable={item.resizable}
         striped={item.striped}
         stickyHeader={item.stickyHeader}
         scrollProps={

@@ -48,6 +48,7 @@ function block(item: TableValues, impl: Impl, spread: string | null) {
   const parts: string[] = [];
   if (spread === "size" || item.size !== "m") parts.push(`size="${item.size}"`);
   if (item.layout === "fixed") parts.push('layout="fixed"');
+  if (item.resizable) parts.push("resizable");
   if (item.striped) parts.push("striped");
   if (item.stickyHeader) parts.push("stickyHeader");
   const attrs = parts.length > 0 ? ` ${parts.join(" ")}` : "";

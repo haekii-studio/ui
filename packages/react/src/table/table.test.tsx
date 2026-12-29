@@ -109,4 +109,56 @@ describe("Table", () => {
     expect(getComputedStyle(table).tableLayout).toBe("fixed");
     expect(scroll.scrollWidth).toBeLessThanOrEqual(scroll.clientWidth);
   });
+
+  it("resizable이면 열 경계 조절 핸들을 만들고 가로 스크롤 없이 키보드로 폭을 조절한다", async () => {
+    const longText = "매우긴한글제목과설명문자열이이어져도열폭안에서말줄임처리되는테스트".repeat(2);
+    const { container } = await render(
+      <main style={{ width: "420px" }}>
+        <Table resizable aria-label="열 폭 조절 표">
+          <thead>
+            <tr>
+              <th scope="col" style={{ width: "60%" }}>
+                항목
+              </th>
+              <th scope="col" style={{ width: "20%" }}>
+                상태
+              </th>
+              <th scope="col" style={{ width: "20%" }}>
+                작업
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style={{ whiteSpace: "nowrap" }}>{longText}</td>
+              <td style={{ whiteSpace: "nowrap" }}>승인됨</td>
+              <td style={{ whiteSpace: "nowrap" }}>수정</td>
+            </tr>
+          </tbody>
+        </Table>
+      </main>,
+    );
+    const scroll = container.querySelector<HTMLElement>(".hkui-table-scroll")!;
+    const table = scroll.querySelector<HTMLTableElement>(":scope > table.hkui-table")!;
+    expect(table.hasAttribute("data-resizable")).toBe(true);
+    expect(getComputedStyle(table).tableLayout).toBe("fixed");
+
+    const handles = table.querySelectorAll<HTMLElement>(".hkui-table-resizer");
+    expect(handles.length).toBe(2);
+
+    const firstHeader = table.querySelector<HTMLTableCellElement>("thead th")!;
+    const before = firstHeader.getBoundingClientRect().width;
+    handles[0].dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }),
+    );
+    const after = firstHeader.getBoundingClientRect().width;
+    expect(after).toBeGreaterThan(before);
+    expect(scroll.scrollWidth).toBeLessThanOrEqual(scroll.clientWidth);
+
+    handles[0].dispatchEvent(new MouseEvent("dblclick", { bubbles: true, cancelable: true }));
+    expect(firstHeader.style.width).toBe("60%");
+
+    const result = await axe.run(container);
+    expect(result.violations.map((violation) => violation.id)).toEqual([]);
+  });
 });

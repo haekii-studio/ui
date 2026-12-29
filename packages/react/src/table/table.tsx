@@ -1,10 +1,21 @@
 import type { Contract } from "@haekii-studio/ui/contract";
-import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode, TableHTMLAttributes } from "react";
+import { attachTableColumnResize } from "@haekii-studio/ui/core/table-resize";
+import {
+  type ButtonHTMLAttributes,
+  type HTMLAttributes,
+  type ReactNode,
+  type Ref,
+  type TableHTMLAttributes,
+  useEffect,
+  useRef,
+} from "react";
 
 type TableContract = Contract["table"];
 
 /** 테이블 속성. 이 인터페이스에 직접 적은 속성이 문서 속성 표가 된다. */
 export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
+  /** 내부 table 요소 참조 */
+  ref?: Ref<HTMLTableElement>;
   /**
    * 칸 여백과 글자 크기
    * @default "m"
@@ -15,6 +26,8 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
    * @default "auto"
    */
   layout?: TableContract["layout"];
+  /** 열 머리 경계를 끌어 열 폭을 늘리거나 줄인다. 인접 열 합을 100%로 유지해 가로 스크롤을 막는다 */
+  resizable?: boolean;
   /** 짝수 행에 연한 줄무늬 */
   striped?: boolean;
   /** 스크롤할 때 머리 줄을 위에 고정. 감싸는 상자에 maxHeight를 주면 상자 안에서 고정된다 */
@@ -29,8 +42,10 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
  * 머리 칸·정렬(aria-sort)·행 선택은 표준 테이블 마크업(thead·th·tr)으로 children에 적는다.
  */
 export function Table({
+  ref,
   size,
   layout,
+  resizable,
   striped,
   stickyHeader,
   scrollProps,
@@ -38,7 +53,20 @@ export function Table({
   children,
   ...rest
 }: TableProps) {
+  const internalRef = useRef<HTMLTableElement | null>(null);
   const { className: scrollClassName, ...scrollRest } = scrollProps ?? {};
+
+  useEffect(() => {
+    if (!resizable || !internalRef.current) return;
+    return attachTableColumnResize(internalRef.current);
+  }, [resizable]);
+
+  const setTableRef = (node: HTMLTableElement | null) => {
+    internalRef.current = node;
+    if (typeof ref === "function") ref(node);
+    else if (ref) ref.current = node;
+  };
+
   return (
     <div
       {...scrollRest}
@@ -46,9 +74,11 @@ export function Table({
     >
       <table
         {...rest}
+        ref={setTableRef}
         className={className ? `hkui-table ${className}` : "hkui-table"}
         data-size={size}
         data-layout={layout}
+        data-resizable={resizable ? "" : undefined}
         data-striped={striped ? "" : undefined}
         data-sticky-header={stickyHeader ? "" : undefined}
       >

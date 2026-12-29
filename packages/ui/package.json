@@ -43,6 +43,7 @@
     "./core/boot-cover": "./src/core/utils/boot-cover.ts",
     "./core/icon-only": "./src/core/utils/icon-only.ts",
     "./core/icons": "./src/core/utils/icons.ts",
+    "./core/table-resize": "./src/core/utils/table-resize.ts",
     "./assets/crews": "./src/assets/crews.ts",
     "./assets/crews/*": "./assets/crews/*",
     "./assets/avatars": "./src/assets/avatars.ts",
@@ -127,6 +128,10 @@
       "./core/icons": {
         "types": "./dist/core/utils/icons.d.ts",
         "default": "./dist/core/utils/icons.js"
+      },
+      "./core/table-resize": {
+        "types": "./dist/core/utils/table-resize.d.ts",
+        "default": "./dist/core/utils/table-resize.js"
       },
       "./assets/crews": {
         "types": "./dist/assets/crews.d.ts",

@@ -8,6 +8,7 @@ import { contractControls, type SandboxSpec } from "../../model/sandbox";
 export interface TableValues {
   size: Contract["table"]["size"];
   layout: Contract["table"]["layout"];
+  resizable: boolean;
   striped: boolean;
   stickyHeader: boolean;
   /** 프로젝트·진행률 열에 정렬 버튼을 둔다 */
@@ -95,6 +96,7 @@ export const TABLE_SANDBOX: SandboxSpec = {
     ...contractControls(contract.table, {
       size: SIZE_LABEL,
       layout: { label: "열 폭", values: { auto: "자동", fixed: "고정" } },
+      resizable: { label: "열 폭 조절", group: "동작" },
       striped: { label: "줄무늬", group: "모양" },
       stickyHeader: { label: "머리 줄 고정", group: "동작" },
     }),
