@@ -19,6 +19,7 @@ describe("BottomSheet", () => {
     expect(dialog.getAttribute("closedby")).toBe("any");
     dialog.showModal();
     expect(dialog.matches(":modal")).toBe(true);
+    expect(getComputedStyle(dialog, "::backdrop").backdropFilter).toBe("none");
     await userEvent.keyboard("{Escape}");
     expect(dialog.open).toBe(false);
   });

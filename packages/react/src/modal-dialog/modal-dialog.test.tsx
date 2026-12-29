@@ -21,6 +21,7 @@ describe("ModalDialog", () => {
     expect(dialog.getAttribute("closedby")).toBe("any");
     dialog.showModal();
     expect(dialog.matches(":modal")).toBe(true);
+    expect(getComputedStyle(dialog, "::backdrop").backdropFilter).toBe("blur(4px)");
     await userEvent.keyboard("{Escape}");
     expect(dialog.open).toBe(false);
   });
@@ -65,5 +66,8 @@ describe("AlertDialog", () => {
     expect(dialog.getAttribute("role")).toBe("alertdialog");
     expect(dialog.getAttribute("closedby")).toBe("closerequest");
     expect(dialog.getAttribute("aria-describedby")).toBe("delete-body");
+    dialog.showModal();
+    expect(getComputedStyle(dialog, "::backdrop").backdropFilter).toBe("blur(4px)");
+    dialog.close();
   });
 });

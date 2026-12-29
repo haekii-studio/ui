@@ -33,6 +33,8 @@ describe("Popover", () => {
     expect(panel.getAttribute("aria-label")).toBe("보기 옵션");
     await userEvent.click(container.querySelector("button")!);
     expect(panel.matches(":popover-open")).toBe(true);
+    expect(getComputedStyle(panel).backdropFilter).toBe("none");
+    expect(getComputedStyle(panel, "::backdrop").backdropFilter).toBe("none");
     // 열리는 애니메이션이 끝난 뒤 검사한다. 도중에는 글자가 반쯤 투명해 대비 검사에 걸린다(느린 CI에서 드러남).
     await Promise.all(panel.getAnimations().map((animation) => animation.finished));
     expect((await axe.run(container)).violations).toEqual([]);

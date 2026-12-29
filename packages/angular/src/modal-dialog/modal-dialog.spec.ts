@@ -1,10 +1,14 @@
-import { Component, signal } from "@angular/core";
+import { Component, signal, ViewEncapsulation } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { HkuiAlertDialog } from "../alert-dialog/alert-dialog";
 import { HkuiModalDialog } from "./modal-dialog";
 
 @Component({
   imports: [HkuiModalDialog, HkuiAlertDialog],
+  encapsulation: ViewEncapsulation.None,
+  styles: `
+    @import "@haekii-studio/ui-angular/styles.css";
+  `,
   template: `
     <dialog hkuiModalDialog id="rename" size="s" placement="top" depth="raised" label="이름 바꾸기">
       <div [style.height.px]="expanded() ? 220 : 60">내용</div>
@@ -43,8 +47,13 @@ describe("HkuiModalDialog · HkuiAlertDialog", () => {
     expect(alert.getAttribute("aria-describedby")).toBe("delete-body");
     modal.showModal();
     expect(modal.matches(":modal")).toBe(true);
+    expect(getComputedStyle(modal, "::backdrop").backdropFilter).toBe("blur(4px)");
     fixture.componentInstance.expanded.set(true);
     await fixture.whenStable();
     modal.close();
+    alert.showModal();
+    expect(getComputedStyle(alert, "::backdrop").backdropFilter).toBe("blur(4px)");
+    alert.close();
+    element.remove();
   });
 });

@@ -152,6 +152,14 @@
       display var(--hkui-sys-transition-normal) allow-discrete;
   }
 
+  /* 지원하는 브라우저에서만 백드롭에 약한 흐림을 더해 창과 뒤 화면의 층을 구분한다. */
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :is(.hkui-modal-dialog, .hkui-alert-dialog)::backdrop {
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+  }
+
   :is(.hkui-modal-dialog, .hkui-alert-dialog)[open]::backdrop {
     opacity: 1;
   }
@@ -169,9 +177,34 @@
     }
   }
 
+  /* 투명도 줄이기 설정에서는 흐림을 끄고 어두운 백드롭만 남긴다. */
+  @media (prefers-reduced-transparency: reduce) {
+    :is(.hkui-modal-dialog, .hkui-alert-dialog)::backdrop {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: var(--hkui-sys-color-overlay-modal);
+    }
+  }
+
+  /* 대비 높이기 설정에서는 흐림을 끄고 같은 어두운 막을 겹쳐 뒤 화면과의 대비를 높인다. */
+  @media (prefers-contrast: more) {
+    :is(.hkui-modal-dialog, .hkui-alert-dialog)::backdrop {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background:
+        linear-gradient(var(--hkui-sys-color-overlay-modal), var(--hkui-sys-color-overlay-modal)),
+        var(--hkui-sys-color-overlay-modal);
+    }
+  }
+
   @media (forced-colors: active) {
     :is(.hkui-modal-dialog, .hkui-alert-dialog) {
       border-color: CanvasText;
+    }
+
+    :is(.hkui-modal-dialog, .hkui-alert-dialog)::backdrop {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
   }
 }

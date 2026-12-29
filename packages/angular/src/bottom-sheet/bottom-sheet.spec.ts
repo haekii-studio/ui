@@ -1,9 +1,13 @@
-import { Component } from "@angular/core";
+import { Component, ViewEncapsulation } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { HkuiBottomSheet } from "./bottom-sheet";
 
 @Component({
   imports: [HkuiBottomSheet],
+  encapsulation: ViewEncapsulation.None,
+  styles: `
+    @import "@haekii-studio/ui-angular/styles.css";
+  `,
   template: `
     <dialog hkuiBottomSheet id="share" material="frost" depth="raised" label="공유 방법">
       내용
@@ -29,6 +33,7 @@ describe("HkuiBottomSheet", () => {
     expect(dialog.getAttribute("aria-label")).toBe("공유 방법");
     dialog.showModal();
     expect(dialog.matches(":modal")).toBe(true);
+    expect(getComputedStyle(dialog, "::backdrop").backdropFilter).toBe("none");
     dialog.close();
     element.remove();
   });

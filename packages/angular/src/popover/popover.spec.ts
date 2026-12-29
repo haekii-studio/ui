@@ -1,10 +1,14 @@
-import { Component } from "@angular/core";
+import { Component, ViewEncapsulation } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { HkuiButton } from "../button/button";
 import { HkuiPopover } from "./popover";
 
 @Component({
   imports: [HkuiButton, HkuiPopover],
+  encapsulation: ViewEncapsulation.None,
+  styles: `
+    @import "@haekii-studio/ui-angular/styles.css";
+  `,
   template: `
     <button hkuiButton popovertarget="options">보기</button>
     <div hkuiPopover id="options" label="보기 옵션" placement="top" material="frost" depth="raised">
@@ -28,5 +32,7 @@ describe("HkuiPopover", () => {
     expect(panel.dataset["depth"]).toBe("raised");
     element.querySelector("button")!.click();
     expect(panel.matches(":popover-open")).toBe(true);
+    expect(getComputedStyle(panel, "::backdrop").backdropFilter).toBe("none");
+    element.remove();
   });
 });
