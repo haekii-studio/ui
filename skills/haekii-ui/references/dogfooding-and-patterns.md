@@ -1,6 +1,19 @@
-# 실전 패턴 · 커스텀 테마 · 도그푸딩 가이드
+# 실전 패턴 · 최초 도입 · 커스텀 테마 · ESLint 차단 가이드
 
-## 1. 앱 전용 커스텀 테마 만들기
+## 1. 앱 최초 도입과 CSS 진입 임포트
+
+| 패키지                      | 역할                                                                                        | 기본 임포트                                                                                                                                                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@haekii-studio/ui`         | 공통 기반(OKLCH CSS·테마·Zag.js 코어·전환/부트 기본기·컴포넌트 기본 아이콘·일러스트/아바타) | `@import "@haekii-studio/ui/styles.css";`<br>`@import "@haekii-studio/ui/tailwind.css";` (선택)<br>`@haekii-studio/ui/core/{icons,page-transition,boot-cover}`, `@haekii-studio/ui/assets/{avatars,empty-state}` |
+| `@haekii-studio/ui-react`   | React 19 어댑터 (네이티브 DOM + Zag.js)                                                     | `import { Button } from "@haekii-studio/ui-react";`<br>`@import "@haekii-studio/ui-react/styles.css";`<br>`@import "@haekii-studio/ui-react/tailwind.css";` (선택)                                               |
+| `@haekii-studio/ui-angular` | Angular 22 디렉티브 어댑터 (`HkuiButton` 등)                                                | `import { HkuiButton } from "@haekii-studio/ui-angular";`<br>`@import "@haekii-studio/ui-angular/styles.css";`<br>`@import "@haekii-studio/ui-angular/tailwind.css";` (선택)                                     |
+
+1. 앱 엔트리에 `@haekii-studio/ui/styles.css`(또는 어댑터의 `styles.css`)를 1회 임포트합니다. 단일 기본 테마 `neutral`(잉크 블랙 프라이머리 · 4대 독립 상태색 · `depth: flat` · `material: solid`)이 자동 포함됩니다.
+2. 유채색 브랜드 강조가 필요하면 `--hkui-thm-brand-hue`와 `--hkui-thm-brand-chroma`(0.02 이상)를 덮어쓰고, 반투명·간유리는 필요한 면에만 `data-material="frost"`를 얹습니다.
+3. Tailwind v4 앱에서는 `@haekii-studio/ui/tailwind.css` 브리지를 함께 불러와 시스템 토큰 유틸리티(`bg-surface`, `text-quiet`, `rounded-field` 등)와 `dark:` 변형을 연결합니다.
+4. 프레임워크에 맞는 어댑터 패키지(`@haekii-studio/ui-react` | `@haekii-studio/ui-angular`)를 설치하고, 앱에서 쓸 외부 아이콘 라이브러리(Lucide·Solar·Phosphor·Tabler)를 고릅니다. 컴포넌트 자체 기본 아이콘 10종을 바꾸려면 진입점에서 `configureIcons()`를 1회 호출합니다([assets.md](assets.md)).
+
+## 2. 앱 전용 커스텀 테마 만들기
 
 제품마다 고유한 분위기를 주되 대비·접근성·다크 모드는 `@haekii-studio/ui`에 맡깁니다.
 아래처럼 `--hkui-thm-*` 전체를 선언한 테마 파일을 앱에 두고 `data-hkui-theme="<app-theme>"`를 적용합니다.
@@ -16,6 +29,7 @@
     --hkui-thm-brand-chroma: 0.08;
     --hkui-thm-neutral-hue: 260;
     --hkui-thm-neutral-chroma: 0.004;
+    --hkui-thm-info-hue: 263;
     --hkui-thm-success-hue: 150;
     --hkui-thm-warning-hue: 75;
     --hkui-thm-danger-hue: 27;
@@ -36,9 +50,9 @@
     --hkui-thm-border-strength: 22%;
     --hkui-thm-shadow-strength: 35%;
 
-    /* 재질 · 질감 */
-    --hkui-thm-depth: raised;
-    --hkui-thm-material: frost;
+    /* 재질 · 질감 (neutral 기본은 flat / solid) */
+    --hkui-thm-depth: flat;
+    --hkui-thm-material: solid;
     --hkui-thm-noise: off;
 
     /* 글꼴 */
@@ -50,7 +64,7 @@
 }
 ```
 
-## 2. 컴포넌트 · 패턴(레시피) · 스노우플레이크 경계와 화면 배치 규율
+## 3. 컴포넌트 · 패턴(레시피) · 스노우플레이크 경계와 화면 배치 규율
 
 화면을 조립할 때는 **Components(공통 부품) → Patterns/Recipes(레이아웃·블록·페이지 조합) → Snowflakes(특정 화면 1회성 UI)** 경계를 지키고, 아래 시각 규율을 기본값으로 따릅니다.
 
@@ -73,7 +87,7 @@
 | 단계 표시기 (`stepper`)  | `<ol>` + `Badge` / `Divider` + `--hkui-sys-color-success-*`                                         | 결재·온보딩 다단계 진행 표시가 공통 규격으로 굳을 때           |
 | 커맨드 팔레트 (`⌘K`)     | `ModalDialog` (`material="frost"`) + `TextField` + 키보드 목록                                      | 전역 단축키 검색·명령 실행이 공통 패턴이 될 때                 |
 
-## 3. SPA 무스켈레톤 전환 · 화이트라벨 0ms 부트 스플래시
+## 4. SPA 무스켈레톤 전환 · 화이트라벨 0ms 부트 스플래시
 
 `@haekii-studio/ui`는 프레임워크·라우터에 묶이지 않는 SPA 전환 및 초기 부트 기본기를 함께 제공합니다.
 
@@ -88,7 +102,7 @@
    - 특정 제품명·이니셜 없이 3×3 기하학 도트 매트릭스를 기본 표시하고, 조직이 자체 로고를 등록한 경우 `localStorage` 캐시를 통해 재방문 0ms부터 해당 로고를 표시합니다.
    - 첫 라우트와 필수 데이터가 준비되면 `dismissBootCover()`를 호출해 `whenDrawn()`(2프레임 페인트 + `longtask` 진정) 후 부드럽게 걷고 DOM과 스타일을 완전히 제거합니다.
 
-## 4. 앱 개발과 동시 개선(도그푸딩) 워크플로
+## 5. 앱 개발과 동시 개선(도그푸딩) 워크플로
 
 실제 앱을 만들면서 `Haekii UI`의 시각 완성도와 컴포넌트 결함을 가장 빠르게 고치는 흐름입니다.
 
@@ -98,3 +112,64 @@
    - 키보드 탐색·포커스·ARIA 등 **동작 결함** → `Haekii UI/packages/ui` 또는 해당 어댑터에서 수정.
    - **도메인 특화 UI**(결재선 카드, 조직 전환기 등) → `Haekii UI`에 넣지 않고 앱 로컬 컴포넌트에 유지하되 색상·간격은 `--hkui-sys-*` 토큰만 사용.
 3. **검증 및 환류**: `Haekii UI` 수정 후 `pnpm check`를 통과시키고, 확인 사이트(`apps/site`, `pnpm dev`)에서 라이트·다크와 커스텀 브랜드 색 조합을 육안 확인합니다. 즉시 수정이 어려운 요구는 `haekii-studio/ui` 이슈로 등록해 추적합니다.
+
+## 6. ESLint로 원시 HTML 컨트롤 자동 차단하기
+
+스킬 문서는 에이전트에게 올바른 조합을 안내하지만, 온디맨드 로딩 특성상 누락될 수 있습니다. 특정 폴더만 화이트리스트로 묶으면 새로 추가된 페이지가 검사망을 빠져나가므로, **앱 전체(`src/**/*.{tsx,jsx}`)에 기본 적용하고 아직 전환하지 못한 레거시 파일만 `ignores`로 점진 축소**하는 방식을 권장합니다.
+
+```js
+// eslint.config.mjs (React / JSX 예시)
+{
+  files: ["src/**/*.{tsx,jsx}"],
+  ignores: [
+    // 아직 전환 중인 레거시 파일만 임시 등록하고, 전환 완료 시 한 줄씩 제거합니다.
+    // "src/pages/legacy-example.tsx",
+    "src/shared/ui/rich-editor/**",
+  ],
+  rules: {
+    "no-restricted-syntax": [
+      "error",
+      {
+        selector: "JSXOpeningElement[name.name='select']",
+        message: "원시 <select> 대신 @haekii-studio/ui-react <Select> 또는 <Combobox>를 사용하세요.",
+      },
+      {
+        selector: "JSXOpeningElement[name.name='textarea']",
+        message: "원시 <textarea> 대신 @haekii-studio/ui-react <Textarea>를 사용하세요.",
+      },
+      {
+        selector:
+          "JSXOpeningElement[name.name='input']:not(:has(JSXAttribute[name.name='type'][value.value=/^(file|hidden|color)$/]))",
+        message: "원시 <input> 대신 <TextField>·<Checkbox>·<Switch>를 사용하세요.",
+      },
+      {
+        selector: "JSXOpeningElement[name.name='table']",
+        message: "원시 <table> 대신 @haekii-studio/ui-react <Table>을 사용하세요.",
+      },
+      {
+        selector:
+          "JSXOpeningElement[name.name='button']:has(JSXAttribute[name.name='role'][value.value='switch'])",
+        message: "수제 role=\"switch\" 버튼 대신 <Switch>를 사용하세요.",
+      },
+      {
+        selector: "JSXAttribute[name.name='role'][value.value='tablist']",
+        message: "수동 role=\"tablist\" 대신 <Tabs> 또는 <SegmentedControl>을 사용하세요.",
+      },
+      {
+        selector: "JSXAttribute[name.name='role'][value.value='radiogroup']",
+        message: "수동 role=\"radiogroup\" 대신 <SegmentedControl> 또는 <RadioGroup>을 사용하세요.",
+      },
+      {
+        selector:
+          "JSXOpeningElement[name.name='TextField']:has(JSXAttribute[name.name='type'][value.value=/^(date|time|datetime-local|month|week)$/])",
+        message: "네이티브 date/time TextField 대신 <DatePicker> 또는 <TimePicker>를 사용하세요.",
+      },
+      {
+        selector:
+          "JSXOpeningElement[name.name='button']:has(JSXAttribute[name.name='aria-pressed'])",
+        message: "원시 <button aria-pressed> 토글 대신 <Button>·<Switch>·<SegmentedControl>을 사용하세요.",
+      },
+    ],
+  },
+}
+```

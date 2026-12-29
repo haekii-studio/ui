@@ -72,4 +72,13 @@
 | `chat-composer` | `ChatComposer` | `HkuiChatComposer` | 자동 높이 입력 칸, IME 안전 `Enter` 전송, `streaming` 중지 전환, `material`, `popup`/`header`/`start`/`end`/`footer`                        |
 | `work-log`      | `WorkLog`      | `HkuiWorkLog`      | 네이티브 `<details>` 한 줄 접이식 작업·도구 로그, `status="done\|running\|warning\|danger"`, `size="s\|m"`, `.hkui-work-log-item`           |
 
+## 자주 틀리는 API 함정
+
+- **`TextField`**: 검색 아이콘·지우기 버튼은 바깥 `relative` 래퍼 + 원시 `<input>` 대신 `start`/`end` 슬롯을 사용합니다. `type="date|time"`은 쓰지 않습니다.
+- **`Select`**: 네이티브 `<select>` 기반이므로 `<option>` 자식을 그대로 넣습니다.
+- **`Checkbox` / `Switch`**: void 요소라 자식을 받지 않으므로 바깥 `<label>`로 감쌉니다.
+- **`DatePicker` / `TimePicker`**: `onChange`가 아니라 `value`(`YYYY-MM-DD` / `HH:mm`) + `onValueChange`를 사용합니다.
+- **`Table`**: 자체 가로 스크롤 래퍼(`.hkui-table-scroll`)를 포함하므로 패딩 있는 `Card`로 중복 감싸지 않습니다. 정렬은 감싸는 `<th>`의 `aria-sort` + `TableSortButton`으로 연결합니다.
+- **`Button`**: 아이콘 전용 버튼에는 `aria-label`을 반드시 넣습니다. 모달 닫기·행 액션도 원시 `<button>` 대신 `Button`(`variant="plain"`)을 사용합니다.
+
 > 전체 CSS 계약·타입·속성 기계 판독 파일: `@haekii-studio/ui/llms.txt`, `@haekii-studio/ui/api.json`, `@haekii-studio/ui-react/api.json`, `@haekii-studio/ui-angular/api.json`.

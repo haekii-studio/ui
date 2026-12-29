@@ -1,6 +1,6 @@
 ---
 name: haekii-ui
-description: "앱에서 @haekii-studio/ui-* 디자인 시스템(CSS 토큰·테마·재질, React·Angular 38종, SPA 전환·부트 스플래시 기본기, 빈 상태 일러스트·아바타 프리셋)을 도입·조합하거나 커스텀 테마를 설계할 때 사용한다."
+description: "MANDATORY: @haekii-studio/ui·ui-react·ui-angular를 쓰는 앱에서 UI 화면·페이지·폼·검색바·필터·버튼·입력창·날짜/시간 선택·셀렉트·표·모달·드로어·시트·탭·배지·토스트·사이드바·채팅 UI를 새로 만들거나 수정할 때, 또는 디자인 시스템 도입·테마를 설계할 때 반드시 먼저 읽는다. 원시 HTML 컨트롤 대신 38종 컴포넌트와 --hkui-sys-* 토큰 사용을 강제한다."
 audience: dev
 autonomy: advisory
 tier: product
@@ -11,44 +11,62 @@ activation:
     - "@haekii-studio/ui-angular"
 ---
 
-# Haekii UI 사용 가이드
+# Haekii UI 화면 구현 가이드
 
-`@haekii-studio/ui-*`는 Tailwind 없이 동작하는 표준 CSS 토큰·컴포넌트 스타일 한 벌 위에 **React · Angular** 두 구현을 동일한 마크업 규약(`.hkui-*` + `data-*` / ARIA)으로 제공하는 디자인 시스템입니다.
+`@haekii-studio/ui-*`는 표준 CSS 토큰·컴포넌트 스타일(`.hkui-*`) 위에 **React · Angular** 두 구현을 동일한 마크업 규약으로 제공하는 디자인 시스템입니다.
 
 - 문서 · 확인 사이트: <https://ui.haekii.org>
 - 저장소: <https://github.com/haekii-studio/ui>
 
-## 1. 패키지 구성과 진입 임포트
+## 0. 화면 작성 · 수정 3단계
 
-| 패키지                      | 역할                                                                                        | 기본 임포트                                                                                                                                                                                                      |
-| --------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@haekii-studio/ui`         | 공통 기반(OKLCH CSS·테마·Zag.js 코어·전환/부트 기본기·컴포넌트 기본 아이콘·일러스트/아바타) | `@import "@haekii-studio/ui/styles.css";`<br>`@import "@haekii-studio/ui/tailwind.css";` (선택)<br>`@haekii-studio/ui/core/{icons,page-transition,boot-cover}`, `@haekii-studio/ui/assets/{avatars,empty-state}` |
-| `@haekii-studio/ui-react`   | React 19 어댑터 (네이티브 DOM + Zag.js)                                                     | `import { Button } from "@haekii-studio/ui-react";`<br>`@import "@haekii-studio/ui-react/styles.css";`<br>`@import "@haekii-studio/ui-react/tailwind.css";` (선택)                                               |
-| `@haekii-studio/ui-angular` | Angular 22 디렉티브 어댑터 (`HkuiButton` 등)                                                | `import { HkuiButton } from "@haekii-studio/ui-angular";`<br>`@import "@haekii-studio/ui-angular/styles.css";`<br>`@import "@haekii-studio/ui-angular/tailwind.css";` (선택)                                     |
+1. **매핑 먼저**: 아래 1절 표에서 사용할 컴포넌트를 먼저 고릅니다. Props·슬롯이 불확실하면 추측하지 말고 `node_modules/@haekii-studio/ui-react/api.json`(Angular는 `ui-angular/api.json`)이나 `@haekii-studio/ui/llms.txt`를 확인합니다.
+2. **컴포넌트 · 토큰 조립**: 38종 컴포넌트와 `--hkui-sys-*` 토큰(또는 `@haekii-studio/ui/tailwind.css` 유틸리티)으로 작성합니다. **같은 앱의 기존 레거시 페이지에 원시 HTML이 남아 있어도 절대 본뜨지 않습니다.**
+3. **완료 전 자가 점검**: 3절 5개 항목이 수정·생성한 모든 파일에서 통과하는지 확인한 뒤 마칩니다.
 
-> 주의: `@haekii-studio/ui`의 CSS 엔트리는 `@haekii-studio/ui/styles.css`입니다. React/Angular 패키지에서도 `@haekii-studio/ui-react/styles.css`, `@haekii-studio/ui-angular/styles.css`로 동일 스타일을 불러올 수 있습니다.
+## 1. 원시 HTML → Haekii UI 1:1 대체 표
 
-## 2. 핵심 구현 원칙
+| 필요한 UI                                                                   | 대신 쓸 컴포넌트 (React / Angular)                                                                              | 핵심 규약                                               |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 텍스트·검색·이메일·숫자 `<input>`                                           | `TextField` / `HkuiTextField`, `HkuiTextFieldControl`                                                           | 검색 아이콘·지우기 버튼은 `start`/`end` 슬롯 사용       |
+| 날짜 `<input type="date">` · `TextField type="date"`                        | `DatePicker` / `HkuiDatePicker`                                                                                 | `value`(`YYYY-MM-DD`) + `onValueChange`                 |
+| 시간 `<input type="time">` · `TextField type="time"`                        | `TimePicker` / `HkuiTimePicker`                                                                                 | `value`(`HH:mm`) + `onValueChange`                      |
+| `<select>`                                                                  | `Select` / `HkuiSelect`                                                                                         | 검색·자동완성이 필요하면 `Combobox` / `HkuiCombobox`    |
+| `<textarea>`                                                                | `Textarea` / `HkuiTextarea`                                                                                     | `resize="vertical\|none\|auto"`                         |
+| 라벨 + 입력 + 도움말·오류 묶음                                              | `Field`, `FieldGroup` / `HkuiField`, `HkuiFieldGroup`                                                           | 라벨·오류 ARIA 자동 연결                                |
+| 체크박스 · 스위치 · 라디오                                                  | `Checkbox` · `Switch` · `RadioGroup`                                                                            | `Checkbox`·`Switch`는 void 요소(바깥 `<label>`로 감쌈)  |
+| 동작·아이콘·닫기·필터 `<button>`                                            | `Button` / `HkuiButton`                                                                                         | 메뉴는 `DropdownMenu`, 팝업은 `Popover`                 |
+| 수제 탭(`role="tablist"`) · 보기 전환(`aria-pressed` / `role="radiogroup"`) | `Tabs` · `SegmentedControl`                                                                                     | `Tabs`는 패널 전환, `SegmentedControl`은 보기·모드 전환 |
+| 목록 표 `<table>`                                                           | `Table`, `TableSortButton` / `HkuiTable`                                                                        | 정렬 상태(`aria-sort`)는 감싸는 `<th>`에 선언           |
+| 모달 · 파괴적 확인 · 사이드 패널 · 하단 시트                                | `ModalDialog` · `AlertDialog` · `Drawer` · `BottomSheet`                                                        | 되돌리기 어려운 삭제·탈퇴 확인은 `AlertDialog`          |
+| 배지 · 안내 상자 · 빈 목록 · 로딩 · 토스트                                  | `Badge` · `Callout` · `EmptyState` · `Spinner`/`Skeleton` · `ToastProvider`+`useToast`                          | 빈 목록은 표 머리 줄만 남기지 않고 `EmptyState`로 안내  |
+| 사이드바 · 경로 · 구분선 · 아바타 · 대화 UI                                 | `SidebarNavigation` · `Breadcrumb` · `Divider` · `Avatar` · `ChatThread`/`ChatMessage`/`ChatComposer`/`WorkLog` | 대화·에이전트 실행 로그는 전용 4종 조합                 |
 
-1. **토큰 우선 커스터마이징**: 브랜드 색·곡선·밀도·테두리·그림자·재질은 `--hkui-thm-*` 테마 변수와 `data-hkui-*` 속성으로 조정합니다. 컴포넌트 내부 클래스에 임의의 인라인 스타일이나 하드코딩 색을 덮어쓰지 않습니다.
-2. **Tailwind v4 호환**: `@haekii-studio/ui`는 `theme`, `base`, `components`, `utilities` 캐스케이드 레이어를 사용하므로 Tailwind v4 유틸리티 레이어와 안전하게 공존합니다. 선택 브리지 `@haekii-studio/ui/tailwind.css`(또는 `-react`/`-angular`)를 함께 불러오면 시스템 토큰 유틸리티(`bg-surface`, `text-quiet`, `rounded-field` 등)와 `data-hkui-color-scheme="dark"` 기반 `dark:` 변형이 자동 연결됩니다.
-3. **두 구현의 동일 DOM 계약**: React·Angular 모두 동일한 `.hkui-<slug>` 클래스, `data-variant`, `data-color`, `data-size`, `data-material` 속성을 사용합니다. 순수 HTML/CSS만 쓰는 화면에서도 같은 클래스·속성 규약을 그대로 적용할 수 있습니다.
-4. **외부 아이콘 라이브러리 선택 · 컴포넌트 전용 자산 서브패스**: 범용 UI 아이콘 묶음은 패키지에 포함하지 않습니다. 앱 환경에 맞는 검증된 외부 아이콘 라이브러리(**Lucide**, **Solar(Iconify)**, **Phosphor**, **Tabler** 등)를 하나 골라 쓰고, 컴포넌트가 자체적으로 그리는 기본 아이콘 10종(달력·닫기·상태·화살표)만 필요할 때 `@haekii-studio/ui/core/icons`의 `configureIcons()`로 맞춥니다. 빈 상태 일러스트와 아바타 프리셋은 해당 컴포넌트와 함께 `@haekii-studio/ui/assets/{empty-state,avatars}` 서브패스로만 불러옵니다.
-5. **컴포넌트 조합 우선**: 새 UI가 필요할 때는 먼저 38종 기본 컴포넌트 조합으로 해결하고, 시스템 공통 부품이 부족하거나 시각 결함이 보이면 앱 임시 패치로 굳히기 전에 `Haekii UI`에 피드백·개선으로 환류합니다.
+## 2. 핵심 구현 규율과 허용 예외
 
-## 3. 빠른 도입 체크리스트
+1. **레거시 모방 금지**: 기존 코드에 원시 태그가 있더라도 새 코드·수정 코드에서는 1절 컴포넌트 표에 맞춰 Haekii UI로 작성합니다.
+2. **원시 HTML 허용 예외**: `<input type="file|hidden|color">`, 리치 텍스트 에디터(ProseMirror/Tiptap 등) 내부 툴바, 카드·행 전체를 감싸는 비정형 컨테이너 트리거만 허용합니다. 버튼 모양·칩·탭·닫기·액션 버튼은 반드시 `Button` 등 컴포넌트를 사용합니다.
+3. **토큰 · Tailwind 브리지 우선**: 하드코딩 HEX/RGB 색·`!important` 덮어쓰기를 피하고 `--hkui-sys-*` 및 `@haekii-studio/ui/tailwind.css` 유틸리티(`bg-surface`, `text-quiet`, `border-surface`, `rounded-field` 등)를 사용합니다.
+4. **크기 · 시선 위계**: 기본 컨트롤은 `size="m"`, 툴바 검색·필터는 `size="s"`, 강조 대표 버튼(`variant="accent"`)은 화면당 최대 1개만 둡니다. 이미 테두리와 머리 줄을 가진 `Table`을 패딩 있는 `Card` 안에 중복으로 감싸지 않습니다.
+5. **결함 환류**: 컴포넌트 자체의 시각·동작 버그나 누락은 앱 임시 CSS 패치로 덮지 않고 `Haekii UI`로 환류합니다.
 
-1. 앱 엔트리에 `@haekii-studio/ui/styles.css`를 1회 임포트합니다(단일 기본 테마 `neutral` 포함: 무채색 잉크 블랙 프라이머리 · 4대 독립 상태색 · `solid` 기본 면 재질). 유채색 브랜드 강조가 필요하면 `--hkui-thm-brand-hue`와 `--hkui-thm-brand-chroma`(0.02 이상)를 덮어쓰고, 반투명·간유리는 필요한 자리에만 `data-material="frost"`로 적용합니다.
-2. 프레임워크에 맞는 어댑터 패키지(`@haekii-studio/ui-react` | `@haekii-studio/ui-angular`)를 설치합니다. 순수 CSS·코어·자산만 쓸 때는 `@haekii-studio/ui`만 설치합니다.
-3. 앱에서 쓸 외부 아이콘 라이브러리(기본 추천: **Lucide**, 부드러운 톤: **Solar(Iconify)**, 다양한 웨이트: **Phosphor**, 대시보드 다량 아이콘: **Tabler**)를 정해 일관되게 사용하고, 컴포넌트 자체 기본 아이콘 10종을 바꾸려면 진입점에서 `configureIcons()`를 1회 호출합니다.
-4. 아이콘 권장 기준, `EmptyState` 일러스트, `Avatar` 프리셋 사용법은 [references/assets.md](references/assets.md)를 확인합니다.
-5. 상세 스펙은 아래 레퍼런스 문서를 필요한 항목만 선택해 읽습니다.
+## 3. 완료 전 자가 점검
 
-## 4. 상세 레퍼런스
+수정·생성한 모든 UI 파일에 대해 아래 5가지를 확인합니다.
 
-| 문서                                                                | 언제 읽는가                                                                                                                                                 |
-| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [tokens-and-themes.md](references/tokens-and-themes.md)             | OKLCH 테마 변수(`--hkui-thm-*`), 시스템 토큰(`--hkui-sys-*`), 단일 기본 테마 `neutral`(잉크 블랙·4대 상태색), `frost` 재질·`noise`, `data-hkui-*` 속성 제어 |
-| [components.md](references/components.md)                           | 38종 컴포넌트 전체 카탈로그, React / Angular 매핑, 공통 `variant`·`color`·`size`·슬롯 규약                                                                  |
-| [assets.md](references/assets.md)                                   | 추천 외부 아이콘 라이브러리(Lucide·Solar·Phosphor·Tabler), `configureIcons()` 전역 교체, `EmptyState` 일러스트, `Avatar` 프리셋                             |
-| [dogfooding-and-patterns.md](references/dogfooding-and-patterns.md) | 커스텀 앱 테마 작성법, 로컬 `Haekii UI` 연결 도그푸딩, 앱 전용 래퍼 경계, 누락 컴포넌트 대응 패턴                                                           |
+1. 허용 예외 외 원시 `<select>`·`<textarea>`·`<table>`·`<input>`·수제 `role="tablist|radiogroup|switch"`·수제 칩/닫기/액션 `<button>`이 0건인가?
+2. 날짜·시간 입력이 `DatePicker`·`TimePicker`로 작성되었는가?
+3. 하드코딩 HEX/RGB 색과 컴포넌트 내부 강제 인라인 `style`이 없는가?
+4. 빈 상태(`EmptyState`), 로딩(`Spinner`/`Skeleton`), 파괴적 확인(`AlertDialog`)을 빠뜨리지 않았는가?
+5. 대상 앱의 린트·타입체크를 통과했는가?
+
+## 4. 상황별 상세 레퍼런스
+
+필요한 분기만 골라 읽습니다.
+
+| 문서                                                                | 언제 읽는가                                                                                                                        |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| [components.md](references/components.md)                           | 38종 전체 카탈로그, React/Angular 매핑, 공통 속성 규약, **자주 틀리는 API 함정**                                                   |
+| [tokens-and-themes.md](references/tokens-and-themes.md)             | `--hkui-thm-*`/`--hkui-sys-*`, `data-hkui-*` 속성, 단일 기본 테마 `neutral`, `frost` 재질, Tailwind v4 브리지                      |
+| [assets.md](references/assets.md)                                   | 외부 아이콘 라이브러리(Lucide·Solar·Phosphor·Tabler), `configureIcons()`, Bite/Glyph Crew 아바타·`EmptyState` Scenes               |
+| [dogfooding-and-patterns.md](references/dogfooding-and-patterns.md) | **최초 패키지 도입·CSS 임포트**, 커스텀 테마 작성, SPA 전환·부트 스플래시, **ESLint 원시 HTML 자동 차단 설정**, 도그푸딩·환류 절차 |

@@ -16,6 +16,8 @@
 | ------------------------ | --------------------------------------- | ----------------------------------------------------------- |
 | `data-hkui-theme`        | `neutral` \| 커스텀 이름                | 테마 선택. 생략 시 기본 단일 테마 `neutral`                 |
 | `data-hkui-color-scheme` | `light` \| `dark`                       | 색 모드 강제. 생략 시 OS 설정(`light-dark()`) 추종          |
+| `data-hkui-depth`        | `flat` \| `raised`                      | 입체감 전환. 생략 시 테마 기본값(`flat`)                    |
+| `data-hkui-material`     | `solid` \| `frost`                      | 면 재질 전환. 생략 시 테마 기본값(`solid`)                  |
 | `data-hkui-scale`        | `90` \| `95` \| `100` \| `105` \| `110` | 컴포넌트 크기·간격·글자 전체 배율(루트 `rem` 불변)          |
 | `data-hkui-pointer`      | `fine` \| `coarse`                      | 포인터 밀도 고정(`coarse`는 터치용 1.15배 + 입력 최소 16px) |
 
@@ -34,7 +36,7 @@
 | `scale-field` / `selector` / `space`                      | `1` / `1` / `1`                                     | 균형 밀도 배수(글자 크기 유지)                                          |
 | `border-width` / `border-strength`                        | `1px` / `0%`                                        | 테두리 두께·진하기(`0%`로 박스 경계 통일)                               |
 | `shadow-strength`                                         | `32%`                                               | 떠 있는 크롬·오버레이 그림자 강도                                       |
-| `depth`                                                   | `raised`                                            | `raised`(그림자) \| `flat`(선 구분)                                     |
+| `depth`                                                   | `flat`                                              | `flat`(선·면 구분, 기본) \| `raised`(그림자)                            |
 | `material`                                                | `solid`                                             | 기본 단색 면 (`data-material="frost"`로 간유리 적용)                    |
 | `noise`                                                   | `off`                                               | `on` 설정 시 채움 요소에 `soft-light` 미세 입자 질감                    |
 | `font-sans` / `font-mono` / `font-heading` / `font-latin` | Pretendard Variable + system-ui                     | 글꼴 스택 (`latin` 지정 시 영문·숫자 우선 적용)                         |
