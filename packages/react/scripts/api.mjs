@@ -54,6 +54,8 @@ const COMPONENTS = [
     props: "SidebarNavigationItemProps",
   },
   { name: "Breadcrumb", file: "src/breadcrumb/breadcrumb.tsx", props: "BreadcrumbProps" },
+  { name: "Pagination", file: "src/pagination/pagination.tsx", props: "PaginationProps" },
+  { name: "LoadMore", file: "src/load-more/load-more.tsx", props: "LoadMoreProps" },
   { name: "Table", file: "src/table/table.tsx", props: "TableProps" },
   { name: "Tabs", file: "src/tabs/tabs.tsx", props: "TabsProps" },
   { name: "DatePicker", file: "src/date-picker/date-picker.tsx", props: "DatePickerProps" },

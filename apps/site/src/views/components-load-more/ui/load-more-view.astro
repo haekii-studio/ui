@@ -1,0 +1,12 @@
+---
+import { LOAD_MORE_GUIDE } from "@/entities/catalog";
+import { ComponentDoc } from "@/widgets/component-doc";
+
+// 더 보기 버튼 문서. 틀과 예시는 공통 위젯이 그리고, 여기서는 쓰임과 구현별 이름만 넘긴다.
+const IMPLS = {
+  react: { name: "LoadMore" },
+  angular: { name: "HkuiLoadMore" },
+};
+---
+
+<ComponentDoc guide={{ ...LOAD_MORE_GUIDE, slug: "load-more" }} impls={IMPLS} />

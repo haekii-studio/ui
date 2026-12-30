@@ -26,6 +26,8 @@ const VALUES: Partial<Record<Slug, Values>> = {
   table: { size: "s", compact: true },
   "sidebar-navigation": { compact: true, badges: true },
   "time-picker": { value: "09:30" },
+  pagination: { size: "s" },
+  "load-more": { showProgress: true, size: "s" },
 };
 
 // 다른 요소의 id를 가리키는 속성. 공백으로 여러 id를 나열하는 속성도 있다.
@@ -105,6 +107,8 @@ const TILE_SCENES: Partial<Record<Slug, string>> = {
   switch: "checked",
   table: "compact",
   tabs: "variants",
+  pagination: "base",
+  "load-more": "base",
   "text-field": "variants",
   textarea: "variants",
 };
@@ -237,6 +241,8 @@ const CARD_SCALES: Partial<Record<Slug, CardPreview["scale"]>> = {
   callout: "compact",
   tabs: "compact",
   breadcrumb: "compact",
+  pagination: "compact",
+  "load-more": "compact",
   "radio-group": "compact",
   "progress-bar": "compact",
   skeleton: "compact",

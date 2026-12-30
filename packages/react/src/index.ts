@@ -22,8 +22,10 @@ export {
 } from "./dropdown-menu/dropdown-menu.js";
 export { EmptyState, type EmptyStateProps } from "./empty-state/empty-state.js";
 export { Field, FieldGroup, type FieldGroupProps, type FieldProps } from "./field/field.js";
+export { LoadMore, type LoadMoreProps } from "./load-more/load-more.js";
 export { ModalDialog, type ModalDialogProps } from "./modal-dialog/modal-dialog.js";
 export { PageProgress, type PageProgressProps } from "./page-progress/page-progress.js";
+export { Pagination, type PaginationProps } from "./pagination/pagination.js";
 export { ProgressBar, type ProgressBarProps } from "./progress-bar/progress-bar.js";
 export { Popover, type PopoverProps } from "./popover/popover.js";
 export {

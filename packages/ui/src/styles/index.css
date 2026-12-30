@@ -71,6 +71,8 @@
 @import "./components/field.css";
 @import "./components/sidebar-navigation.css";
 @import "./components/breadcrumb.css";
+@import "./components/pagination.css";
+@import "./components/load-more.css";
 @import "./components/table.css";
 @import "./components/tabs.css";
 @import "./components/date-picker.css";

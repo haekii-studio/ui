@@ -1,6 +1,6 @@
 ---
 name: haekii-ui
-description: "MANDATORY: @haekii-studio/ui·ui-react·ui-angular를 쓰는 앱에서 UI 화면·페이지·폼·검색바·필터·버튼·입력창·날짜/시간 선택·셀렉트·표·모달·드로어·시트·탭·배지·토스트·사이드바·채팅 UI를 새로 만들거나 수정할 때, 또는 디자인 시스템 도입·테마를 설계할 때 반드시 먼저 읽는다. 원시 HTML 컨트롤 대신 38종 컴포넌트와 --hkui-sys-* 토큰 사용을 강제한다."
+description: "MANDATORY: @haekii-studio/ui·ui-react·ui-angular를 쓰는 앱에서 UI 화면·페이지·폼·검색바·필터·버튼·입력창·날짜/시간 선택·셀렉트·표·페이지네이션·더 보기 버튼·모달·드로어·시트·탭·배지·토스트·사이드바·채팅 UI를 새로 만들거나 수정할 때, 또는 디자인 시스템 도입·테마를 설계할 때 반드시 먼저 읽는다. 원시 HTML 컨트롤 대신 40종 컴포넌트와 --hkui-sys-* 토큰 사용을 강제한다."
 audience: dev
 autonomy: advisory
 tier: product
@@ -21,26 +21,26 @@ activation:
 ## 0. 화면 작성 · 수정 3단계
 
 1. **매핑 먼저**: 아래 1절 표에서 사용할 컴포넌트를 먼저 고릅니다. Props·슬롯이 불확실하면 추측하지 말고 `node_modules/@haekii-studio/ui-react/api.json`(Angular는 `ui-angular/api.json`)이나 `@haekii-studio/ui/llms.txt`를 확인합니다.
-2. **컴포넌트 · 토큰 조립**: 38종 컴포넌트와 `--hkui-sys-*` 토큰(또는 `@haekii-studio/ui/tailwind.css` 유틸리티)으로 작성합니다. **같은 앱의 기존 레거시 페이지에 원시 HTML이 남아 있어도 절대 본뜨지 않습니다.**
+2. **컴포넌트 · 토큰 조립**: 40종 컴포넌트와 `--hkui-sys-*` 토큰(또는 `@haekii-studio/ui/tailwind.css` 유틸리티)으로 작성합니다. **같은 앱의 기존 레거시 페이지에 원시 HTML이 남아 있어도 절대 본뜨지 않습니다.**
 3. **완료 전 자가 점검**: 3절 5개 항목이 수정·생성한 모든 파일에서 통과하는지 확인한 뒤 마칩니다. 앱 최초 도입 시에는 ESLint 원시 HTML 자동 차단 규칙을 함께 설정합니다([dogfooding-and-patterns.md](references/dogfooding-and-patterns.md) 1절 5단계·6절).
 
 ## 1. 원시 HTML → Haekii UI 1:1 대체 표
 
-| 필요한 UI                                                                   | 대신 쓸 컴포넌트 (React / Angular)                                                                              | 핵심 규약                                               |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| 텍스트·검색·이메일·숫자 `<input>`                                           | `TextField` / `HkuiTextField`, `HkuiTextFieldControl`                                                           | 검색 아이콘·지우기 버튼은 `start`/`end` 슬롯 사용       |
-| 날짜 `<input type="date">` · `TextField type="date"`                        | `DatePicker` / `HkuiDatePicker`                                                                                 | `value`(`YYYY-MM-DD`) + `onValueChange`                 |
-| 시간 `<input type="time">` · `TextField type="time"`                        | `TimePicker` / `HkuiTimePicker`                                                                                 | `value`(`HH:mm`) + `onValueChange`                      |
-| `<select>`                                                                  | `Select` / `HkuiSelect`                                                                                         | 검색·자동완성이 필요하면 `Combobox` / `HkuiCombobox`    |
-| `<textarea>`                                                                | `Textarea` / `HkuiTextarea`                                                                                     | `resize="vertical\|none\|auto"`                         |
-| 라벨 + 입력 + 도움말·오류 묶음                                              | `Field`, `FieldGroup` / `HkuiField`, `HkuiFieldGroup`                                                           | 라벨·오류 ARIA 자동 연결                                |
-| 체크박스 · 스위치 · 라디오                                                  | `Checkbox` · `Switch` · `RadioGroup`                                                                            | `Checkbox`·`Switch`는 void 요소(바깥 `<label>`로 감쌈)  |
-| 동작·아이콘·닫기·필터 `<button>`                                            | `Button` / `HkuiButton`                                                                                         | 메뉴는 `DropdownMenu`, 팝업은 `Popover`                 |
-| 수제 탭(`role="tablist"`) · 보기 전환(`aria-pressed` / `role="radiogroup"`) | `Tabs` · `SegmentedControl`                                                                                     | `Tabs`는 패널 전환, `SegmentedControl`은 보기·모드 전환 |
-| 목록 표 `<table>`                                                           | `Table`, `TableSortButton` / `HkuiTable`                                                                        | 정렬 상태(`aria-sort`)는 감싸는 `<th>`에 선언           |
-| 모달 · 파괴적 확인 · 사이드 패널 · 하단 시트                                | `ModalDialog` · `AlertDialog` · `Drawer` · `BottomSheet`                                                        | 되돌리기 어려운 삭제·탈퇴 확인은 `AlertDialog`          |
-| 배지 · 안내 상자 · 빈 목록 · 로딩 · 토스트                                  | `Badge` · `Callout` · `EmptyState` · `Spinner`/`Skeleton` · `ToastProvider`+`useToast`                          | 빈 목록은 표 머리 줄만 남기지 않고 `EmptyState`로 안내  |
-| 사이드바 · 경로 · 구분선 · 아바타 · 대화 UI                                 | `SidebarNavigation` · `Breadcrumb` · `Divider` · `Avatar` · `ChatThread`/`ChatMessage`/`ChatComposer`/`WorkLog` | 대화·에이전트 실행 로그는 전용 4종 조합                 |
+| 필요한 UI                                                                   | 대신 쓸 컴포넌트 (React / Angular)                                                                                                          | 핵심 규약                                                           |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| 텍스트·검색·이메일·숫자 `<input>`                                           | `TextField` / `HkuiTextField`, `HkuiTextFieldControl`                                                                                       | 검색 아이콘·지우기 버튼은 `start`/`end` 슬롯 사용                   |
+| 날짜 `<input type="date">` · `TextField type="date"`                        | `DatePicker` / `HkuiDatePicker`                                                                                                             | `value`(`YYYY-MM-DD`) + `onValueChange`                             |
+| 시간 `<input type="time">` · `TextField type="time"`                        | `TimePicker` / `HkuiTimePicker`                                                                                                             | `value`(`HH:mm`) + `onValueChange`                                  |
+| `<select>`                                                                  | `Select` / `HkuiSelect`                                                                                                                     | 검색·자동완성이 필요하면 `Combobox` / `HkuiCombobox`                |
+| `<textarea>`                                                                | `Textarea` / `HkuiTextarea`                                                                                                                 | `resize="vertical\|none\|auto"`                                     |
+| 라벨 + 입력 + 도움말·오류 묶음                                              | `Field`, `FieldGroup` / `HkuiField`, `HkuiFieldGroup`                                                                                       | 라벨·오류 ARIA 자동 연결                                            |
+| 체크박스 · 스위치 · 라디오                                                  | `Checkbox` · `Switch` · `RadioGroup`                                                                                                        | `Checkbox`·`Switch`는 void 요소(바깥 `<label>`로 감쌈)              |
+| 동작·아이콘·닫기·필터 `<button>`                                            | `Button` / `HkuiButton`                                                                                                                     | 메뉴는 `DropdownMenu`, 팝업은 `Popover`                             |
+| 수제 탭(`role="tablist"`) · 보기 전환(`aria-pressed` / `role="radiogroup"`) | `Tabs` · `SegmentedControl`                                                                                                                 | `Tabs`는 패널 전환, `SegmentedControl`은 보기·모드 전환             |
+| 목록 표 `<table>`                                                           | `Table`, `TableSortButton` / `HkuiTable`                                                                                                    | 정렬 상태(`aria-sort`)는 감싸는 `<th>`에 선언                       |
+| 모달 · 파괴적 확인 · 사이드 패널 · 하단 시트                                | `ModalDialog` · `AlertDialog` · `Drawer` · `BottomSheet`                                                                                    | 되돌리기 어려운 삭제·탈퇴 확인은 `AlertDialog`                      |
+| 배지 · 안내 상자 · 빈 목록 · 로딩 · 토스트                                  | `Badge` · `Callout` · `EmptyState` · `Spinner`/`Skeleton` · `ToastProvider`+`useToast`                                                      | 빈 목록은 표 머리 줄만 남기지 않고 `EmptyState`로 안내              |
+| 사이드바 · 경로 · 페이지네이션 · 더 보기 버튼 · 구분선 · 아바타 · 대화 UI   | `SidebarNavigation` · `Breadcrumb` · `Pagination` · `LoadMore` · `Divider` · `Avatar` · `ChatThread`/`ChatMessage`/`ChatComposer`/`WorkLog` | 테이블은 `Pagination`, 피드는 `LoadMore`, 대화·로그는 전용 4종 조합 |
 
 ## 2. 핵심 구현 규율과 허용 예외
 
@@ -67,7 +67,7 @@ activation:
 
 | 문서                                                                | 언제 읽는가                                                                                                             |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| [components.md](references/components.md)                           | 38종 전체 카탈로그, React/Angular 매핑, 공통 속성 규약, **자주 틀리는 API 함정**                                        |
+| [components.md](references/components.md)                           | 40종 전체 카탈로그, React/Angular 매핑, 공통 속성 규약, **자주 틀리는 API 함정**                                        |
 | [tokens-and-themes.md](references/tokens-and-themes.md)             | `--hkui-thm-*`/`--hkui-sys-*`, `data-hkui-*` 속성, 단일 기본 테마 `neutral`, `frost` 재질, Tailwind v4 브리지           |
 | [assets.md](references/assets.md)                                   | 외부 아이콘 라이브러리(Lucide·Solar·Phosphor·Tabler), `configureIcons()`, Bite/Glyph Crew 아바타·`EmptyState` Scenes    |
 | [dogfooding-and-patterns.md](references/dogfooding-and-patterns.md) | **최초 도입(CSS 임포트·ESLint 원시 HTML 자동 차단 설정)**, 커스텀 테마 작성, SPA 전환·부트 스플래시, 도그푸딩·환류 절차 |

@@ -57,6 +57,10 @@ import { sidebarNavigationCode } from "./entries/sidebar-navigation/code";
 import { SIDEBAR_NAVIGATION_SANDBOX } from "./entries/sidebar-navigation/sandbox";
 import { breadcrumbCode } from "./entries/breadcrumb/code";
 import { BREADCRUMB_SANDBOX } from "./entries/breadcrumb/sandbox";
+import { paginationCode } from "./entries/pagination/code";
+import { PAGINATION_SANDBOX } from "./entries/pagination/sandbox";
+import { loadMoreCode } from "./entries/load-more/code";
+import { LOAD_MORE_SANDBOX } from "./entries/load-more/sandbox";
 import { tableCode } from "./entries/table/code";
 import { TABLE_SANDBOX } from "./entries/table/sandbox";
 import { tabsCode } from "./entries/tabs/code";
@@ -128,6 +132,8 @@ export {
   type SidebarNavigationValues,
 } from "./entries/sidebar-navigation/sandbox";
 export { breadcrumbEntries, type BreadcrumbValues } from "./entries/breadcrumb/sandbox";
+export type { PaginationValues } from "./entries/pagination/sandbox";
+export type { LoadMoreValues } from "./entries/load-more/sandbox";
 export { TABLE_TEXT, tableData, type TableValues } from "./entries/table/sandbox";
 export { tabsData, type TabsIcon, type TabsValues } from "./entries/tabs/sandbox";
 export {
@@ -184,6 +190,8 @@ export const SANDBOXES = {
   field: { spec: FIELD_SANDBOX, code: fieldCode },
   "sidebar-navigation": { spec: SIDEBAR_NAVIGATION_SANDBOX, code: sidebarNavigationCode },
   breadcrumb: { spec: BREADCRUMB_SANDBOX, code: breadcrumbCode },
+  pagination: { spec: PAGINATION_SANDBOX, code: paginationCode },
+  "load-more": { spec: LOAD_MORE_SANDBOX, code: loadMoreCode },
   table: { spec: TABLE_SANDBOX, code: tableCode },
   tabs: { spec: TABS_SANDBOX, code: tabsCode },
   "date-picker": { spec: DATE_PICKER_SANDBOX, code: datePickerCode },

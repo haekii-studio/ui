@@ -1,4 +1,4 @@
-// 38종 컴포넌트의 와이어프레임 아키타입 매핑 및 실제 맥락 기준 컷신 정의.
+// 컴포넌트별 와이어프레임 아키타입 매핑 및 실제 맥락 기준 컷신 정의.
 // 단순 크기·색·스타일 비교처럼 옵션 탭에서 조작 가능한 축은 컷신으로 중복하지 않고,
 // 배치 맥락이나 구조가 확연히 다른 경우만 2~4개 컷신을 둔다.
 import { defaultValues, type SandboxSpec, type Values } from "@/entities/catalog/client";
@@ -172,6 +172,34 @@ const CURATED_CUTSCENES: Partial<Record<string, CutsceneSpec[]>> = {
   breadcrumb: [
     { id: "base", label: "기본 경로", archetype: "toolbar-header", overrides: {} },
     { id: "long", label: "긴 경로", archetype: "toolbar-header", overrides: { long: true } },
+  ],
+  pagination: [
+    {
+      id: "page",
+      label: "페이지 선택",
+      archetype: "list-card",
+      overrides: { mode: "page", showPageSize: true },
+    },
+    {
+      id: "cursor",
+      label: "커서 이동",
+      archetype: "list-card",
+      overrides: { mode: "cursor", showPageSize: false },
+    },
+  ],
+  "load-more": [
+    {
+      id: "more",
+      label: "더 보기",
+      archetype: "list-card",
+      overrides: { showProgress: true, align: "center" },
+    },
+    {
+      id: "exhausted",
+      label: "모두 불러옴",
+      archetype: "list-card",
+      overrides: { showProgress: true, exhausted: true },
+    },
   ],
   badge: [
     { id: "label", label: "상태 라벨", archetype: "toolbar-header", overrides: {} },

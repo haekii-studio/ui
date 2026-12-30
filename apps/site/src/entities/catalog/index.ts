@@ -32,6 +32,8 @@ export { TEXTAREA_GUIDE } from "./entries/textarea/guide";
 export { FIELD_GUIDE } from "./entries/field/guide";
 export { SIDEBAR_NAVIGATION_GUIDE } from "./entries/sidebar-navigation/guide";
 export { BREADCRUMB_GUIDE } from "./entries/breadcrumb/guide";
+export { PAGINATION_GUIDE } from "./entries/pagination/guide";
+export { LOAD_MORE_GUIDE } from "./entries/load-more/guide";
 export { TABLE_GUIDE } from "./entries/table/guide";
 export { TABS_GUIDE } from "./entries/tabs/guide";
 export { DATE_PICKER_GUIDE } from "./entries/date-picker/guide";

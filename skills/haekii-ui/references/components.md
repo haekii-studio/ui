@@ -1,4 +1,4 @@
-# 컴포넌트 38종 카탈로그
+# 컴포넌트 40종 카탈로그
 
 모든 컴포넌트는 **React(`@haekii-studio/ui-react`) · Angular(`@haekii-studio/ui-angular`)** 두 구현을 동시 제공하며, 동일한 `.hkui-<slug>` 클래스와 `data-*` 속성을 공유합니다.
 
@@ -50,13 +50,15 @@
 | `callout`       | `Callout`                   | `HkuiCallout`                     | `color`(기본 `brand`), `variant`(기본 `filled-outlined`), `size`, `hideIcon`, `icon`, `.hkui-callout-body`                                                                |
 | `empty-state`   | `EmptyState`                | `HkuiEmptyState`                  | `size="s\|m\|l"`, `scene="empty\|search\|not-found\|error\|unselected\|all-done\|no-access\|offline"`(v0.8.0 순수 SVG 라인 필드 기본), `color`, `illustration`, `actions` |
 
-## 4. 탐색 · 표시 (8종)
+## 4. 탐색 · 표시 (10종)
 
 | slug                 | React                                      | Angular                                                    | 핵심 속성 · 비고                                                                                                                                                     |
 | -------------------- | ------------------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sidebar-navigation` | `SidebarNavigation`, `...Group`, `...Item` | `HkuiSidebarNavigation`                                    | `.hkui-sidebar-navigation-{body,group,heading,list,item,icon,label,badge,end}`, `end` 슬롯, `aria-current="page"`, `collapsed`, `size`                               |
 | `breadcrumb`         | `Breadcrumb`                               | `HkuiBreadcrumb`                                           | 마지막 항목 자동 `aria-current="page"`, `size="s\|m\|l"`                                                                                                             |
 | `tabs`               | `Tabs`, `TabsList`, `TabsTab`, `TabsPanel` | `HkuiTabs`, `HkuiTabsList`, `HkuiTabsTab`, `HkuiTabsPanel` | `variant="plain\|filled"`, `size`, `orientation="horizontal\|vertical"`                                                                                              |
+| `pagination`         | `Pagination`                               | `HkuiPagination`                                           | `mode="page\|cursor"`, `size="s\|m"`, `border="top\|none"`, `page`, `totalItems`, `pageSize`, `pageSizeOptions`, `loadedCount`, `hasPrevious`, `hasNext`             |
+| `load-more`          | `LoadMore`                                 | `HkuiLoadMore`                                             | `size="s\|m\|l"`, `align="center\|start\|stretch"`, `hasMore`, `loading`, `loadedCount`, `totalCount`, `batchSize`, `onLoadMore`/`(loadMore)`                        |
 | `card`               | `Card`                                     | `HkuiCard`                                                 | `variant`(기본 `outlined`), `size="s\|m\|l"`, `material`, `media`/`header`/`footer`, `.hkui-card-link`                                                               |
 | `table`              | `Table`, `TableSortButton`                 | `HkuiTable`                                                | 네이티브 `<table>` + 가로 스크롤 래퍼. `size`, `layout="auto\|fixed"`, `resizable`(무소음 열 폭 조절·가로 스크롤 0px), `striped`, `stickyHeader`, `data-align="end"` |
 | `badge`              | `Badge`                                    | `HkuiBadge`                                                | `color`, `variant`(기본 `filled`), `size="xs\|s\|m\|l"`, `shape="pill\|rounded"`, `start`/`end`                                                                      |

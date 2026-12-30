@@ -44,6 +44,22 @@ export const COMPONENTS = [
       "개요·활동·설정처럼 한 화면 안의 내용을 몇 갈래로 나눠 두고 오갈 때 씁니다. 패널 없이 탭 목록만 두어 보기 전환에도 씁니다.",
   },
   {
+    href: "/components/pagination/",
+    category: "navigation-and-search",
+    label: "페이지네이션",
+    name: "페이지네이션(Pagination)",
+    description:
+      "표나 목록 아래에 두어 현재 범위 요약과 페이지 번호 이동, 페이지당 표시 개수 전환을 한 줄로 제공합니다.",
+  },
+  {
+    href: "/components/load-more/",
+    category: "navigation-and-search",
+    label: "더 보기 버튼",
+    name: "더 보기 버튼(Load More)",
+    description:
+      "커서 기반 목록이나 카드 피드 아래에서 표시 건수와 진행 막대를 보여 주고 다음 묶음을 이어서 불러옵니다.",
+  },
+  {
     href: "/components/segmented-control/",
     category: "selection-and-input",
     label: "세그먼트 컨트롤",

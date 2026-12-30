@@ -37,6 +37,8 @@ const DIRECTIVES = [
   { name: "HkuiFieldGroup", file: "src/field/field.ts" },
   { name: "HkuiSidebarNavigation", file: "src/sidebar-navigation/sidebar-navigation.ts" },
   { name: "HkuiBreadcrumb", file: "src/breadcrumb/breadcrumb.ts" },
+  { name: "HkuiPagination", file: "src/pagination/pagination.ts" },
+  { name: "HkuiLoadMore", file: "src/load-more/load-more.ts" },
   { name: "HkuiTable", file: "src/table/table.ts" },
   { name: "HkuiTabs", file: "src/tabs/tabs.ts" },
   { name: "HkuiTabsTab", file: "src/tabs/tabs.ts" },

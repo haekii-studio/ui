@@ -21,8 +21,10 @@ import {
   EmptyState,
   Field,
   FieldGroup,
+  LoadMore,
   ModalDialog,
   PageProgress,
+  Pagination,
   Popover,
   ProgressBar,
   RadioGroup,
@@ -60,6 +62,8 @@ import {
   tabsData,
   type TabsValues,
   type BreadcrumbValues,
+  type LoadMoreValues,
+  type PaginationValues,
   type TableValues,
   DIVIDER_TEXT,
   FIELD_OPTIONS,
@@ -796,6 +800,41 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
       <Breadcrumb
         size={item.size}
         items={breadcrumbEntries(item).map((entry) => ({ label: entry.label, href: entry.href }))}
+      />
+    );
+  },
+
+  pagination(values) {
+    const item = values as unknown as PaginationValues;
+    return (
+      <Pagination
+        key={`${item.mode}-${item.showPageSize}`}
+        mode={item.mode}
+        size={item.size}
+        border={item.border}
+        disabled={item.disabled}
+        totalItems={120}
+        defaultPage={1}
+        defaultPageSize={25}
+        loadedCount={25}
+        hasPrevious={false}
+        hasNext={true}
+        pageSizeOptions={item.mode === "page" && item.showPageSize ? [10, 25, 50, 100] : undefined}
+      />
+    );
+  },
+
+  "load-more"(values) {
+    const item = values as unknown as LoadMoreValues;
+    return (
+      <LoadMore
+        size={item.size}
+        align={item.align}
+        loading={item.loading}
+        hasMore={!item.exhausted}
+        loadedCount={item.showProgress ? (item.exhausted ? 48 : 20) : undefined}
+        totalCount={item.showProgress ? 48 : undefined}
+        batchSize={20}
       />
     );
   },

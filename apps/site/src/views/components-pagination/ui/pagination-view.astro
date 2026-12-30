@@ -1,0 +1,12 @@
+---
+import { PAGINATION_GUIDE } from "@/entities/catalog";
+import { ComponentDoc } from "@/widgets/component-doc";
+
+// 페이지네이션 문서. 틀과 예시는 공통 위젯이 그리고, 여기서는 쓰임과 구현별 이름만 넘긴다.
+const IMPLS = {
+  react: { name: "Pagination" },
+  angular: { name: "HkuiPagination" },
+};
+---
+
+<ComponentDoc guide={{ ...PAGINATION_GUIDE, slug: "pagination" }} impls={IMPLS} />

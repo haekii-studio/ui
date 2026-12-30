@@ -1,0 +1,239 @@
+/*
+ * load-more · 더 보기 버튼. 커서 기반 목록이나 카드 피드 하단에서 다음 묶음을 이어서 불러온다.
+ * 전체 페이지 번호를 오가야 하는 테이블에는 페이지네이션을 쓴다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <div class="hkui-load-more">
+ *     <p class="hkui-load-more-meta">48건 중 20건 표시</p>
+ *     <div class="hkui-load-more-track" aria-hidden="true">
+ *       <span class="hkui-load-more-fill" style="inline-size: 42%"></span>
+ *     </div>
+ *     <button type="button" class="hkui-load-more-button">20건 더 보기</button>
+ *   </div>
+ *
+ * 속성
+ *   data-size        s · m(기본) · l                 버튼 높이와 간격 단계
+ *   data-align       center(기본) · start · stretch  정렬 방식. stretch는 버튼이 가로 폭을 채운다
+ *   data-loading                                     다음 묶음을 불러오는 중. 스피너를 보이고 버튼을 잠근다
+ *   data-exhausted                                   더 불러올 항목이 없음. 버튼 대신 끝 안내를 보인다
+ *
+ * 접근성
+ *   - 불러오는 중에는 버튼에 aria-busy="true"와 disabled를 함께 주어 중복 요청을 막는다.
+ *   - 끝 안내는 role="status"로 두어 스크린 리더가 마지막 도달을 자연스럽게 읽게 한다.
+ *   - 움직임 줄이기 설정에서는 스피너 회전을 멈추고 부드럽게 깜빡인다.
+ */
+@layer components {
+  .hkui-load-more {
+    --_height: 2rem;
+    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
+    --_padding-y: var(--hkui-sys-space-m);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+    box-sizing: border-box;
+    width: 100%;
+    padding-block: var(--_padding-y);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hkui-load-more[data-size="s"] {
+    --_height: 1.75rem;
+    --_font-size: var(--hkui-sys-font-size-xs);
+    --_padding-y: var(--hkui-sys-space-s);
+  }
+
+  .hkui-load-more[data-size="l"] {
+    --_height: 2.25rem;
+    --_font-size: var(--hkui-sys-font-size-s);
+    --_padding-y: var(--hkui-sys-space-l);
+  }
+
+  .hkui-load-more[data-align="start"] {
+    align-items: flex-start;
+  }
+
+  .hkui-load-more[data-align="stretch"] {
+    align-items: stretch;
+  }
+
+  .hkui-load-more-meta {
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .hkui-load-more[data-align="start"] .hkui-load-more-meta {
+    text-align: start;
+  }
+
+  .hkui-load-more-track {
+    width: min(100%, 10rem);
+    height: 2px;
+    border-radius: var(--hkui-sys-radius-pill);
+    background: var(--hkui-sys-color-neutral-fill-normal);
+    overflow: hidden;
+  }
+
+  .hkui-load-more[data-align="stretch"] .hkui-load-more-track {
+    align-self: center;
+  }
+
+  .hkui-load-more-fill {
+    display: block;
+    height: 100%;
+    border-radius: var(--hkui-sys-radius-pill);
+    background: var(--hkui-sys-color-neutral-fill-loud);
+    transition: inline-size var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing);
+  }
+
+  .hkui-load-more-button {
+    --_bg: var(--hkui-sys-color-surface-default);
+    --_fg: var(--hkui-sys-color-text-normal);
+    --_border: var(--hkui-sys-color-neutral-border-loud);
+    --_layer: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hkui-sys-space-xs);
+    box-sizing: border-box;
+    min-width: calc(9rem * var(--hkui-sys-scale-field));
+    height: calc(var(--_height) * var(--hkui-sys-scale-field));
+    margin: 0;
+    padding: 0 var(--hkui-sys-space-m);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
+    border-radius: var(--hkui-sys-radius-field);
+    corner-shape: var(--hkui-sys-corner-field);
+    background-color: var(--_bg);
+    background-image: linear-gradient(var(--_layer, transparent), var(--_layer, transparent));
+    color: var(--_fg);
+    font: inherit;
+    font-size: var(--_font-size);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+  }
+
+  .hkui-load-more[data-align="stretch"] .hkui-load-more-button {
+    width: 100%;
+  }
+
+  .hkui-load-more-button:hover:not(:disabled) {
+    --_layer: var(--hkui-sys-color-surface-hover);
+    border-color: color-mix(
+      in oklab,
+      var(--_border),
+      var(--_fg) var(--hkui-sys-color-mix-border-hover)
+    );
+  }
+
+  .hkui-load-more-button:active:not(:disabled) {
+    --_layer: var(--hkui-sys-color-surface-active);
+  }
+
+  .hkui-load-more-button:disabled {
+    --_bg: var(--hkui-sys-color-disabled-fill);
+    --_border: var(--hkui-sys-color-disabled-border);
+    color: var(--hkui-sys-color-disabled-text);
+    cursor: not-allowed;
+  }
+
+  .hkui-load-more-button:focus-visible {
+    outline: var(--hkui-sys-focus-ring);
+    outline-offset: var(--hkui-sys-focus-ring-offset);
+  }
+
+  .hkui-load-more-spinner {
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    width: 0.9em;
+    height: 0.9em;
+    border: 1.5px solid color-mix(in oklch, currentColor 24%, transparent);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: hkui-load-more-turn 0.8s linear infinite;
+  }
+
+  .hkui-load-more-end {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hkui-sys-space-xs);
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+    line-height: 1.4;
+  }
+
+  .hkui-load-more-end::before,
+  .hkui-load-more-end::after {
+    content: "";
+    width: 1.5rem;
+    height: var(--hkui-sys-border-width-s);
+    background: var(--hkui-sys-color-surface-border);
+  }
+
+  .hkui-load-more[data-align="start"] .hkui-load-more-end::before {
+    display: none;
+  }
+
+  @keyframes hkui-load-more-turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @keyframes hkui-load-more-pulse {
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-load-more-spinner {
+      animation: hkui-load-more-pulse 1.6s ease-in-out infinite;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .hkui-load-more-button {
+      border-color: ButtonText;
+    }
+
+    .hkui-load-more-button:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
+    }
+
+    .hkui-load-more-button:disabled {
+      border-color: GrayText;
+      color: GrayText;
+    }
+
+    .hkui-load-more-track {
+      border: 1px solid CanvasText;
+    }
+
+    .hkui-load-more-fill {
+      background: Highlight;
+    }
+
+    .hkui-load-more-spinner {
+      border-color: GrayText;
+      border-top-color: CanvasText;
+    }
+  }
+}
