@@ -67,6 +67,7 @@
     color: var(--hkui-sys-color-text-normal);
     font: inherit;
     font-size: max(var(--hkui-sys-font-size-input-min), var(--_font-size));
+    line-height: 1;
     transition:
       background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
       border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),

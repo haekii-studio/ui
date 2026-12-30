@@ -52,6 +52,7 @@
     width: 100%;
     min-width: 0;
     height: calc(var(--_height) * var(--hkui-sys-scale-field));
+    min-block-size: 0;
     margin: 0;
     padding: 0 var(--_arrow) 0 var(--_padding-x);
     overflow: hidden;
@@ -64,6 +65,7 @@
     color: var(--hkui-sys-color-text-normal);
     font: inherit;
     font-size: max(var(--hkui-sys-font-size-input-min), var(--_font-size));
+    line-height: 1;
     cursor: pointer;
     transition:
       background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
@@ -304,8 +306,8 @@
       box-sizing: border-box;
       min-width: 0;
       max-width: 100%;
-      padding: var(--hkui-sys-space-xs) var(--hkui-sys-space-s);
-      min-height: calc(2.25rem * var(--hkui-sys-scale-field));
+      padding: var(--hkui-sys-space-2xs) var(--hkui-sys-space-s);
+      min-height: calc(2rem * var(--hkui-sys-scale-field));
       line-height: 1.4;
       overflow-wrap: anywhere;
       border-radius: max(

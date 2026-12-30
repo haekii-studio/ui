@@ -59,7 +59,7 @@
     --_pad-bottom: var(--hkui-sys-space-xs);
     --_pad-x: var(--hkui-sys-space-m);
     --_font-size: var(--hkui-sys-font-size-s);
-    --_submit-size: calc(1.875rem * var(--hkui-sys-scale-field));
+    --_submit-size: calc(2rem * var(--hkui-sys-scale-field));
 
     display: flex;
     flex-direction: column;
@@ -104,7 +104,7 @@
     --_pad-bottom: var(--hkui-sys-space-2xs);
     --_pad-x: var(--hkui-sys-space-s);
     --_font-size: var(--hkui-sys-font-size-xs);
-    --_submit-size: calc(1.625rem * var(--hkui-sys-scale-field));
+    --_submit-size: calc(1.75rem * var(--hkui-sys-scale-field));
   }
 
   .hkui-chat-composer[data-size="l"] {
@@ -112,7 +112,7 @@
     --_pad-bottom: var(--hkui-sys-space-s);
     --_pad-x: var(--hkui-sys-space-l);
     --_font-size: var(--hkui-sys-font-size-m);
-    --_submit-size: calc(2.125rem * var(--hkui-sys-scale-field));
+    --_submit-size: calc(2.5rem * var(--hkui-sys-scale-field));
   }
 
   /* 상단 첨부·컨텍스트 자리 */

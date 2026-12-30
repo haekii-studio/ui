@@ -45,8 +45,8 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: calc(var(--_size) * var(--hkui-sys-scale));
-    height: calc(var(--_size) * var(--hkui-sys-scale));
+    width: calc(var(--_size) * var(--hkui-sys-scale-field));
+    height: calc(var(--_size) * var(--hkui-sys-scale-field));
     margin: 0;
     overflow: hidden;
     border-radius: var(--hkui-sys-radius-circle);
@@ -54,7 +54,7 @@
     background: var(--hkui-sys-color-fill-normal);
     color: var(--hkui-sys-color-on-normal);
     /* 이니셜은 칸 크기에 비례한다. 두 글자가 원 안에 넉넉히 들어가는 비율이다. */
-    font-size: calc(var(--_size) * var(--hkui-sys-scale) * 0.4);
+    font-size: calc(var(--_size) * var(--hkui-sys-scale-field) * 0.4);
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;

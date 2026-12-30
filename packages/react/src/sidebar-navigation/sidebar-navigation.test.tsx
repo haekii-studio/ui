@@ -165,4 +165,11 @@ describe("SidebarNavigation", () => {
     expect(button.type).toBe("button");
     expect(await violations(container)).toEqual([]);
   });
+
+  it("기본 m 크기 항목 높이가 2rem(32px)이다", async () => {
+    const { container } = await render(<SidebarNavigation groups={GROUPS} />);
+    const item = container.querySelector<HTMLElement>(".hkui-sidebar-navigation-item")!;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    expect(item.getBoundingClientRect().height).toBeCloseTo(2 * rem, 1);
+  });
 });

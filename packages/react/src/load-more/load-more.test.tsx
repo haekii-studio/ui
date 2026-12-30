@@ -61,4 +61,11 @@ describe("LoadMore", () => {
     const result = await axe.run(container);
     expect(result.violations.map((violation) => violation.id)).toEqual([]);
   });
+
+  it("l 크기 버튼 높이가 2.5rem(40px)이다", async () => {
+    const { container } = await render(<LoadMore loadedCount={20} totalCount={48} size="l" />);
+    const button = container.querySelector<HTMLButtonElement>(".hkui-load-more-button")!;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    expect(button.getBoundingClientRect().height).toBeCloseTo(2.5 * rem, 1);
+  });
 });

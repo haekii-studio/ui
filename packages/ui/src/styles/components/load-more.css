@@ -46,7 +46,7 @@
   }
 
   .hkui-load-more[data-size="l"] {
-    --_height: 2.25rem;
+    --_height: 2.5rem;
     --_font-size: var(--hkui-sys-font-size-s);
     --_padding-y: var(--hkui-sys-space-l);
   }

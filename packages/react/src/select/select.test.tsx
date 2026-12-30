@@ -89,4 +89,18 @@ describe("Select", () => {
     expect(parseFloat(getComputedStyle(small).fontSize)).toBeCloseTo(0.75 * rem, 1);
     expect(medium.getBoundingClientRect().height).toBeCloseTo(2 * 1.15 * rem, 1);
   });
+
+  it("scale=90의 xs에서도 min-block-size 하한 없이 21.6px로 줄고 line-height는 1이다", async () => {
+    const { container } = await render(
+      <div data-hkui-scale="90">
+        <Select size="xs" aria-label="아주 작은 선택" defaultValue="a">
+          <option value="a">옵션 A</option>
+        </Select>
+      </div>,
+    );
+    const select = container.querySelector("select")!;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    expect(select.getBoundingClientRect().height).toBeCloseTo(1.5 * 0.9 * rem, 1);
+    expect(getComputedStyle(select).lineHeight).toBe(getComputedStyle(select).fontSize);
+  });
 });

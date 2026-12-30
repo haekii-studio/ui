@@ -36,4 +36,11 @@ describe("ChatComposer", () => {
     expect(onStop).toHaveBeenCalledTimes(1);
     expect((await axe.run(container)).violations).toEqual([]);
   });
+
+  it("기본 m 크기 전송 버튼 높이가 2rem(32px)이다", async () => {
+    const { container } = await render(<ChatComposer value="" />);
+    const submit = container.querySelector<HTMLButtonElement>(".hkui-chat-composer-submit")!;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    expect(submit.getBoundingClientRect().height).toBeCloseTo(2 * rem, 1);
+  });
 });

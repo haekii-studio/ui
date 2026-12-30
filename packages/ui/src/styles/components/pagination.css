@@ -201,6 +201,7 @@
     width: auto;
     min-width: calc(3.5rem * var(--hkui-sys-scale-field));
     height: calc(var(--_height) * var(--hkui-sys-scale-field));
+    min-block-size: 0;
     margin: 0;
     padding: 0 calc(1.75rem * var(--hkui-sys-scale-field)) 0 var(--_pad-x);
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
@@ -232,6 +233,7 @@
     color: var(--hkui-sys-color-text-normal);
     font: inherit;
     font-size: max(var(--hkui-sys-font-size-input-min), var(--_font-size));
+    line-height: 1;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     appearance: none;

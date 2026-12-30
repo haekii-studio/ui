@@ -55,7 +55,7 @@
 @layer components {
   .hkui-sidebar-navigation {
     /* 크기가 채우는 자리. 항목 높이는 입력 방식 배수를 곱해 터치 기기에서 커진다. */
-    --_item-height: 2.125rem;
+    --_item-height: 2rem;
     --_font-size: var(--hkui-sys-font-size-s);
     --_heading-size: var(--hkui-sys-font-size-xs);
     --_padding-x: var(--hkui-sys-space-xs);

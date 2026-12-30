@@ -102,4 +102,15 @@ describe("Combobox", () => {
     expect(getComputedStyle(item).minWidth).toBe("0px");
     expect(getComputedStyle(item).overflowWrap).toBe("anywhere");
   });
+
+  it("목록 항목의 기본 높이가 2rem(32px)이다", async () => {
+    const { container } = await render(
+      <Combobox options={OPTIONS} label="담당자" presentation="popover" />,
+    );
+    await userEvent.click(container.querySelector(".hkui-combobox-trigger")!);
+    await settle();
+    const item = container.querySelector<HTMLElement>(".hkui-combobox-item")!;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    expect(item.getBoundingClientRect().height).toBeCloseTo(2 * rem, 1);
+  });
 });

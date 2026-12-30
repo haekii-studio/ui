@@ -101,4 +101,12 @@ describe("DropdownMenu", () => {
     positioner.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     await expect.element(screen.getByRole("menu")).not.toBeInTheDocument();
   });
+
+  it("메뉴 항목의 기본 높이가 2rem(32px)이다", async () => {
+    const screen = await render(<DropdownMenu label="작업" items={ITEMS} presentation="popover" />);
+    await screen.getByRole("button", { name: "작업" }).click();
+    const item = screen.getByRole("menuitem", { name: "이름 바꾸기" }).element() as HTMLElement;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    expect(item.getBoundingClientRect().height).toBeCloseTo(2 * rem, 1);
+  });
 });

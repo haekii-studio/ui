@@ -74,7 +74,7 @@
     --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
 
     /* 날짜 칸 한 변. 터치 기기에서는 입력 방식 배수만큼 커진다. */
-    --_day: calc(2.125rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    --_day: calc(2rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
 
     position: relative;
     display: inline-block;
@@ -138,6 +138,7 @@
     color: var(--hkui-sys-color-text-normal);
     font: inherit;
     font-size: max(var(--hkui-sys-font-size-input-min), var(--_font-size));
+    line-height: 1;
     text-align: start;
     cursor: pointer;
     transition:

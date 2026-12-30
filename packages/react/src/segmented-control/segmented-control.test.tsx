@@ -1,5 +1,6 @@
 import "@haekii-studio/ui/styles.css";
 import axe from "axe-core";
+import type { CSSProperties } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
@@ -84,5 +85,16 @@ describe("SegmentedControl", () => {
     expect(icons.every((el) => el.getAttribute("aria-hidden") === "true")).toBe(true);
     expect(container.querySelectorAll("label svg")).toHaveLength(2);
     expect((await axe.run(container)).violations).toEqual([]);
+  });
+
+  it("여백 배수가 달라도 기본 m 전체 높이가 2rem(32px)로 고정된다", async () => {
+    const { container } = await render(
+      <div data-hkui-theme="neutral" style={{ "--hkui-thm-scale-space": "1.5" } as CSSProperties}>
+        <SegmentedControl options={OPTIONS} label="보기" />
+      </div>,
+    );
+    const group = container.querySelector<HTMLElement>(".hkui-segmented-control")!;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    expect(group.getBoundingClientRect().height).toBeCloseTo(2 * rem, 1);
   });
 });

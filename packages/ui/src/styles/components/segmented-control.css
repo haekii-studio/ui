@@ -32,8 +32,8 @@
  */
 @layer components {
   .hkui-segmented-control {
-    /* 크기. m(전체 2rem / 32px)을 기본으로 두고 data-size가 바꾼다. 칸 높이에 트랙 여백(위아래)을 더한 것이 전체 높이다. */
-    --_height: 1.5rem;
+    /* 크기. m(2rem / 32px)을 기본으로 두고 바깥 높이를 직접 고정하며 내부 칸은 100%로 채운다. */
+    --_height: 2rem;
     --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
     --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
     --_gap: var(--hkui-sys-space-2xs);
@@ -49,6 +49,7 @@
     grid-auto-columns: 1fr;
     gap: var(--_track-pad);
     box-sizing: border-box;
+    height: calc(var(--_height) * var(--hkui-sys-scale-field));
     max-width: 100%;
     margin: 0;
     padding: var(--_track-pad);
@@ -75,7 +76,7 @@
     gap: var(--_gap);
     box-sizing: border-box;
     min-width: 0;
-    height: calc(var(--_height) * var(--hkui-sys-scale-field));
+    height: 100%;
     padding: 0 var(--_padding-x);
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) transparent;
     /* 칸은 트랙 안쪽에 들어가므로 트랙 둥글기에서 안쪽 여백을 뺀 정확한 동심 곡선으로 맞춘다. */
@@ -145,26 +146,26 @@
   /* ---------- 크기 ---------- */
   .hkui-segmented-control[data-size="xs"] {
     --_track-pad: calc(var(--hkui-sys-space-3xs) * var(--hkui-sys-scale-pointer));
-    --_height: 1.25rem;
+    --_height: 1.5rem;
     --_padding-x: calc(0.375rem * var(--hkui-sys-scale-space));
     --_font-size: var(--hkui-sys-font-size-xs);
   }
 
   .hkui-segmented-control[data-size="s"] {
-    --_height: 1.25rem;
+    --_height: 1.75rem;
     --_padding-x: var(--hkui-sys-space-xs);
     --_font-size: var(--hkui-sys-font-size-xs);
   }
 
   .hkui-segmented-control[data-size="l"] {
-    --_height: 2rem;
+    --_height: 2.5rem;
     --_padding-x: var(--hkui-sys-space-s);
     --_font-size: var(--hkui-sys-font-size-s);
     --_gap: var(--hkui-sys-space-xs);
   }
 
   .hkui-segmented-control[data-size="xl"] {
-    --_height: 2.5rem;
+    --_height: 3rem;
     --_padding-x: var(--hkui-sys-space-m);
     --_font-size: var(--hkui-sys-font-size-m);
     --_gap: var(--hkui-sys-space-xs);
