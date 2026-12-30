@@ -11,6 +11,10 @@ function block(item: ComboboxValues, impl: Impl, spread: string | null) {
   if (item.depth) look.push(`depth="${item.depth}"`);
   if (spread === "presentation" || item.presentation !== "auto")
     look.push(`presentation="${item.presentation}"`);
+  if (item.invalid) look.push("invalid");
+  if (item.warning) look.push("warning");
+  if (item.valid) look.push("valid");
+  if (item.required) look.push("required");
   if (item.disabled) look.push("disabled");
   const attrs = ['label="담당자"', 'placeholder="이름으로 찾기"', ...look].join(" ");
   if (impl === "react") return `<Combobox ${attrs} options={owners} />`;

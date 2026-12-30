@@ -15,6 +15,7 @@ import {
 import type { Contract } from "@haekii-studio/ui/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useFieldControl } from "../field/field.js";
 
 type ComboboxContract = Contract["combobox"];
 
@@ -31,8 +32,8 @@ export interface ComboboxOption {
 export interface ComboboxProps {
   /** 보기 목록 */
   options: ComboboxOption[];
-  /** 입력의 이름(aria-label) */
-  label: string;
+  /** 입력의 이름(aria-label). 폼 필드(Field) 안에서는 필드 라벨이 이름이 된다 */
+  label?: string;
   /** 고른 값. 주면 바깥에서 다루고(제어), 없으면 컴포넌트가 기억한다 */
   value?: string | null;
   /** 처음 고른 값 */
@@ -43,6 +44,8 @@ export interface ComboboxProps {
   placeholder?: string;
   /** 폼으로 제출할 때의 이름 */
   name?: string;
+  /** 입력 칸의 id. 폼 필드 안에서는 필드가 준다 */
+  id?: string;
   /**
    * 스타일
    * @default "outlined"
@@ -62,14 +65,24 @@ export interface ComboboxProps {
    * @default "auto"
    */
   presentation?: ComboboxContract["presentation"];
+  /** 오류 상태(aria-invalid · data-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
+  invalid?: boolean;
+  /** 경고 상태(data-warning). 오류 상태가 아닐 때 표시한다 */
+  warning?: boolean;
+  /** 성공 상태(data-valid). 오류·경고 상태가 아닐 때 표시한다 */
+  valid?: boolean;
+  /** 필수 입력(required · data-required) */
+  required?: boolean;
   /** 비활성 */
   disabled?: boolean;
+  /** 바깥에서 더할 클래스 */
+  className?: string;
 }
 
 /**
  * 콤보박스. 입력하며 목록을 좁혀 고르는 자동완성이다. 디자인 시스템 마크업(.hkui-combobox)을 그리고,
  * 키보드 이동·강조·열고 닫기·ARIA 연결은 `@haekii-studio/ui`의 Zag.js 콤보박스 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
- * 폼 이름이 있으면 고른 값을 숨은 입력으로 제출한다.
+ * 폼 필드(Field) 안에 두면 라벨·도움말·오류·필수·비활성이 저절로 이어진다. 폼 이름이 있으면 고른 값을 숨은 입력으로 제출한다.
  */
 export function Combobox({
   options,
@@ -79,14 +92,22 @@ export function Combobox({
   onValueChange,
   placeholder,
   name,
+  id: ownId,
   variant,
   size,
   material,
   depth,
   presentation,
-  disabled = false,
+  invalid,
+  warning,
+  valid,
+  required,
+  disabled,
+  className,
 }: ComboboxProps) {
   const id = useId();
+  const field = useFieldControl({ id: ownId, required, disabled }, invalid, { warning, valid });
+  const isDisabled = Boolean(field.disabled);
   const positionerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLUListElement>(null);
   const narrow = useSyncExternalStore(subscribeNarrow, isNarrowViewport, () => false);
@@ -105,7 +126,7 @@ export function Combobox({
     id,
     collection,
     placeholder,
-    disabled,
+    disabled: isDisabled,
     ...(value !== undefined
       ? { value: value ? [value] : [] }
       : { defaultValue: defaultValue ? [defaultValue] : [] }),
@@ -125,6 +146,7 @@ export function Combobox({
     });
   }, [isOpen, isSheet, service]);
 
+  const inputProps = api.getInputProps();
   const positionerProps = applySheetPositionerProps(
     api.getPositionerProps() as Record<string, unknown>,
     isSheet,
@@ -134,18 +156,27 @@ export function Combobox({
   return (
     <div
       {...api.getRootProps()}
-      className="hkui-combobox"
+      className={className ? `hkui-combobox ${className}` : "hkui-combobox"}
       data-variant={variant}
       data-size={size}
       data-depth={depth}
+      data-invalid={field["aria-invalid"] ? "" : undefined}
+      data-warning={field["data-warning"]}
+      data-valid={field["data-valid"]}
+      data-required={field.required ? "" : undefined}
     >
       <div {...api.getControlProps()} className="hkui-combobox-control">
-        {/* 보이는 label 요소를 두지 않으므로 이름은 aria-label로 준다. */}
         <input
-          {...api.getInputProps()}
+          {...inputProps}
+          id={field.id ?? inputProps.id}
           className="hkui-combobox-input"
           aria-label={label}
           aria-labelledby={undefined}
+          aria-describedby={field["aria-describedby"]}
+          aria-invalid={field["aria-invalid"]}
+          aria-required={field.required ? true : undefined}
+          required={field.required}
+          disabled={isDisabled}
         />
         <button
           {...api.getTriggerProps()}

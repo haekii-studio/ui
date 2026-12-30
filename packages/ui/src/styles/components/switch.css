@@ -11,6 +11,9 @@
  *   data-depth       flat · raised   핸들의 입체감. 생략하면 테마 입체감을 따른다
  *   :checked         켜짐
  *   :disabled        비활성
+ *   [aria-invalid="true"]  오류 상태
+ *   [data-warning]         경고 상태
+ *   [data-valid]           성공 상태
  *
  * 접근성
  *   - 진짜 체크박스에 role="switch"를 붙여 켜짐·꺼짐으로 읽힌다. Space로 켜고 끄기는 브라우저가 맡는다.
@@ -56,12 +59,15 @@
     cursor: pointer;
     appearance: none;
     transition:
-      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
-      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      --_layer var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out),
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      box-shadow var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
   }
 
-  /* 핸들. 꺼지면 시작 쪽, 켜지면 끝 쪽에 놓인다(글 방향을 따른다). */
+  /* 핸들. 레이아웃 속성 대신 translate(GPU 합성)로 미끄러지고, 누를 때 미세하게 늘어난다. */
   .hkui-switch::before {
+    --_travel: calc((var(--_width) - var(--_height)) * var(--hkui-sys-scale-selector));
+
     content: "";
     position: absolute;
     inset-block-start: calc(var(--_gap) * var(--hkui-sys-scale-selector));
@@ -72,9 +78,13 @@
     corner-shape: var(--hkui-sys-corner-selector);
     background: var(--hkui-sys-color-surface-default);
     box-shadow: none;
+    translate: 0 0;
+    transform-origin: left center;
     transition:
-      inset-inline-start var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      box-shadow var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+      translate var(--hkui-sys-motion-slow) var(--hkui-sys-ease-spring),
+      scale var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out),
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      box-shadow var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out);
   }
 
   .hkui-switch:checked {
@@ -82,26 +92,42 @@
   }
 
   .hkui-switch:checked::before {
-    inset-inline-start: calc(100% - var(--_thumb) - var(--_gap) * var(--hkui-sys-scale-selector));
+    translate: var(--_travel) 0;
+    transform-origin: right center;
     background: var(--hkui-sys-color-brand-on-loud);
   }
 
-  .hkui-switch:hover:not(:disabled, :checked),
-  label:hover > .hkui-switch:not(:disabled, :checked) {
-    background-color: color-mix(
-      in oklch,
-      var(--hkui-sys-color-text-normal) 30%,
-      var(--hkui-sys-color-surface-default)
-    );
+  .hkui-switch:dir(rtl)::before {
+    transform-origin: right center;
   }
 
-  .hkui-switch:checked:hover:not(:disabled),
-  label:hover > .hkui-switch:checked:not(:disabled) {
-    --_layer: color-mix(
-      in oklch,
-      var(--hkui-sys-color-brand-on-loud) var(--hkui-sys-color-mix-hover),
-      transparent
-    );
+  .hkui-switch:checked:dir(rtl)::before {
+    translate: calc(var(--_travel) * -1) 0;
+    transform-origin: left center;
+  }
+
+  .hkui-switch:active:not(:disabled)::before {
+    scale: 1.15 0.94;
+  }
+
+  @media (hover: hover) {
+    .hkui-switch:hover:not(:disabled, :checked),
+    label:hover > .hkui-switch:not(:disabled, :checked) {
+      background-color: color-mix(
+        in oklch,
+        var(--hkui-sys-color-text-normal) 30%,
+        var(--hkui-sys-color-surface-default)
+      );
+    }
+
+    .hkui-switch:checked:hover:not(:disabled),
+    label:hover > .hkui-switch:checked:not(:disabled) {
+      --_layer: color-mix(
+        in oklch,
+        var(--hkui-sys-color-brand-on-loud) var(--hkui-sys-color-mix-hover),
+        transparent
+      );
+    }
   }
 
   .hkui-switch:active:not(:disabled) {
@@ -119,6 +145,25 @@
   .hkui-switch:focus-visible {
     outline: var(--hkui-sys-focus-ring);
     outline-offset: var(--hkui-sys-focus-ring-offset);
+  }
+
+  .hkui-switch:is([aria-invalid="true"], [data-invalid]):not(:disabled) {
+    box-shadow:
+      inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-danger-border-strong),
+      0 0 0 2px var(--hkui-sys-color-danger-ring);
+    animation: hkui-invalid-shake var(--hkui-sys-motion-shake) var(--hkui-sys-ease-shake);
+  }
+
+  .hkui-switch[data-warning]:not(:disabled) {
+    box-shadow:
+      inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-warning-border-strong),
+      0 0 0 2px var(--hkui-sys-color-warning-ring);
+  }
+
+  .hkui-switch[data-valid]:not(:disabled) {
+    box-shadow:
+      inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-success-border-strong),
+      0 0 0 2px var(--hkui-sys-color-success-ring);
   }
 
   .hkui-switch:disabled {
@@ -175,6 +220,11 @@
     .hkui-switch,
     .hkui-switch::before {
       transition: none;
+      animation: none;
+    }
+
+    .hkui-switch:active:not(:disabled)::before {
+      scale: 1;
     }
   }
 

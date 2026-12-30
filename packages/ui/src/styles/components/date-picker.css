@@ -34,6 +34,10 @@
  *   data-material      solid · frost   달력 팝업 면의 재질. 생략하면 테마 재질을 따른다
  *   data-depth         flat · raised   여는 칸과 팝업 면의 입체감. 생략하면 테마 입체감을 따른다
  *   data-presentation  auto(기본) · popover · sheet   좁은 화면에서 달력 팝업을 하단 시트로 전환
+ *   data-invalid       오류 상태
+ *   data-warning       경고 상태
+ *   data-valid         성공 상태
+ *   data-required      필수 입력 표시
  *
  * 인라인 달력은 .hkui-date-picker에 data-inline을 붙이고 여는 칸과 팝업 없이 달력(.hkui-date-picker-calendar)을 바로 둔다.
  * 바텀 시트·팝오버·폼 본문에 그대로 끼워 넣을 때 쓴다.
@@ -94,29 +98,44 @@
     --_border: var(--hkui-sys-color-surface-border);
   }
 
+  @media (hover: hover) {
+    .hkui-date-picker[data-variant="filled"] .hkui-date-picker-trigger:hover:not(:disabled) {
+      background-color: var(--hkui-sys-color-neutral-fill-normal);
+      border-color: var(--hkui-sys-color-surface-border);
+    }
+  }
+
+  .hkui-date-picker[data-variant="filled"] .hkui-date-picker-trigger:focus:not(:disabled) {
+    border-color: var(--hkui-sys-color-surface-border);
+  }
+
   /* ---------- 크기 ---------- */
   .hkui-date-picker[data-size="xs"] {
     --_height: 1.5rem;
     --_padding-x: calc(0.375rem * var(--hkui-sys-scale-space));
     --_font-size: var(--hkui-sys-font-size-xs);
+    --_day: calc(1.625rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
   }
 
   .hkui-date-picker[data-size="s"] {
     --_height: 1.75rem;
     --_padding-x: var(--hkui-sys-space-xs);
     --_font-size: var(--hkui-sys-font-size-xs);
+    --_day: calc(1.75rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
   }
 
   .hkui-date-picker[data-size="l"] {
     --_height: 2.5rem;
     --_padding-x: var(--hkui-sys-space-s);
     --_font-size: var(--hkui-sys-font-size-s);
+    --_day: calc(2.25rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
   }
 
   .hkui-date-picker[data-size="xl"] {
     --_height: 3rem;
     --_padding-x: var(--hkui-sys-space-m);
     --_font-size: var(--hkui-sys-font-size-m);
+    --_day: calc(2.5rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
   }
 
   /* ---------- 여는 칸: 텍스트 필드와 같은 상자 ---------- */
@@ -142,16 +161,19 @@
     text-align: start;
     cursor: pointer;
     transition:
-      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      border-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      box-shadow var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
   }
 
-  .hkui-date-picker-trigger:hover:not(:disabled) {
-    border-color: color-mix(
-      in oklab,
-      var(--_border),
-      var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
-    );
+  @media (hover: hover) {
+    .hkui-date-picker-trigger:hover:not(:disabled) {
+      border-color: color-mix(
+        in oklab,
+        var(--_border),
+        var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
+      );
+    }
   }
 
   .hkui-date-picker-trigger:focus,
@@ -164,13 +186,37 @@
     border-color: color-mix(in oklab, var(--_border), var(--hkui-sys-color-text-normal) 34%);
   }
 
-  /* 오류 상태는 테두리를 위험 색으로 바꾸고, 초점 시 한 단계 더 또렷하게 강조한다. */
+  /* 오류 · 경고 · 성공 상태. */
+  .hkui-date-picker[data-invalid] .hkui-date-picker-trigger,
   .hkui-date-picker-trigger[aria-invalid="true"] {
-    --_border: var(--hkui-sys-color-danger-border-loud);
+    --_border: var(--hkui-sys-color-danger-border-strong);
+    animation: hkui-invalid-shake var(--hkui-sys-motion-shake) var(--hkui-sys-ease-shake);
   }
 
+  .hkui-date-picker[data-invalid] .hkui-date-picker-trigger:focus:not(:disabled),
   .hkui-date-picker-trigger[aria-invalid="true"]:focus:not(:disabled) {
     border-color: var(--hkui-sys-color-danger-fill-loud);
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-danger-ring);
+  }
+
+  .hkui-date-picker[data-warning] .hkui-date-picker-trigger,
+  .hkui-date-picker-trigger[data-warning] {
+    --_border: var(--hkui-sys-color-warning-border-strong);
+  }
+
+  .hkui-date-picker[data-warning] .hkui-date-picker-trigger:focus:not(:disabled),
+  .hkui-date-picker-trigger[data-warning]:focus:not(:disabled) {
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-warning-ring);
+  }
+
+  .hkui-date-picker[data-valid] .hkui-date-picker-trigger,
+  .hkui-date-picker-trigger[data-valid] {
+    --_border: var(--hkui-sys-color-success-border-strong);
+  }
+
+  .hkui-date-picker[data-valid] .hkui-date-picker-trigger:focus:not(:disabled),
+  .hkui-date-picker-trigger[data-valid]:focus:not(:disabled) {
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-success-ring);
   }
 
   .hkui-date-picker-trigger:disabled {
@@ -190,7 +236,7 @@
   }
 
   .hkui-date-picker-value[data-placeholder] {
-    color: var(--hkui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-placeholder);
   }
 
   .hkui-date-picker-trigger:disabled .hkui-date-picker-value {
@@ -200,8 +246,8 @@
   /* 달력 아이콘. svg에 바로 달거나 감싼 요소에 달아도 같은 크기다. 선·채움은 아이콘 자신의 것을 쓴다. */
   .hkui-date-picker-icon {
     flex: none;
-    width: 1.15em;
-    height: 1.15em;
+    width: 1rem;
+    height: 1rem;
     color: var(--hkui-sys-color-text-quiet);
   }
 
@@ -249,6 +295,22 @@
     background-color: var(--_bg);
     color: var(--hkui-sys-color-text-normal);
     box-shadow: var(--_shadow);
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transform-origin: top center;
+    transition:
+      opacity var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      translate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
+  }
+
+  @starting-style {
+    .hkui-date-picker-positioner:not([data-sheet]) > .hkui-date-picker-popup:not([hidden]) {
+      opacity: 0;
+      translate: 0 -4px;
+      scale: 0.96;
+    }
   }
 
   .hkui-date-picker-popup[hidden] {
@@ -326,7 +388,7 @@
     width: 0.875rem;
     height: 0.875rem;
     color: var(--hkui-sys-color-text-quiet);
-    transition: rotate var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+    transition: rotate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring-soft);
   }
 
   .hkui-date-picker-title-icon > svg {
@@ -503,6 +565,7 @@
     background-color: var(--hkui-sys-color-brand-fill-loud);
     color: var(--hkui-sys-color-brand-on-loud);
     font-weight: 600;
+    animation: hkui-pop-in var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring);
   }
 
   .hkui-date-picker-day:disabled {
@@ -619,14 +682,14 @@
     padding: 0 var(--hkui-sys-space-m)
       calc(var(--hkui-sys-space-m) + env(safe-area-inset-bottom, 0px));
     border-bottom: 0;
-    border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+    border-radius: var(--hkui-sys-radius-overlay) var(--hkui-sys-radius-overlay) 0 0;
     corner-shape: var(--hkui-sys-corner-box);
     overflow-y: auto;
     overscroll-behavior: contain;
     touch-action: pan-y;
     box-shadow: var(--_shadow);
     translate: 0 0;
-    transition: translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing);
+    transition: translate var(--hkui-sys-motion-sheet) var(--hkui-sys-ease-sheet);
   }
 
   @starting-style {
@@ -668,8 +731,23 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hkui-date-picker-trigger,
+    [aria-selected="true"] > .hkui-date-picker-day {
+      animation: none;
+    }
+
+    .hkui-date-picker-title-icon {
+      transition: none;
+    }
+
+    .hkui-date-picker-positioner:not([data-sheet]) > .hkui-date-picker-popup {
+      translate: 0 0;
+      scale: 1;
+      transition: opacity var(--hkui-sys-motion-fast) ease;
+    }
+
     .hkui-date-picker-positioner[data-sheet] > .hkui-date-picker-popup {
-      transition: opacity var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      transition: opacity var(--hkui-sys-motion-normal) ease;
     }
 
     @starting-style {

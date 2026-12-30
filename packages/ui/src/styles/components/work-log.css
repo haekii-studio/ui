@@ -96,7 +96,7 @@
     flex: none;
     width: 1em;
     height: 1em;
-    transition: transform var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+    transition: rotate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring-soft);
   }
 
   .hkui-work-log-caret > svg {
@@ -105,7 +105,7 @@
   }
 
   .hkui-work-log[open] > .hkui-work-log-summary .hkui-work-log-caret {
-    transform: rotate(90deg);
+    rotate: 90deg;
   }
 
   /* 실행 중 회전 표시 */
@@ -127,6 +127,10 @@
     color: var(--hkui-sys-color-text-normal);
   }
 
+  .hkui-work-log[data-status="running"] > .hkui-work-log-summary .hkui-work-log-label {
+    animation: hkui-pulse-soft 1.8s ease-in-out infinite;
+  }
+
   .hkui-work-log[data-status="warning"] > .hkui-work-log-summary .hkui-work-log-indicator {
     color: var(--hkui-sys-color-warning-on-quiet);
   }
@@ -142,12 +146,12 @@
     border: 1.5px solid color-mix(in oklch, currentColor 24%, transparent);
     border-top-color: currentColor;
     border-radius: var(--hkui-sys-radius-circle);
-    animation: hkui-work-log-spin 0.8s linear infinite;
+    animation: hkui-work-log-spin 0.75s linear infinite;
   }
 
   @keyframes hkui-work-log-spin {
     to {
-      transform: rotate(360deg);
+      rotate: 1turn;
     }
   }
 
@@ -162,6 +166,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--hkui-sys-space-2xs);
+    animation: hkui-reveal-down var(--hkui-sys-motion-normal) var(--hkui-sys-ease-decel);
   }
 
   .hkui-work-log-item {
@@ -250,6 +255,11 @@
 
   @media (prefers-reduced-motion: reduce) {
     .hkui-work-log-spinner {
+      animation: hkui-pulse-soft 1.6s ease-in-out infinite;
+    }
+
+    .hkui-work-log-list,
+    .hkui-work-log[data-status="running"] > .hkui-work-log-summary .hkui-work-log-label {
       animation: none;
     }
 

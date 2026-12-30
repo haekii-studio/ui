@@ -9,6 +9,8 @@ function block(item: TextFieldValues, impl: Impl, spread: string | null) {
   if (spread === "size" || item.size !== "m") look.push(`size="${item.size}"`);
   if (item.depth) look.push(`depth="${item.depth}"`);
   if (item.invalid) look.push("invalid");
+  if (item.warning) look.push("warning");
+  if (item.valid) look.push("valid");
   const native = ['aria-label="제목"'];
   if (item.placeholder) native.push(`placeholder="${item.placeholder}"`);
   if (item.value) native.push(`${impl === "react" ? "defaultValue" : "value"}="${item.value}"`);

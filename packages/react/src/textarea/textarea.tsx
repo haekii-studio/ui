@@ -28,6 +28,10 @@ export interface TextareaProps extends Omit<
   depth?: TextareaContract["depth"];
   /** 오류 상태(aria-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
   invalid?: boolean;
+  /** 경고 상태(data-warning). 오류 상태가 아닐 때 표시한다 */
+  warning?: boolean;
+  /** 성공 상태(data-valid). 오류·경고 상태가 아닐 때 표시한다 */
+  valid?: boolean;
   /** 바깥에서 더할 클래스 */
   className?: string;
   ref?: Ref<HTMLTextAreaElement>;
@@ -44,10 +48,12 @@ export function Textarea({
   resize,
   depth,
   invalid,
+  warning,
+  valid,
   className,
   ...rest
 }: TextareaProps) {
-  const field = useFieldControl(rest, invalid);
+  const field = useFieldControl(rest, invalid, { warning, valid });
   return (
     <textarea
       {...rest}

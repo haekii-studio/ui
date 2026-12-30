@@ -66,8 +66,10 @@ describe("Combobox", () => {
     const { container } = await render(<Combobox options={OPTIONS} label="담당자" />);
     await userEvent.click(container.querySelector(".hkui-combobox-trigger")!);
     await settle();
-    const content = container.querySelector(".hkui-combobox-content")!;
+    const content = container.querySelector<HTMLElement>(".hkui-combobox-content")!;
     expect(content.closest(".hkui-combobox")).not.toBeNull();
+    // @starting-style 진입 페이드가 끝난 뒤 색 대비를 검사한다.
+    await vi.waitFor(() => expect(getComputedStyle(content).opacity).toBe("1"));
     expect((await axe.run(container)).violations).toEqual([]);
   });
 
@@ -111,6 +113,26 @@ describe("Combobox", () => {
     await settle();
     const item = container.querySelector<HTMLElement>(".hkui-combobox-item")!;
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    expect(item.getBoundingClientRect().height).toBeCloseTo(2 * rem, 1);
+    // @starting-style의 scale 진입 전환이 끝난 최종 높이를 검증한다.
+    await vi.waitFor(() => expect(item.getBoundingClientRect().height).toBeCloseTo(2 * rem, 1));
+  });
+
+  it("invalid·required·warning·valid 상태를 루트와 input에 반영한다", async () => {
+    const { container } = await render(
+      <div>
+        <Combobox options={OPTIONS} label="오류" invalid required />
+        <Combobox options={OPTIONS} label="경고" warning />
+        <Combobox options={OPTIONS} label="성공" valid />
+      </div>,
+    );
+    const [err, warn, ok] = [...container.querySelectorAll<HTMLElement>(".hkui-combobox")];
+    expect(err.hasAttribute("data-invalid")).toBe(true);
+    expect(err.hasAttribute("data-required")).toBe(true);
+    const errInput = err.querySelector<HTMLInputElement>(".hkui-combobox-input")!;
+    expect(errInput.getAttribute("aria-invalid")).toBe("true");
+    expect(errInput.getAttribute("aria-required")).toBe("true");
+    expect(errInput.required).toBe(true);
+    expect(warn.hasAttribute("data-warning")).toBe(true);
+    expect(ok.hasAttribute("data-valid")).toBe(true);
   });
 });

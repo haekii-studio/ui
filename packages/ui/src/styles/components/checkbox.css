@@ -14,6 +14,8 @@
  *   :indeterminate   일부 선택(하위 항목 중 몇 개만 골랐을 때). 스크립트의 indeterminate 속성으로 정한다
  *   :disabled        비활성
  *   [aria-invalid="true"]  오류 상태(필수 동의를 하지 않음 등)
+ *   [data-warning]         경고 상태
+ *   [data-valid]           성공 상태
  *
  * 접근성
  *   - 진짜 체크박스라 Space로 켜고 끄기·폼 제출을 브라우저가 맡는다.
@@ -54,21 +56,28 @@
     cursor: pointer;
     appearance: none;
     transition:
-      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
-      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      box-shadow var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+      --_layer var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out),
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      border-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      box-shadow var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out),
+      scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring);
   }
 
-  /* 표시(체크·가로줄)는 글자색으로 칠한 면을 모양대로 오려 그린다. 그림 파일 없이 색이 테마를 따른다. */
+  /* 표시(체크·가로줄)는 마스크를 좌→우 clip-path로 걷어내며 그려지는 느낌을 낸다. */
   .hkui-checkbox::before {
     content: "";
-    width: calc(var(--_size) * 0.65 * var(--hkui-sys-scale-selector));
-    height: calc(var(--_size) * 0.65 * var(--hkui-sys-scale-selector));
+    width: calc(var(--_size) * 0.72 * var(--hkui-sys-scale-selector));
+    height: calc(var(--_size) * 0.72 * var(--hkui-sys-scale-selector));
     background: currentColor;
-    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-    scale: 0;
-    transition: scale var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8.4 6.5 11.7 12.8 4.4'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8.4 6.5 11.7 12.8 4.4'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    clip-path: inset(0 100% 0 0);
+    scale: 0.7;
+    transition:
+      clip-path var(--hkui-sys-motion-slow) var(--hkui-sys-ease-decel),
+      scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring);
   }
 
   .hkui-checkbox:checked,
@@ -78,36 +87,44 @@
   }
 
   .hkui-checkbox:checked::before {
+    clip-path: inset(0 0 0 0);
     scale: 1;
   }
 
   .hkui-checkbox:indeterminate::before {
-    height: calc(var(--_size) * 0.12 * var(--hkui-sys-scale-selector));
-    clip-path: none;
-    scale: 1;
+    height: calc(var(--_size) * 0.14 * var(--hkui-sys-scale-selector));
+    -webkit-mask: none;
+    mask: none;
+    clip-path: inset(0 0 0 0);
+    border-radius: var(--hkui-sys-radius-pill);
+    scale: 1 1;
   }
 
-  .hkui-checkbox:hover:not(:disabled, :checked, :indeterminate),
-  label:hover > .hkui-checkbox:not(:disabled, :checked, :indeterminate) {
-    --_layer: var(--hkui-sys-color-surface-hover);
-    border-color: color-mix(
-      in oklab,
-      var(--_border),
-      var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
-    );
-  }
+  @media (hover: hover) {
+    .hkui-checkbox:hover:not(:disabled, :checked, :indeterminate),
+    label:hover > .hkui-checkbox:not(:disabled, :checked, :indeterminate) {
+      --_layer: var(--hkui-sys-color-surface-hover);
+      border-color: color-mix(
+        in oklab,
+        var(--_border),
+        var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
+      );
+    }
 
-  .hkui-checkbox:is(:checked, :indeterminate):hover:not(:disabled),
-  label:hover > .hkui-checkbox:is(:checked, :indeterminate):not(:disabled) {
-    --_layer: color-mix(
-      in oklch,
-      var(--hkui-sys-color-brand-on-loud) var(--hkui-sys-color-mix-hover),
-      transparent
-    );
+    .hkui-checkbox:is(:checked, :indeterminate):hover:not(:disabled),
+    label:hover > .hkui-checkbox:is(:checked, :indeterminate):not(:disabled) {
+      --_layer: color-mix(
+        in oklch,
+        var(--hkui-sys-color-brand-on-loud) var(--hkui-sys-color-mix-hover),
+        transparent
+      );
+    }
   }
 
   .hkui-checkbox:active:not(:disabled, :checked, :indeterminate) {
     --_layer: var(--hkui-sys-color-surface-active);
+    scale: 0.92;
+    transition-duration: var(--hkui-sys-motion-press);
   }
 
   .hkui-checkbox:is(:checked, :indeterminate):active:not(:disabled) {
@@ -116,6 +133,8 @@
       var(--hkui-sys-color-brand-on-loud) var(--hkui-sys-color-mix-active),
       transparent
     );
+    scale: 0.92;
+    transition-duration: var(--hkui-sys-motion-press);
   }
 
   .hkui-checkbox:focus-visible {
@@ -123,8 +142,24 @@
     outline-offset: var(--hkui-sys-focus-ring-offset);
   }
 
-  .hkui-checkbox[aria-invalid="true"]:not(:checked, :disabled) {
-    --_border: var(--hkui-sys-color-danger-border-loud);
+  /* 체크·일부 선택 상태에서도 유효성 오류 테두리와 번짐을 일관되게 보인다. */
+  .hkui-checkbox:is([aria-invalid="true"], [data-invalid]):not(:disabled) {
+    --_border: var(--hkui-sys-color-danger-border-strong);
+    border-color: var(--hkui-sys-color-danger-border-strong);
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-danger-ring);
+    animation: hkui-invalid-shake var(--hkui-sys-motion-shake) var(--hkui-sys-ease-shake);
+  }
+
+  .hkui-checkbox[data-warning]:not(:disabled) {
+    --_border: var(--hkui-sys-color-warning-border-strong);
+    border-color: var(--hkui-sys-color-warning-border-strong);
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-warning-ring);
+  }
+
+  .hkui-checkbox[data-valid]:not(:disabled) {
+    --_border: var(--hkui-sys-color-success-border-strong);
+    border-color: var(--hkui-sys-color-success-border-strong);
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-success-ring);
   }
 
   .hkui-checkbox:disabled {
@@ -162,6 +197,14 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hkui-checkbox {
+      animation: none;
+    }
+
+    .hkui-checkbox:active:not(:disabled) {
+      scale: 1;
+    }
+
     .hkui-checkbox::before {
       transition: none;
     }
@@ -171,6 +214,10 @@
   @media (forced-colors: active) {
     .hkui-checkbox {
       border-color: CanvasText;
+    }
+
+    .hkui-checkbox:is([aria-invalid="true"], [data-invalid]):not(:disabled) {
+      border-width: var(--hkui-sys-border-width-m);
     }
 
     .hkui-checkbox::before {

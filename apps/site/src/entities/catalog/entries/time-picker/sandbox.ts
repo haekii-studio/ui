@@ -30,6 +30,9 @@ export interface TimePickerValues {
   hourCycle: "12" | "24";
   step: "1" | "5" | "15" | "30";
   invalid: boolean;
+  warning: boolean;
+  valid: boolean;
+  required: boolean;
   disabled: boolean;
   inline: boolean;
   limited: boolean;
@@ -52,6 +55,10 @@ export const TIME_PICKER_SANDBOX: SandboxSpec = {
       material: MATERIAL_LABEL,
       depth: DEPTH_LABEL,
       presentation: PRESENTATION_LABEL,
+      invalid: { label: "오류 상태", group: "상태" },
+      warning: { label: "경고 상태", group: "상태" },
+      valid: { label: "성공 상태", group: "상태" },
+      required: { label: "필수", group: "상태" },
     }),
     {
       kind: "enum",
@@ -77,7 +84,6 @@ export const TIME_PICKER_SANDBOX: SandboxSpec = {
         { value: "30", label: "30분" },
       ],
     },
-    { kind: "flag", name: "invalid", label: "오류 상태", prop: "invalid", group: "상태" },
     { kind: "flag", name: "disabled", label: "비활성", prop: "disabled", group: "상태" },
     { kind: "flag", name: "inline", label: "인라인 패널", prop: "inline", group: "배치" },
     { kind: "flag", name: "limited", label: "선택 범위 제한", prop: "min", group: "배치" },
@@ -98,6 +104,12 @@ export const TIME_PICKER_SANDBOX: SandboxSpec = {
       values: { value: TIME_PICKER_TEXT.value },
     },
     { id: "sizes", label: "크기 비교", spread: "size", values: {} },
+    {
+      id: "invalid",
+      label: "오류 상태",
+      spread: null,
+      values: { invalid: true, required: true },
+    },
     {
       id: "inline",
       label: "인라인 패널",

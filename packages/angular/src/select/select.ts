@@ -1,4 +1,11 @@
-import { afterNextRender, Directive, ElementRef, inject, input } from "@angular/core";
+import {
+  afterNextRender,
+  booleanAttribute,
+  Directive,
+  ElementRef,
+  inject,
+  input,
+} from "@angular/core";
 import type { Contract } from "@haekii-studio/ui/contract";
 
 type SelectContract = Contract["select"];
@@ -26,6 +33,9 @@ const supportsBaseSelect = () =>
     "[attr.data-material]": "material() || null",
     "[attr.data-depth]": "depth() || null",
     "[attr.data-presentation]": "presentation() ?? null",
+    "[attr.aria-invalid]": 'invalid() ? "true" : null',
+    "[attr.data-warning]": '!invalid() && warning() ? "" : null',
+    "[attr.data-valid]": '!invalid() && !warning() && valid() ? "" : null',
   },
 })
 export class HkuiSelect {
@@ -50,6 +60,12 @@ export class HkuiSelect {
    * @default "auto"
    */
   readonly presentation = input<SelectContract["presentation"]>();
+  /** 오류 상태(aria-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
+  readonly invalid = input(false, { transform: booleanAttribute });
+  /** 경고 상태(data-warning). 오류 상태가 아닐 때 표시한다 */
+  readonly warning = input(false, { transform: booleanAttribute });
+  /** 성공 상태(data-valid). 오류·경고 상태가 아닐 때 표시한다 */
+  readonly valid = input(false, { transform: booleanAttribute });
 
   constructor() {
     // appearance: base-select 지원 브라우저에서 긴 선택 값이 1줄 말줄임(...)되도록 selectedcontent 슬롯을 자동으로 둔다.

@@ -103,4 +103,24 @@ describe("Select", () => {
     expect(select.getBoundingClientRect().height).toBeCloseTo(1.5 * 0.9 * rem, 1);
     expect(getComputedStyle(select).lineHeight).toBe(getComputedStyle(select).fontSize);
   });
+
+  it("invalid·warning·valid 속성을 DOM에 반영한다", async () => {
+    const { container } = await render(
+      <div>
+        <Select invalid aria-label="오류 선택" defaultValue="a">
+          <option value="a">옵션 A</option>
+        </Select>
+        <Select warning aria-label="경고 선택" defaultValue="a">
+          <option value="a">옵션 A</option>
+        </Select>
+        <Select valid aria-label="성공 선택" defaultValue="a">
+          <option value="a">옵션 A</option>
+        </Select>
+      </div>,
+    );
+    const [err, warn, ok] = [...container.querySelectorAll("select")];
+    expect(err.getAttribute("aria-invalid")).toBe("true");
+    expect(warn.hasAttribute("data-warning")).toBe(true);
+    expect(ok.hasAttribute("data-valid")).toBe(true);
+  });
 });

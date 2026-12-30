@@ -1,10 +1,16 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
+import { HkuiChatComposer } from "../chat-composer/chat-composer";
+import { HkuiCheckbox } from "../checkbox/checkbox";
+import { HkuiCombobox } from "../combobox/combobox";
 import { HkuiDatePicker } from "../date-picker/date-picker";
+import { HkuiRadioGroup } from "../radio-group/radio-group";
 import { HkuiSelect } from "../select/select";
+import { HkuiSwitch } from "../switch/switch";
 import { HkuiTextField } from "../text-field/text-field";
 import { HkuiTextarea } from "../textarea/textarea";
+import { HkuiTimePicker } from "../time-picker/time-picker";
 import { HkuiField, HkuiFieldGroup } from "./field";
 
 @Component({
@@ -136,8 +142,9 @@ describe("HkuiField", () => {
     expect(hidden.id).toBe("");
     expect(hidden.value).toBe("2026-06-12");
     expect(trigger.getAttribute("aria-describedby")).toBe(description.id);
-    // 버튼은 aria-required를 받지 못하므로 필수 표시는 라벨의 *로만 보인다.
+    // 버튼은 aria-required를 받지 못하므로 필수 표시는 라벨의 *와 숨김 "(필수)"로 알린다.
     expect(trigger.hasAttribute("aria-required")).toBe(false);
+    expect(field.querySelector(".hkui-field-sr-only")?.textContent?.trim()).toBe("(필수)");
     expect((await axe.run(element)).violations).toEqual([]);
 
     fixture.componentInstance.error.set("마감일을 골라 주세요.");
@@ -161,5 +168,93 @@ describe("HkuiField", () => {
     await fixture.whenStable();
     expect(trigger.hasAttribute("aria-invalid")).toBe(false);
     expect(trigger.disabled).toBe(false);
+  });
+
+  it("size·warning·valid 상태와 모든 폼 컨트롤(Combobox·Checkbox·Switch·RadioGroup·ChatComposer·TimePicker)을 잇는다", async () => {
+    @Component({
+      imports: [
+        HkuiField,
+        HkuiCombobox,
+        HkuiCheckbox,
+        HkuiSwitch,
+        HkuiRadioGroup,
+        HkuiChatComposer,
+        HkuiTimePicker,
+      ],
+      template: `<main>
+        <div
+          hkuiField
+          label="담당자"
+          size="s"
+          orientation="horizontal"
+          required
+          warningMessage="외부 협업자입니다."
+        >
+          <hkui-combobox [options]="comboOptions" />
+        </div>
+        <div hkuiField label="약관 동의" required error="동의가 필요합니다.">
+          <input type="checkbox" hkuiCheckbox />
+        </div>
+        <div hkuiField label="실시간 알림" valid successMessage="적용되었습니다.">
+          <input type="checkbox" hkuiSwitch />
+        </div>
+        <div hkuiField label="공개 범위" required error="범위를 고릅니다.">
+          <hkui-radio-group [options]="radioOptions" />
+        </div>
+        <div hkuiField label="메시지" required counter="0 / 500">
+          <div hkuiChatComposer></div>
+        </div>
+        <div hkuiField label="알림 시각" required>
+          <div hkuiTimePicker></div>
+        </div>
+      </main>`,
+    })
+    class AllControlsHost {
+      readonly comboOptions = [{ value: "kim", label: "김하늘" }];
+      readonly radioOptions = [
+        { value: "team", label: "팀" },
+        { value: "all", label: "전체" },
+      ];
+    }
+
+    const fixture = TestBed.createComponent(AllControlsHost);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+    const [comboField, checkField, switchField, radioField, composerField, timeField] = [
+      ...element.querySelectorAll<HTMLElement>(".hkui-field"),
+    ];
+
+    expect(comboField.dataset["size"]).toBe("s");
+    expect(comboField.hasAttribute("data-warning")).toBe(true);
+    const comboInput = comboField.querySelector<HTMLInputElement>(".hkui-combobox-input")!;
+    expect(comboField.querySelector("label")!.htmlFor).toBe(comboInput.id);
+    expect(comboInput.required).toBe(true);
+    expect(comboField.querySelector(".hkui-combobox")!.hasAttribute("data-warning")).toBe(true);
+    expect(comboField.querySelector(".hkui-combobox")!.hasAttribute("data-required")).toBe(true);
+
+    const checkbox = checkField.querySelector<HTMLInputElement>(".hkui-checkbox")!;
+    expect(checkbox.required).toBe(true);
+    expect(checkbox.getAttribute("aria-invalid")).toBe("true");
+
+    const toggle = switchField.querySelector<HTMLInputElement>(".hkui-switch")!;
+    expect(switchField.hasAttribute("data-valid")).toBe(true);
+    expect(toggle.hasAttribute("data-valid")).toBe(true);
+
+    const radioGroup = radioField.querySelector<HTMLElement>(".hkui-radio-group")!;
+    expect(radioGroup.getAttribute("aria-invalid")).toBe("true");
+    expect(radioGroup.getAttribute("aria-required")).toBe("true");
+    expect(radioGroup.getAttribute("aria-labelledby")).toBe(radioField.querySelector("label")!.id);
+    expect(radioGroup.querySelector<HTMLInputElement>("input[type='radio']")!.required).toBe(true);
+
+    const composerInput = composerField.querySelector<HTMLTextAreaElement>(
+      ".hkui-chat-composer-input",
+    )!;
+    expect(composerInput.required).toBe(true);
+    expect(composerField.querySelector(".hkui-field-counter")?.textContent).toBe("0 / 500");
+
+    const timeTrigger = timeField.querySelector<HTMLButtonElement>(".hkui-time-picker-trigger")!;
+    expect(timeTrigger.hasAttribute("aria-required")).toBe(false);
+    expect(timeField.querySelector(".hkui-field-sr-only")?.textContent?.trim()).toBe("(필수)");
+    expect((await axe.run(element)).violations).toEqual([]);
   });
 });

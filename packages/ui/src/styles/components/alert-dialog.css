@@ -29,5 +29,30 @@
 @layer components {
   .hkui-alert-dialog {
     --_width: 26rem;
+    scale: 0.93;
+  }
+
+  .hkui-alert-dialog[open] {
+    scale: 1;
+    transition:
+      opacity 200ms var(--hkui-sys-ease-spring-soft),
+      translate 200ms var(--hkui-sys-ease-spring-soft),
+      scale 200ms var(--hkui-sys-ease-spring-soft),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+
+  @starting-style {
+    .hkui-alert-dialog[open] {
+      opacity: 0;
+      scale: 0.93;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-alert-dialog,
+    .hkui-alert-dialog[open] {
+      scale: 1;
+    }
   }
 }

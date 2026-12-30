@@ -226,7 +226,10 @@ const CALENDAR = `
     "[attr.data-size]": "size() ?? null",
     "[attr.data-depth]": "depth() || null",
     "[attr.data-inline]": 'inline() ? "" : null',
-    "[attr.data-invalid]": 'inline() && invalid() ? "" : null',
+    "[attr.data-invalid]": 'invalid() ? "" : null',
+    "[attr.data-warning]": '!invalid() && warning() ? "" : null',
+    "[attr.data-valid]": '!invalid() && !warning() && valid() ? "" : null',
+    "[attr.data-required]": 'required() ? "" : null',
   },
   template: `
     @if (inline()) {
@@ -238,6 +241,8 @@ const CALENDAR = `
         [hkuiSpread]="parts()?.trigger"
         [attr.aria-label]="label() ? label() + ', ' + text() : null"
         [attr.aria-invalid]="invalid() ? 'true' : null"
+        [attr.data-warning]="!invalid() && warning() ? '' : null"
+        [attr.data-valid]="!invalid() && !warning() && valid() ? '' : null"
         [disabled]="disabled()"
         (keydown)="onTriggerKeydown($event)"
       >
@@ -319,6 +324,12 @@ export class HkuiDatePicker {
   readonly disabled = input(false, { transform: booleanAttribute });
   /** 오류 상태(여는 칸에 aria-invalid="true") */
   readonly invalid = input(false, { transform: booleanAttribute });
+  /** 경고 상태(data-warning). 오류 상태가 아닐 때 표시한다 */
+  readonly warning = input(false, { transform: booleanAttribute });
+  /** 성공 상태(data-valid). 오류·경고 상태가 아닐 때 표시한다 */
+  readonly valid = input(false, { transform: booleanAttribute });
+  /** 필수 입력 표시(data-required). 폼 필드의 * 표시와 숨김 텍스트로 알린다 */
+  readonly required = input(false, { transform: booleanAttribute });
   /** 폼으로 제출할 때의 이름 */
   readonly name = input<string>();
   /** 여는 칸 끝의 달력 아이콘으로 쓸 SVG 문자열. 믿을 수 있는 값만 넘긴다. 생략하면 기본 아이콘(전역 교체는 configureIcons)을 쓴다 */

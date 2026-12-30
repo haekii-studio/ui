@@ -19,6 +19,9 @@ function block(item: DatePickerValues, impl: Impl, spread: string | null) {
     if (spread === "presentation" || item.presentation !== "auto")
       attrs.push(`presentation="${item.presentation}"`);
     if (item.invalid) attrs.push("invalid");
+    if (item.warning) attrs.push("warning");
+    if (item.valid) attrs.push("valid");
+    if (item.required) attrs.push("required");
   }
   if (item.disabled) attrs.push("disabled");
   const list = attrs.join(" ");

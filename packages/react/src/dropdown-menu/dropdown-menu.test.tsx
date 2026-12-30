@@ -1,6 +1,6 @@
 import "@haekii-studio/ui/styles.css";
 import axe from "axe-core";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { DropdownMenu, type DropdownMenuItem } from "./dropdown-menu";
@@ -107,6 +107,7 @@ describe("DropdownMenu", () => {
     await screen.getByRole("button", { name: "작업" }).click();
     const item = screen.getByRole("menuitem", { name: "이름 바꾸기" }).element() as HTMLElement;
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    expect(item.getBoundingClientRect().height).toBeCloseTo(2 * rem, 1);
+    // @starting-style의 scale 진입 전환이 끝난 최종 높이를 검증한다.
+    await vi.waitFor(() => expect(item.getBoundingClientRect().height).toBeCloseTo(2 * rem, 1));
   });
 });

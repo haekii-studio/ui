@@ -18,8 +18,10 @@ export const CHAT_COMPOSER_GUIDE: ComponentGuide = {
     { name: "채팅 스레드", reason: "입력기와 대화 목록을 한 화면 틀로 묶을 때" },
   ],
   accessibility: [
-    "내부 textarea에 aria-label을 제공하고, 전송·중지 버튼에도 상태별 접근성 이름을 둡니다.",
-    "한글 조합(IME isComposing) 중에는 Enter가 전송으로 가로채지지 않습니다.",
+    "내부 입력 칸에 접근성 이름을 제공하고, 전송·중지 버튼에도 상태별 이름을 둡니다.",
+    "플레이스홀더는 지시형 문장 대신 명사구 예시로 적습니다.",
+    "오류·경고·성공·필수 상태가 폼 필드와 자동으로 이어지며, 입력 시작 시 높이가 부드럽게 맞춰집니다.",
+    "한글 조합 중에는 Enter가 전송으로 가로채지지 않습니다.",
   ],
   keyboard: [
     { keys: "Enter", action: "입력된 메시지를 전송합니다(한글 조합 중 제외)" },

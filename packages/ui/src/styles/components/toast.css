@@ -89,23 +89,34 @@
     word-break: keep-all;
     pointer-events: auto;
     box-shadow: var(--_shadow);
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transform-origin: bottom center;
     transition:
-      opacity var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing),
-      translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing);
+      opacity 280ms var(--hkui-sys-ease-spring-soft),
+      translate 280ms var(--hkui-sys-ease-spring-soft),
+      scale 280ms var(--hkui-sys-ease-spring-soft);
   }
 
   @starting-style {
     .hkui-toast {
       opacity: 0;
-      translate: 0 0.5rem;
+      translate: 0 1rem;
+      scale: 0.94;
     }
   }
 
-  /* 닫힌 토스트는 지워지기 전 잠깐 남는 동안 사라지는 움직임만 보이고 누르기를 받지 않는다. */
+  /* 닫힌 토스트는 지워지기 전 잠깐 남는 동안 살짝 축소하며 내려가 사라지고 누르기를 받지 않는다. */
   .hkui-toast[data-state="closed"] {
     opacity: 0;
-    translate: 0 0.5rem;
+    translate: 0 0.75rem;
+    scale: 0.96;
     pointer-events: none;
+    transition:
+      opacity 180ms var(--hkui-sys-ease-in),
+      translate 180ms var(--hkui-sys-ease-in),
+      scale 180ms var(--hkui-sys-ease-in);
   }
 
   /* 중립이 아닌 색은 그 색의 보통 면으로 채운다. 색 묶음은 data-color가 바꿔 끼운다(시스템 토큰). */
@@ -176,8 +187,8 @@
     grid-row: 1;
     display: inline-grid;
     place-items: center;
-    width: calc(1.5rem * var(--hkui-sys-scale));
-    height: calc(1.5rem * var(--hkui-sys-scale));
+    width: calc(1.5rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
+    height: calc(1.5rem * var(--hkui-sys-scale) * var(--hkui-sys-scale-pointer));
     margin: calc(-0.125rem * var(--hkui-sys-scale)) calc(-0.375rem * var(--hkui-sys-scale)) 0 0;
     padding: 0;
     border: 0;
@@ -222,14 +233,22 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hkui-toast {
+      translate: 0 0;
+      scale: 1;
+      transition: opacity var(--hkui-sys-motion-fast) ease;
+    }
+
     @starting-style {
       .hkui-toast {
-        translate: 0;
+        translate: 0 0;
+        scale: 1;
       }
     }
 
     .hkui-toast[data-state="closed"] {
-      translate: 0;
+      translate: 0 0;
+      scale: 1;
     }
   }
 

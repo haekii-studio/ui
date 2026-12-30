@@ -19,6 +19,8 @@ type CheckboxContract = Contract["checkbox"];
     "[attr.data-size]": "size() ?? null",
     "[attr.data-depth]": "depth() || null",
     "[attr.aria-invalid]": 'invalid() ? "true" : null',
+    "[attr.data-warning]": '!invalid() && warning() ? "" : null',
+    "[attr.data-valid]": '!invalid() && !warning() && valid() ? "" : null',
     "[indeterminate]": "indeterminate()",
   },
 })
@@ -34,4 +36,8 @@ export class HkuiCheckbox {
   readonly indeterminate = input(false, { transform: booleanAttribute });
   /** 잘못된 값(aria-invalid). 필수 동의를 하지 않았을 때 등 */
   readonly invalid = input(false, { transform: booleanAttribute });
+  /** 경고 상태(data-warning). 오류 상태가 아닐 때 표시한다 */
+  readonly warning = input(false, { transform: booleanAttribute });
+  /** 성공 상태(data-valid). 오류·경고 상태가 아닐 때 표시한다 */
+  readonly valid = input(false, { transform: booleanAttribute });
 }

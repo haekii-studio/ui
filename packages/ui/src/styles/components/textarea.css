@@ -16,6 +16,8 @@
  *   :disabled     비활성
  *   :read-only    읽기 전용
  *   [aria-invalid="true"]  오류 상태
+ *   [data-warning]         경고 상태
+ *   [data-valid]           성공 상태
  *
  * 폭: 담는 칸의 폭을 채운다. 좁히려면 감싸는 칸이나 이 요소에 CSS로 width를 준다.
  * 높이: 크기마다 정한 최소 높이에서 시작한다. 처음 높이를 바꾸려면 rows나 CSS height를 준다.
@@ -38,11 +40,22 @@
     );
     --_border: var(--hkui-sys-color-neutral-border-loud);
 
-    /* 크기. m(4.25rem)을 기본으로 두고 data-size가 바꾼다. 위아래 여백은 한 줄일 때 텍스트 필드 높이와 맞춘다. */
+    /* 크기. m(4.25rem)을 기본으로 두고 위아래 여백은 한 줄일 때 같은 크기의 텍스트 필드 높이와 정확히 맞춘다. */
     --_min-height: 4.25rem;
+    --_single-height: 2rem;
     --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
-    --_padding-y: calc(0.375rem * var(--hkui-sys-scale-field));
     --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
+    --_padding-y: max(
+      0px,
+      calc(
+        (
+            var(--_single-height) * var(--hkui-sys-scale-field) -
+              max(var(--hkui-sys-font-size-input-min), var(--_font-size)) * 1.5 -
+              var(--hkui-sys-border-width-s) * 2
+          ) /
+          2
+      )
+    );
 
     display: block;
     box-sizing: border-box;
@@ -62,21 +75,23 @@
     line-height: 1.5;
     resize: vertical;
     transition:
-      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      border-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      box-shadow var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
   }
 
   .hkui-textarea::placeholder {
-    color: var(--hkui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-placeholder);
   }
 
-  .hkui-textarea:hover:not(:disabled, :read-only) {
-    border-color: color-mix(
-      in oklab,
-      var(--_border),
-      var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
-    );
+  @media (hover: hover) {
+    .hkui-textarea:hover:not(:disabled, :read-only) {
+      border-color: color-mix(
+        in oklab,
+        var(--_border),
+        var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
+      );
+    }
   }
 
   .hkui-textarea:focus,
@@ -111,9 +126,11 @@
     --_border: var(--hkui-sys-color-surface-border);
   }
 
-  .hkui-textarea[data-variant="filled"]:hover:not(:disabled, :read-only) {
-    background-color: var(--hkui-sys-color-neutral-fill-normal);
-    border-color: var(--hkui-sys-color-surface-border);
+  @media (hover: hover) {
+    .hkui-textarea[data-variant="filled"]:hover:not(:disabled, :read-only) {
+      background-color: var(--hkui-sys-color-neutral-fill-normal);
+      border-color: var(--hkui-sys-color-surface-border);
+    }
   }
 
   .hkui-textarea[data-variant="filled"]:focus:not(:disabled, :read-only) {
@@ -137,13 +154,31 @@
     resize: none;
   }
 
-  /* 오류 상태는 테두리를 위험 색으로 바꾸고, 초점 시 한 단계 더 또렷하게 강조한다. */
-  .hkui-textarea[aria-invalid="true"] {
-    --_border: var(--hkui-sys-color-danger-border-loud);
+  /* 오류 상태는 비포커스에서도 배경 대비 3:1 이상인 강조 선을 쓰고 진입 시 짧게 흔들어 알린다. */
+  .hkui-textarea:is([aria-invalid="true"], [data-invalid]) {
+    --_border: var(--hkui-sys-color-danger-border-strong);
+    animation: hkui-invalid-shake var(--hkui-sys-motion-shake) var(--hkui-sys-ease-shake);
   }
 
-  .hkui-textarea[aria-invalid="true"]:focus:not(:disabled, :read-only) {
+  .hkui-textarea:is([aria-invalid="true"], [data-invalid]):focus:not(:disabled, :read-only) {
     border-color: var(--hkui-sys-color-danger-fill-loud);
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-danger-ring);
+  }
+
+  .hkui-textarea[data-warning] {
+    --_border: var(--hkui-sys-color-warning-border-strong);
+  }
+
+  .hkui-textarea[data-warning]:focus:not(:disabled, :read-only) {
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-warning-ring);
+  }
+
+  .hkui-textarea[data-valid] {
+    --_border: var(--hkui-sys-color-success-border-strong);
+  }
+
+  .hkui-textarea[data-valid]:focus:not(:disabled, :read-only) {
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-success-ring);
   }
 
   .hkui-textarea:disabled {
@@ -161,30 +196,36 @@
   /* ---------- 크기 ---------- */
   .hkui-textarea[data-size="xs"] {
     --_min-height: 3rem;
+    --_single-height: 1.5rem;
     --_padding-x: calc(0.375rem * var(--hkui-sys-scale-space));
-    --_padding-y: calc(0.25rem * var(--hkui-sys-scale-field));
     --_font-size: var(--hkui-sys-font-size-xs);
   }
 
   .hkui-textarea[data-size="s"] {
     --_min-height: 3.5rem;
+    --_single-height: 1.75rem;
     --_padding-x: var(--hkui-sys-space-xs);
-    --_padding-y: calc(0.3125rem * var(--hkui-sys-scale-field));
     --_font-size: var(--hkui-sys-font-size-xs);
   }
 
   .hkui-textarea[data-size="l"] {
     --_min-height: 5rem;
+    --_single-height: 2.5rem;
     --_padding-x: var(--hkui-sys-space-s);
-    --_padding-y: calc(0.5625rem * var(--hkui-sys-scale-field));
     --_font-size: var(--hkui-sys-font-size-s);
   }
 
   .hkui-textarea[data-size="xl"] {
     --_min-height: 6rem;
+    --_single-height: 3rem;
     --_padding-x: var(--hkui-sys-space-m);
-    --_padding-y: calc(0.6875rem * var(--hkui-sys-scale-field));
     --_font-size: var(--hkui-sys-font-size-m);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-textarea {
+      animation: none;
+    }
   }
 
   @media (forced-colors: active) {

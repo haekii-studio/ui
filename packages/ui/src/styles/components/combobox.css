@@ -28,6 +28,10 @@
  *   data-material      solid · frost   목록 면의 재질. 생략하면 테마 재질을 따른다
  *   data-depth         flat · raised   입력 칸과 목록 면의 입체감. 생략하면 테마 입체감을 따른다
  *   data-presentation  auto(기본) · popover · sheet   좁은 화면에서 목록을 하단 시트로 전환
+ *   data-invalid       오류 상태
+ *   data-warning       경고 상태
+ *   data-valid         성공 상태
+ *   data-required      필수 입력 표시
  *
  * 폭: 담는 칸의 폭을 채운다. 좁히려면 감싸는 칸이나 .hkui-combobox에 CSS로 width를 준다.
  *
@@ -62,9 +66,11 @@
     --_border: var(--hkui-sys-color-surface-border);
   }
 
-  .hkui-combobox[data-variant="filled"] .hkui-combobox-control:hover:not([data-disabled]) {
-    background-color: var(--hkui-sys-color-neutral-fill-normal);
-    border-color: var(--hkui-sys-color-surface-border);
+  @media (hover: hover) {
+    .hkui-combobox[data-variant="filled"] .hkui-combobox-control:hover:not([data-disabled]) {
+      background-color: var(--hkui-sys-color-neutral-fill-normal);
+      border-color: var(--hkui-sys-color-surface-border);
+    }
   }
 
   .hkui-combobox[data-variant="filled"] .hkui-combobox-control:focus-within:not([data-disabled]) {
@@ -110,16 +116,19 @@
     background-blend-mode: soft-light;
     color: var(--hkui-sys-color-text-normal);
     transition:
-      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      border-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      box-shadow var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
   }
 
-  .hkui-combobox-control:hover:not([data-disabled]) {
-    border-color: color-mix(
-      in oklab,
-      var(--_border),
-      var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
-    );
+  @media (hover: hover) {
+    .hkui-combobox-control:hover:not([data-disabled]) {
+      border-color: color-mix(
+        in oklab,
+        var(--_border),
+        var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
+      );
+    }
   }
 
   .hkui-combobox-control:focus-within {
@@ -129,6 +138,41 @@
   .hkui-combobox-control:focus-within:not([data-disabled]) {
     --_bg: var(--hkui-sys-color-surface-raised);
     border-color: color-mix(in oklab, var(--_border), var(--hkui-sys-color-text-normal) 34%);
+  }
+
+  /* 오류 · 경고 · 성공 상태. 래퍼 속성 또는 안쪽 입력의 aria-invalid 모두 반영한다. */
+  .hkui-combobox:is([data-invalid], :has(.hkui-combobox-input[aria-invalid="true"]))
+    > .hkui-combobox-control,
+  .hkui-combobox-control[data-invalid] {
+    --_border: var(--hkui-sys-color-danger-border-strong);
+    animation: hkui-invalid-shake var(--hkui-sys-motion-shake) var(--hkui-sys-ease-shake);
+  }
+
+  .hkui-combobox:is([data-invalid], :has(.hkui-combobox-input[aria-invalid="true"]))
+    > .hkui-combobox-control:focus-within:not([data-disabled]),
+  .hkui-combobox-control[data-invalid]:focus-within:not([data-disabled]) {
+    border-color: var(--hkui-sys-color-danger-fill-loud);
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-danger-ring);
+  }
+
+  .hkui-combobox[data-warning] > .hkui-combobox-control,
+  .hkui-combobox-control[data-warning] {
+    --_border: var(--hkui-sys-color-warning-border-strong);
+  }
+
+  .hkui-combobox[data-warning] > .hkui-combobox-control:focus-within:not([data-disabled]),
+  .hkui-combobox-control[data-warning]:focus-within:not([data-disabled]) {
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-warning-ring);
+  }
+
+  .hkui-combobox[data-valid] > .hkui-combobox-control,
+  .hkui-combobox-control[data-valid] {
+    --_border: var(--hkui-sys-color-success-border-strong);
+  }
+
+  .hkui-combobox[data-valid] > .hkui-combobox-control:focus-within:not([data-disabled]),
+  .hkui-combobox-control[data-valid]:focus-within:not([data-disabled]) {
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-success-ring);
   }
 
   .hkui-combobox-control[data-disabled] {
@@ -164,14 +208,15 @@
   }
 
   .hkui-combobox-input::placeholder {
-    color: var(--hkui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-placeholder);
   }
 
   .hkui-combobox-trigger {
     display: grid;
     place-items: center;
     flex: none;
-    width: calc(var(--_height) * var(--hkui-sys-scale-field));
+    /* 안쪽 높이(외곽 높이 - 상하 테두리)와 같은 정사각 비율로 맞춘다. */
+    width: calc(var(--_height) * var(--hkui-sys-scale-field) - var(--hkui-sys-border-width-s) * 2);
     height: 100%;
     margin: 0;
     padding: 0;
@@ -179,24 +224,26 @@
     background: transparent;
     color: var(--hkui-sys-color-text-quiet);
     cursor: pointer;
-    transition: color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+    transition: color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
   }
 
-  .hkui-combobox-control:hover:not([data-disabled]) .hkui-combobox-trigger {
-    color: var(--hkui-sys-color-text-normal);
+  @media (hover: hover) {
+    .hkui-combobox-control:hover:not([data-disabled]) .hkui-combobox-trigger {
+      color: var(--hkui-sys-color-text-normal);
+    }
   }
 
   /* 셀렉트와 같은 둥근 끝 선형 꺾쇠 마스크. 열리면 180도 돌린다. */
   .hkui-combobox-trigger::before {
     content: "";
-    width: 1.125em;
-    height: 1.125em;
+    width: 1rem;
+    height: 1rem;
     background-color: currentColor;
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
       center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
       center / contain no-repeat;
-    transition: rotate var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+    transition: rotate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring-soft);
   }
 
   .hkui-combobox-trigger[data-state="open"]::before {
@@ -233,6 +280,22 @@
     background-color: var(--_bg);
     color: var(--hkui-sys-color-text-normal);
     box-shadow: var(--_shadow);
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transform-origin: top center;
+    transition:
+      opacity var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      translate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
+  }
+
+  @starting-style {
+    .hkui-combobox-positioner:not([data-sheet]) > .hkui-combobox-content:not([hidden]) {
+      opacity: 0;
+      translate: 0 -4px;
+      scale: 0.98;
+    }
   }
 
   .hkui-combobox-content[hidden] {
@@ -291,6 +354,7 @@
     border-bottom: max(1.5px, 0.12em) solid currentColor;
     translate: 0 -12%;
     rotate: 45deg;
+    animation: hkui-pop-in var(--hkui-sys-motion-fast) var(--hkui-sys-ease-spring);
   }
 
   .hkui-combobox-item[data-disabled] {
@@ -326,13 +390,13 @@
     max-height: min(55dvh, calc(100dvh - 5rem));
     padding: 0 var(--_pad) calc(var(--hkui-sys-space-m) + env(safe-area-inset-bottom, 0px));
     border-bottom: 0;
-    border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+    border-radius: var(--hkui-sys-radius-overlay) var(--hkui-sys-radius-overlay) 0 0;
     corner-shape: var(--hkui-sys-corner-box);
     overscroll-behavior: contain;
     touch-action: pan-y;
     box-shadow: var(--_shadow);
     translate: 0 0;
-    transition: translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing);
+    transition: translate var(--hkui-sys-motion-sheet) var(--hkui-sys-ease-sheet);
   }
 
   @starting-style {
@@ -359,8 +423,23 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hkui-combobox-control,
+    .hkui-combobox-item[data-state="checked"]::after {
+      animation: none;
+    }
+
+    .hkui-combobox-trigger::before {
+      transition: none;
+    }
+
+    .hkui-combobox-positioner:not([data-sheet]) > .hkui-combobox-content {
+      translate: 0 0;
+      scale: 1;
+      transition: opacity var(--hkui-sys-motion-fast) ease;
+    }
+
     .hkui-combobox-positioner[data-sheet] > .hkui-combobox-content {
-      transition: opacity var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      transition: opacity var(--hkui-sys-motion-normal) ease;
     }
 
     @starting-style {
@@ -374,6 +453,12 @@
   @media (forced-colors: active) {
     .hkui-combobox-control {
       border-color: ButtonText;
+    }
+
+    .hkui-combobox:is([data-invalid], :has(.hkui-combobox-input[aria-invalid="true"]))
+      > .hkui-combobox-control,
+    .hkui-combobox-control[data-invalid] {
+      border-width: var(--hkui-sys-border-width-m);
     }
 
     .hkui-combobox-control:focus-within {

@@ -2,7 +2,7 @@
   "slug": "haekiiui",
   "title": "해키스튜디오 UI",
   "description": "해키스튜디오 디자인시스템",
-  "version": "0.15.1",
+  "version": "0.16.0",
   "category": "dev",
   "homepage": "https://ui.haekii.org/",
   "logo": "./apps/site/public/favicon.svg",

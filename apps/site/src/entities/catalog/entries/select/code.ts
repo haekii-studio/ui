@@ -16,6 +16,9 @@ function block(item: SelectValues, impl: Impl, spread: string | null) {
   if (item.depth) look.push(`depth="${item.depth}"`);
   if (spread === "presentation" || item.presentation !== "auto")
     look.push(`presentation="${item.presentation}"`);
+  if (item.invalid) look.push("invalid");
+  if (item.warning) look.push("warning");
+  if (item.valid) look.push("valid");
   const native = `name="status" aria-label="상태"${item.disabled ? " disabled" : ""}`;
   const attrs = [...look, native].join(" ");
   if (impl === "react") return `<Select ${attrs}>\n${options("  ")}\n</Select>`;

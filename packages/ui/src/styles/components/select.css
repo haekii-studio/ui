@@ -17,6 +17,9 @@
  *   data-presentation  auto(기본) · popover · sheet   좁은 화면에서 펼친 목록을 하단 시트로 전환
  *   :disabled     비활성
  *   [aria-invalid="true"]  오류 상태
+ *   [data-warning]         경고 상태
+ *   [data-valid]           성공 상태
+ *   [data-placeholder]     빈 값 자리표시자 표시
  *
  * 폭: 담는 칸의 폭을 채운다. 좁히려면 감싸는 칸이나 이 요소에 CSS로 width를 준다.
  *
@@ -68,9 +71,9 @@
     line-height: 1;
     cursor: pointer;
     transition:
-      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      border-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      box-shadow var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
 
     /* 브라우저 기본 화살표를 지우고, 얇은 선형 꺾쇠를 오른쪽에 둔다(색 리터럴 없이 토큰 색을 따른다). */
     appearance: none;
@@ -102,14 +105,16 @@
     background-repeat: no-repeat, no-repeat, repeat;
   }
 
-  .hkui-select:hover:not(:disabled) {
-    --_icon: var(--hkui-sys-color-text-normal);
+  @media (hover: hover) {
+    .hkui-select:hover:not(:disabled) {
+      --_icon: var(--hkui-sys-color-text-normal);
 
-    border-color: color-mix(
-      in oklab,
-      var(--_border),
-      var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
-    );
+      border-color: color-mix(
+        in oklab,
+        var(--_border),
+        var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
+      );
+    }
   }
 
   .hkui-select:focus,
@@ -128,9 +133,11 @@
     --_border: var(--hkui-sys-color-surface-border);
   }
 
-  .hkui-select[data-variant="filled"]:hover:not(:disabled) {
-    background-color: var(--hkui-sys-color-neutral-fill-normal);
-    border-color: var(--hkui-sys-color-surface-border);
+  @media (hover: hover) {
+    .hkui-select[data-variant="filled"]:hover:not(:disabled) {
+      background-color: var(--hkui-sys-color-neutral-fill-normal);
+      border-color: var(--hkui-sys-color-surface-border);
+    }
   }
 
   .hkui-select[data-variant="filled"]:focus:not(:disabled) {
@@ -152,12 +159,34 @@
     border-color: transparent;
   }
 
-  .hkui-select[aria-invalid="true"] {
-    --_border: var(--hkui-sys-color-danger-border-loud);
+  .hkui-select:is([data-placeholder], :has(> option[value=""]:checked)) {
+    color: var(--hkui-sys-color-text-placeholder);
   }
 
-  .hkui-select[aria-invalid="true"]:focus:not(:disabled) {
+  .hkui-select:is([aria-invalid="true"], [data-invalid]) {
+    --_border: var(--hkui-sys-color-danger-border-strong);
+    animation: hkui-invalid-shake var(--hkui-sys-motion-shake) var(--hkui-sys-ease-shake);
+  }
+
+  .hkui-select:is([aria-invalid="true"], [data-invalid]):focus:not(:disabled) {
     border-color: var(--hkui-sys-color-danger-fill-loud);
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-danger-ring);
+  }
+
+  .hkui-select[data-warning] {
+    --_border: var(--hkui-sys-color-warning-border-strong);
+  }
+
+  .hkui-select[data-warning]:focus:not(:disabled) {
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-warning-ring);
+  }
+
+  .hkui-select[data-valid] {
+    --_border: var(--hkui-sys-color-success-border-strong);
+  }
+
+  .hkui-select[data-valid]:focus:not(:disabled) {
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-success-ring);
   }
 
   .hkui-select:disabled {
@@ -247,16 +276,16 @@
       display: inline-block;
       flex: none;
       margin-inline-start: auto;
-      width: 1.125em;
-      height: 1.125em;
+      width: 1rem;
+      height: 1rem;
       background-color: var(--_icon);
       -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
         center / contain no-repeat;
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
         center / contain no-repeat;
       transition:
-        rotate var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-        background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+        rotate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring-soft),
+        background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
     }
 
     .hkui-select:open::picker-icon {
@@ -287,6 +316,16 @@
       background-color: var(--hkui-sys-color-surface-raised);
       color: var(--hkui-sys-color-text-normal);
       box-shadow: var(--_shadow);
+      opacity: 0;
+      translate: 0 -4px;
+      scale: 0.98;
+      transform-origin: top center;
+      transition:
+        opacity var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+        translate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+        scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+        overlay var(--hkui-sys-motion-normal) allow-discrete,
+        display var(--hkui-sys-motion-normal) allow-discrete;
     }
 
     /* 닫힌 피커의 기본 display: none을 덮지 않도록 열린 상태에서만 세로 배치와 항목 간격을 준다. */
@@ -295,6 +334,20 @@
       display: flex;
       flex-direction: column;
       gap: var(--hkui-sys-space-3xs);
+    }
+
+    .hkui-select:open::picker(select) {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+
+    @starting-style {
+      .hkui-select:open::picker(select) {
+        opacity: 0;
+        translate: 0 -4px;
+        scale: 0.98;
+      }
     }
 
     /* 안쪽 항목 반경은 바깥 박스 반경에서 테두리와 안쪽 여백을 뺀 동심 곡선으로 맞춰 큰 스쿼클에서도 어긋나지 않게 한다. */
@@ -370,7 +423,7 @@
       padding: calc(var(--hkui-sys-space-l) + var(--hkui-sys-space-2xs)) var(--hkui-sys-space-xs)
         calc(var(--hkui-sys-space-m) + env(safe-area-inset-bottom, 0px));
       border-bottom: 0;
-      border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+      border-radius: var(--hkui-sys-radius-overlay) var(--hkui-sys-radius-overlay) 0 0;
       corner-shape: var(--hkui-sys-corner-box);
       background-color: var(--hkui-sys-color-surface-raised);
       background-image: linear-gradient(
@@ -382,6 +435,23 @@
       background-repeat: no-repeat;
       box-shadow: 0 0 0 100vmax var(--hkui-sys-color-overlay-modal);
       overscroll-behavior: contain;
+      translate: 0 100%;
+      scale: 1;
+      opacity: 1;
+      transition:
+        translate var(--hkui-sys-motion-sheet) var(--hkui-sys-ease-sheet),
+        overlay var(--hkui-sys-motion-sheet) allow-discrete,
+        display var(--hkui-sys-motion-sheet) allow-discrete;
+    }
+
+    .hkui-select[data-presentation="sheet"]:open::picker(select) {
+      translate: 0 0;
+    }
+
+    @starting-style {
+      .hkui-select[data-presentation="sheet"]:open::picker(select) {
+        translate: 0 100%;
+      }
     }
 
     .hkui-select[data-presentation="sheet"] option {
@@ -404,7 +474,7 @@
         padding: calc(var(--hkui-sys-space-l) + var(--hkui-sys-space-2xs)) var(--hkui-sys-space-xs)
           calc(var(--hkui-sys-space-m) + env(safe-area-inset-bottom, 0px));
         border-bottom: 0;
-        border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+        border-radius: var(--hkui-sys-radius-overlay) var(--hkui-sys-radius-overlay) 0 0;
         corner-shape: var(--hkui-sys-corner-box);
         background-color: var(--hkui-sys-color-surface-raised);
         background-image: linear-gradient(
@@ -416,12 +486,62 @@
         background-repeat: no-repeat;
         box-shadow: 0 0 0 100vmax var(--hkui-sys-color-overlay-modal);
         overscroll-behavior: contain;
+        translate: 0 100%;
+        scale: 1;
+        opacity: 1;
+        transition:
+          translate var(--hkui-sys-motion-sheet) var(--hkui-sys-ease-sheet),
+          overlay var(--hkui-sys-motion-sheet) allow-discrete,
+          display var(--hkui-sys-motion-sheet) allow-discrete;
+      }
+
+      .hkui-select:not([data-presentation="popover"]):open::picker(select) {
+        translate: 0 0;
+      }
+
+      @starting-style {
+        .hkui-select:not([data-presentation="popover"]):open::picker(select) {
+          translate: 0 100%;
+        }
       }
 
       .hkui-select:not([data-presentation="popover"]) option {
         min-height: calc(3rem * var(--hkui-sys-scale));
         padding: var(--hkui-sys-space-s) var(--hkui-sys-space-m);
         font-size: var(--hkui-sys-font-size-m);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-select {
+      animation: none;
+    }
+
+    @supports (appearance: base-select) {
+      .hkui-select::picker-icon {
+        transition: none;
+      }
+
+      .hkui-select::picker(select),
+      .hkui-select:open::picker(select) {
+        translate: 0 0;
+        scale: 1;
+        opacity: 0;
+        transition:
+          opacity var(--hkui-sys-motion-fast) ease,
+          overlay var(--hkui-sys-motion-fast) allow-discrete,
+          display var(--hkui-sys-motion-fast) allow-discrete;
+      }
+
+      .hkui-select:open::picker(select) {
+        opacity: 1;
+      }
+
+      @starting-style {
+        .hkui-select:open::picker(select) {
+          opacity: 0;
+        }
       }
     }
   }

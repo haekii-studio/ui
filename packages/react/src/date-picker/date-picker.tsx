@@ -112,7 +112,11 @@ export interface DatePickerProps {
   disabled?: boolean;
   /** 오류 상태(aria-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
   invalid?: boolean;
-  /** 필수 입력 표시(data-required). 폼 필드의 * 표시와 맞추고, 값 확인은 쓰는 쪽 폼 검증이 맡는다 */
+  /** 경고 상태(data-warning). 오류 상태가 아닐 때 표시한다 */
+  warning?: boolean;
+  /** 성공 상태(data-valid). 오류·경고 상태가 아닐 때 표시한다 */
+  valid?: boolean;
+  /** 필수 입력 표시(data-required). 폼 필드의 * 표시와 숨김 텍스트로 알린다 */
   required?: boolean;
   /** 폼으로 제출할 때의 이름 */
   name?: string;
@@ -484,6 +488,8 @@ export function DatePicker({
   inline = false,
   disabled,
   invalid,
+  warning,
+  valid,
   required,
   name,
   id,
@@ -491,7 +497,11 @@ export function DatePicker({
   className,
 }: DatePickerProps) {
   const baseId = useId();
-  const field = useFieldControl({ id, required, disabled }, invalid);
+  const field = useFieldControl({ id, required, disabled }, invalid, {
+    warning,
+    valid,
+    buttonTrigger: !inline,
+  });
   const isDisabled = Boolean(field.disabled);
   const [inner, setInner] = useState<string | null>(defaultValue);
   const current = value !== undefined ? value : inner;
@@ -758,6 +768,8 @@ export function DatePicker({
         data-inline=""
         data-required={field.required ? "" : undefined}
         data-invalid={field["aria-invalid"] ? "" : undefined}
+        data-warning={field["data-warning"]}
+        data-valid={field["data-valid"]}
       >
         {calendar}
         {hidden}
@@ -787,6 +799,9 @@ export function DatePicker({
       data-size={size}
       data-depth={depth}
       data-required={field.required ? "" : undefined}
+      data-invalid={field["aria-invalid"] ? "" : undefined}
+      data-warning={field["data-warning"]}
+      data-valid={field["data-valid"]}
     >
       <button
         {...triggerProps}
@@ -795,6 +810,8 @@ export function DatePicker({
         aria-label={label ? `${label}, ${text}` : undefined}
         aria-describedby={describedBy}
         aria-invalid={field["aria-invalid"]}
+        data-warning={field["data-warning"]}
+        data-valid={field["data-valid"]}
         onKeyDown={(event) => {
           triggerProps.onKeyDown?.(event);
           if (event.key !== "ArrowDown") return;

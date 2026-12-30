@@ -96,4 +96,16 @@ describe("RadioGroup", () => {
     expect(onValueChange).toHaveBeenCalledWith("private");
     expect((await axe.run(container)).violations).toEqual([]);
   });
+
+  it("invalid·required·warning·valid 속성을 반영한다", async () => {
+    const { container } = await render(
+      <RadioGroup options={OPTIONS} label="공개 범위" invalid required />,
+    );
+    const group = container.querySelector<HTMLElement>(".hkui-radio-group")!;
+    expect(group.getAttribute("aria-invalid")).toBe("true");
+    expect(group.getAttribute("aria-required")).toBe("true");
+    expect(group.hasAttribute("data-invalid")).toBe(true);
+    expect(group.hasAttribute("data-required")).toBe(true);
+    expect(group.querySelector<HTMLInputElement>("input[type='radio']")!.required).toBe(true);
+  });
 });

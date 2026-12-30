@@ -45,13 +45,13 @@
     position: fixed;
     inset: 0;
     display: none;
-    gap: calc(1rem * var(--hkui-sys-scale));
+    gap: var(--hkui-sys-space-m);
     box-sizing: border-box;
     width: min(calc(var(--_width) * var(--hkui-sys-scale)), calc(100vw - 2rem));
     max-width: none;
     max-height: calc(100dvh - 2rem);
     margin: auto;
-    padding: calc(1.5rem * var(--hkui-sys-scale));
+    padding: var(--hkui-sys-space-l);
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
     border-radius: var(--hkui-sys-radius-overlay);
     corner-shape: var(--hkui-sys-corner-box);
@@ -64,13 +64,16 @@
     overscroll-behavior: contain;
     box-shadow: var(--_shadow);
 
+    --_enter-y: 8px;
     opacity: 0;
-    scale: 0.96;
+    translate: 0 var(--_enter-y);
+    scale: 0.95;
     transition:
-      opacity var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      scale var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      overlay var(--hkui-sys-transition-normal) allow-discrete,
-      display var(--hkui-sys-transition-normal) allow-discrete;
+      opacity 140ms var(--hkui-sys-ease-in),
+      translate 140ms var(--hkui-sys-ease-in),
+      scale 140ms var(--hkui-sys-ease-in),
+      overlay 140ms allow-discrete,
+      display 140ms allow-discrete;
   }
 
   :is(.hkui-modal-dialog, .hkui-alert-dialog) > * {
@@ -84,13 +87,21 @@
   :is(.hkui-modal-dialog, .hkui-alert-dialog)[open] {
     display: grid;
     opacity: 1;
+    translate: 0 0;
     scale: 1;
+    transition:
+      opacity 220ms var(--hkui-sys-ease-decel),
+      translate 220ms var(--hkui-sys-ease-decel),
+      scale 220ms var(--hkui-sys-ease-decel),
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
   }
 
   @starting-style {
     :is(.hkui-modal-dialog, .hkui-alert-dialog)[open] {
       opacity: 0;
-      scale: 0.96;
+      translate: 0 var(--_enter-y);
+      scale: 0.95;
     }
   }
 
@@ -109,6 +120,7 @@
   /* 커맨드 검색·다단계 폼처럼 높이가 바뀌는 창은 위쪽 여백에 고정해 상단이 출렁이지 않게 한다. */
   .hkui-modal-dialog[data-placement="top"] {
     --_top-offset: min(12vh, 6rem);
+    --_enter-y: -8px;
 
     margin-block: var(--_top-offset) auto;
     max-height: calc(100dvh - var(--_top-offset) - 2rem);
@@ -128,7 +140,7 @@
 
   :is(.hkui-modal-dialog, .hkui-alert-dialog) > :is(h1, h2, h3):first-child {
     margin: 0;
-    font-size: calc(1.125rem * var(--hkui-sys-scale));
+    font-size: var(--hkui-sys-font-size-l);
     font-weight: 600;
     line-height: 1.4;
   }
@@ -179,6 +191,7 @@
   @media (prefers-reduced-motion: reduce) {
     :is(.hkui-modal-dialog, .hkui-alert-dialog),
     :is(.hkui-modal-dialog, .hkui-alert-dialog)[open] {
+      translate: 0 0;
       scale: 1;
     }
   }

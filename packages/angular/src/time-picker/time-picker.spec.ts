@@ -30,6 +30,9 @@ import { HkuiTimePicker } from "./time-picker";
         [min]="min()"
         [max]="max()"
         [invalid]="invalid()"
+        [warning]="warning()"
+        [valid]="valid()"
+        [required]="required()"
         [disabled]="disabled()"
         [(value)]="value"
       ></div>
@@ -43,6 +46,9 @@ class Host {
   readonly min = signal<string | undefined>(undefined);
   readonly max = signal<string | undefined>(undefined);
   readonly invalid = signal(false);
+  readonly warning = signal(false);
+  readonly valid = signal(false);
+  readonly required = signal(false);
   readonly disabled = signal(false);
 }
 
@@ -74,6 +80,9 @@ class InlineHost {
         hkuiField
         label="알림 시각"
         description="매일 이 시각에 알립니다."
+        [required]="required()"
+        [warning]="warning()"
+        [valid]="valid()"
         [error]="error()"
         [disabled]="disabled()"
       >
@@ -83,6 +92,9 @@ class InlineHost {
   `,
 })
 class FieldHost {
+  readonly required = signal(false);
+  readonly warning = signal(false);
+  readonly valid = signal(false);
   readonly error = signal<string | undefined>(undefined);
   readonly disabled = signal(false);
   readonly value = signal<string | undefined>("09:00");
@@ -234,6 +246,32 @@ describe("HkuiTimePicker", () => {
     await settle(fixture);
     expect(trigger().getAttribute("aria-invalid")).toBe("true");
     expect(trigger().disabled).toBe(true);
+    expect((await axe.run(element)).violations).toEqual([]);
+  });
+
+  it("필수 상태는 button 트리거에 aria-required 대신 라벨 숨김 텍스트로 알리고 warning·valid 우선순위를 지킨다", async () => {
+    const { fixture, element, trigger } = await setup(FieldHost);
+    const field = element.querySelector<HTMLElement>(".hkui-field")!;
+    const root = element.querySelector<HTMLElement>(".hkui-time-picker")!;
+    fixture.componentInstance.required.set(true);
+    fixture.componentInstance.warning.set(true);
+    await settle(fixture);
+    expect(field.querySelector(".hkui-field-sr-only")?.textContent?.trim()).toBe("(필수)");
+    expect(trigger().hasAttribute("aria-required")).toBe(false);
+    expect(root.hasAttribute("data-required")).toBe(true);
+    expect(trigger().hasAttribute("data-warning")).toBe(true);
+
+    fixture.componentInstance.warning.set(false);
+    fixture.componentInstance.valid.set(true);
+    await settle(fixture);
+    expect(trigger().hasAttribute("data-warning")).toBe(false);
+    expect(trigger().hasAttribute("data-valid")).toBe(true);
+
+    fixture.componentInstance.error.set("범위를 벗어났습니다.");
+    await settle(fixture);
+    expect(trigger().getAttribute("aria-invalid")).toBe("true");
+    expect(trigger().hasAttribute("data-warning")).toBe(false);
+    expect(trigger().hasAttribute("data-valid")).toBe(false);
     expect((await axe.run(element)).violations).toEqual([]);
   });
 

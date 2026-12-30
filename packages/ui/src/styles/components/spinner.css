@@ -29,7 +29,9 @@
     border-top-color: currentColor;
     border-radius: 50%;
     vertical-align: middle;
-    animation: hkui-spinner-turn 0.8s linear infinite;
+    animation:
+      hkui-spinner-turn 0.75s linear infinite,
+      hkui-pop-in var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
   }
 
   .hkui-spinner[data-size="s"] {

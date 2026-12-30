@@ -58,13 +58,13 @@
     --hkui-thm-font-heading: initial;
     --hkui-thm-font-latin: initial;
 
-    /* 순수 중립 7단계 라이트 계단(#FFFFFF · #FAFAFA · #F4F4F5 · #F0F0F2 · #EBEBED · #E4E4E7 · #D4D4DC · #63636B · #14161B). 다크 계단(14/18/23/27/75)은 공통 계산을 따른다. */
+    /* 순수 중립 7단계 라이트 계단(#FFFFFF · #FAFAFA · #F4F4F5 · #F0F0F2 · #EBEBED · #E4E4E7 · #D4D4DC · #63636B · #14161B). 숫자 순 단조 감소(99 > 98 > 96 > 95 > 93 > 90 > 80)를 유지한다. 다크 계단(14/18/23/27/75)은 공통 계산을 따른다. */
     --hkui-pal-neutral-99: oklch(1 0 0);
     --hkui-pal-neutral-98: oklch(0.9851 0 0);
     --hkui-pal-neutral-96: oklch(0.9674 0.0013 286.4);
     --hkui-pal-neutral-95: oklch(0.9557 0.0027 286.3);
-    --hkui-pal-neutral-93: oklch(0.9197 0.004 286.3);
-    --hkui-pal-neutral-90: oklch(0.9406 0.0027 286.3);
+    --hkui-pal-neutral-93: oklch(0.9406 0.0027 286.3);
+    --hkui-pal-neutral-90: oklch(0.9197 0.004 286.3);
     --hkui-pal-neutral-80: oklch(0.8723 0.0109 286.2);
     --hkui-pal-neutral-40: oklch(0.5025 0.0126 285.9);
     --hkui-pal-neutral-20: oklch(0.2003 0.0105 268.2);

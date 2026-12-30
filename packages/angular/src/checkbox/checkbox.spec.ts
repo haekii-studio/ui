@@ -57,4 +57,32 @@ describe("폼 선택 컨트롤", () => {
     expect(fixture.componentInstance.visibility()).toBe("private");
     expect((await axe.run(element)).violations).toEqual([]);
   });
+
+  it("스위치·라디오 그룹의 invalid·required·warning·valid 속성을 반영한다", async () => {
+    @Component({
+      imports: [HkuiCheckbox, HkuiSwitch, HkuiRadioGroup],
+      template: `<main>
+        <label><input type="checkbox" hkuiCheckbox warning /> 경고 동의</label>
+        <label><input type="checkbox" hkuiSwitch invalid /> 알림</label>
+        <hkui-radio-group label="공개 범위" invalid required [options]="options" />
+      </main>`,
+    })
+    class StateHost {
+      readonly options = [
+        { value: "private", label: "나만" },
+        { value: "team", label: "팀" },
+      ];
+    }
+    const fixture = TestBed.createComponent(StateHost);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector(".hkui-checkbox")!.hasAttribute("data-warning")).toBe(true);
+    expect(element.querySelector(".hkui-switch")!.getAttribute("aria-invalid")).toBe("true");
+    const group = element.querySelector<HTMLElement>(".hkui-radio-group")!;
+    expect(group.getAttribute("aria-invalid")).toBe("true");
+    expect(group.getAttribute("aria-required")).toBe("true");
+    expect(group.hasAttribute("data-invalid")).toBe(true);
+    expect(group.hasAttribute("data-required")).toBe(true);
+    expect(group.querySelector<HTMLInputElement>("input[type='radio']")!.required).toBe(true);
+  });
 });

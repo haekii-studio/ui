@@ -120,27 +120,32 @@
     cursor: pointer;
     user-select: none;
     transition:
-      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
-      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      --_layer var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out),
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      border-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring);
   }
 
   .hkui-load-more[data-align="stretch"] .hkui-load-more-button {
     width: 100%;
   }
 
-  .hkui-load-more-button:hover:not(:disabled) {
-    --_layer: var(--hkui-sys-color-surface-hover);
-    border-color: color-mix(
-      in oklab,
-      var(--_border),
-      var(--_fg) var(--hkui-sys-color-mix-border-hover)
-    );
+  @media (hover: hover) {
+    .hkui-load-more-button:hover:not(:disabled) {
+      --_layer: var(--hkui-sys-color-surface-hover);
+      border-color: color-mix(
+        in oklab,
+        var(--_border),
+        var(--_fg) var(--hkui-sys-color-mix-border-hover)
+      );
+    }
   }
 
   .hkui-load-more-button:active:not(:disabled) {
     --_layer: var(--hkui-sys-color-surface-active);
+    scale: 0.97;
+    transition-duration: var(--hkui-sys-motion-press);
   }
 
   .hkui-load-more-button:disabled {
@@ -164,7 +169,9 @@
     border: 1.5px solid color-mix(in oklch, currentColor 24%, transparent);
     border-top-color: currentColor;
     border-radius: 50%;
-    animation: hkui-load-more-turn 0.8s linear infinite;
+    animation:
+      hkui-load-more-turn 0.75s linear infinite,
+      hkui-pop-in var(--hkui-sys-motion-fast) var(--hkui-sys-ease-spring);
   }
 
   .hkui-load-more-end {
@@ -176,6 +183,7 @@
     color: var(--hkui-sys-color-text-quiet);
     font-size: var(--hkui-sys-font-size-xs);
     line-height: 1.4;
+    animation: hkui-reveal-down var(--hkui-sys-motion-slow) var(--hkui-sys-ease-decel);
   }
 
   .hkui-load-more-end::before,
@@ -184,6 +192,15 @@
     width: 1.5rem;
     height: var(--hkui-sys-border-width-s);
     background: var(--hkui-sys-color-surface-border);
+    scale: 1 1;
+    transition: scale var(--hkui-sys-motion-slow) var(--hkui-sys-ease-decel);
+  }
+
+  @starting-style {
+    .hkui-load-more-end::before,
+    .hkui-load-more-end::after {
+      scale: 0 1;
+    }
   }
 
   .hkui-load-more[data-align="start"] .hkui-load-more-end::before {
@@ -203,6 +220,17 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hkui-load-more-button:active:not(:disabled) {
+      scale: 1;
+    }
+
+    .hkui-load-more-end,
+    .hkui-load-more-end::before,
+    .hkui-load-more-end::after {
+      animation: none;
+      transition: none;
+    }
+
     .hkui-load-more-spinner {
       animation: hkui-load-more-pulse 1.6s ease-in-out infinite;
     }

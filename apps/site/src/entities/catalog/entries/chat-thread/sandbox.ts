@@ -13,7 +13,7 @@ export const CHAT_THREAD_TEXT = {
   emptyDesc: "문서 요약, 일정 확인, 작업 정리를 바로 요청할 수 있습니다.",
   userMessage: "이번 주 핵심 일정을 정리해 줘.",
   assistantMessage: "화요일 설계 검토와 목요일 배포 준비가 예정되어 있습니다.",
-  placeholder: "무엇이든 물어보세요",
+  placeholder: "질문이나 작업 요청",
 } as const;
 
 export const CHAT_THREAD_SANDBOX: SandboxSpec = {

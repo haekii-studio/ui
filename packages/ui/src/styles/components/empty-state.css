@@ -67,6 +67,9 @@
     max-width: 100%;
     /* 그림과 제목 사이는 글 사이보다 조금 더 띄운다. */
     margin-block-end: calc(var(--_gap) * 0.5);
+    animation:
+      hkui-reveal-down 320ms var(--hkui-sys-ease-decel) both,
+      hkui-float-gentle 4s ease-in-out 320ms infinite;
   }
 
   .hkui-empty-state > [slot="illustration"] img,
@@ -107,6 +110,7 @@
     font-weight: 600;
     line-height: 1.35;
     text-wrap: balance;
+    animation: hkui-reveal-down 320ms var(--hkui-sys-ease-decel) 40ms both;
   }
 
   .hkui-empty-state > p:not(.hkui-empty-state-title),
@@ -115,6 +119,7 @@
     color: var(--hkui-sys-color-text-quiet);
     line-height: 1.55;
     text-wrap: balance;
+    animation: hkui-reveal-down 320ms var(--hkui-sys-ease-decel) 80ms both;
   }
 
   .hkui-empty-state > [slot="actions"] {
@@ -123,6 +128,17 @@
     justify-content: center;
     gap: var(--hkui-sys-space-xs);
     margin-top: var(--hkui-sys-space-xs);
+    animation: hkui-reveal-down 320ms var(--hkui-sys-ease-decel) 120ms both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-empty-state > [slot="illustration"],
+    .hkui-empty-state > :is(h1, h2, h3, h4, h5, h6, strong, .hkui-empty-state-title),
+    .hkui-empty-state > p:not(.hkui-empty-state-title),
+    .hkui-empty-state-description,
+    .hkui-empty-state > [slot="actions"] {
+      animation: none;
+    }
   }
 
   /* ---------- 크기 ---------- */

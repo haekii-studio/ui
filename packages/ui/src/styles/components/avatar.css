@@ -79,6 +79,14 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    opacity: 1;
+    transition: opacity var(--hkui-sys-motion-slow) var(--hkui-sys-ease-out);
+  }
+
+  @starting-style {
+    .hkui-avatar > img {
+      opacity: 0;
+    }
   }
 
   .hkui-avatar[data-art="pixel"] > img,
@@ -139,6 +147,33 @@
   .hkui-avatar-group .hkui-avatar {
     margin-inline-start: calc(var(--_overlap) * -1);
     box-shadow: 0 0 0 var(--hkui-sys-border-width-m) var(--hkui-sys-color-surface-default);
+    transition:
+      margin-inline-start var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring-soft),
+      scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring);
+  }
+
+  @media (hover: hover) {
+    .hkui-avatar-group:hover .hkui-avatar {
+      margin-inline-start: calc(var(--_overlap) * -0.4);
+    }
+
+    .hkui-avatar-group .hkui-avatar:hover {
+      z-index: 1;
+      scale: 1.08;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-avatar > img,
+    .hkui-avatar-group .hkui-avatar {
+      transition: none;
+    }
+
+    .hkui-avatar-group:hover .hkui-avatar,
+    .hkui-avatar-group .hkui-avatar:hover {
+      margin-inline-start: calc(var(--_overlap) * -1);
+      scale: 1;
+    }
   }
 
   /* 강제 색 모드(고대비)에서는 면 색이 사라지므로 테두리로 칸을 남긴다. */

@@ -222,6 +222,39 @@ describe("TimePicker", () => {
     expect((await axe.run(container)).violations).toEqual([]);
   });
 
+  it("필수 상태는 button 트리거에 aria-required 대신 라벨 숨김 텍스트로 알리고 warning·valid 우선순위를 지킨다", async () => {
+    const { container } = await render(
+      <main>
+        <Field label="시작 시각" required warning warningMessage="업무 시간 외입니다.">
+          <TimePicker />
+        </Field>
+        <Field label="종료 시각" valid successMessage="예약할 수 있습니다.">
+          <TimePicker />
+        </Field>
+        <Field label="점검 시각" error="범위를 벗어났습니다." warning valid>
+          <TimePicker />
+        </Field>
+      </main>,
+    );
+    const [reqWarn, ok, err] = [...container.querySelectorAll<HTMLElement>(".hkui-field")];
+    const reqTrigger = reqWarn.querySelector<HTMLButtonElement>(".hkui-time-picker-trigger")!;
+    const reqRoot = reqWarn.querySelector<HTMLElement>(".hkui-time-picker")!;
+    expect(reqTrigger.hasAttribute("aria-required")).toBe(false);
+    expect(reqRoot.hasAttribute("data-required")).toBe(true);
+    expect(reqWarn.querySelector(".hkui-field-sr-only")?.textContent?.trim()).toBe("(필수)");
+    expect(reqTrigger.hasAttribute("data-warning")).toBe(true);
+    expect(reqRoot.hasAttribute("data-warning")).toBe(true);
+
+    const okTrigger = ok.querySelector<HTMLButtonElement>(".hkui-time-picker-trigger")!;
+    expect(okTrigger.hasAttribute("data-valid")).toBe(true);
+
+    const errTrigger = err.querySelector<HTMLButtonElement>(".hkui-time-picker-trigger")!;
+    expect(errTrigger.getAttribute("aria-invalid")).toBe("true");
+    expect(errTrigger.hasAttribute("data-warning")).toBe(false);
+    expect(errTrigger.hasAttribute("data-valid")).toBe(false);
+    expect((await axe.run(container)).violations).toEqual([]);
+  });
+
   it("기본 시계 아이콘을 그리고 전역 아이콘 설정과 icon 속성을 따른다", async () => {
     const { container } = await render(<TimePicker label="회의 시간" defaultValue="09:30" />);
     const icon = container.querySelector<HTMLElement>(".hkui-time-picker-icon")!;

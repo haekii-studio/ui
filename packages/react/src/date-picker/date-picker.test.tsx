@@ -245,6 +245,45 @@ describe("DatePicker", () => {
     expect((await axe.run(container)).violations).toEqual([]);
   });
 
+  it("필수 상태는 button 트리거에 aria-required 대신 라벨 숨김 텍스트로 알리고 warning·valid 우선순위를 지킨다", async () => {
+    const { container } = await render(
+      <main>
+        <Field label="마감일" required warning warningMessage="주말입니다.">
+          <DatePicker />
+        </Field>
+        <Field label="시작일" valid successMessage="사용할 수 있는 날짜입니다.">
+          <DatePicker />
+        </Field>
+        <Field label="검토일" error="날짜가 지났습니다." warning valid>
+          <DatePicker />
+        </Field>
+      </main>,
+    );
+    const [reqWarn, ok, err] = [...container.querySelectorAll<HTMLElement>(".hkui-field")];
+    const reqTrigger = reqWarn.querySelector<HTMLButtonElement>(".hkui-date-picker-trigger")!;
+    const reqRoot = reqWarn.querySelector<HTMLElement>(".hkui-date-picker")!;
+    expect(reqTrigger.hasAttribute("aria-required")).toBe(false);
+    expect(reqRoot.hasAttribute("data-required")).toBe(true);
+    expect(reqWarn.querySelector(".hkui-field-sr-only")?.textContent?.trim()).toBe("(필수)");
+    expect(reqTrigger.hasAttribute("data-warning")).toBe(true);
+    expect(reqRoot.hasAttribute("data-warning")).toBe(true);
+    expect(reqTrigger.getAttribute("aria-describedby")).toContain(
+      reqWarn.querySelector(".hkui-field-warning")!.id,
+    );
+
+    const okTrigger = ok.querySelector<HTMLButtonElement>(".hkui-date-picker-trigger")!;
+    expect(okTrigger.hasAttribute("data-valid")).toBe(true);
+    expect(okTrigger.getAttribute("aria-describedby")).toContain(
+      ok.querySelector(".hkui-field-success")!.id,
+    );
+
+    const errTrigger = err.querySelector<HTMLButtonElement>(".hkui-date-picker-trigger")!;
+    expect(errTrigger.getAttribute("aria-invalid")).toBe("true");
+    expect(errTrigger.hasAttribute("data-warning")).toBe(false);
+    expect(errTrigger.hasAttribute("data-valid")).toBe(false);
+    expect((await axe.run(container)).violations).toEqual([]);
+  });
+
   it("오류 상태는 여는 칸에 aria-invalid를 주고, 비활성은 열리지 않는다", async () => {
     const { container } = await render(
       <div>

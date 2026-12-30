@@ -20,15 +20,22 @@
  *
  * 속성
  *   data-orientation  vertical(기본) · horizontal   배치. horizontal은 라벨을 왼쪽 열에 둔다
+ *   data-size         xs · s · m(기본) · l · xl     horizontal 배치의 라벨 수직 정렬 높이 기준
  *   data-invalid      오류 상태
+ *   data-warning      경고 상태
+ *   data-valid        성공 상태
  *   data-disabled     비활성
  *   data-required     필수 입력
  *
  * 안쪽 요소
  *   .hkui-field-label        라벨. 입력 칸과 for·id로 잇는다
  *   .hkui-field-required     필수 표시(*). 입력 칸의 required가 이미 읽히므로 aria-hidden으로 둔다
+ *   .hkui-field-sr-only      화면에서만 숨기는 보조 글자(버튼형 트리거의 필수 안내 등)
  *   .hkui-field-description  도움말
  *   .hkui-field-error        오류 문구. 나타날 때 읽히도록 role="alert"을 준다
+ *   .hkui-field-warning      경고 문구. role="status"를 권장한다
+ *   .hkui-field-success      성공 문구. role="status"를 권장한다
+ *   .hkui-field-counter      글자 수 등 보조 카운터. data-state="warning"|"danger" 지원
  *   .hkui-field-group        여러 필드를 세로로 쌓는 묶음
  *
  * horizontal은 라벨을 첫 열에, 나머지 자식(입력 칸·도움말·오류)을 둘째 열에 놓는다. 감싸는 칸 없이 줄이 맞는다.
@@ -48,10 +55,81 @@
   }
 
   .hkui-field {
+    --_control-h: calc(2rem * var(--hkui-sys-scale-field));
+
     display: flex;
     flex-direction: column;
     gap: var(--hkui-sys-space-2xs);
     min-width: 0;
+  }
+
+  /* data-size가 명시되면 해당 높이 기준을 쓰고, 생략 시에도 자식 컨트롤 크기와 선택 요소를 자동 감지한다. */
+  .hkui-field[data-size="xs"],
+  .hkui-field:not([data-size]):has(
+      > :is(
+          .hkui-text-field,
+          .hkui-text-field-control,
+          .hkui-textarea,
+          .hkui-select,
+          .hkui-combobox,
+          .hkui-date-picker,
+          .hkui-time-picker
+        )[data-size="xs"]
+    ) {
+    --_control-h: calc(1.5rem * var(--hkui-sys-scale-field));
+  }
+
+  .hkui-field[data-size="s"],
+  .hkui-field:not([data-size]):has(
+      > :is(
+          .hkui-text-field,
+          .hkui-text-field-control,
+          .hkui-textarea,
+          .hkui-select,
+          .hkui-combobox,
+          .hkui-date-picker,
+          .hkui-time-picker
+        )[data-size="s"]
+    ) {
+    --_control-h: calc(1.75rem * var(--hkui-sys-scale-field));
+  }
+
+  .hkui-field[data-size="l"],
+  .hkui-field:not([data-size]):has(
+      > :is(
+          .hkui-text-field,
+          .hkui-text-field-control,
+          .hkui-textarea,
+          .hkui-select,
+          .hkui-combobox,
+          .hkui-date-picker,
+          .hkui-time-picker
+        )[data-size="l"]
+    ) {
+    --_control-h: calc(2.5rem * var(--hkui-sys-scale-field));
+  }
+
+  .hkui-field[data-size="xl"],
+  .hkui-field:not([data-size]):has(
+      > :is(
+          .hkui-text-field,
+          .hkui-text-field-control,
+          .hkui-textarea,
+          .hkui-select,
+          .hkui-combobox,
+          .hkui-date-picker,
+          .hkui-time-picker
+        )[data-size="xl"]
+    ) {
+    --_control-h: calc(3rem * var(--hkui-sys-scale-field));
+  }
+
+  .hkui-field:not([data-size]):has(> :is(.hkui-checkbox, label:has(> .hkui-checkbox))) {
+    --_control-h: calc(1rem * var(--hkui-sys-scale-selector));
+  }
+
+  .hkui-field:not([data-size]):has(> :is(.hkui-switch, label:has(> .hkui-switch))) {
+    --_control-h: calc(1.125rem * var(--hkui-sys-scale-selector));
   }
 
   /* ---------- 배치: 라벨은 첫 열, 나머지는 둘째 열 ---------- */
@@ -65,8 +143,8 @@
 
   .hkui-field[data-orientation="horizontal"] > .hkui-field-label {
     grid-column: 1;
-    /* 라벨 한 줄(1.4em)을 기본 크기(m) 입력 칸 높이의 가운데에 맞춘다. */
-    padding-block-start: calc((2rem * var(--hkui-sys-scale-field) - 1.4em) / 2);
+    /* 라벨 한 줄(1.4em)을 실제 입력 칸 높이(--_control-h) 가운데에 맞춘다. */
+    padding-block-start: max(0px, calc((var(--_control-h) - 1.4em) / 2));
   }
 
   .hkui-field[data-orientation="horizontal"] > :not(.hkui-field-label) {
@@ -79,6 +157,7 @@
     font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
     font-weight: 500;
     line-height: 1.4;
+    transition: color var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out);
   }
 
   .hkui-field-required {
@@ -86,8 +165,22 @@
     color: var(--hkui-sys-color-danger-on-quiet);
   }
 
+  .hkui-field-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .hkui-field-description,
-  .hkui-field-error {
+  .hkui-field-error,
+  .hkui-field-warning,
+  .hkui-field-success {
     margin: 0;
     font-size: var(--hkui-sys-font-size-xs);
     line-height: 1.5;
@@ -97,8 +190,50 @@
     color: var(--hkui-sys-color-text-quiet);
   }
 
+  .hkui-field-error,
+  .hkui-field-warning,
+  .hkui-field-success {
+    animation: hkui-reveal-down var(--hkui-sys-motion-normal) var(--hkui-sys-ease-decel);
+  }
+
   .hkui-field-error {
     color: var(--hkui-sys-color-danger-on-quiet);
+  }
+
+  .hkui-field-warning {
+    color: var(--hkui-sys-color-warning-on-quiet);
+  }
+
+  .hkui-field-success {
+    color: var(--hkui-sys-color-success-on-quiet);
+  }
+
+  .hkui-field-counter {
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-2xs);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    transition:
+      color var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out),
+      scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring);
+  }
+
+  .hkui-field-counter[data-state="warning"] {
+    color: var(--hkui-sys-color-warning-on-quiet);
+  }
+
+  .hkui-field-counter[data-state="danger"] {
+    color: var(--hkui-sys-color-danger-on-quiet);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-field-error,
+    .hkui-field-warning,
+    .hkui-field-success {
+      animation: none;
+    }
   }
 
   /* ---------- 비활성: 라벨과 도움말도 함께 물러난다 ---------- */

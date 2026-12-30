@@ -8,6 +8,10 @@ function block(item: RadioGroupValues, impl: Impl, spread: string | null) {
   if (spread === "size" || item.size !== "m") parts.push(`size="${item.size}"`);
   if (item.orientation !== "vertical") parts.push(`orientation="${item.orientation}"`);
   if (item.depth) parts.push(`depth="${item.depth}"`);
+  if (item.invalid) parts.push("invalid");
+  if (item.warning) parts.push("warning");
+  if (item.valid) parts.push("valid");
+  if (item.required) parts.push("required");
   if (item.disabled) parts.push("disabled");
   const attrs = parts.join(" ");
   if (impl === "react") return `<RadioGroup ${attrs} options={visibilities} defaultValue="team" />`;

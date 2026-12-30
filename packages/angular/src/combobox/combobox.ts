@@ -59,6 +59,10 @@ let nextId = 0;
       [attr.data-variant]="variant() ?? null"
       [attr.data-size]="size() ?? null"
       [attr.data-depth]="depth() || null"
+      [attr.data-invalid]="invalid() ? '' : null"
+      [attr.data-warning]="!invalid() && warning() ? '' : null"
+      [attr.data-valid]="!invalid() && !warning() && valid() ? '' : null"
+      [attr.data-required]="required() ? '' : null"
       [hkuiSpread]="parts()?.root"
     >
       <div class="hkui-combobox-control" [hkuiSpread]="parts()?.control">
@@ -98,8 +102,8 @@ let nextId = 0;
 export class HkuiCombobox {
   /** 보기 목록 */
   readonly options = input.required<ComboboxOption[]>();
-  /** 입력의 이름(aria-label) */
-  readonly label = input.required<string>();
+  /** 입력의 이름(aria-label). 폼 필드(Field) 안에서는 필드 라벨이 이름이 된다 */
+  readonly label = input<string>();
   /** 고른 값. [(value)]로 주고받는다 */
   readonly value = model<string | undefined>();
   /** 입력이 비었을 때 보일 플레이스홀더 */
@@ -125,6 +129,14 @@ export class HkuiCombobox {
    * @default "auto"
    */
   readonly presentation = input<ComboboxContract["presentation"]>();
+  /** 오류 상태(aria-invalid · data-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
+  readonly invalid = input(false, { transform: booleanAttribute });
+  /** 경고 상태(data-warning). 오류 상태가 아닐 때 표시한다 */
+  readonly warning = input(false, { transform: booleanAttribute });
+  /** 성공 상태(data-valid). 오류·경고 상태가 아닐 때 표시한다 */
+  readonly valid = input(false, { transform: booleanAttribute });
+  /** 필수 입력(required · data-required) */
+  readonly required = input(false, { transform: booleanAttribute });
   /** 비활성 */
   readonly disabled = input(false, { transform: booleanAttribute });
 
@@ -186,7 +198,12 @@ export class HkuiCombobox {
       root: api.getRootProps(),
       control: api.getControlProps(),
       // 보이는 label 요소를 두지 않으므로 이름은 aria-label로 준다.
-      input: { ...omitAttrs(api.getInputProps(), ["aria-labelledby"]), "aria-label": this.label() },
+      input: {
+        ...omitAttrs(api.getInputProps(), ["aria-labelledby"]),
+        ...(this.label() ? { "aria-label": this.label() } : {}),
+        ...(this.invalid() ? { "aria-invalid": "true" } : {}),
+        ...(this.required() ? { required: "", "aria-required": "true" } : {}),
+      },
       trigger: { ...api.getTriggerProps(), "aria-label": api.open ? "목록 닫기" : "목록 열기" },
       positioner: applySheetPositionerProps(api.getPositionerProps(), this.isSheet(), api.open),
       content: api.getContentProps(),

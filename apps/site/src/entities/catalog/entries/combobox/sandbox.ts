@@ -26,6 +26,10 @@ export interface ComboboxValues {
   material: Contract["combobox"]["material"] | "";
   depth: Contract["combobox"]["depth"] | "";
   presentation: Contract["combobox"]["presentation"];
+  invalid: boolean;
+  warning: boolean;
+  valid: boolean;
+  required: boolean;
   disabled: boolean;
 }
 
@@ -42,6 +46,10 @@ export const COMBOBOX_SANDBOX: SandboxSpec = {
       material: MATERIAL_LABEL,
       depth: DEPTH_LABEL,
       presentation: PRESENTATION_LABEL,
+      invalid: { label: "오류 상태", group: "상태" },
+      warning: { label: "경고 상태", group: "상태" },
+      valid: { label: "성공 상태", group: "상태" },
+      required: { label: "필수", group: "상태" },
     }),
     { kind: "flag", name: "disabled", label: "비활성", prop: "disabled", group: "동작" },
   ],
@@ -49,6 +57,7 @@ export const COMBOBOX_SANDBOX: SandboxSpec = {
     { id: "base", label: "기본", spread: null, values: {} },
     { id: "sizes", label: "크기 비교", spread: "size", values: {} },
     { id: "variants", label: "스타일 비교", spread: "variant", values: {} },
+    { id: "invalid", label: "오류 상태", spread: null, values: { invalid: true } },
     { id: "disabled", label: "비활성", spread: null, values: { disabled: true } },
   ],
 };

@@ -70,6 +70,11 @@
     line-height: 1;
     white-space: nowrap;
     vertical-align: middle;
+    transition:
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      border-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
+    animation: hkui-pop-in 200ms var(--hkui-sys-ease-spring);
   }
 
   .hkui-badge > :is([slot="start"], [slot="end"]) {
@@ -139,6 +144,13 @@
     --_padding-x: 0.5625em;
 
     font-size: var(--hkui-sys-font-size-s);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-badge {
+      animation: none;
+      transition: none;
+    }
   }
 
   /* 강제 색 모드(고대비)에서는 면 색이 사라지므로 테두리로 표지를 남긴다. */

@@ -134,15 +134,20 @@
     width: 2px;
     border-radius: var(--hkui-sys-radius-pill);
     background-color: transparent;
-    transition: background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+    scale: 1 0.4;
+    transition:
+      background-color var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out),
+      scale var(--hkui-sys-motion-fast) var(--hkui-sys-ease-decel);
   }
 
   .hkui-table-resizer:hover::after {
     background-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 28%, transparent);
+    scale: 1 1;
   }
 
   .hkui-table-resizer:is([data-resizing="true"], :focus-visible)::after {
     background-color: var(--hkui-sys-color-brand-fill-loud);
+    scale: 1 1;
   }
 
   .hkui-table-resizer:focus-visible {
@@ -316,6 +321,10 @@
     border-color: color-mix(in oklch, currentColor 35%, transparent);
     rotate: 45deg;
     translate: 0 -0.1em;
+    transition:
+      rotate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring-soft),
+      translate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring-soft),
+      border-color var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out);
   }
 
   [aria-sort="descending"] > .hkui-table-sort::after {
@@ -342,6 +351,17 @@
     --_padding-y: var(--hkui-sys-space-s);
     --_padding-x: var(--hkui-sys-space-m);
     --_head-padding-y: var(--hkui-sys-space-s);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-table-resizer::after,
+    .hkui-table-sort::after {
+      transition: none;
+    }
+
+    .hkui-table-resizer::after {
+      scale: 1 1;
+    }
   }
 
   /* 강제 색 모드(고대비)는 면 색을 지우므로, 칸 경계는 시스템 글자색으로, 고른 행은 시스템 강조색으로 남긴다. */

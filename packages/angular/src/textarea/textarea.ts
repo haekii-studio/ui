@@ -21,6 +21,8 @@ type TextareaContract = Contract["textarea"];
     "[attr.data-resize]": "resize() ?? null",
     "[attr.data-depth]": "depth() || null",
     "[attr.aria-invalid]": 'invalid() ? "true" : null',
+    "[attr.data-warning]": '!invalid() && warning() ? "" : null',
+    "[attr.data-valid]": '!invalid() && !warning() && valid() ? "" : null',
   },
 })
 export class HkuiTextarea {
@@ -43,4 +45,8 @@ export class HkuiTextarea {
   readonly depth = input<TextareaContract["depth"]>();
   /** 오류 상태(aria-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
   readonly invalid = input(false, { transform: booleanAttribute });
+  /** 경고 상태(data-warning). 오류 상태가 아닐 때 표시한다 */
+  readonly warning = input(false, { transform: booleanAttribute });
+  /** 성공 상태(data-valid). 오류·경고 상태가 아닐 때 표시한다 */
+  readonly valid = input(false, { transform: booleanAttribute });
 }

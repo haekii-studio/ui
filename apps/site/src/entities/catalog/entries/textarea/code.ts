@@ -13,6 +13,8 @@ function block(item: TextareaValues, impl: Impl, spread: string | null) {
   if (item.depth) look.push(`depth="${item.depth}"`);
   if (spread === "resize" || item.resize !== "vertical") look.push(`resize="${item.resize}"`);
   if (item.invalid) look.push("invalid");
+  if (item.warning) look.push("warning");
+  if (item.valid) look.push("valid");
   const native = [`name="${TEXTAREA_TEXT.name}"`, `aria-label="${TEXTAREA_TEXT.label}"`];
   if (item.placeholder) native.push(`placeholder="${item.placeholder}"`);
   if (item.readOnly) native.push(impl === "react" ? "readOnly" : "readonly");

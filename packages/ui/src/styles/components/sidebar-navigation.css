@@ -161,7 +161,7 @@
     border-inline-end: calc(var(--hkui-sys-border-width-s) * 1.5) solid currentColor;
     border-block-end: calc(var(--hkui-sys-border-width-s) * 1.5) solid currentColor;
     rotate: -45deg;
-    transition: rotate var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+    transition: rotate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring-soft);
   }
 
   /* 오른쪽에서 왼쪽으로 쓰는 글에서는 끝 변이 왼쪽이라 반대로 돌려야 글 방향을 가리킨다. */
@@ -205,6 +205,7 @@
     margin-inline-start: calc(var(--_padding-x) + 0.5625em);
     padding-inline-start: var(--hkui-sys-space-2xs);
     border-inline-start: var(--hkui-sys-border-width-s) solid var(--_line);
+    animation: hkui-reveal-down var(--hkui-sys-motion-normal) var(--hkui-sys-ease-decel);
   }
 
   /*
@@ -288,6 +289,19 @@
     flex: none;
     width: 1.125em;
     height: 1.125em;
+    transition: translate var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out);
+  }
+
+  @media (hover: hover) {
+    .hkui-sidebar-navigation-item:hover:not(:disabled, [aria-disabled="true"])
+      .hkui-sidebar-navigation-icon {
+      translate: 1.5px 0;
+    }
+
+    .hkui-sidebar-navigation-item:dir(rtl):hover:not(:disabled, [aria-disabled="true"])
+      .hkui-sidebar-navigation-icon {
+      translate: -1.5px 0;
+    }
   }
 
   /* 아이콘 자리를 감싸는 요소로 두었을 때 안쪽 그림이 자리를 채운다. */
@@ -462,6 +476,21 @@
     height: 0.4em;
     border-radius: var(--hkui-sys-radius-circle);
     background-color: currentColor;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-sidebar-navigation-list .hkui-sidebar-navigation-list {
+      animation: none;
+    }
+
+    summary.hkui-sidebar-navigation-heading::after,
+    .hkui-sidebar-navigation-icon {
+      transition: none;
+    }
+
+    .hkui-sidebar-navigation-item:hover .hkui-sidebar-navigation-icon {
+      translate: 0 0;
+    }
   }
 
   /* 강제 색 모드(고대비)에서는 면 색이 사라지므로 현재 위치를 시스템 강조색으로, 비활성을 회색 글자로 가른다. */

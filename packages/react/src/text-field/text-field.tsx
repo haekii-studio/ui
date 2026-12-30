@@ -23,6 +23,10 @@ export interface TextFieldProps extends Omit<
   depth?: TextFieldContract["depth"];
   /** 오류 상태(aria-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
   invalid?: boolean;
+  /** 경고 상태(data-warning). 오류 상태가 아닐 때 표시한다 */
+  warning?: boolean;
+  /** 성공 상태(data-valid). 오류·경고 상태가 아닐 때 표시한다 */
+  valid?: boolean;
   /** 칸 안 앞쪽에 둘 아이콘 등. 주면 칸을 감싼 .hkui-text-field-control로 그린다 */
   start?: ReactNode;
   /** 칸 안 뒤쪽에 둘 아이콘이나 지우기·보기 버튼. 주면 칸을 감싼 .hkui-text-field-control로 그린다 */
@@ -43,12 +47,14 @@ export function TextField({
   size,
   depth,
   invalid,
+  warning,
+  valid,
   start,
   end,
   className,
   ...rest
 }: TextFieldProps) {
-  const field = useFieldControl(rest, invalid);
+  const field = useFieldControl(rest, invalid, { warning, valid });
   if (start === undefined && end === undefined) {
     return (
       <input
@@ -61,13 +67,16 @@ export function TextField({
       />
     );
   }
-  // 앞뒤 요소가 있으면 감싼 칸이 테두리·바탕·크기를 맡고, 안쪽 입력 칸은 남은 폭을 채운다.
+  // 앞뒤 요소가 있으면 감싼 칸이 테두리·바탕·크기·상태를 맡고, 안쪽 입력 칸은 남은 폭을 채운다.
   return (
     <div
       className={className ? `hkui-text-field-control ${className}` : "hkui-text-field-control"}
       data-variant={variant}
       data-size={size}
       data-depth={depth}
+      data-invalid={field["aria-invalid"] ? "" : undefined}
+      data-warning={field["data-warning"]}
+      data-valid={field["data-valid"]}
     >
       {start !== undefined && <span slot="start">{start}</span>}
       <input {...rest} {...field} className="hkui-text-field" />

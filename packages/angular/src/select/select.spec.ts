@@ -33,4 +33,28 @@ describe("HkuiSelect", () => {
       expect(select.querySelector(":scope > button > selectedcontent")).not.toBeNull();
     }
   });
+
+  it("invalid·warning·valid 속성을 DOM에 반영한다", async () => {
+    @Component({
+      imports: [HkuiSelect],
+      template: `
+        <select hkuiSelect invalid aria-label="오류 선택">
+          <option value="a">옵션 A</option>
+        </select>
+        <select hkuiSelect warning aria-label="경고 선택">
+          <option value="a">옵션 A</option>
+        </select>
+        <select hkuiSelect valid aria-label="성공 선택">
+          <option value="a">옵션 A</option>
+        </select>
+      `,
+    })
+    class StateHost {}
+    const fixture = TestBed.createComponent(StateHost);
+    await fixture.whenStable();
+    const [err, warn, ok] = [...(fixture.nativeElement as HTMLElement).querySelectorAll("select")];
+    expect(err.getAttribute("aria-invalid")).toBe("true");
+    expect(warn.hasAttribute("data-warning")).toBe(true);
+    expect(ok.hasAttribute("data-valid")).toBe(true);
+  });
 });

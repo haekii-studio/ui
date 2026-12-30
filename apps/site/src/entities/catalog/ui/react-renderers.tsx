@@ -192,6 +192,9 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         material={item.material || undefined}
         depth={item.depth || undefined}
         presentation={item.presentation !== "auto" ? item.presentation : undefined}
+        invalid={item.invalid}
+        warning={item.warning}
+        valid={item.valid}
         disabled={item.disabled}
         name="status"
         aria-label="상태"
@@ -218,6 +221,10 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         material={item.material || undefined}
         depth={item.depth || undefined}
         presentation={item.presentation !== "auto" ? item.presentation : undefined}
+        invalid={item.invalid}
+        warning={item.warning}
+        valid={item.valid}
+        required={item.required}
         disabled={item.disabled}
       />
     );
@@ -622,6 +629,9 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         presentation={item.presentation !== "auto" ? item.presentation : undefined}
         inline={item.inline}
         invalid={item.invalid}
+        warning={item.warning}
+        valid={item.valid}
+        required={item.required}
         disabled={item.disabled}
       />
     );
@@ -646,6 +656,9 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         presentation={item.presentation !== "auto" ? item.presentation : undefined}
         inline={item.inline}
         invalid={item.invalid}
+        warning={item.warning}
+        valid={item.valid}
+        required={item.required}
         disabled={item.disabled}
       />
     );
@@ -664,6 +677,8 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         size={item.size}
         depth={item.depth || undefined}
         invalid={item.invalid}
+        warning={item.warning}
+        valid={item.valid}
         readOnly={item.readOnly}
         disabled={item.disabled}
       />
@@ -684,6 +699,8 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         depth={item.depth || undefined}
         resize={item.resize}
         invalid={item.invalid}
+        warning={item.warning}
+        valid={item.valid}
         readOnly={item.readOnly}
         disabled={item.disabled}
       />
@@ -703,7 +720,8 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
             ))}
           </Select>
         );
-      if (field.control === "textarea") return <Textarea name={field.name} />;
+      if (field.control === "textarea")
+        return <Textarea name={field.name} placeholder={field.placeholder} />;
       return <TextField name={field.name} placeholder={field.placeholder} />;
     };
     const fields = fieldItems(item).map((field) => (
@@ -712,9 +730,13 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         label={field.label}
         description={field.description}
         error={field.error}
+        warningMessage={field.warningMessage}
+        successMessage={field.successMessage}
+        counter={field.counter}
         required={field.required}
         disabled={field.disabled}
         orientation={field.orientation}
+        size={field.size}
       >
         {control(field)}
       </Field>
@@ -922,6 +944,8 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
           depth={item.depth || undefined}
           indeterminate={item.indeterminate}
           invalid={item.invalid}
+          warning={item.warning}
+          valid={item.valid}
           defaultChecked={item.checked}
           disabled={item.disabled}
         />
@@ -938,6 +962,9 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
           name="alerts"
           size={item.size}
           depth={item.depth || undefined}
+          invalid={item.invalid}
+          warning={item.warning}
+          valid={item.valid}
           defaultChecked={item.checked}
           disabled={item.disabled}
         />
@@ -956,6 +983,10 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         size={item.size}
         depth={item.depth || undefined}
         orientation={item.orientation}
+        invalid={item.invalid}
+        warning={item.warning}
+        valid={item.valid}
+        required={item.required}
         disabled={item.disabled}
       />
     );
@@ -1016,6 +1047,10 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         defaultValue={item.value}
         placeholder={T.placeholder}
         streaming={item.streaming}
+        invalid={item.invalid}
+        warning={item.warning}
+        valid={item.valid}
+        required={item.required}
         disabled={item.disabled}
         start={
           item.withToolbar ? (

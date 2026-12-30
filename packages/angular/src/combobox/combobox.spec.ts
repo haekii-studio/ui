@@ -113,4 +113,32 @@ describe("HkuiCombobox", () => {
     expect(positioner.hasAttribute("data-open")).toBe(true);
     fixture.destroy();
   });
+
+  it("invalid·required·warning·valid 상태를 루트와 input에 반영한다", async () => {
+    @Component({
+      imports: [HkuiCombobox],
+      template: `
+        <hkui-combobox label="오류" invalid required [options]="options" />
+        <hkui-combobox label="경고" warning [options]="options" />
+        <hkui-combobox label="성공" valid [options]="options" />
+      `,
+    })
+    class StateHost {
+      readonly options = [{ value: "kim", label: "김하늘" }];
+    }
+    const fixture = TestBed.createComponent(StateHost);
+    await settle(fixture);
+    const [err, warn, ok] = [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>(".hkui-combobox"),
+    ];
+    expect(err.hasAttribute("data-invalid")).toBe(true);
+    expect(err.hasAttribute("data-required")).toBe(true);
+    const errInput = err.querySelector<HTMLInputElement>(".hkui-combobox-input")!;
+    expect(errInput.getAttribute("aria-invalid")).toBe("true");
+    expect(errInput.getAttribute("aria-required")).toBe("true");
+    expect(errInput.required).toBe(true);
+    expect(warn.hasAttribute("data-warning")).toBe(true);
+    expect(ok.hasAttribute("data-valid")).toBe(true);
+    fixture.destroy();
+  });
 });

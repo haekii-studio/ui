@@ -11,6 +11,8 @@ export interface TextareaValues {
   depth: Contract["textarea"]["depth"] | "";
   resize: Contract["textarea"]["resize"];
   invalid: boolean;
+  warning: boolean;
+  valid: boolean;
   readOnly: boolean;
   disabled: boolean;
   placeholder: string;
@@ -43,6 +45,8 @@ export const TEXTAREA_SANDBOX: SandboxSpec = {
       },
     }),
     { kind: "flag", name: "invalid", label: "오류 상태", prop: "invalid", group: "상태" },
+    { kind: "flag", name: "warning", label: "경고 상태", prop: "warning", group: "상태" },
+    { kind: "flag", name: "valid", label: "성공 상태", prop: "valid", group: "상태" },
     { kind: "flag", name: "readOnly", label: "읽기 전용", prop: "readOnly", group: "상태" },
     { kind: "flag", name: "disabled", label: "비활성", prop: "disabled", group: "상태" },
     { kind: "text", name: "placeholder", label: "플레이스홀더", default: "회의에서 정한 내용" },
@@ -59,6 +63,18 @@ export const TEXTAREA_SANDBOX: SandboxSpec = {
       label: "오류 상태",
       spread: null,
       values: { invalid: true, value: TEXTAREA_TEXT.short },
+    },
+    {
+      id: "warning",
+      label: "경고 상태",
+      spread: null,
+      values: { warning: true, value: "배포 일정 논의 중" },
+    },
+    {
+      id: "valid",
+      label: "성공 상태",
+      spread: null,
+      values: { valid: true, value: TEXTAREA_TEXT.notes },
     },
     {
       id: "read-only",

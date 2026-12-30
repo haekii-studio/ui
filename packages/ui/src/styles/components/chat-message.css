@@ -48,6 +48,18 @@
     color: var(--hkui-sys-color-text-normal);
     font-size: var(--_font-size);
     line-height: 1.65;
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--hkui-sys-motion-slow) var(--hkui-sys-ease-decel),
+      translate var(--hkui-sys-motion-slow) var(--hkui-sys-ease-decel);
+  }
+
+  @starting-style {
+    .hkui-chat-message {
+      opacity: 0;
+      translate: 0 8px;
+    }
   }
 
   .hkui-chat-message[data-size="s"] {
@@ -216,16 +228,29 @@
     gap: var(--hkui-sys-space-3xs);
     flex: none;
     opacity: 0;
-    transition: opacity var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+    translate: 0 2px;
+    transition:
+      opacity var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out),
+      translate var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out);
   }
 
   .hkui-chat-message:is(:hover, :focus-within) > [slot="actions"] {
     opacity: 1;
+    translate: 0 0;
   }
 
   @media (pointer: coarse) {
     .hkui-chat-message > [slot="actions"] {
       opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-chat-message,
+    .hkui-chat-message > [slot="actions"] {
+      translate: 0 0;
+      transition: opacity var(--hkui-sys-motion-fast) ease;
     }
   }
 

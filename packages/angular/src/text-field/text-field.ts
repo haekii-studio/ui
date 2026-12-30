@@ -20,6 +20,8 @@ type TextFieldContract = Contract["textField"];
     "[attr.data-size]": "size() ?? null",
     "[attr.data-depth]": "depth() || null",
     "[attr.aria-invalid]": 'invalid() ? "true" : null',
+    "[attr.data-warning]": '!invalid() && warning() ? "" : null',
+    "[attr.data-valid]": '!invalid() && !warning() && valid() ? "" : null',
   },
 })
 export class HkuiTextField {
@@ -37,6 +39,10 @@ export class HkuiTextField {
   readonly depth = input<TextFieldContract["depth"]>();
   /** 오류 상태(aria-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
   readonly invalid = input(false, { transform: booleanAttribute });
+  /** 경고 상태(data-warning). 오류 상태가 아닐 때 표시한다 */
+  readonly warning = input(false, { transform: booleanAttribute });
+  /** 성공 상태(data-valid). 오류·경고 상태가 아닐 때 표시한다 */
+  readonly valid = input(false, { transform: booleanAttribute });
 }
 
 /**
@@ -59,6 +65,9 @@ export class HkuiTextField {
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
     "[attr.data-depth]": "depth() || null",
+    "[attr.data-invalid]": 'invalid() ? "" : null',
+    "[attr.data-warning]": '!invalid() && warning() ? "" : null',
+    "[attr.data-valid]": '!invalid() && !warning() && valid() ? "" : null',
   },
 })
 export class HkuiTextFieldControl {
@@ -74,4 +83,10 @@ export class HkuiTextFieldControl {
   readonly size = input<TextFieldContract["size"]>();
   /** 면의 입체감. 생략하면 테마 입체감을 따른다 */
   readonly depth = input<TextFieldContract["depth"]>();
+  /** 오류 상태(data-invalid) */
+  readonly invalid = input(false, { transform: booleanAttribute });
+  /** 경고 상태(data-warning) */
+  readonly warning = input(false, { transform: booleanAttribute });
+  /** 성공 상태(data-valid) */
+  readonly valid = input(false, { transform: booleanAttribute });
 }

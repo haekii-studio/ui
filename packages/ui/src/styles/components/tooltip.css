@@ -54,19 +54,54 @@
     margin: calc(0.375rem * var(--hkui-sys-scale)) 0;
     overflow: visible;
     opacity: 0;
+    translate: 0 3px;
+    scale: 0.96;
+    transform-origin: bottom center;
     transition:
-      opacity var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
-      overlay var(--hkui-sys-transition-fast) allow-discrete,
-      display var(--hkui-sys-transition-fast) allow-discrete;
+      opacity 80ms var(--hkui-sys-ease-in),
+      translate 80ms var(--hkui-sys-ease-in),
+      scale 80ms var(--hkui-sys-ease-in),
+      overlay 80ms allow-discrete,
+      display 80ms allow-discrete;
   }
 
   .hkui-tooltip[popover]:popover-open {
     opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transition:
+      opacity 120ms var(--hkui-sys-ease-out),
+      translate 120ms var(--hkui-sys-ease-out),
+      scale 120ms var(--hkui-sys-ease-out),
+      overlay 120ms allow-discrete,
+      display 120ms allow-discrete;
   }
 
   @starting-style {
     .hkui-tooltip[popover]:popover-open {
       opacity: 0;
+      translate: 0 3px;
+      scale: 0.96;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-tooltip[popover],
+    .hkui-tooltip[popover]:popover-open {
+      translate: 0 0;
+      scale: 1;
+      transition:
+        opacity var(--hkui-sys-motion-fast) ease,
+        overlay var(--hkui-sys-motion-fast) allow-discrete,
+        display var(--hkui-sys-motion-fast) allow-discrete;
+    }
+
+    @starting-style {
+      .hkui-tooltip[popover]:popover-open {
+        opacity: 0;
+        translate: 0 0;
+        scale: 1;
+      }
     }
   }
 

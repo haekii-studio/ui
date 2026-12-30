@@ -144,6 +144,13 @@
     padding: var(--hkui-sys-space-l) var(--hkui-sys-space-l) var(--hkui-sys-space-m);
     text-align: center;
     box-sizing: border-box;
+    animation: hkui-reveal-down var(--hkui-sys-motion-slow) var(--hkui-sys-ease-decel);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-chat-thread[data-empty] > [slot="empty"] {
+      animation: none;
+    }
   }
 
   @media (max-width: 640px) {

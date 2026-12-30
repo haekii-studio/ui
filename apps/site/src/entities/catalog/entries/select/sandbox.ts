@@ -24,6 +24,9 @@ export interface SelectValues {
   material: Contract["select"]["material"] | "";
   depth: Contract["select"]["depth"] | "";
   presentation: Contract["select"]["presentation"];
+  invalid: boolean;
+  warning: boolean;
+  valid: boolean;
   disabled: boolean;
 }
 
@@ -41,12 +44,16 @@ export const SELECT_SANDBOX: SandboxSpec = {
       depth: DEPTH_LABEL,
       presentation: PRESENTATION_LABEL,
     }),
+    { kind: "flag", name: "invalid", label: "오류 상태", prop: "invalid", group: "상태" },
+    { kind: "flag", name: "warning", label: "경고 상태", prop: "warning", group: "상태" },
+    { kind: "flag", name: "valid", label: "성공 상태", prop: "valid", group: "상태" },
     { kind: "flag", name: "disabled", label: "비활성", prop: "disabled", group: "동작" },
   ],
   scenes: [
     { id: "base", label: "기본", spread: null, values: {} },
     { id: "sizes", label: "크기 비교", spread: "size", values: {} },
     { id: "variants", label: "스타일 비교", spread: "variant", values: {} },
+    { id: "invalid", label: "오류 상태", spread: null, values: { invalid: true } },
     { id: "disabled", label: "비활성", spread: null, values: { disabled: true } },
   ],
 };

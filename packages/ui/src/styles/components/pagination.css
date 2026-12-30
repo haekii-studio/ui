@@ -142,16 +142,18 @@
     background-image: linear-gradient(var(--_layer, transparent), var(--_layer, transparent));
     color: var(--_fg);
     font: inherit;
+    font-size: max(var(--hkui-sys-font-size-input-min), var(--_font-size));
     font-weight: 500;
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
     transition:
-      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
-      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      --_layer var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out),
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      border-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring);
   }
 
   .hkui-pagination-button[data-icon-only] {
@@ -163,19 +165,32 @@
     flex: none;
     width: calc(1rem * var(--hkui-sys-scale-field));
     height: calc(1rem * var(--hkui-sys-scale-field));
+    transition: translate var(--hkui-sys-motion-fast) var(--hkui-sys-ease-spring-soft);
   }
 
-  .hkui-pagination-button:hover:not(:disabled) {
-    --_layer: var(--hkui-sys-color-surface-hover);
-    border-color: color-mix(
-      in oklab,
-      var(--_border),
-      var(--_fg) var(--hkui-sys-color-mix-border-hover)
-    );
+  @media (hover: hover) {
+    .hkui-pagination-button:hover:not(:disabled) {
+      --_layer: var(--hkui-sys-color-surface-hover);
+      border-color: color-mix(
+        in oklab,
+        var(--_border),
+        var(--_fg) var(--hkui-sys-color-mix-border-hover)
+      );
+    }
+
+    .hkui-pagination-nav > .hkui-pagination-button:first-child:hover:not(:disabled) svg {
+      translate: -2px 0;
+    }
+
+    .hkui-pagination-nav > .hkui-pagination-button:last-child:hover:not(:disabled) svg {
+      translate: 2px 0;
+    }
   }
 
   .hkui-pagination-button:active:not(:disabled) {
     --_layer: var(--hkui-sys-color-surface-active);
+    scale: 0.95;
+    transition-duration: var(--hkui-sys-motion-press);
   }
 
   .hkui-pagination-button:disabled {
@@ -243,13 +258,30 @@
       border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
-  .hkui-pagination-select:hover:not(:disabled) {
-    --_icon: var(--hkui-sys-color-text-normal);
-    border-color: color-mix(
-      in oklab,
-      var(--_border),
-      var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
-    );
+  @media (hover: hover) {
+    .hkui-pagination-select:hover:not(:disabled) {
+      --_icon: var(--hkui-sys-color-text-normal);
+      border-color: color-mix(
+        in oklab,
+        var(--_border),
+        var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
+      );
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-pagination-button,
+    .hkui-pagination-button svg {
+      transition: none;
+    }
+
+    .hkui-pagination-button:active:not(:disabled) {
+      scale: 1;
+    }
+
+    .hkui-pagination-nav > .hkui-pagination-button:hover:not(:disabled) svg {
+      translate: 0 0;
+    }
   }
 
   .hkui-pagination-select:focus-visible {

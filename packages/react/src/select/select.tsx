@@ -30,6 +30,12 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
    * @default "auto"
    */
   presentation?: SelectContract["presentation"];
+  /** 오류 상태(aria-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
+  invalid?: boolean;
+  /** 경고 상태(data-warning). 오류 상태가 아닐 때 표시한다 */
+  warning?: boolean;
+  /** 성공 상태(data-valid). 오류·경고 상태가 아닐 때 표시한다 */
+  valid?: boolean;
   /** 비활성 */
   disabled?: boolean;
 }
@@ -45,13 +51,17 @@ export function Select({
   material,
   depth,
   presentation,
+  invalid,
+  warning,
+  valid,
   className,
   children,
   ...rest
 }: SelectProps) {
   const field = useFieldControl(
     rest,
-    rest["aria-invalid"] === true || rest["aria-invalid"] === "true",
+    invalid || rest["aria-invalid"] === true || rest["aria-invalid"] === "true",
+    { warning, valid },
   );
   // appearance: base-select 지원 브라우저에서 긴 선택 값이 1줄 말줄임(...)되도록 selectedcontent 슬롯을 자동으로 둔다.
   const hasCustomButton = Children.toArray(children).some(

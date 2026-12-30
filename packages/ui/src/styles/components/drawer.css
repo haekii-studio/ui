@@ -57,9 +57,9 @@
 
     translate: var(--_from) 0;
     transition:
-      translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing),
-      overlay var(--hkui-sys-transition-slow) allow-discrete,
-      display var(--hkui-sys-transition-slow) allow-discrete;
+      translate 200ms var(--hkui-sys-ease-in),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
   }
 
   .hkui-drawer[data-placement="start"] {
@@ -89,6 +89,10 @@
 
   .hkui-drawer[open] {
     translate: 0 0;
+    transition:
+      translate 280ms var(--hkui-sys-ease-decel),
+      overlay 280ms allow-discrete,
+      display 280ms allow-discrete;
   }
 
   @starting-style {
@@ -101,18 +105,36 @@
     background: var(--hkui-sys-color-overlay-modal);
     opacity: 0;
     transition:
-      opacity var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing),
-      overlay var(--hkui-sys-transition-slow) allow-discrete,
-      display var(--hkui-sys-transition-slow) allow-discrete;
+      opacity 200ms var(--hkui-sys-ease-in),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .hkui-drawer::backdrop {
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
   }
 
   .hkui-drawer[open]::backdrop {
     opacity: 1;
+    transition:
+      opacity 280ms var(--hkui-sys-ease-decel),
+      overlay 280ms allow-discrete,
+      display 280ms allow-discrete;
   }
 
   @starting-style {
     .hkui-drawer[open]::backdrop {
       opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    .hkui-drawer::backdrop {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
   }
 

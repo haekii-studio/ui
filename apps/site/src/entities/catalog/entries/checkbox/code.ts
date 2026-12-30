@@ -9,6 +9,8 @@ function block(item: CheckboxValues, impl: Impl, spread: string | null) {
   if (item.depth) look.push(`depth="${item.depth}"`);
   if (item.indeterminate) look.push("indeterminate");
   if (item.invalid) look.push("invalid");
+  if (item.warning) look.push("warning");
+  if (item.valid) look.push("valid");
   const native: string[] = [];
   if (item.checked) native.push(impl === "react" ? "defaultChecked" : "checked");
   if (item.disabled) native.push("disabled");

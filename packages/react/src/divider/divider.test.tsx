@@ -1,6 +1,6 @@
 import "@haekii-studio/ui/styles.css";
 import axe from "axe-core";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { Divider } from "./divider";
 
@@ -15,7 +15,8 @@ describe("Divider", () => {
     const [line, decorative] = container.querySelectorAll<HTMLElement>(".hkui-divider");
     expect(line.localName).toBe("hr");
     expect(line.hasAttribute("aria-hidden")).toBe(false);
-    expect(line.getBoundingClientRect().width).toBe(200);
+    // @starting-style의 scale 진입 전환이 끝난 최종 폭을 검증한다.
+    await vi.waitFor(() => expect(line.getBoundingClientRect().width).toBe(200));
     expect(decorative.getAttribute("aria-hidden")).toBe("true");
   });
 

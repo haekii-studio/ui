@@ -149,20 +149,22 @@
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     transition:
-      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      box-shadow var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
-      color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      box-shadow var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out),
+      color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
   }
 
   .hkui-tabs-tab > svg {
     flex: none;
-    width: 1em;
-    height: 1em;
+    width: 1.125em;
+    height: 1.125em;
   }
 
-  .hkui-tabs-tab:hover:not(:disabled, [aria-disabled="true"]) {
-    background-color: var(--hkui-sys-color-surface-hover);
-    color: var(--hkui-sys-color-text-normal);
+  @media (hover: hover) {
+    .hkui-tabs-tab:hover:not(:disabled, [aria-disabled="true"]) {
+      background-color: var(--hkui-sys-color-surface-hover);
+      color: var(--hkui-sys-color-text-normal);
+    }
   }
 
   .hkui-tabs-tab:active:not(:disabled, [aria-disabled="true"]) {
@@ -191,6 +193,18 @@
     box-sizing: border-box;
     min-width: 0;
     border-radius: var(--hkui-sys-radius-s);
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--hkui-sys-motion-normal) var(--hkui-sys-ease-decel),
+      translate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-decel);
+  }
+
+  @starting-style {
+    .hkui-tabs-panel:not([hidden]) {
+      opacity: 0;
+      translate: 0 4px;
+    }
   }
 
   .hkui-tabs-panel:focus,
@@ -220,22 +234,29 @@
     height: var(--_bar);
     background-color: transparent;
     content: "";
-    transition: background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+    scale: 0 1;
+    transition:
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      scale var(--hkui-sys-motion-slow) var(--hkui-sys-ease-decel);
   }
 
-  .hkui-tabs:not([data-variant="filled"])
-    > .hkui-tabs-list
-    > .hkui-tabs-tab:hover:not([aria-selected="true"]):not(
-      :disabled,
-      [aria-disabled="true"]
-    )::after {
-    background-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 22%, transparent);
+  @media (hover: hover) {
+    .hkui-tabs:not([data-variant="filled"])
+      > .hkui-tabs-list
+      > .hkui-tabs-tab:hover:not([aria-selected="true"]):not(
+        :disabled,
+        [aria-disabled="true"]
+      )::after {
+      background-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 22%, transparent);
+      scale: 0.6 1;
+    }
   }
 
   .hkui-tabs:not([data-variant="filled"])
     > .hkui-tabs-list
     > .hkui-tabs-tab[aria-selected="true"]::after {
     background-color: var(--hkui-sys-color-text-normal);
+    scale: 1 1;
   }
 
   /* ---------- 스타일: filled(트랙 없는 소프트 필 탭) ---------- */
@@ -328,6 +349,35 @@
     inset-inline: auto calc((var(--_line) + var(--hkui-sys-border-width-s)) * -1);
     width: var(--_bar);
     height: auto;
+    scale: 1 0;
+  }
+
+  @media (hover: hover) {
+    .hkui-tabs[data-orientation="vertical"]:not([data-variant="filled"])
+      > .hkui-tabs-list
+      > .hkui-tabs-tab:hover:not([aria-selected="true"]):not(
+        :disabled,
+        [aria-disabled="true"]
+      )::after {
+      scale: 1 0.6;
+    }
+  }
+
+  .hkui-tabs[data-orientation="vertical"]:not([data-variant="filled"])
+    > .hkui-tabs-list
+    > .hkui-tabs-tab[aria-selected="true"]::after {
+    scale: 1 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-tabs-panel {
+      translate: 0 0;
+      transition: opacity var(--hkui-sys-motion-fast) ease;
+    }
+
+    .hkui-tabs:not([data-variant="filled"]) > .hkui-tabs-list > .hkui-tabs-tab::after {
+      transition: background-color var(--hkui-sys-motion-fast) ease;
+    }
   }
 
   /* ---------- 비활성 ---------- */

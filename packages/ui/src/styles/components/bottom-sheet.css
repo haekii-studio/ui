@@ -64,8 +64,7 @@
     padding: 0;
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
     border-bottom: 0;
-    border-radius: calc(var(--hkui-sys-radius-overlay) * 1.25)
-      calc(var(--hkui-sys-radius-overlay) * 1.25) 0 0;
+    border-radius: var(--hkui-sys-radius-overlay) var(--hkui-sys-radius-overlay) 0 0;
     corner-shape: var(--hkui-sys-corner-box);
     background-color: var(--_bg);
     color: var(--hkui-sys-color-text-normal);
@@ -75,9 +74,9 @@
 
     translate: 0 var(--_from);
     transition:
-      translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing),
-      overlay var(--hkui-sys-transition-slow) allow-discrete,
-      display var(--hkui-sys-transition-slow) allow-discrete;
+      translate 220ms var(--hkui-sys-ease-in),
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
   }
 
   .hkui-bottom-sheet:focus {
@@ -87,6 +86,10 @@
   .hkui-bottom-sheet[open] {
     display: flex;
     translate: 0 0;
+    transition:
+      translate var(--hkui-sys-motion-sheet) var(--hkui-sys-ease-sheet),
+      overlay var(--hkui-sys-motion-sheet) allow-discrete,
+      display var(--hkui-sys-motion-sheet) allow-discrete;
   }
 
   @starting-style {
@@ -105,6 +108,14 @@
     margin: var(--hkui-sys-space-s) 0;
     border-radius: var(--hkui-sys-radius-pill);
     background: var(--hkui-sys-color-surface-border);
+    transition:
+      scale var(--hkui-sys-motion-fast) var(--hkui-sys-ease-spring),
+      background-color var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out);
+  }
+
+  .hkui-bottom-sheet:active::before {
+    scale: 1.15 1;
+    background: var(--hkui-sys-color-text-quiet);
   }
 
   /* 내용 영역. 손잡이 막대 아래에서만 스크롤된다. */
@@ -156,13 +167,17 @@
     background: var(--hkui-sys-color-overlay-modal);
     opacity: 0;
     transition:
-      opacity var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing),
-      overlay var(--hkui-sys-transition-slow) allow-discrete,
-      display var(--hkui-sys-transition-slow) allow-discrete;
+      opacity 220ms var(--hkui-sys-ease-in),
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
   }
 
   .hkui-bottom-sheet[open]::backdrop {
     opacity: 1;
+    transition:
+      opacity var(--hkui-sys-motion-sheet) var(--hkui-sys-ease-sheet),
+      overlay var(--hkui-sys-motion-sheet) allow-discrete,
+      display var(--hkui-sys-motion-sheet) allow-discrete;
   }
 
   /* 막은 그대로 두고 어둡게만 하지 않는다. 뒤 화면의 누르기는 막이 받아 시트를 닫는다. */
@@ -177,6 +192,14 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hkui-bottom-sheet::before {
+      transition: none;
+    }
+
+    .hkui-bottom-sheet:active::before {
+      scale: 1;
+    }
+
     .hkui-bottom-sheet,
     .hkui-bottom-sheet[open] {
       translate: 0 0;

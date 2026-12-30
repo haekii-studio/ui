@@ -70,6 +70,22 @@
     box-shadow: var(--_shadow);
     overflow: hidden;
     outline: none;
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transform-origin: top center;
+    transition:
+      opacity var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      translate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
+  }
+
+  @starting-style {
+    .hkui-dropdown-menu-positioner:not([data-sheet]) > .hkui-dropdown-menu-content:not([hidden]) {
+      opacity: 0;
+      translate: 0 -4px;
+      scale: 0.96;
+    }
   }
 
   .hkui-dropdown-menu-content[hidden] {
@@ -137,6 +153,15 @@
     width: 1.05em;
     height: 1.05em;
     opacity: 0.8;
+    transition: scale var(--hkui-sys-motion-fast) var(--hkui-sys-ease-spring);
+  }
+
+  @media (hover: hover) {
+    .hkui-dropdown-menu-item:is([data-highlighted], :hover):not([data-disabled])
+      :is(.hkui-dropdown-menu-icon, > svg) {
+      scale: 1.08;
+      opacity: 1;
+    }
   }
 
   .hkui-dropdown-menu-icon > :where(svg, img) {
@@ -202,14 +227,14 @@
     max-height: min(75dvh, calc(100dvh - 3rem));
     padding: 0 var(--_pad) calc(var(--hkui-sys-space-m) + env(safe-area-inset-bottom, 0px));
     border-bottom: 0;
-    border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+    border-radius: var(--hkui-sys-radius-overlay) var(--hkui-sys-radius-overlay) 0 0;
     corner-shape: var(--hkui-sys-corner-box);
     overflow-y: auto;
     overscroll-behavior: contain;
     touch-action: pan-y;
     box-shadow: var(--_shadow);
     translate: 0 0;
-    transition: translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing);
+    transition: translate var(--hkui-sys-motion-sheet) var(--hkui-sys-ease-sheet);
   }
 
   @starting-style {
@@ -236,8 +261,23 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hkui-dropdown-menu-icon,
+    .hkui-dropdown-menu-item > svg {
+      transition: none;
+    }
+
+    .hkui-dropdown-menu-item:is([data-highlighted], :hover) :is(.hkui-dropdown-menu-icon, > svg) {
+      scale: 1;
+    }
+
+    .hkui-dropdown-menu-positioner:not([data-sheet]) > .hkui-dropdown-menu-content {
+      translate: 0 0;
+      scale: 1;
+      transition: opacity var(--hkui-sys-motion-fast) ease;
+    }
+
     .hkui-dropdown-menu-positioner[data-sheet] > .hkui-dropdown-menu-content {
-      transition: opacity var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      transition: opacity var(--hkui-sys-motion-normal) ease;
     }
 
     @starting-style {

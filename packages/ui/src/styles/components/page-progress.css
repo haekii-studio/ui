@@ -70,22 +70,22 @@
       transparent 100%
     );
     box-shadow: 0 0 12px color-mix(in oklch, var(--_fill) 65%, transparent);
-    transform: translateX(-100%);
-    will-change: transform, width;
+    transform-origin: left center;
+    transform: translateX(-100%) scaleX(0.44);
+    will-change: transform;
   }
 
   .hkui-page-progress[data-phase="running"] .hkui-page-progress-beam {
+    width: 100%;
     animation: hkui-page-progress-sweep 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 
   .hkui-page-progress[data-phase="finishing"] .hkui-page-progress-beam {
     animation: none;
     width: 100%;
-    transform: translateX(0);
+    transform: translateX(0) scaleX(1);
     background: var(--_fill);
-    transition:
-      width var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
-      transform var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+    transition: transform var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out);
   }
 
   /* 스크린 리더 전용 라이브 영역. 평상시에도 트리에 남아 있어야 전환 시작 안내가 누락되지 않는다. */
@@ -103,11 +103,11 @@
 
   @keyframes hkui-page-progress-sweep {
     from {
-      transform: translateX(-110%);
+      transform: translateX(-48%) scaleX(0.44);
     }
 
     to {
-      transform: translateX(260%);
+      transform: translateX(104%) scaleX(0.44);
     }
   }
 

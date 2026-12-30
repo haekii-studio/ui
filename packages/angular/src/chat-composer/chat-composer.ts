@@ -9,7 +9,7 @@ type ChatComposerContract = Contract["chatComposer"];
  *
  * @example
  * ```html
- * <div hkuiChatComposer placeholder="무엇이든 물어보세요" (submitted)="onSend($event)"></div>
+ * <div hkuiChatComposer placeholder="질문이나 작업 요청" (submitted)="onSend($event)"></div>
  * ```
  */
 @Component({
@@ -26,12 +26,18 @@ type ChatComposerContract = Contract["chatComposer"];
       [attr.data-depth]="depth() || null"
       [attr.data-streaming]="streaming() ? '' : null"
       [attr.data-disabled]="disabled() ? '' : null"
+      [attr.data-invalid]="invalid() ? '' : null"
+      [attr.data-warning]="!invalid() && warning() ? '' : null"
+      [attr.data-valid]="!invalid() && !warning() && valid() ? '' : null"
+      [attr.data-required]="required() ? '' : null"
     >
       <ng-content select="[slot=header]" />
       <textarea
         class="hkui-chat-composer-input"
         rows="1"
         [attr.aria-label]="label()"
+        [attr.aria-invalid]="invalid() ? 'true' : null"
+        [attr.required]="required() ? '' : null"
         [attr.placeholder]="placeholder()"
         [value]="value()"
         [disabled]="disabled()"
@@ -93,9 +99,9 @@ export class HkuiChatComposer {
   readonly value = model("");
   /**
    * 입력 안내 문구
-   * @default "메시지를 입력하세요"
+   * @default "질문이나 작업 요청"
    */
-  readonly placeholder = input("메시지를 입력하세요");
+  readonly placeholder = input("질문이나 작업 요청");
   /**
    * 입력 칸 접근성 이름(aria-label)
    * @default "메시지 입력"
@@ -113,6 +119,14 @@ export class HkuiChatComposer {
   readonly stopLabel = input("생성 중지");
   /** 응답 생성 중 상태. 전송 버튼이 중지 버튼으로 바뀐다 */
   readonly streaming = input(false, { transform: booleanAttribute });
+  /** 오류 상태(aria-invalid · data-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
+  readonly invalid = input(false, { transform: booleanAttribute });
+  /** 경고 상태(data-warning). 오류 상태가 아닐 때 표시한다 */
+  readonly warning = input(false, { transform: booleanAttribute });
+  /** 성공 상태(data-valid). 오류·경고 상태가 아닐 때 표시한다 */
+  readonly valid = input(false, { transform: booleanAttribute });
+  /** 필수 입력(required · data-required) */
+  readonly required = input(false, { transform: booleanAttribute });
   /** 비활성 상태 */
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Enter 또는 전송 버튼으로 메시지를 제출할 때 발생한다 */

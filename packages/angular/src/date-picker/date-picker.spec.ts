@@ -2,9 +2,11 @@ import { Component, signal, ViewEncapsulation } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { By } from "@angular/platform-browser";
 import axe from "axe-core";
+import { vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { formatter, parseIso, toIso, today } from "@haekii-studio/ui/core/date";
 import { configureIcons, resetIcons } from "@haekii-studio/ui/core/icons";
+import { HkuiField } from "../field/field";
 import { HkuiDatePicker } from "./date-picker";
 
 // 팝업은 화면에 고정해 띄우므로(strategy: fixed) 스크롤로 끌어올 수 없다. 실제 크기로 그려 화면 안에 놓이게 디자인 시스템 CSS를 불러온다.
@@ -30,6 +32,9 @@ import { HkuiDatePicker } from "./date-picker";
         [min]="min()"
         [max]="max()"
         [invalid]="invalid()"
+        [warning]="warning()"
+        [valid]="valid()"
+        [required]="required()"
         [disabled]="disabled()"
         [(value)]="value"
       ></div>
@@ -41,7 +46,27 @@ class Host {
   readonly min = signal<string | undefined>(undefined);
   readonly max = signal<string | undefined>(undefined);
   readonly invalid = signal(false);
+  readonly warning = signal(false);
+  readonly valid = signal(false);
+  readonly required = signal(false);
   readonly disabled = signal(false);
+}
+
+@Component({
+  imports: [HkuiField, HkuiDatePicker],
+  template: `
+    <main data-hkui-color-scheme="light">
+      <div hkuiField label="마감일" required warningMessage="주말입니다.">
+        <div hkuiDatePicker name="due" [(value)]="value"></div>
+      </div>
+      <div hkuiField label="시작일" successMessage="선택 가능한 날짜입니다.">
+        <div hkuiDatePicker name="start" [(value)]="value"></div>
+      </div>
+    </main>
+  `,
+})
+class FieldStateHost {
+  readonly value = signal<string | undefined>("2026-06-15");
 }
 
 @Component({
@@ -146,6 +171,8 @@ describe("HkuiDatePicker", () => {
       element.querySelector<HTMLElement>(".hkui-date-picker-positioner")!.style.position,
     ).not.toBe("");
     expect(day("2026-06-15").parentElement!.getAttribute("aria-selected")).toBe("true");
+    // @starting-style 진입 페이드가 끝난 뒤 색 대비를 검사한다.
+    await vi.waitFor(() => expect(getComputedStyle(popup()).opacity).toBe("1"));
     expect((await axe.run(element)).violations).toEqual([]);
 
     await userEvent.click(day("2026-06-20"));
@@ -242,6 +269,39 @@ describe("HkuiDatePicker", () => {
     trigger().click();
     await settle(fixture);
     expect(popup().hidden).toBe(true);
+  });
+
+  it("required·warning·valid 상태와 폼 필드 숨김 필수 텍스트를 연결한다", async () => {
+    const { fixture, element, trigger } = await setup(Host);
+    const root = element.querySelector<HTMLElement>(".hkui-date-picker")!;
+    fixture.componentInstance.required.set(true);
+    fixture.componentInstance.warning.set(true);
+    await settle(fixture);
+    expect(root.hasAttribute("data-required")).toBe(true);
+    expect(trigger().hasAttribute("aria-required")).toBe(false);
+    expect(trigger().hasAttribute("data-warning")).toBe(true);
+
+    fixture.componentInstance.warning.set(false);
+    fixture.componentInstance.valid.set(true);
+    await settle(fixture);
+    expect(trigger().hasAttribute("data-warning")).toBe(false);
+    expect(trigger().hasAttribute("data-valid")).toBe(true);
+
+    const fieldSetup = await setup(FieldStateHost);
+    const [warnField, okField] = [
+      ...fieldSetup.element.querySelectorAll<HTMLElement>(".hkui-field"),
+    ];
+    expect(warnField.querySelector(".hkui-field-sr-only")?.textContent?.trim()).toBe("(필수)");
+    expect(
+      warnField.querySelector(".hkui-date-picker-trigger")!.hasAttribute("aria-required"),
+    ).toBe(false);
+    expect(warnField.querySelector(".hkui-date-picker-trigger")!.hasAttribute("data-warning")).toBe(
+      true,
+    );
+    expect(okField.querySelector(".hkui-date-picker-trigger")!.hasAttribute("data-valid")).toBe(
+      true,
+    );
+    expect((await axe.run(fieldSetup.element)).violations).toEqual([]);
   });
 
   it("인라인 달력은 여는 칸 없이 바로 그리고 날짜를 누르면 값이 바뀐다", async () => {

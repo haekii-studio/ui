@@ -28,6 +28,7 @@
  *   surface-selected   목록·사이드바·메뉴에서 고른 항목을 표시하는 반투명 면
  *   text-normal        본문 글자
  *   text-quiet         도움말·캡션처럼 한 단계 흐린 글자
+ *   text-placeholder   입력 칸 자리표시자. 본문 글자와 명확히 구분되도록 한 단계 더 물린다
  *   text-link          링크 글자
  *   disabled-fill      비활성 조작 요소의 바탕 면
  *   disabled-border    비활성 조작 요소의 테두리 선
@@ -37,13 +38,18 @@
  *   fill-loud          진한 면. 진한 채움 버튼·선택된 체크박스와 라디오
  *   border-quiet       연한 선. 콜아웃 테두리
  *   border-normal      보통 선. 연한 채움과 테두리 버튼 선
- *   border-loud        조작 요소 선(진하기는 테마가 정함). 테두리 버튼·폼 칸·체크박스 테두리(0%면 박스 경계선과 같음)
+ *   border-strong      상태 강조 선. 비포커스 유효성 오류·경고·성공 테두리(배경 대비 3:1 이상)
+ *   border-loud        조작 요소 선(진하기는 테마가 정함). 테두리 버튼·폼 칸·체크박스 테두리(중립 0%면 박스 경계선과 같음)
  *   on-quiet           면이 없거나 연한 면 위 글자. 테두리·플레인 버튼, 콜아웃 글자
  *   on-normal          보통 면 위 글자. 연한 채움 버튼 글자
  *   on-loud            진한 면 위 글자. 진한 채움 버튼 글자
  *   overlay-modal      모달·드로어 뒤 백드롭
  *   shadow             떠 있는 면 아래 그림자
  *   focus              키보드 초점 고리
+ *   focus-halo         조용한 포커스 번짐
+ *   danger-ring        유효성 오류 포커스 번짐
+ *   warning-ring       유효성 경고 포커스 번짐
+ *   success-ring       유효성 성공 포커스 번짐
  *
  * 선택자에 [data-hkui-theme]을 함께 두는 이유: 변수 안의 var()는 선언한 요소에서 풀린다.
  * 영역에 다른 테마 설정값을 걸었을 때 그 요소에서 다시 풀어야 안쪽이 그 값을 쓴다.
@@ -72,7 +78,7 @@
       var(--hkui-pal-neutral-14)
     );
     --hkui-sys-color-surface-border: light-dark(
-      var(--hkui-pal-neutral-93),
+      var(--hkui-pal-neutral-90),
       var(--hkui-pal-neutral-27)
     );
     /* 호버·눌림·선택 면. 바탕 명도와 무관하게 전경색을 투명하게 얹어 라이트·다크·중첩 면 어디서나 일관된 대비를 유지한다. */
@@ -89,12 +95,17 @@
       color-mix(in oklch, var(--hkui-pal-neutral-95) 13%, transparent)
     );
 
-    /* 본문 글자, 도움말처럼 한 단계 흐린 글자, 링크. */
+    /* 본문 글자, 도움말처럼 한 단계 흐린 글자, 입력 자리표시자, 링크. */
     --hkui-sys-color-text-normal: light-dark(
       var(--hkui-pal-neutral-15),
       var(--hkui-pal-neutral-95)
     );
     --hkui-sys-color-text-quiet: light-dark(var(--hkui-pal-neutral-40), var(--hkui-pal-neutral-75));
+    /* 자리표시자는 라이트·다크 모두 약 4.5~4.8:1로 맞춰 본문 대비는 지키면서 입력된 값과 명확히 가른다. */
+    --hkui-sys-color-text-placeholder: light-dark(
+      color-mix(in oklch, var(--hkui-pal-neutral-40) 90%, var(--hkui-pal-neutral-99)),
+      var(--hkui-pal-neutral-60)
+    );
     --hkui-sys-color-text-link: light-dark(
       color-mix(
         in oklch,
@@ -110,7 +121,7 @@
       var(--hkui-pal-neutral-23)
     );
     --hkui-sys-color-disabled-border: light-dark(
-      var(--hkui-pal-neutral-93),
+      var(--hkui-pal-neutral-90),
       var(--hkui-pal-neutral-27)
     );
     --hkui-sys-color-disabled-text: light-dark(
@@ -141,14 +152,34 @@
       )
     );
 
-    /* 키보드 초점 고리 색. */
+    /* 키보드 초점 고리 색과 조용한 번짐. */
     --hkui-sys-color-focus: light-dark(var(--hkui-pal-focus-50), var(--hkui-pal-focus-70));
+    --hkui-sys-color-focus-halo: color-mix(
+      in oklch,
+      var(--hkui-sys-color-text-normal) 8%,
+      transparent
+    );
+    --hkui-sys-color-danger-ring: color-mix(
+      in oklch,
+      var(--hkui-sys-color-danger-fill-loud) 18%,
+      transparent
+    );
+    --hkui-sys-color-warning-ring: color-mix(
+      in oklch,
+      var(--hkui-sys-color-warning-fill-loud) 18%,
+      transparent
+    );
+    --hkui-sys-color-success-ring: color-mix(
+      in oklch,
+      var(--hkui-sys-color-success-fill-loud) 18%,
+      transparent
+    );
 
     /* 호버·눌림 때 면 위에 덮는 글자색의 양. color-mix(in oklch, <글자색> <양>, transparent)로 쓴다. */
     --hkui-sys-color-mix-hover: 8%;
     --hkui-sys-color-mix-active: 12%;
-    /* 호버 때 테두리 선에 섞는 글자색의 양. color-mix(in oklab, <선 색>, <글자색> <양>)으로 쓴다. */
-    --hkui-sys-color-mix-border-hover: 20%;
+    /* 호버 때 테두리 선에 섞는 글자색의 양. 12%로 절제해 인접 입력 칸과 대비가 튀지 않게 한다. */
+    --hkui-sys-color-mix-border-hover: 12%;
 
     /* ---------- 색 9칸: 면·테두리·글자 × 조용·보통·강함 ---------- */
     /*
@@ -295,7 +326,7 @@
       var(--hkui-pal-neutral-90)
     );
     --hkui-sys-color-neutral-border-quiet: light-dark(
-      var(--hkui-pal-neutral-93),
+      var(--hkui-pal-neutral-90),
       var(--hkui-pal-neutral-27)
     );
     --hkui-sys-color-neutral-border-normal: light-dark(
@@ -341,11 +372,16 @@
       var(--hkui-pal-success-80),
       var(--hkui-pal-success-40)
     );
+    /* 비포커스 상태에서도 배경 대비 3:1 이상을 확보하는 상태 강조 선. */
+    --hkui-sys-color-success-border-strong: light-dark(
+      color-mix(in oklch, var(--hkui-pal-success-40) 84%, var(--hkui-pal-neutral-99)),
+      var(--hkui-pal-success-60)
+    );
     --hkui-sys-color-success-border-loud: color-mix(
       in oklab,
       light-dark(var(--hkui-pal-success-30), var(--hkui-pal-success-80))
         var(--hkui-thm-border-strength),
-      var(--hkui-sys-color-success-border-normal)
+      var(--hkui-sys-color-success-border-strong)
     );
     --hkui-sys-color-success-on-quiet: light-dark(
       var(--hkui-pal-success-40),
@@ -380,11 +416,15 @@
       var(--hkui-pal-warning-80),
       var(--hkui-pal-warning-40)
     );
+    --hkui-sys-color-warning-border-strong: light-dark(
+      color-mix(in oklch, var(--hkui-pal-warning-40) 86%, var(--hkui-pal-neutral-99)),
+      var(--hkui-pal-warning-60)
+    );
     --hkui-sys-color-warning-border-loud: color-mix(
       in oklab,
       light-dark(var(--hkui-pal-warning-30), var(--hkui-pal-warning-80))
         var(--hkui-thm-border-strength),
-      var(--hkui-sys-color-warning-border-normal)
+      var(--hkui-sys-color-warning-border-strong)
     );
     --hkui-sys-color-warning-on-quiet: light-dark(
       var(--hkui-pal-warning-40),
@@ -419,11 +459,15 @@
       var(--hkui-pal-danger-80),
       var(--hkui-pal-danger-40)
     );
+    --hkui-sys-color-danger-border-strong: light-dark(
+      color-mix(in oklch, var(--hkui-pal-danger-40) 84%, var(--hkui-pal-neutral-99)),
+      var(--hkui-pal-danger-60)
+    );
     --hkui-sys-color-danger-border-loud: color-mix(
       in oklab,
       light-dark(var(--hkui-pal-danger-30), var(--hkui-pal-danger-80))
         var(--hkui-thm-border-strength),
-      var(--hkui-sys-color-danger-border-normal)
+      var(--hkui-sys-color-danger-border-strong)
     );
     --hkui-sys-color-danger-on-quiet: light-dark(
       var(--hkui-pal-danger-40),
@@ -506,11 +550,27 @@
     );
 
     /* ---------- 움직임·초점 ---------- */
-    /* 움직임. 작은 상태 변화는 fast, 면이 열고 닫히는 것은 normal, 큰 패널은 slow. */
-    --hkui-sys-transition-fast: 100ms;
-    --hkui-sys-transition-normal: 150ms;
-    --hkui-sys-transition-slow: 200ms;
-    --hkui-sys-transition-easing: ease;
+    /* 움직임 시간과 곡선. 작은 상태 변화는 fast, 면 열고 닫기는 normal, 큰 패널과 시트는 slow·sheet. */
+    --hkui-sys-motion-press: 70ms;
+    --hkui-sys-motion-fast: 110ms;
+    --hkui-sys-motion-normal: 160ms;
+    --hkui-sys-motion-slow: 240ms;
+    --hkui-sys-motion-sheet: 320ms;
+    --hkui-sys-motion-shake: 320ms;
+
+    --hkui-sys-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --hkui-sys-ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --hkui-sys-ease-decel: cubic-bezier(0.22, 1, 0.36, 1);
+    --hkui-sys-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+    --hkui-sys-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --hkui-sys-ease-spring-soft: cubic-bezier(0.22, 1.2, 0.36, 1);
+    --hkui-sys-ease-shake: cubic-bezier(0.36, 0.07, 0.19, 0.97);
+
+    /* 하위 호환 별칭. 기존 참조를 깨지 않으면서 정돈된 기본 곡선을 공유한다. */
+    --hkui-sys-transition-fast: var(--hkui-sys-motion-fast);
+    --hkui-sys-transition-normal: var(--hkui-sys-motion-normal);
+    --hkui-sys-transition-slow: var(--hkui-sys-motion-slow);
+    --hkui-sys-transition-easing: var(--hkui-sys-ease-decel);
 
     /* 키보드 초점 고리. outline: var(--hkui-sys-focus-ring)과 outline-offset으로 쓴다. */
     --hkui-sys-focus-ring-width: 2px;

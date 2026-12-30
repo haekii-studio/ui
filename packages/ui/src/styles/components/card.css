@@ -61,10 +61,12 @@
     font-size: var(--hkui-sys-font-size-s);
     line-height: 1.6;
     transition:
-      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
-      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      --_layer var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out),
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      border-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      box-shadow var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      translate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-decel),
+      scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring);
   }
 
   .hkui-card > * {
@@ -95,6 +97,7 @@
   .hkui-card > [slot="media"] > :where(img, video, svg, picture) {
     display: block;
     width: 100%;
+    transition: scale 300ms var(--hkui-sys-ease-decel);
   }
 
   .hkui-card > [slot="header"] {
@@ -193,22 +196,44 @@
     outline: none;
   }
 
-  .hkui-card:has(.hkui-card-link):hover {
-    --_layer: var(--hkui-sys-color-surface-hover);
-    border-color: color-mix(
-      in oklab,
-      var(--_border),
-      var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
-    );
+  @media (hover: hover) {
+    .hkui-card:has(.hkui-card-link):hover {
+      --_layer: var(--hkui-sys-color-surface-hover);
+      border-color: color-mix(
+        in oklab,
+        var(--_border),
+        var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
+      );
+      translate: 0 -2px;
+    }
+
+    .hkui-card:has(.hkui-card-link):hover > [slot="media"] > :where(img, video, picture) {
+      scale: 1.02;
+    }
   }
 
   .hkui-card:has(.hkui-card-link):active {
     --_layer: var(--hkui-sys-color-surface-active);
+    translate: 0 0;
+    scale: 0.99;
+    transition-duration: var(--hkui-sys-motion-press);
   }
 
   .hkui-card:has(.hkui-card-link:focus-visible) {
     outline: var(--hkui-sys-focus-ring);
     outline-offset: var(--hkui-sys-focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-card,
+    .hkui-card > [slot="media"] > :where(img, video, svg, picture) {
+      translate: 0 0;
+      scale: 1;
+      transition:
+        --_layer var(--hkui-sys-motion-fast) ease,
+        background-color var(--hkui-sys-motion-fast) ease,
+        border-color var(--hkui-sys-motion-fast) ease;
+    }
   }
 
   @media (forced-colors: active) {

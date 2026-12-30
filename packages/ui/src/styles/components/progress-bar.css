@@ -42,7 +42,7 @@
     background: var(--_fill);
     background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;
-    transition: inline-size var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing);
+    transition: inline-size var(--hkui-sys-motion-sheet) var(--hkui-sys-ease-decel);
   }
 
   .hkui-progress-bar::-moz-progress-bar {
@@ -50,14 +50,28 @@
     background: var(--_fill);
     background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;
+    transition: inline-size var(--hkui-sys-motion-sheet) var(--hkui-sys-ease-decel);
   }
 
-  /* 값을 모를 때. 채운 토막 하나가 왼쪽에서 오른쪽으로 오간다. */
+  /* 값을 모를 때. 끝이 부드러운 그라데이션 광택 막대가 왼쪽에서 오른쪽으로 오간다. */
   .hkui-progress-bar:indeterminate {
-    background-image: linear-gradient(var(--_fill), var(--_fill));
-    background-repeat: no-repeat;
-    background-size: 35% 100%;
-    animation: hkui-progress-bar-slide 1.4s ease-in-out infinite;
+    position: relative;
+    background-image: none;
+  }
+
+  .hkui-progress-bar:indeterminate::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--hkui-sys-radius-pill);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--_fill) 32%,
+      var(--_fill) 68%,
+      transparent 100%
+    );
+    animation: hkui-shimmer-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 
   .hkui-progress-bar:indeterminate::-webkit-progress-bar {
@@ -68,17 +82,13 @@
     background: transparent;
   }
 
-  @keyframes hkui-progress-bar-slide {
-    from {
-      background-position: -60% 0;
-    }
-
-    to {
-      background-position: 160% 0;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
+    .hkui-progress-bar:indeterminate::before {
+      animation: none;
+      transform: none;
+      background: color-mix(in oklch, var(--_fill) 35%, transparent);
+    }
+
     .hkui-progress-bar:indeterminate {
       background-size: 100% 100%;
       background-image: linear-gradient(

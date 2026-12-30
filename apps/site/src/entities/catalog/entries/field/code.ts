@@ -13,10 +13,14 @@ const indent = (text: string, depth = 1) =>
 function fieldAttributes(field: FieldItem, spread: string | null) {
   const attrs = [`label="${field.label}"`, `description="${field.description}"`];
   if (field.error) attrs.push(`error="${field.error}"`);
+  if (field.warningMessage) attrs.push(`warningMessage="${field.warningMessage}"`);
+  if (field.successMessage) attrs.push(`successMessage="${field.successMessage}"`);
+  if (field.counter) attrs.push(`counter="${field.counter}"`);
   if (field.required) attrs.push("required");
   if (field.disabled) attrs.push("disabled");
   if (spread === "orientation" || field.orientation !== "vertical")
     attrs.push(`orientation="${field.orientation}"`);
+  if (spread === "size" || field.size !== "m") attrs.push(`size="${field.size}"`);
   return attrs.join(" ");
 }
 
@@ -31,8 +35,8 @@ function control(field: FieldItem, impl: Impl) {
     return `<select hkuiSelect ${name}>\n${options}\n</select>`;
   }
   if (field.control === "textarea") {
-    if (impl === "react") return `<Textarea ${name} />`;
-    return `<textarea hkuiTextarea ${name}></textarea>`;
+    if (impl === "react") return `<Textarea ${name}${placeholder} />`;
+    return `<textarea hkuiTextarea ${name}${placeholder}></textarea>`;
   }
   if (impl === "react") return `<TextField ${name}${placeholder} />`;
   return `<input hkuiTextField ${name}${placeholder} />`;

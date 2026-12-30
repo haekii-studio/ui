@@ -10,6 +10,8 @@ export interface TextFieldValues {
   size: Contract["textField"]["size"];
   depth: Contract["textField"]["depth"] | "";
   invalid: boolean;
+  warning: boolean;
+  valid: boolean;
   readOnly: boolean;
   disabled: boolean;
   placeholder: string;
@@ -26,6 +28,8 @@ export const TEXT_FIELD_SANDBOX: SandboxSpec = {
       depth: DEPTH_LABEL,
     }),
     { kind: "flag", name: "invalid", label: "오류 상태", prop: "invalid", group: "상태" },
+    { kind: "flag", name: "warning", label: "경고 상태", prop: "warning", group: "상태" },
+    { kind: "flag", name: "valid", label: "성공 상태", prop: "valid", group: "상태" },
     { kind: "flag", name: "readOnly", label: "읽기 전용", prop: "readOnly", group: "상태" },
     { kind: "flag", name: "disabled", label: "비활성", prop: "disabled", group: "상태" },
     { kind: "text", name: "placeholder", label: "플레이스홀더", default: "문서 제목" },
@@ -41,6 +45,18 @@ export const TEXT_FIELD_SANDBOX: SandboxSpec = {
       label: "오류 상태",
       spread: null,
       values: { invalid: true, value: "회의록!!" },
+    },
+    {
+      id: "warning",
+      label: "경고 상태",
+      spread: null,
+      values: { warning: true, value: "회의록 초안" },
+    },
+    {
+      id: "valid",
+      label: "성공 상태",
+      spread: null,
+      values: { valid: true, value: "주간 회의록" },
     },
     {
       id: "read-only",

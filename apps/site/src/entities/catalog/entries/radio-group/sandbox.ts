@@ -16,6 +16,10 @@ export interface RadioGroupValues {
   size: Contract["radioGroup"]["size"];
   orientation: Contract["radioGroup"]["orientation"];
   depth: Contract["radioGroup"]["depth"] | "";
+  invalid: boolean;
+  warning: boolean;
+  valid: boolean;
+  required: boolean;
   disabled: boolean;
 }
 
@@ -27,12 +31,17 @@ export const RADIO_GROUP_SANDBOX: SandboxSpec = {
       orientation: { label: "방향", values: { vertical: "세로", horizontal: "가로" } },
       depth: DEPTH_LABEL,
     }),
+    { kind: "flag", name: "invalid", label: "오류 상태", prop: "invalid", group: "상태" },
+    { kind: "flag", name: "warning", label: "경고 상태", prop: "warning", group: "상태" },
+    { kind: "flag", name: "valid", label: "성공 상태", prop: "valid", group: "상태" },
+    { kind: "flag", name: "required", label: "필수", prop: "required", group: "상태" },
     { kind: "flag", name: "disabled", label: "비활성", prop: "disabled", group: "상태" },
   ],
   scenes: [
     { id: "base", label: "기본", spread: null, values: {} },
     { id: "sizes", label: "크기 비교", spread: "size", values: {} },
     { id: "horizontal", label: "가로로", spread: null, values: { orientation: "horizontal" } },
+    { id: "invalid", label: "오류 상태", spread: null, values: { invalid: true, required: true } },
     { id: "disabled", label: "비활성", spread: null, values: { disabled: true } },
   ],
 };

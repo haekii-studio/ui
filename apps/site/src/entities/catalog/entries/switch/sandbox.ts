@@ -9,6 +9,9 @@ export interface SwitchValues {
   size: Contract["switch"]["size"];
   depth: Contract["switch"]["depth"] | "";
   checked: boolean;
+  invalid: boolean;
+  warning: boolean;
+  valid: boolean;
   disabled: boolean;
   text: string;
 }
@@ -21,6 +24,9 @@ export const SWITCH_SANDBOX: SandboxSpec = {
       depth: DEPTH_LABEL,
     }),
     { kind: "flag", name: "checked", label: "켜짐", prop: "checked", group: "상태" },
+    { kind: "flag", name: "invalid", label: "오류 상태", prop: "invalid", group: "상태" },
+    { kind: "flag", name: "warning", label: "경고 상태", prop: "warning", group: "상태" },
+    { kind: "flag", name: "valid", label: "성공 상태", prop: "valid", group: "상태" },
     { kind: "flag", name: "disabled", label: "비활성", prop: "disabled", group: "상태" },
     { kind: "text", name: "text", label: "라벨", default: "알림" },
   ],
@@ -28,6 +34,7 @@ export const SWITCH_SANDBOX: SandboxSpec = {
     { id: "base", label: "기본", spread: null, values: {} },
     { id: "sizes", label: "크기 비교", spread: "size", values: { checked: true } },
     { id: "checked", label: "켜짐", spread: null, values: { checked: true } },
+    { id: "invalid", label: "오류 상태", spread: null, values: { invalid: true } },
     { id: "disabled", label: "비활성", spread: null, values: { disabled: true, checked: true } },
   ],
 };

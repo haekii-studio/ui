@@ -54,7 +54,7 @@
     margin: 0;
     padding: var(--_track-pad);
     border-radius: var(--_track-radius);
-    corner-shape: var(--hkui-sys-corner-field);
+    corner-shape: var(--hkui-sys-corner-selector);
     /*
      * 기본은 flat(면) 스타일로 들어간 트랙과 테두리 선으로 구분한다.
      * raised일 때는 depth.css가 상·하단 림과 접촉 그림자로 핸들을 띄운다.
@@ -81,7 +81,7 @@
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) transparent;
     /* 칸은 트랙 안쪽에 들어가므로 트랙 둥글기에서 안쪽 여백을 뺀 정확한 동심 곡선으로 맞춘다. */
     border-radius: max(0px, calc(var(--_track-radius) - var(--_track-pad)));
-    corner-shape: var(--hkui-sys-corner-field);
+    corner-shape: var(--hkui-sys-corner-selector);
     background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;
     color: var(--hkui-sys-color-text-quiet);
@@ -93,10 +93,11 @@
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     transition:
-      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      border-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      box-shadow var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring);
   }
 
   .hkui-segmented-control-icon {
@@ -108,18 +109,22 @@
 
   .hkui-segmented-control > label svg {
     flex: none;
-    width: 1em;
-    height: 1em;
+    width: 1.125em;
+    height: 1.125em;
   }
 
-  .hkui-segmented-control > label:hover:not(:has(:checked)):not(:has(:disabled)) {
-    background-color: var(--hkui-sys-color-surface-hover);
-    color: var(--hkui-sys-color-text-normal);
+  @media (hover: hover) {
+    .hkui-segmented-control > label:hover:not(:has(:checked)):not(:has(:disabled)) {
+      background-color: var(--hkui-sys-color-surface-hover);
+      color: var(--hkui-sys-color-text-normal);
+    }
   }
 
   .hkui-segmented-control > label:active:not(:has(:checked)):not(:has(:disabled)) {
     background-color: var(--hkui-sys-color-surface-active);
     color: var(--hkui-sys-color-text-normal);
+    scale: 0.97;
+    transition-duration: var(--hkui-sys-motion-press);
   }
 
   /* 라디오는 칸 안에 남겨 키보드·보조기술이 쓰게 하고, 화면에서만 감춘다. */
@@ -136,6 +141,19 @@
     border-color: var(--hkui-sys-color-neutral-border-loud);
     color: var(--hkui-sys-color-text-normal);
     box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-segmented-control > label {
+      transition:
+        background-color var(--hkui-sys-motion-fast) ease,
+        border-color var(--hkui-sys-motion-fast) ease,
+        color var(--hkui-sys-motion-fast) ease;
+    }
+
+    .hkui-segmented-control > label:active:not(:has(:checked)):not(:has(:disabled)) {
+      scale: 1;
+    }
   }
 
   .hkui-segmented-control > label:has(:focus-visible) {

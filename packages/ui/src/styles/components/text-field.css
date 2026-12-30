@@ -15,6 +15,9 @@
  *   :disabled     비활성
  *   :read-only    읽기 전용
  *   [aria-invalid="true"]  오류 상태
+ *   [data-invalid]         감싼 칸 오류 상태
+ *   [data-warning]         경고 상태
+ *   [data-valid]           성공 상태
  *
  * 폭: 담는 칸의 폭을 채운다. 좁히려면 감싸는 칸이나 이 요소에 CSS로 width를 준다.
  *
@@ -69,22 +72,24 @@
     font-size: max(var(--hkui-sys-font-size-input-min), var(--_font-size));
     line-height: 1;
     transition:
-      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      border-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      box-shadow var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
   }
 
   .hkui-text-field::placeholder {
-    color: var(--hkui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-placeholder);
   }
 
-  .hkui-text-field:hover:not(:disabled, :read-only),
-  .hkui-text-field-control:hover:not(:has(.hkui-text-field:is(:disabled, :read-only))) {
-    border-color: color-mix(
-      in oklab,
-      var(--_border),
-      var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
-    );
+  @media (hover: hover) {
+    .hkui-text-field:hover:not(:disabled, :read-only),
+    .hkui-text-field-control:hover:not(:has(.hkui-text-field:is(:disabled, :read-only))) {
+      border-color: color-mix(
+        in oklab,
+        var(--_border),
+        var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
+      );
+    }
   }
 
   .hkui-text-field:focus,
@@ -105,13 +110,15 @@
     --_border: var(--hkui-sys-color-surface-border);
   }
 
-  :is(.hkui-text-field, .hkui-text-field-control)[data-variant="filled"]:hover:not(
-      :disabled,
-      :read-only,
-      :has(.hkui-text-field:is(:disabled, :read-only))
-    ) {
-    background-color: var(--hkui-sys-color-neutral-fill-normal);
-    border-color: var(--hkui-sys-color-surface-border);
+  @media (hover: hover) {
+    :is(.hkui-text-field, .hkui-text-field-control)[data-variant="filled"]:hover:not(
+        :disabled,
+        :read-only,
+        :has(.hkui-text-field:is(:disabled, :read-only))
+      ) {
+      background-color: var(--hkui-sys-color-neutral-fill-normal);
+      border-color: var(--hkui-sys-color-surface-border);
+    }
   }
 
   :is(.hkui-text-field, .hkui-text-field-control)[data-variant="filled"]:focus:not(
@@ -145,17 +152,51 @@
     --_bg: var(--hkui-sys-color-surface-lowered);
   }
 
-  /* 오류 상태는 테두리를 위험 색으로 바꾸고, 초점 시 한 단계 더 또렷하게 강조한다. */
+  /* 오류 상태는 비포커스에서도 배경 대비 3:1 이상인 강조 선을 쓰고 진입 시 짧게 흔들어 알린다. */
   .hkui-text-field[aria-invalid="true"],
-  .hkui-text-field-control:has(.hkui-text-field[aria-invalid="true"]) {
-    --_border: var(--hkui-sys-color-danger-border-loud);
+  .hkui-text-field[data-invalid],
+  .hkui-text-field-control[data-invalid],
+  .hkui-text-field-control:has(.hkui-text-field:is([aria-invalid="true"], [data-invalid])) {
+    --_border: var(--hkui-sys-color-danger-border-strong);
+    animation: hkui-invalid-shake var(--hkui-sys-motion-shake) var(--hkui-sys-ease-shake);
   }
 
-  .hkui-text-field[aria-invalid="true"]:focus:not(:disabled, :read-only),
-  .hkui-text-field-control:has(
-      .hkui-text-field[aria-invalid="true"]:not(:disabled, :read-only)
+  .hkui-text-field:is([aria-invalid="true"], [data-invalid]):focus:not(:disabled, :read-only),
+  .hkui-text-field-control:is(
+      [data-invalid],
+      :has(.hkui-text-field:is([aria-invalid="true"], [data-invalid]):not(:disabled, :read-only))
     ):focus-within {
     border-color: var(--hkui-sys-color-danger-fill-loud);
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-danger-ring);
+  }
+
+  /* 경고 · 성공 상태(옵트인). */
+  .hkui-text-field[data-warning],
+  .hkui-text-field-control[data-warning],
+  .hkui-text-field-control:has(.hkui-text-field[data-warning]) {
+    --_border: var(--hkui-sys-color-warning-border-strong);
+  }
+
+  .hkui-text-field[data-warning]:focus:not(:disabled, :read-only),
+  .hkui-text-field-control:is(
+      [data-warning],
+      :has(.hkui-text-field[data-warning]:not(:disabled, :read-only))
+    ):focus-within {
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-warning-ring);
+  }
+
+  .hkui-text-field[data-valid],
+  .hkui-text-field-control[data-valid],
+  .hkui-text-field-control:has(.hkui-text-field[data-valid]) {
+    --_border: var(--hkui-sys-color-success-border-strong);
+  }
+
+  .hkui-text-field[data-valid]:focus:not(:disabled, :read-only),
+  .hkui-text-field-control:is(
+      [data-valid],
+      :has(.hkui-text-field[data-valid]:not(:disabled, :read-only))
+    ):focus-within {
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-success-ring);
   }
 
   .hkui-text-field:disabled,
@@ -241,9 +282,16 @@
     height: 1.125em;
   }
 
-  /* 지우기·비밀번호 보기 같은 뒤쪽 버튼은 칸 높이 안에 들어가고, 바깥 여백을 조금 당겨 끝에 붙인다. */
+  /* 지우기·비밀번호 보기 같은 뒤쪽 버튼은 칸 높이 안에서 정사각 비율을 유지하고 끝에 당겨 배치한다. */
   .hkui-text-field-control > [slot="end"] > :where(button) {
-    max-height: calc(100% - var(--hkui-sys-space-2xs) * 2);
+    max-height: calc(100% - 6px);
+  }
+
+  /* 100%는 감싼 칸 안쪽 높이를 가리키므로 버튼 자신의 data-size(--_height)에 가려지지 않는다. */
+  .hkui-text-field-control > [slot="end"] > :where(button[data-icon-only]) {
+    width: auto;
+    height: calc(100% - 6px);
+    aspect-ratio: 1;
   }
 
   .hkui-text-field-control > [slot="end"]:has(> :where(button)) {
@@ -252,6 +300,13 @@
 
   .hkui-text-field-control:has(.hkui-text-field:disabled) > :is([slot="start"], [slot="end"]) {
     color: var(--hkui-sys-color-disabled-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-text-field,
+    .hkui-text-field-control {
+      animation: none;
+    }
   }
 
   @media (forced-colors: active) {

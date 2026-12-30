@@ -31,6 +31,10 @@
  *   data-material      solid · frost   시간 팝업 면의 재질. 생략하면 테마 재질을 따른다
  *   data-depth         flat · raised   여는 칸과 팝업 면의 입체감. 생략하면 테마 입체감을 따른다
  *   data-presentation  auto(기본) · popover · sheet   좁은 화면에서 시간 팝업을 하단 시트로 전환
+ *   data-invalid       오류 상태
+ *   data-warning       경고 상태
+ *   data-valid         성공 상태
+ *   data-required      필수 입력 표시
  *
  * 인라인 패널은 .hkui-time-picker에 data-inline을 붙이고 여는 칸과 팝업 없이 패널(.hkui-time-picker-panel)을 바로 둔다.
  *
@@ -79,6 +83,17 @@
   .hkui-time-picker[data-variant="filled"] {
     --_bg: var(--hkui-sys-color-neutral-fill-quiet);
     --_border: var(--hkui-sys-color-surface-border);
+  }
+
+  @media (hover: hover) {
+    .hkui-time-picker[data-variant="filled"] .hkui-time-picker-trigger:hover:not(:disabled) {
+      background-color: var(--hkui-sys-color-neutral-fill-normal);
+      border-color: var(--hkui-sys-color-surface-border);
+    }
+  }
+
+  .hkui-time-picker[data-variant="filled"] .hkui-time-picker-trigger:focus:not(:disabled) {
+    border-color: var(--hkui-sys-color-surface-border);
   }
 
   /* ---------- 크기 ---------- */
@@ -157,16 +172,19 @@
     text-align: start;
     cursor: pointer;
     transition:
-      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
-      box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      background-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      border-color var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      box-shadow var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
   }
 
-  .hkui-time-picker-trigger:hover:not(:disabled) {
-    border-color: color-mix(
-      in oklab,
-      var(--_border),
-      var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
-    );
+  @media (hover: hover) {
+    .hkui-time-picker-trigger:hover:not(:disabled) {
+      border-color: color-mix(
+        in oklab,
+        var(--_border),
+        var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
+      );
+    }
   }
 
   .hkui-time-picker-trigger:focus,
@@ -179,12 +197,36 @@
     border-color: color-mix(in oklab, var(--_border), var(--hkui-sys-color-text-normal) 34%);
   }
 
+  .hkui-time-picker[data-invalid] .hkui-time-picker-trigger,
   .hkui-time-picker-trigger[aria-invalid="true"] {
-    --_border: var(--hkui-sys-color-danger-border-loud);
+    --_border: var(--hkui-sys-color-danger-border-strong);
+    animation: hkui-invalid-shake var(--hkui-sys-motion-shake) var(--hkui-sys-ease-shake);
   }
 
+  .hkui-time-picker[data-invalid] .hkui-time-picker-trigger:focus:not(:disabled),
   .hkui-time-picker-trigger[aria-invalid="true"]:focus:not(:disabled) {
     border-color: var(--hkui-sys-color-danger-fill-loud);
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-danger-ring);
+  }
+
+  .hkui-time-picker[data-warning] .hkui-time-picker-trigger,
+  .hkui-time-picker-trigger[data-warning] {
+    --_border: var(--hkui-sys-color-warning-border-strong);
+  }
+
+  .hkui-time-picker[data-warning] .hkui-time-picker-trigger:focus:not(:disabled),
+  .hkui-time-picker-trigger[data-warning]:focus:not(:disabled) {
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-warning-ring);
+  }
+
+  .hkui-time-picker[data-valid] .hkui-time-picker-trigger,
+  .hkui-time-picker-trigger[data-valid] {
+    --_border: var(--hkui-sys-color-success-border-strong);
+  }
+
+  .hkui-time-picker[data-valid] .hkui-time-picker-trigger:focus:not(:disabled),
+  .hkui-time-picker-trigger[data-valid]:focus:not(:disabled) {
+    box-shadow: 0 0 0 2px var(--hkui-sys-color-success-ring);
   }
 
   .hkui-time-picker-trigger:disabled {
@@ -204,7 +246,7 @@
   }
 
   .hkui-time-picker-value[data-placeholder] {
-    color: var(--hkui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-placeholder);
   }
 
   .hkui-time-picker-trigger:disabled .hkui-time-picker-value {
@@ -213,8 +255,8 @@
 
   .hkui-time-picker-icon {
     flex: none;
-    width: 1.15em;
-    height: 1.15em;
+    width: 1rem;
+    height: 1rem;
     color: var(--hkui-sys-color-text-quiet);
   }
 
@@ -262,6 +304,22 @@
     background-color: var(--_bg);
     color: var(--hkui-sys-color-text-normal);
     box-shadow: var(--_shadow);
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transform-origin: top center;
+    transition:
+      opacity var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      translate var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out),
+      scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-out);
+  }
+
+  @starting-style {
+    .hkui-time-picker-positioner:not([data-sheet]) > .hkui-time-picker-popup:not([hidden]) {
+      opacity: 0;
+      translate: 0 -4px;
+      scale: 0.96;
+    }
   }
 
   .hkui-time-picker-popup[hidden] {
@@ -386,6 +444,7 @@
     background-color: var(--hkui-sys-color-brand-fill-loud);
     color: var(--hkui-sys-color-brand-on-loud);
     font-weight: 600;
+    animation: hkui-pop-in var(--hkui-sys-motion-fast) var(--hkui-sys-ease-spring);
   }
 
   .hkui-time-picker-option[aria-disabled="true"] {
@@ -423,8 +482,9 @@
     font-weight: 600;
     cursor: pointer;
     transition:
-      --_layer var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
-      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+      --_layer var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out),
+      background-color var(--hkui-sys-motion-fast) var(--hkui-sys-ease-out),
+      scale var(--hkui-sys-motion-normal) var(--hkui-sys-ease-spring);
   }
 
   .hkui-time-picker-confirm:hover:not(:disabled) {
@@ -433,6 +493,8 @@
 
   .hkui-time-picker-confirm:active:not(:disabled) {
     --_layer: color-mix(in oklch, currentColor var(--hkui-sys-color-mix-active), transparent);
+    scale: 0.96;
+    transition-duration: var(--hkui-sys-motion-press);
   }
 
   .hkui-time-picker-confirm:focus-visible {
@@ -478,14 +540,14 @@
     padding: 0 var(--hkui-sys-space-m)
       calc(var(--hkui-sys-space-m) + env(safe-area-inset-bottom, 0px));
     border-bottom: 0;
-    border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+    border-radius: var(--hkui-sys-radius-overlay) var(--hkui-sys-radius-overlay) 0 0;
     corner-shape: var(--hkui-sys-corner-box);
     overflow-y: auto;
     overscroll-behavior: contain;
     touch-action: pan-y;
     box-shadow: var(--_shadow);
     translate: 0 0;
-    transition: translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing);
+    transition: translate var(--hkui-sys-motion-sheet) var(--hkui-sys-ease-sheet);
   }
 
   @starting-style {
@@ -522,8 +584,23 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hkui-time-picker-trigger,
+    .hkui-time-picker-option[aria-selected="true"] {
+      animation: none;
+    }
+
+    .hkui-time-picker-confirm:active:not(:disabled) {
+      scale: 1;
+    }
+
+    .hkui-time-picker-positioner:not([data-sheet]) > .hkui-time-picker-popup {
+      translate: 0 0;
+      scale: 1;
+      transition: opacity var(--hkui-sys-motion-fast) ease;
+    }
+
     .hkui-time-picker-positioner[data-sheet] > .hkui-time-picker-popup {
-      transition: opacity var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+      transition: opacity var(--hkui-sys-motion-normal) ease;
     }
 
     @starting-style {

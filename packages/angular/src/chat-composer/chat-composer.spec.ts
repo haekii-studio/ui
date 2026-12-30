@@ -41,4 +41,22 @@ describe("HkuiChatComposer", () => {
     host.querySelector<HTMLButtonElement>(".hkui-chat-composer-submit")!.click();
     expect(fixture.componentInstance.stopped()).toBe(true);
   });
+
+  it("기본 placeholder는 명사구이고 invalid·required 상태를 반영한다", async () => {
+    @Component({
+      imports: [HkuiChatComposer],
+      template: `<div hkuiChatComposer invalid required></div>`,
+    })
+    class StateHost {}
+    const fixture = TestBed.createComponent(StateHost);
+    await fixture.whenStable();
+    const host = fixture.nativeElement as HTMLElement;
+    const composer = host.querySelector<HTMLElement>(".hkui-chat-composer")!;
+    const textarea = host.querySelector<HTMLTextAreaElement>(".hkui-chat-composer-input")!;
+    expect(textarea.placeholder).toBe("질문이나 작업 요청");
+    expect(composer.hasAttribute("data-invalid")).toBe(true);
+    expect(composer.hasAttribute("data-required")).toBe(true);
+    expect(textarea.getAttribute("aria-invalid")).toBe("true");
+    expect(textarea.required).toBe(true);
+  });
 });

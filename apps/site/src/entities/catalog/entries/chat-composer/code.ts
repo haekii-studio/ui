@@ -11,6 +11,10 @@ function block(item: ChatComposerValues, impl: Impl, spread: string | null) {
   if (item.value) parts.push(`${impl === "react" ? "defaultValue" : "value"}="${item.value}"`);
   parts.push(`placeholder="${T.placeholder}"`);
   if (item.streaming) parts.push("streaming");
+  if (item.invalid) parts.push("invalid");
+  if (item.warning) parts.push("warning");
+  if (item.valid) parts.push("valid");
+  if (item.required) parts.push("required");
   if (item.disabled) parts.push("disabled");
   const attrs = parts.length > 0 ? ` ${parts.join(" ")}` : "";
 
