@@ -191,6 +191,27 @@
     cursor: not-allowed;
   }
 
+  /* 터치 기기에서는 iOS·Android 네이티브 스위치 규격(~50×30px)에 맞춰 트랙과 핸들을 여유 있게 키운다. */
+  @media (pointer: coarse) {
+    .hkui-switch:not([data-size]) {
+      --_width: 2.38rem;
+      --_height: 1.43rem;
+      --_gap: 0.145rem;
+    }
+  }
+
+  [data-hkui-pointer="coarse"] .hkui-switch:not([data-size]) {
+    --_width: 2.38rem;
+    --_height: 1.43rem;
+    --_gap: 0.145rem;
+  }
+
+  [data-hkui-pointer="fine"] .hkui-switch:not([data-size]) {
+    --_width: 2rem;
+    --_height: 1.125rem;
+    --_gap: 0.125rem;
+  }
+
   /* ---------- 크기 ---------- */
   .hkui-switch[data-size="xs"] {
     --_width: 1.5rem;

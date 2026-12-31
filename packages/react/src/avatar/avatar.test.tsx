@@ -99,7 +99,7 @@ describe("Avatar", () => {
     expect(getComputedStyle(avatar.querySelector("img")!).imageRendering).toBe("pixelated");
   });
 
-  it("coarse 포인터에서 기본 m 아바타 크기가 1.15배(36.8px)로 커진다", async () => {
+  it("coarse 포인터에서 기본 m 아바타 크기가 1.3125배(42px)로 커진다", async () => {
     const { container } = await render(
       <div data-hkui-pointer="coarse">
         <Avatar name="김지현" />
@@ -107,6 +107,6 @@ describe("Avatar", () => {
     );
     const avatar = container.querySelector<HTMLElement>(".hkui-avatar")!;
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    expect(avatar.getBoundingClientRect().height).toBeCloseTo(2 * 1.15 * rem, 1);
+    expect(avatar.getBoundingClientRect().height).toBeCloseTo(2 * 1.3125 * rem, 1);
   });
 });

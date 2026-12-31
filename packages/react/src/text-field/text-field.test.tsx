@@ -87,7 +87,7 @@ describe("TextField", () => {
     expect((await axe.run(container)).violations).toEqual([]);
   });
 
-  it("비-iOS 터치(data-hkui-pointer=coarse)에서 높이는 1.15배로 커지고 글자 크기는 16px로 강제되지 않는다", async () => {
+  it("비-iOS 터치(data-hkui-pointer=coarse)에서 높이는 1.3125배, 글자는 1.125배로 커지고 16px로 강제되지 않는다", async () => {
     const { container } = await render(
       <div data-hkui-pointer="coarse">
         <TextField size="m" aria-label="기본 입력" defaultValue="값" />
@@ -96,8 +96,8 @@ describe("TextField", () => {
     );
     const [medium, small] = [...container.querySelectorAll("input")];
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    expect(parseFloat(getComputedStyle(medium).fontSize)).toBeCloseTo(0.8125 * rem, 1);
-    expect(parseFloat(getComputedStyle(small).fontSize)).toBeCloseTo(0.75 * rem, 1);
-    expect(medium.getBoundingClientRect().height).toBeCloseTo(2 * 1.15 * rem, 1);
+    expect(parseFloat(getComputedStyle(medium).fontSize)).toBeCloseTo(0.8125 * 1.125 * rem, 1);
+    expect(parseFloat(getComputedStyle(small).fontSize)).toBeCloseTo(0.75 * 1.125 * rem, 1);
+    expect(medium.getBoundingClientRect().height).toBeCloseTo(2 * 1.3125 * rem, 1);
   });
 });

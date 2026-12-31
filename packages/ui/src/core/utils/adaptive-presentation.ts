@@ -1,5 +1,6 @@
 // 좁은 화면(모바일)에서 팝오버·목록을 바텀 시트 형태로 전환하는 공용 판별·제스처·속성 도우미.
 // Select·Combobox·DropdownMenu의 React·Angular 구현이 이 모듈 하나를 함께 쓴다.
+import { suppressNextGhostClick } from "./overlay-dismiss.js";
 
 export type OverlayPresentation = "auto" | "popover" | "sheet";
 export type ResolvedPresentation = "popover" | "sheet";
@@ -113,12 +114,18 @@ export function attachPopupSheetGestures(
 
   const onPointerDown = (event: PointerEvent) => {
     downOnBackdrop = isBackdrop(event.target);
+    if (downOnBackdrop) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressNextGhostClick(event.clientX, event.clientY, positioner);
+    }
   };
 
   const onClick = (event: MouseEvent) => {
     if (!downOnBackdrop) return;
     downOnBackdrop = false;
     if (isBackdrop(event.target)) {
+      event.preventDefault();
       event.stopPropagation();
       onDismiss();
     }

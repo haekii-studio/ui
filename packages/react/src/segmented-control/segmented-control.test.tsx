@@ -37,13 +37,16 @@ describe("SegmentedControl", () => {
     expect(container.querySelectorAll<HTMLInputElement>("input")[1].checked).toBe(true);
   });
 
-  it("fit=content를 주면 data-fit=content와 max-content 열 폭이 적용된다", async () => {
+  it("fit=content를 주면 data-fit=content와 max-content 열 폭·내용 폭이 적용된다", async () => {
     const { container } = await render(
-      <SegmentedControl options={OPTIONS} label="보기" fit="content" />,
+      <div style={{ width: "360px" }}>
+        <SegmentedControl options={OPTIONS} label="보기" fit="content" />
+      </div>,
     );
     const group = container.querySelector<HTMLElement>(".hkui-segmented-control")!;
     expect(group.dataset.fit).toBe("content");
     expect(getComputedStyle(group).gridAutoColumns).toBe("max-content");
+    expect(group.getBoundingClientRect().width).toBeLessThan(300);
   });
 
   it("트랙과 내부 칸이 오차 0px 동심 곡률을 갖는다", async () => {
@@ -66,7 +69,7 @@ describe("SegmentedControl", () => {
         <SegmentedControl options={OPTIONS} label="보기" size="m" />,
       );
       const group = container.querySelector<HTMLElement>(".hkui-segmented-control")!;
-      expect(Math.round(group.getBoundingClientRect().height * 10) / 10).toBe(36.8);
+      expect(Math.round(group.getBoundingClientRect().height * 10) / 10).toBe(42);
     } finally {
       document.documentElement.removeAttribute("data-hkui-pointer");
     }

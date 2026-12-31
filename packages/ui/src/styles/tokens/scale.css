@@ -24,6 +24,7 @@
   :root {
     --hkui-sys-scale: 1;
     --hkui-sys-scale-pointer: 1;
+    --hkui-sys-scale-font-pointer: 1;
     --hkui-sys-font-size-input-min: 0px;
   }
 
@@ -36,19 +37,23 @@
     }
   }
 
-  @media (pointer: coarse) and (not (any-pointer: fine)) {
+  /* 주 입력이 터치인 기기(S펜 등 보조 정밀 포인터가 잡히는 Android 포함)에서 조작 요소 높이와 글자를 함께 보정한다. */
+  @media (pointer: coarse) {
     :root {
-      --hkui-sys-scale-pointer: 1.15;
+      --hkui-sys-scale-pointer: 1.3125;
+      --hkui-sys-scale-font-pointer: 1.125;
     }
   }
 
   [data-hkui-pointer="fine"] {
     --hkui-sys-scale-pointer: 1;
+    --hkui-sys-scale-font-pointer: 1;
     --hkui-sys-font-size-input-min: 0px;
   }
 
   [data-hkui-pointer="coarse"] {
-    --hkui-sys-scale-pointer: 1.15;
+    --hkui-sys-scale-pointer: 1.3125;
+    --hkui-sys-scale-font-pointer: 1.125;
   }
 
   @supports (-webkit-touch-callout: none) {
@@ -89,7 +94,7 @@
       var(--hkui-sys-scale) * var(--hkui-thm-scale-selector) * var(--hkui-sys-scale-pointer)
     );
     --hkui-sys-scale-space: calc(var(--hkui-sys-scale) * var(--hkui-thm-scale-space));
-    --hkui-sys-scale-font-size: var(--hkui-sys-scale);
+    --hkui-sys-scale-font-size: calc(var(--hkui-sys-scale) * var(--hkui-sys-scale-font-pointer));
     --hkui-sys-scale-shadow: 1;
 
     /* 간격. 4px(0.25rem) 격자 위에 두고, 큰 쪽으로 갈수록 벌어진다. */

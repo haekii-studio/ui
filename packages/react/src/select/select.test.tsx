@@ -72,7 +72,7 @@ describe("Select", () => {
     expect((await axe.run(container)).violations).toEqual([]);
   });
 
-  it("비-iOS 터치(data-hkui-pointer=coarse)에서 높이는 1.15배로 커지고 글자 크기는 16px로 강제되지 않는다", async () => {
+  it("비-iOS 터치(data-hkui-pointer=coarse)에서 높이는 1.3125배, 글자는 1.125배로 커지고 16px로 강제되지 않는다", async () => {
     const { container } = await render(
       <div data-hkui-pointer="coarse">
         <Select size="m" aria-label="기본 선택" defaultValue="a">
@@ -85,9 +85,9 @@ describe("Select", () => {
     );
     const [medium, small] = [...container.querySelectorAll("select")];
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    expect(parseFloat(getComputedStyle(medium).fontSize)).toBeCloseTo(0.8125 * rem, 1);
-    expect(parseFloat(getComputedStyle(small).fontSize)).toBeCloseTo(0.75 * rem, 1);
-    expect(medium.getBoundingClientRect().height).toBeCloseTo(2 * 1.15 * rem, 1);
+    expect(parseFloat(getComputedStyle(medium).fontSize)).toBeCloseTo(0.8125 * 1.125 * rem, 1);
+    expect(parseFloat(getComputedStyle(small).fontSize)).toBeCloseTo(0.75 * 1.125 * rem, 1);
+    expect(medium.getBoundingClientRect().height).toBeCloseTo(2 * 1.3125 * rem, 1);
   });
 
   it("scale=90의 xs에서도 min-block-size 하한 없이 21.6px로 줄고 line-height는 1이다", async () => {

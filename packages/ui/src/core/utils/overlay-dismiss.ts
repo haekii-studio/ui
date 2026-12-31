@@ -3,6 +3,46 @@
 
 const TOUCH_TAP_TOLERANCE = 16;
 const SCROLL_DISMISS_GRACE_MS = 120;
+const GHOST_CLICK_WINDOW_MS = 450;
+const GHOST_CLICK_RADIUS_PX = 28;
+
+/**
+ * 터치 기기에서 pointerdown·pointerup 시점에 오버레이(바텀 시트·모달·팝업)를 닫을 때
+ * 직후 같은 좌표로 뒤 화면에 전달되는 고스트 click(Click-Through)을 1회 차단한다.
+ */
+export function suppressNextGhostClick(
+  x: number,
+  y: number,
+  originTarget?: EventTarget | null,
+): void {
+  if (typeof document === "undefined") return;
+  const startedAt = performance.now();
+
+  const cleanup = () => {
+    document.removeEventListener("click", onCaptureClick, true);
+    window.clearTimeout(timer);
+  };
+
+  const onCaptureClick = (event: MouseEvent) => {
+    if (performance.now() - startedAt > GHOST_CLICK_WINDOW_MS) {
+      cleanup();
+      return;
+    }
+    if (originTarget && event.target === originTarget) {
+      return;
+    }
+    const dist = Math.hypot(event.clientX - x, event.clientY - y);
+    if (dist <= GHOST_CLICK_RADIUS_PX) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+      cleanup();
+    }
+  };
+
+  const timer = window.setTimeout(cleanup, GHOST_CLICK_WINDOW_MS);
+  document.addEventListener("click", onCaptureClick, true);
+}
 
 /** 좌표가 요소 경계 바깥인지 판별한다. */
 function isOutsideRect(element: Element, x: number, y: number): boolean {
@@ -44,6 +84,8 @@ export function attachDialogDismiss(dialog: HTMLDialogElement): () => void {
     const moved = Math.hypot(event.clientX - x, event.clientY - y);
     if (moved <= TOUCH_TAP_TOLERANCE && canDismissAt(event.target, event.clientX, event.clientY)) {
       downOutside = false;
+      event.preventDefault();
+      suppressNextGhostClick(event.clientX, event.clientY);
       dialog.close();
     }
   };
